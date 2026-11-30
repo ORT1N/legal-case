@@ -2,9 +2,9 @@
   'use strict';
 
   const OWNER_ACCOUNT = {
-    name: 'Оспанов Әділет (Owner)',
-    login: 'adilet_owner',
-    pass: 'Kairat2026!',
+    name: 'DEMO Owner',
+    login: 'demo',
+    pass: 'demo2026',
     isOwner: true
   };
 
@@ -13,18 +13,18 @@
 
   const STORAGE_KEYS = {
     LANG: 'lc_lang',
-    CASES: 'lc_cases_v2',
-    USERS: 'lc_users_v2',
-    CURRENT_USER: 'lc_current_user_v2',
-    PROGRESS: 'lc_progress_v2',
-    USER_PROGRESS_MAP: 'lc_user_progress_map_v3',
-    BOOKMARKS: 'lc_bookmarks_v4',
-    GUEST_PROGRESS: 'lc_guest_progress_v4',
-    CASE_STATS: 'lc_case_stats_v3',
-    CERTIFICATES: 'lc_certificates_v3',
-    AUDIT_LOG: 'lc_audit_log_v3',
-    ADMINS: 'lc_admins_v2',
-    ACTIVE_ADMIN: 'lc_active_admin_v2'
+    CASES: 'lc_cases_v2_competition5',
+    USERS: 'lc_users_v2_competition5',
+    CURRENT_USER: 'lc_current_user_v2_competition5',
+    PROGRESS: 'lc_progress_v2_competition5',
+    USER_PROGRESS_MAP: 'lc_user_progress_map_v3_competition5',
+    BOOKMARKS: 'lc_bookmarks_v4_competition5',
+    GUEST_PROGRESS: 'lc_guest_progress_v4_competition5',
+    CASE_STATS: 'lc_case_stats_v3_competition5',
+    CERTIFICATES: 'lc_certificates_v3_competition5',
+    AUDIT_LOG: 'lc_audit_log_v3_competition5',
+    ADMINS: 'lc_admins_v2_competition5',
+    ACTIVE_ADMIN: 'lc_active_admin_v2_competition5'
   };
 
   const I18N = {
@@ -368,7 +368,7 @@
             <button type="button" class="lang-pill-btn" data-authmode="login">Вход по ИИН / Кіру</button>
           </div>
           <div class="modal-body-scroll">
-            <form id="registerForm" novalidate>
+            <form id="registerForm" novalidate><p class="lc-note">DEMO ONLY • Тек жасанды деректер / Только вымышленные данные</p>
               <div class="form-group">
                 <label for="regIin" data-i18n="label_iin"></label>
                 <input type="text" id="regIin" maxlength="12" inputmode="numeric" placeholder="070221500000" required />
@@ -544,7 +544,7 @@
 
           <div class="admin-kpi-grid" id="adminKpiGrid"></div>
 
-          <div class="admin-tabs">
+          <p id="v5AdminAnalytics" class="lc-note"></p><p class="lc-note">DEMO • Локальная панель / Жергілікті панель • demo / demo2026</p><div class="admin-tabs">
             <button type="button" class="admin-tab active" data-tab="tabCases" data-i18n="tab_cases"></button>
             <button type="button" class="admin-tab" data-tab="tabCerts" data-i18n="tab_certs"></button>
             <button type="button" class="admin-tab" data-tab="tabUsers" data-i18n="tab_users"></button>
@@ -771,7 +771,7 @@
     state.activeAdmin = JSON.parse(localStorage.getItem(STORAGE_KEYS.ACTIVE_ADMIN) || 'null');
 
     if (state.currentUser) {
-      state.currentUser = state.users.find(u => u.iin === state.currentUser.iin) || null;
+      state.currentUser = state.users.find(u => u.iin === state.currentUser.iin && !u.blocked) || null;
     }
     loadPersonalProgress();
     loadPersonalBookmarks();
@@ -788,17 +788,17 @@
   function saveCases() { localStorage.setItem(STORAGE_KEYS.CASES, JSON.stringify(state.cases)); }
   function saveUsers() { localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(state.users)); }
   function saveCertificates() { localStorage.setItem(STORAGE_KEYS.CERTIFICATES, JSON.stringify(state.certificates)); }
-  function bookmarkKey() { return STORAGE_KEYS.BOOKMARKS + ':' + (state.currentUser ? state.currentUser.iin : 'guest'); }
+  function bookmarkKey() { return STORAGE_KEYS.BOOKMARKS + ':' + (state.currentUser ? state.currentUser.iin : sessionStorage.getItem('lc_demo5') ? 'demo' : 'guest'); }
   function loadPersonalBookmarks() { state.bookmarks = JSON.parse(localStorage.getItem(bookmarkKey()) || '[]'); }
   function saveBookmarks() { localStorage.setItem(bookmarkKey(), JSON.stringify(state.bookmarks)); }
   function loadPersonalProgress() {
-    state.progress = state.currentUser ? { ...(state.userProgressMap[state.currentUser.iin] || {}) } : JSON.parse(localStorage.getItem(STORAGE_KEYS.GUEST_PROGRESS) || '{}');
+    state.progress = state.currentUser ? { ...(state.userProgressMap[state.currentUser.iin] || {}) } : JSON.parse((sessionStorage.getItem('lc_demo5') ? sessionStorage.getItem('lc_demo_progress5') : localStorage.getItem(STORAGE_KEYS.GUEST_PROGRESS)) || '{}');
     state.hintShownForCase = null;
   }
   function saveCaseStats() { localStorage.setItem(STORAGE_KEYS.CASE_STATS, JSON.stringify(state.caseStats)); }
 
   function saveProgress() {
-    if (!state.currentUser) localStorage.setItem(STORAGE_KEYS.GUEST_PROGRESS, JSON.stringify(state.progress));
+    if (!state.currentUser) {if(sessionStorage.getItem('lc_demo5'))sessionStorage.setItem('lc_demo_progress5',JSON.stringify(state.progress));else localStorage.setItem(STORAGE_KEYS.GUEST_PROGRESS, JSON.stringify(state.progress));}
     if (state.currentUser) {
       state.userProgressMap[state.currentUser.iin] = { ...state.progress };
       localStorage.setItem(STORAGE_KEYS.USER_PROGRESS_MAP, JSON.stringify(state.userProgressMap));
@@ -865,7 +865,7 @@
     });
 
     const privacyEl = document.getElementById('privacyContent');
-    if (privacyEl) privacyEl.innerHTML = PRIVACY_TEXT[state.lang];
+    if (privacyEl) privacyEl.textContent = L('Конкурсный прототип: используйте только вымышленные данные. Хранилище браузера не защищено от владельца устройства. Реальная обработка персональных данных не предусмотрена.','Конкурстық прототип: тек ойдан шығарылған деректерді пайдаланыңыз. Браузер қоймасы құрылғы иесінен қорғалмаған. Нақты дербес деректерді өңдеу көзделмеген.');
 
     const pubCases = getPublishedCases();
     const statCases = document.getElementById('statCasesCount');
@@ -881,6 +881,7 @@
     renderCaseList();
     renderWorkspace();
     renderFAQ();
+    renderCompetition();
   }
 
   function renderUserStatus() {
@@ -1120,10 +1121,10 @@
         state.progress[current.id] = picked;
         saveProgress();
 
-        if (!state.caseStats[current.id]) state.caseStats[current.id] = { attempts: 0, wrong: 0 };
+        if (!sessionStorage.getItem('lc_demo5')) { if (!state.caseStats[current.id]) state.caseStats[current.id] = { attempts: 0, wrong: 0 };
         state.caseStats[current.id].attempts += 1;
         if (picked !== current.correct) state.caseStats[current.id].wrong += 1;
-        saveCaseStats();
+        saveCaseStats(); }
 
         renderCaseList();
         renderWorkspace();
@@ -1177,13 +1178,18 @@
       const pub = getPublishedCases();
       dashboard.innerHTML = `<h3>${kk ? 'Жеке оқу нәтижелері' : 'Личная аналитика обучения'}</h3><div class="lc-metrics"><span>${kk ? 'Шешілді' : 'Решено'} <b>${metrics.totalSolved}/${metrics.totalPublished}</b></span><span>${kk ? 'Дұрыс' : 'Верно'} <b>${metrics.correctCount}</b></span><span>${kk ? 'Қате' : 'Ошибки'} <b>${metrics.totalSolved-metrics.correctCount}</b></span><span>${kk ? 'Дәлдік' : 'Точность'} <b>${metrics.accuracy}%</b></span></div><details><summary>${kk ? 'Құқық салалары бойынша' : 'Результаты по отраслям права'}</summary><div class="lc-branches">${LEGAL_CATEGORIES.filter(c=>c.id!=='all').map(c=>{const items=pub.filter(x=>x.category===c.id);const done=items.filter(x=>state.progress[x.id]!==undefined);const correct=done.filter(x=>state.progress[x.id]===x.correct).length;return `<div><span>${escapeHtml(c[state.lang])}</span><progress max="${items.length||1}" value="${correct}"></progress><small>${correct}/${items.length}</small></div>`}).join('')}</div></details><p class="lc-note">${!state.currentUser ? (kk ? 'Қонақ режимі: тіркелгенде жаңа оқу басталады.' : 'Гостевой режим: при регистрации обучение начинается заново.') : (metrics.eligible ? (kk ? 'Сертификат алуға болады.' : 'Условия получения сертификата выполнены.') : (kk ? 'Сертификат үшін кемінде 10 кейс және 95%-дан жоғары дәлдік қажет.' : 'Для сертификата: минимум 10 кейсов и точность выше 95%.'))}</p>`;
     }
+    renderAchievements(metrics);
     if (claimBtn) {
-      claimBtn.style.display = state.currentUser && metrics.eligible ? 'inline-flex' : 'none';
+      claimBtn.style.display = (state.currentUser || sessionStorage.getItem('lc_demo5')) && metrics.eligible ? 'inline-flex' : 'none';
       claimBtn.onclick = () => handleAutoCertificateClaim();
     }
   }
 
   function handleAutoCertificateClaim() {
+    if (!state.currentUser && sessionStorage.getItem('lc_demo5')) {
+      const m=computeProgressMetrics(state.progress);if(!m.eligible)return;
+      openCertificateModal({certId:'DEMO-'+Date.now(),iin:'000000000000',fio:L('Демо-участник','Демо-қатысушы'),org:'ORTAQ 2026',accuracy:m.accuracy,reason:'DEMO',issuedAt:new Date().toISOString(),status:'active'});return;
+    }
     if (!state.currentUser) {
       alert('Для оформления именного сертификата по ИИН сначала зарегистрируйтесь или войдите в кабинет.');
       openModal('registerModal');
@@ -1228,7 +1234,7 @@
     body.innerHTML = `
       ${revokedHtml}
       <div class="cert-sheet" id="certPrintArea">
-        <div class="cert-kicker">РЕСПУБЛИКА КАЗАХСТАН • ORTAQ 2026 • LEGAL CASE</div>
+        <div class="cert-demo-label">DEMO • ОҚУ ҮЛГІСІ / УЧЕБНЫЙ ОБРАЗЕЦ</div><div class="cert-kicker">РЕСПУБЛИКА КАЗАХСТАН • ORTAQ 2026 • LEGAL CASE</div>
         <h2 class="cert-title">СЕРТИФИКАТ / СЕРТИФИКАТ</h2>
         <p style="font-size:13px;color:var(--ink-muted);margin:0;">Настоящим подтверждается, что участник</p>
         <div class="cert-recipient">${escapeHtml(cert.fio)}</div>
@@ -1237,7 +1243,7 @@
         </p>
         <div class="cert-meta-grid">
           <div><span style="color:var(--ink-muted);">Регистрационный номер:</span><br><strong>${escapeHtml(cert.certId)}</strong></div>
-          <div><span style="color:var(--ink-muted);">ИИН / ЖСН:</span><br><strong>${escapeHtml(cert.iin)}</strong></div>
+          <div><span style="color:var(--ink-muted);">ИИН / ЖСН:</span><br><strong>${escapeHtml(cert.iin.slice(0,6)+'******')}</strong></div>
           <div><span style="color:var(--ink-muted);">Учебное заведение / Поток:</span><br><strong>${escapeHtml(cert.org || '—')}</strong></div>
           <div><span style="color:var(--ink-muted);">Результат / Основание:</span><br><strong>${cert.accuracy ? cert.accuracy + '% • ' : ''}${escapeHtml(cert.reason)}</strong></div>
           <div><span style="color:var(--ink-muted);">Дата выдачи:</span><br><strong>${dateStr}</strong></div>
@@ -1341,12 +1347,12 @@
         const errEl = document.getElementById('userLoginError');
         errEl.textContent = '';
 
-        const found = state.users.find((u) => u.iin === iin && u.pass === pass);
+        const found = state.users.find((u) => u.iin === iin && u.pass === pass && !u.blocked);
         if (!found) {
           errEl.textContent = 'Пользователь с таким ИИН не найден или пароль неверный.';
           return;
         }
-        state.currentUser = found;
+        sessionStorage.removeItem('lc_demo5'); state.currentUser = found;
         localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(found));
         loadPersonalProgress();
         loadPersonalBookmarks();
@@ -1426,7 +1432,7 @@
 
         state.users.push(userRecord);
 
-        state.currentUser = userRecord;
+        sessionStorage.removeItem('lc_demo5'); state.currentUser = userRecord;
         saveUsers();
         localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(userRecord));
 
@@ -1493,6 +1499,7 @@
 
   async function translateText(text, langpair) {
     if (!text.trim()) return '';
+    throw new Error('External translation disabled in competition build; enter both languages manually.');
     const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(langpair)}`;
     const res = await fetch(url);
     const data = await res.json();
@@ -1643,6 +1650,7 @@
       });
     };
 
+    document.getElementById('autoTranslateBtn').disabled = true;
     document.getElementById('autoTranslateBtn').onclick = async () => {
       const statusMsg = document.getElementById('translateStatusMsg');
       statusMsg.style.color = '#eab308';
@@ -2230,6 +2238,16 @@
       </table>
     `;
 
+    const userWrap = document.getElementById('adminUsersTableWrap');
+    const controls = document.createElement('div'); controls.className='v5-user-controls';
+    filteredUsers.forEach(u=>{
+      const row=document.createElement('div'); row.className='v5-user-row';
+      const name=document.createElement('span'); name.textContent=u.fio+' • '+(u.blocked?L('Блокирован','Бұғатталған'):L('Активен','Белсенді')); row.append(name);
+      const action=(label,fn)=>{const b=document.createElement('button'); b.type='button';b.className='btn btn-outline btn-xs';b.textContent=label;b.onclick=fn;row.append(b);};
+      action(u.blocked?L('Разблокировать','Бұғаттан шығару'):L('Блокировать','Бұғаттау'),()=>{if(!state.activeAdmin||!confirm(L('Изменить статус?','Күйін өзгерту керек пе?')))return;u.blocked=!u.blocked;saveUsers();if(u.blocked&&state.currentUser?.iin===u.iin){state.currentUser=null;localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);loadPersonalProgress();loadPersonalBookmarks();renderUserStatus();renderWorkspace();}logAudit('USER_STATUS','DEMO');renderAdminTables();});
+      action(L('Сброс прогресса','Нәтижені тазарту'),()=>{if(!state.activeAdmin||!confirm(L('Сбросить прогресс и отозвать сертификаты?','Нәтижені тазалап, сертификаттарды қайтарып алу керек пе?')))return;state.userProgressMap[u.iin]={};localStorage.setItem(STORAGE_KEYS.USER_PROGRESS_MAP,JSON.stringify(state.userProgressMap));state.certificates.filter(c=>c.iin===u.iin&&c.status==='active').forEach(c=>{c.status='revoked';c.revokeReason='Progress reset';});saveCertificates();if(state.currentUser?.iin===u.iin){loadPersonalProgress();renderCaseList();renderWorkspace();}logAudit('USER_RESET','DEMO');renderAdminTables();});controls.append(row);
+    });userWrap.append(controls);
+    const dash=document.getElementById('v5AdminAnalytics');if(dash){const m=state.users.map(u=>computeProgressMetrics(state.userProgressMap[u.iin]||{}));const total=m.reduce((a,b)=>a+b.totalSolved,0),correct=m.reduce((a,b)=>a+b.correctCount,0);dash.textContent=L('Ответов: ','Жауаптар: ')+total+' • '+L('Точность: ','Дәлдік: ')+(total?Math.round(correct/total*100):0)+'% • '+L('Локальные данные','Жергілікті деректер');}
     // Admins & Audit Log
     const isOwner = Boolean(state.activeAdmin && state.activeAdmin.isOwner);
     document.getElementById('adminAccountsList').innerHTML = `
@@ -2294,6 +2312,16 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
   }
+
+
+  function L(ru,kk){return state.lang==='kk'?kk:ru;}
+  function startDemo(){state.currentUser=null;localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);sessionStorage.setItem('lc_demo5','1');sessionStorage.setItem('lc_demo_progress5','{}');localStorage.removeItem(STORAGE_KEYS.BOOKMARKS+':demo');location.href='cases.html';}
+  function renderAchievements(m){const el=document.getElementById('v5Achievements');if(!el)return;el.textContent=L('Достижения: ','Жетістіктер: ')+[[m.totalSolved>=1,L('Первый кейс','Алғашқы кейс')],[m.totalSolved>=10,L('10 кейсов','10 кейс')],[m.eligible,L('Правовой практикум','Құқықтық практикум')]].map(([ok,t])=>(ok?'✓ ':'○ ')+t).join(' • ');}
+  let exam=null, examTimer=null;
+  function startExam(){const pool=getPublishedCases().slice();for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}exam={items:pool.slice(0,10),answers:{},end:Date.now()+600000};drawExam();clearInterval(examTimer);examTimer=setInterval(()=>{if(!exam)return;const left=Math.max(0,Math.ceil((exam.end-Date.now())/1000));const t=document.getElementById('examClock');if(t)t.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(!left)finishExam();},250);}
+  function drawExam(){const el=document.getElementById('v5Exam');if(!el||!exam)return;el.hidden=false;el.innerHTML='<h2>'+L('Экзамен • 10 минут','Емтихан • 10 минут')+' <span id="examClock">10:00</span></h2><p>'+L('Результат экзамена не изменяет учебный прогресс.','Емтихан нәтижесі оқу барысын өзгертпейді.')+'</p>'+exam.items.map((c,i)=>'<fieldset><legend>'+ (i+1)+'. '+escapeHtml(c.title[state.lang])+'</legend><p>'+escapeHtml(c.desc[state.lang])+'</p>'+c.options[state.lang].map((o,j)=>'<label class="v5-option"><input type="radio" name="exam'+i+'" value="'+j+'" '+(exam.answers[i]===j?'checked':'')+'> '+escapeHtml(o)+'</label>').join('')+'</fieldset>').join('')+'<button class="btn btn-gold" id="examFinish">'+L('Завершить','Аяқтау')+'</button>';el.querySelectorAll('input').forEach(x=>x.onchange=()=>{exam.answers[Number(x.name.slice(4))]=Number(x.value);});document.getElementById('examFinish').onclick=finishExam;el.scrollIntoView({behavior:'smooth'});}
+  function finishExam(){if(!exam)return;clearInterval(examTimer);const e=exam;exam=null;const score=e.items.filter((c,i)=>e.answers[i]===c.correct).length;document.getElementById('v5Exam').innerHTML='<h2>'+L('Результат экзамена','Емтихан нәтижесі')+': '+score+'/'+e.items.length+'</h2>'+e.items.map((c,i)=>'<p>'+ (e.answers[i]===c.correct?'✓':'✗')+' '+escapeHtml(c.title[state.lang])+' — '+escapeHtml(c.explanation[state.lang])+'</p>').join('');}
+  function renderCompetition(){const nav=document.getElementById('v5Tools');if(!nav)return;nav.innerHTML='<button class="btn btn-gold" id="v5Demo">'+L('Демо без ИИН','ЖСН-сыз демо')+'</button> <button class="btn btn-outline" id="v5Tour">'+L('Экскурсия для жюри','Қазыларға экскурсия')+'</button> <a class="btn btn-outline" href="project.html">'+L('Паспорт и словарь','Паспорт және сөздік')+'</a> <button class="btn btn-outline" id="v5Admin">Admin DEMO</button>';document.getElementById('v5Demo').onclick=()=>{if(confirm(L('Начать новую демосессию с нуля?','Жаңа демосессияны бастау керек пе?')))startDemo();};document.getElementById('v5Admin').onclick=()=>{state.activeAdmin=OWNER_ACCOUNT;openAdminPanel();};document.getElementById('v5Tour').onclick=()=>{let i=0;const steps=[[L('1. Демо без персональных данных','1. Дербес деректерсіз демо'),'cases.html'],[L('2. Кейсы, экзамен и работа над ошибками','2. Кейстер, емтихан және қателермен жұмыс'),'cases.html'],[L('3. Паспорт проекта и словарь','3. Жоба паспорты және сөздік'),'project.html'],[L('4. Локальная админ-панель','4. Жергілікті әкімші панелі'),'admin']];const d=document.createElement('dialog');d.className='v5-tour';document.body.append(d);const draw=()=>{d.replaceChildren();const h=document.createElement('h2');h.textContent=steps[i][0];d.append(h);const b=(t,fn)=>{const x=document.createElement('button');x.className='btn btn-outline';x.textContent=t;x.onclick=fn;d.append(x);};b(L('Открыть','Ашу'),()=>{if(steps[i][1]==='admin'){d.close();state.activeAdmin=OWNER_ACCOUNT;openAdminPanel();}else location.href=steps[i][1];});b(L('Далее','Келесі'),()=>{if(i<3){i++;draw();}else d.close();});b(L('Закрыть','Жабу'),()=>d.close());};d.onclose=()=>d.remove();draw();d.showModal();};const ex=document.getElementById('v5ExamStart');if(ex){ex.textContent=L('Экзамен','Емтихан');ex.onclick=()=>{if(!exam||confirm(L('Начать заново?','Қайта бастау керек пе?')))startExam();};}const wrong=document.getElementById('v5Wrong');if(wrong){wrong.textContent=L('Работа над ошибками','Қателермен жұмыс');wrong.onclick=()=>document.querySelector('[data-stfilter="wrong"]').click();}if(exam)drawExam();const g=document.getElementById('v5Glossary');if(g){const draw=()=>{const q=document.getElementById('v5Search').value.toLowerCase();g.innerHTML=LC_GLOSSARY.filter(x=>(x.ru+' '+x.kk).toLowerCase().includes(q)).map(x=>'<article><h3>'+escapeHtml(x[state.lang])+'</h3><p>'+escapeHtml(x.desc[state.lang])+'</p></article>').join('');};document.getElementById('v5Search').oninput=draw;draw();document.getElementById('v5Passport').textContent=L('Цель: развитие правовой грамотности через практические задачи. Аудитория: учащиеся и граждане. Метод: анализ ситуации, выбор решения, обратная связь. Оценка: точность и число решённых кейсов. Новые задания — учебные модели, не судебные дела; требуют экспертной проверки.','Мақсат: практикалық тапсырмалар арқылы құқықтық сауаттылықты дамыту. Аудитория: оқушылар және азаматтар. Әдіс: жағдайды талдау, шешім таңдау, кері байланыс. Бағалау: дәлдік және шешілген кейстер саны. Жаңа тапсырмалар — оқу үлгілері, сот істері емес; сараптамалық тексеру қажет.');}}
 
   document.addEventListener('DOMContentLoaded', () => {
     injectSharedModals();
