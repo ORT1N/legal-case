@@ -1,0 +1,18 @@
+.cloud-main { max-width: 540px; padding-top: clamp(24px, 7vh, 80px); padding-bottom: 40px; }
+.cloud-back { display: inline-block; color: var(--ink-muted); margin-bottom: 16px; }
+.cloud-card { padding: clamp(20px, 5vw, 36px); }
+.cloud-card h1 { margin: 0 0 8px; font-size: clamp(24px, 5vw, 32px); line-height: 1.2; }
+.cloud-card h2 { margin: 1.2em 0 .25em; font-size: 18px; }
+.cloud-card .cloud-intro { margin-bottom: 24px; }
+.cloud-modes, .cloud-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.cloud-modes { margin-bottom: 20px; }
+.cloud-modes button { flex: 1; }
+.cloud-modes [aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+.cloud-card .form-group input { width: 100%; min-height: 44px; font-size: 16px; }
+.cloud-card button, .cloud-actions a { min-height: 44px; }
+.cloud-card [hidden] { display: none; }
+.cloud-actions { margin-top: 16px; }
+#resend, #status:not(:empty) { margin-top: 16px; }
+#status, #account-email { color: var(--ink); overflow-wrap: anywhere; }
+#status[data-error="true"] { color: var(--danger); }
+.cloud-card button:disabled { opacity: .6; cursor: wait; }
