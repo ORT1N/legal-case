@@ -1398,8 +1398,8 @@
         document.getElementById('consentError').textContent = '';
 
         let valid = true;
-        if (!validateKazakhstanIIN(iin)) {
-          document.getElementById('iinError').textContent = !/^\d{12}$/.test(iin) ? (state.lang === 'kk' ? '12 цифр енгізіңіз.' : 'Введите ровно 12 цифр.') : (state.lang === 'kk' ? 'ЖСН құрылымы немесе бақылау цифры қате.' : 'Неверная структура или контрольная цифра ИИН.');
+        if (!/^\d{12}$/.test(iin)) {
+          document.getElementById('iinError').textContent = !/^\d{12}$/.test(iin) ? (state.lang === 'kk' ? '12 цифр енгізіңіз.' : 'Введите ровно 12 цифр.') : (state.lang === 'kk' ? '12 цифр енгізіңіз.' : 'Введите ровно 12 цифр.');
           valid = false;
         }
         if (fio.split(/\s+/).length < 2) {
