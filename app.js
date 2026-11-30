@@ -755,20 +755,31 @@
     `;
   }
 
+  function safeParse(raw, fallback) {
+    try {
+      const value = JSON.parse(raw);
+      if (fallback === null) return value && typeof value === 'object' && !Array.isArray(value) ? value : null;
+      if (Array.isArray(fallback)) return Array.isArray(value) ? value : fallback;
+      return value && typeof value === 'object' && !Array.isArray(value) ? value : fallback;
+    } catch (_) { console.warn('LEGAL CASE: invalid local record ignored'); return fallback; }
+  }
   function loadStorage() {
     const savedCases = localStorage.getItem(STORAGE_KEYS.CASES);
-    state.cases = savedCases ? JSON.parse(savedCases) : [...INITIAL_CASES];
-    if (!savedCases) localStorage.setItem(STORAGE_KEYS.CASES, JSON.stringify(state.cases));
+    state.cases = savedCases ? safeParse(savedCases, [...INITIAL_CASES]) : [...INITIAL_CASES];
+    const knownIds = new Set(state.cases.filter(c => c && typeof c.id === 'string').map(c => c.id));
+    state.cases = state.cases.filter(c => c && typeof c.id === 'string');
+    for (const c of INITIAL_CASES) if (!knownIds.has(c.id)) state.cases.push(c);
+    saveCases();
 
-    state.users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
-    state.currentUser = JSON.parse(localStorage.getItem(STORAGE_KEYS.CURRENT_USER) || 'null');
-    state.userProgressMap = JSON.parse(localStorage.getItem(STORAGE_KEYS.USER_PROGRESS_MAP) || '{}');
+    state.users = safeParse(localStorage.getItem(STORAGE_KEYS.USERS), []);
+    state.currentUser = safeParse(localStorage.getItem(STORAGE_KEYS.CURRENT_USER), null);
+    state.userProgressMap = safeParse(localStorage.getItem(STORAGE_KEYS.USER_PROGRESS_MAP), {});
     loadPersonalBookmarks();
-    state.caseStats = JSON.parse(localStorage.getItem(STORAGE_KEYS.CASE_STATS) || '{}');
-    state.certificates = JSON.parse(localStorage.getItem(STORAGE_KEYS.CERTIFICATES) || '[]');
-    state.auditLog = JSON.parse(localStorage.getItem(STORAGE_KEYS.AUDIT_LOG) || '[]');
-    state.admins = JSON.parse(localStorage.getItem(STORAGE_KEYS.ADMINS) || '[]');
-    state.activeAdmin = JSON.parse(localStorage.getItem(STORAGE_KEYS.ACTIVE_ADMIN) || 'null');
+    state.caseStats = safeParse(localStorage.getItem(STORAGE_KEYS.CASE_STATS), {});
+    state.certificates = safeParse(localStorage.getItem(STORAGE_KEYS.CERTIFICATES), []);
+    state.auditLog = safeParse(localStorage.getItem(STORAGE_KEYS.AUDIT_LOG), []);
+    state.admins = safeParse(localStorage.getItem(STORAGE_KEYS.ADMINS), []);
+    state.activeAdmin = safeParse(localStorage.getItem(STORAGE_KEYS.ACTIVE_ADMIN), null);
 
     if (state.currentUser) {
       state.currentUser = state.users.find(u => u.iin === state.currentUser.iin && !u.blocked) || null;
@@ -789,10 +800,10 @@
   function saveUsers() { localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(state.users)); }
   function saveCertificates() { localStorage.setItem(STORAGE_KEYS.CERTIFICATES, JSON.stringify(state.certificates)); }
   function bookmarkKey() { return STORAGE_KEYS.BOOKMARKS + ':' + (state.currentUser ? state.currentUser.iin : sessionStorage.getItem('lc_demo5') ? 'demo' : 'guest'); }
-  function loadPersonalBookmarks() { state.bookmarks = JSON.parse(localStorage.getItem(bookmarkKey()) || '[]'); }
+  function loadPersonalBookmarks() { state.bookmarks = safeParse(localStorage.getItem(bookmarkKey()), []); }
   function saveBookmarks() { localStorage.setItem(bookmarkKey(), JSON.stringify(state.bookmarks)); }
   function loadPersonalProgress() {
-    state.progress = state.currentUser ? { ...(state.userProgressMap[state.currentUser.iin] || {}) } : JSON.parse((sessionStorage.getItem('lc_demo5') ? sessionStorage.getItem('lc_demo_progress5') : localStorage.getItem(STORAGE_KEYS.GUEST_PROGRESS)) || '{}');
+    state.progress = state.currentUser ? { ...(state.userProgressMap[state.currentUser.iin] || {}) } : safeParse(sessionStorage.getItem('lc_demo5') ? sessionStorage.getItem('lc_demo_progress5') : localStorage.getItem(STORAGE_KEYS.GUEST_PROGRESS), {});
     state.hintShownForCase = null;
   }
   function saveCaseStats() { localStorage.setItem(STORAGE_KEYS.CASE_STATS, JSON.stringify(state.caseStats)); }
