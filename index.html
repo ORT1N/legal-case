@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legal Case — Басты бет / Главная</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-navy">
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="Legal Case Logo" class="brand-logo" onerror="this.style.display='none'" />
+        <div class="brand-text">
+          <span class="brand-title">LEGAL CASE</span>
+          <span class="brand-sub" data-i18n="brand_sub">Құқықтық тренажер</span>
+        </div>
+      </a>
+
+      <nav class="nav" id="mainNav">
+        <a href="index.html" class="active" data-i18n="nav_home">Басты</a>
+        <a href="goals.html" data-i18n="nav_goals">Мақсаттар</a>
+        <a href="methodology.html" data-i18n="nav_method">Әдістеме</a>
+        <a href="cases.html" data-i18n="nav_cases">Кейстер</a>
+        <a href="faq.html" data-i18n="nav_faq">FAQ</a>
+        <a href="team.html" data-i18n="nav_team">Команда</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="kk">KZ</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        </div>
+        <div id="userStatusArea" class="user-area"></div>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="badge" data-i18n="hero_badge">Қазақстан Республикасының заңнамасы негізінде</div>
+        <h1 data-i18n="hero_title">Құқықтық сауаттылық — практикалық кейстер арқылы</h1>
+        <p class="hero-desc" data-i18n="hero_desc">
+          Мектеп оқушыларынан бастап кез келген жастағы азаматтарға арналған интерактивті құқықтық практикум. Әрбір бөлім жеке бетте орналасқан.
+        </p>
+        <div class="hero-cta">
+          <a href="cases.html" class="btn btn-gold" data-i18n="hero_start">Тренажерді бастау</a>
+          <button type="button" class="btn btn-outline" id="heroRegBtn" data-i18n="hero_reg">Пайдаланушы ретінде тіркелу</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong id="statBranches">8</strong>
+            <span data-i18n="stat_branches">Құқық саласы</span>
+          </div>
+          <div class="stat-item">
+            <strong id="statCasesCount">16</strong>
+            <span data-i18n="stat_cases">Практикалық кейс</span>
+          </div>
+          <div class="stat-item">
+            <strong data-i18n="stat_npa">ҚР НҚА</strong>
+            <span data-i18n="stat_law">Нақты баптарға сілтеме</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="hero-card-label">LEGAL CASE • PLATFORM</span>
+        </div>
+        <div class="hero-card-body">
+          <p class="preview-tag" data-i18n="preview_tag">Мысал кейс • Еңбек құқығы</p>
+          <h3 data-i18n="preview_q">Жұмыс беруші жалақыны 2 ай кешіктіруде. Қызметкердің заңды әрекеті қандай?</h3>
+          <ul class="preview-list">
+            <li data-i18n="preview_opt1">Ештеңе істемеу және күту</li>
+            <li class="correct" data-i18n="preview_opt2">✓ Жазбаша талап қою, еңбек инспекциясына немесе сотқа жүгіну</li>
+            <li data-i18n="preview_opt3">Әлеуметтік желіде қоқан-лоққы жасау</li>
+          </ul>
+          <div class="preview-foot" data-i18n="preview_foot">Негіздеме: ҚР Еңбек кодексінің 113-бабы</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">SECTIONS / БӨЛІМДЕР</span>
+        <h2 data-i18n="pages_title">Жоба бөлімдері</h2>
+        <p data-i18n="pages_sub">Қажетті бөлімді жеке бетте ашыңыз:</p>
+      </div>
+      <div class="grid-4">
+        <a href="goals.html" class="card card-link">
+          <div class="card-num">01</div>
+          <h3 data-i18n="nav_goals">Мақсаттар</h3>
+          <p data-i18n="goal_1_d">Күнделікті өмірде туындайтын жағдайларда құқықтық мәселені дер кезінде анықтау қабілетін дамыту.</p>
+        </a>
+        <a href="methodology.html" class="card card-link">
+          <div class="card-num">02</div>
+          <h3 data-i18n="nav_method">Әдістеме</h3>
+          <p data-i18n="method_sub">Әрбір кейс 6 кезеңдік кәсіби заңгерлік талдау логикасына негізделген.</p>
+        </a>
+        <a href="cases.html" class="card card-link">
+          <div class="card-num">03</div>
+          <h3 data-i18n="nav_cases">Кейстер</h3>
+          <p data-i18n="cases_sub">Құқық саласын таңдап, практикалық есептерді шешіңіз.</p>
+        </a>
+        <a href="faq.html" class="card card-link">
+          <div class="card-num">04</div>
+          <h3 data-i18n="nav_faq">FAQ</h3>
+          <p data-i18n="faq_sub">Платформа жұмысы, тіркелу және дербес деректерді қорғау туралы жиі қойылатын сұрақтар.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div id="sharedModalsRoot"></div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>LEGAL CASE</strong> — <span data-i18n="footer_rights">Барлық құқықтар қорғалған. Қазақстан Республикасы.</span></div>
+      <div class="footer-links">
+        <button type="button" class="link-btn" id="openPrivacyFooterBtn" data-i18n="privacy_link">Дербес деректерді өңдеу келісімі</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="cases.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

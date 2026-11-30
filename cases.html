@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legal Case — Кейстер / Кейсы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-navy">
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="Legal Case Logo" class="brand-logo" onerror="this.style.display='none'" />
+        <div class="brand-text">
+          <span class="brand-title">LEGAL CASE</span>
+          <span class="brand-sub" data-i18n="brand_sub">Құқықтық тренажер</span>
+        </div>
+      </a>
+
+      <nav class="nav" id="mainNav">
+        <a href="index.html" data-i18n="nav_home">Басты</a>
+        <a href="goals.html" data-i18n="nav_goals">Мақсаттар</a>
+        <a href="methodology.html" data-i18n="nav_method">Әдістеме</a>
+        <a href="cases.html" class="active" data-i18n="nav_cases">Кейстер</a>
+        <a href="faq.html" data-i18n="nav_faq">FAQ</a>
+        <a href="team.html" data-i18n="nav_team">Команда</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="kk">KZ</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        </div>
+        <div id="userStatusArea" class="user-area"></div>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">03 / LEGAL CASE • ORTAQ 2026</span>
+        <h1 data-i18n="cases_title">Интерактивті кейс-тренажер</h1>
+        <p data-i18n="cases_sub">Құқық саласын таңдап, практикалық есептерді шешіңіз.</p>
+      </div>
+
+      <div class="filter-bar" id="categoryFilters"></div>
+
+      <div class="subfilter-bar">
+        <div class="status-pills" id="statusFilterGroup">
+          <button type="button" class="status-pill active" data-stfilter="all" data-i18n="st_all">Барлығы</button>
+          <button type="button" class="status-pill" data-stfilter="unsolved" data-i18n="st_unsolved">Шешілмегендер</button>
+          <button type="button" class="status-pill" data-stfilter="wrong" data-i18n="st_wrong">Қатемен</button>
+          <button type="button" class="status-pill" data-stfilter="bookmarked" data-i18n="st_bookmarked">Таңдаулы</button>
+        </div>
+        <div class="case-search-box">
+          <input type="text" id="publicCaseSearch" placeholder="Іздеу / Поиск по тексту или статье..." />
+        </div>
+      </div>
+
+      <div class="trainer-status-bar">
+        <div class="trainer-user-info" id="trainerUserBanner">
+          <span data-i18n="guest_notice">Қонақ режимі: нәтижелерді сақтау үшін тіркеліңіз.</span>
+        </div>
+        <div class="trainer-score">
+          <span data-i18n="score_label">Дұрыс жауаптар:</span>
+          <strong id="scoreDisplay">0 / 0 (0%)</strong>
+          <button type="button" class="btn btn-gold btn-xs" id="claimCertBtn" style="display:none;" data-i18n="btn_claim_cert">Сертификат алу</button>
+          <button type="button" class="btn btn-outline btn-xs" id="resetProgressBtn" data-i18n="btn_reset">Қайта бастау</button>
+        </div>
+      </div>
+
+      <div class="progress-track-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="trainerProgressFill" style="width:0%"></div>
+        </div>
+        <div class="progress-meta" id="trainerProgressMeta">0% • Сертификат: &gt;95% (мин. 10 кейс)</div>
+      </div>
+
+      <div class="trainer-layout">
+        <aside class="case-list-panel">
+          <div class="panel-header">
+            <span data-i18n="case_list_title">Кейстер тізімі</span>
+            <span class="pill" id="filteredCount">0</span>
+          </div>
+          <div class="case-list" id="caseList"></div>
+        </aside>
+        <main class="case-workspace" id="caseWorkspace"></main>
+      </div>
+    </div>
+  </section>
+
+  <div id="sharedModalsRoot"></div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>LEGAL CASE</strong> — <span data-i18n="footer_rights">Барлық құқықтар қорғалған. Қазақстан Республикасы.</span></div>
+      <div class="footer-links">
+        <button type="button" class="link-btn" id="openPrivacyFooterBtn" data-i18n="privacy_link">Дербес деректерді өңдеу келісімі</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="cases.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

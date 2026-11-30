@@ -1,0 +1,2350 @@
+(function () {
+  'use strict';
+
+  const OWNER_ACCOUNT = {
+    name: 'Оспанов Әділет (Owner)',
+    login: 'adilet_owner',
+    pass: 'Kairat2026!',
+    isOwner: true
+  };
+
+  const CERT_MIN_SOLVED = 10;
+  const CERT_MIN_ACCURACY = 95; // strictly > 95%
+
+  const STORAGE_KEYS = {
+    LANG: 'lc_lang',
+    CASES: 'lc_cases_v2',
+    USERS: 'lc_users_v2',
+    CURRENT_USER: 'lc_current_user_v2',
+    PROGRESS: 'lc_progress_v2',
+    USER_PROGRESS_MAP: 'lc_user_progress_map_v3',
+    BOOKMARKS: 'lc_bookmarks_v3',
+    CASE_STATS: 'lc_case_stats_v3',
+    CERTIFICATES: 'lc_certificates_v3',
+    AUDIT_LOG: 'lc_audit_log_v3',
+    ADMINS: 'lc_admins_v2',
+    ACTIVE_ADMIN: 'lc_active_admin_v2'
+  };
+
+  const I18N = {
+    kk: {
+      brand_sub: 'Құқықтық тренажер',
+      nav_home: 'Басты',
+      nav_goals: 'Мақсаттар',
+      nav_method: 'Әдістеме',
+      nav_cases: 'Кейстер',
+      nav_faq: 'FAQ',
+      nav_team: 'Команда',
+      btn_register: 'Тіркелу / Кіру',
+      btn_profile: 'Жеке кабинет',
+      btn_logout_user: 'Шығу',
+      btn_login: 'Админ',
+      hero_badge: 'Қазақстан Республикасының заңнамасы негізінде',
+      hero_title: 'Құқықтық сауаттылық — практикалық кейстер арқылы',
+      hero_desc: 'Мектеп оқушыларынан бастап кез келген жастағы азаматтарға арналған интерактивті құқықтық практикум. Әрбір бөлім жеке бетте орналасқан.',
+      hero_start: 'Тренажерді бастау',
+      hero_reg: 'Пайдаланушы ретінде тіркелу',
+      stat_branches: 'Құқық саласы',
+      stat_cases: 'Практикалық кейс',
+      stat_law: 'Нақты баптарға сілтеме',
+      preview_tag: 'Мысал кейс • Еңбек құқығы',
+      preview_q: 'Жұмыс беруші жалақыны 2 ай кешіктіруде. Қызметкердің заңды әрекеті қандай?',
+      preview_opt1: 'Ештеңе істемеу және күту',
+      preview_opt2: '✓ Жазбаша талап қою, еңбек инспекциясына немесе сотқа жүгіну',
+      preview_opt3: 'Әлеуметтік желіде қоқан-лоққы жасау',
+      preview_foot: 'Негіздеме: ҚР Еңбек кодексінің 113-бабы',
+      pages_title: 'Жоба бөлімдері',
+      pages_sub: 'Қажетті бөлімді жеке бетте ашыңыз:',
+      goals_title: 'Жобаның мақсаттары',
+      goals_sub: 'Теориялық білімнен — нақты құқықтық шешімдер қабылдау машығына көшу.',
+      goal_1_t: 'Құқықтық ойлау',
+      goal_1_d: 'Күнделікті өмірде туындайтын жағдайларда құқықтық мәселені дер кезінде анықтау қабілетін дамыту.',
+      goal_2_t: 'Заңнаманы қолдану',
+      goal_2_d: 'Қазақстан Республикасының кодекстері мен заңдарына сүйене отырып, дұрыс әрекет алгоритмін таңдау.',
+      goal_3_t: 'Құқық пен міндет',
+      goal_3_d: 'Мектеп оқушылары, студенттер және барлық жастағы азаматтардың өз құқықтары мен жауапкершілігін түсінуі.',
+      goal_4_t: 'Құқық бұзушылықтың алдын алу',
+      goal_4_d: 'Интернет-алаяқтық, еңбек даулары және тұтынушылық қақтығыстардың алдын алу.',
+      method_title: 'Оқыту әдістемесі және алгоритм',
+      method_sub: 'Әрбір кейс 6 кезеңдік кәсіби заңгерлік талдау логикасына негізделген.',
+      step_1_t: 'Саланы таңдау',
+      step_1_d: '8 құқықтық бағыттың бірін таңдаңыз немесе аралас режимді қосыңыз.',
+      step_2_t: 'Жағдайды зерделеу',
+      step_2_d: 'Ұсынылған өмірлік немесе кәсіби фабуланың мән-жайларын мұқият оқыңыз.',
+      step_3_t: 'Құқықтық саралау',
+      step_3_d: 'Қандай құқық бұзылғанын және заңды маңызы бар фактілерді анықтаңыз.',
+      step_4_t: 'Шешім қабылдау',
+      step_4_d: 'Ұсынылған әрекет нұсқаларының ішінен заңға сәйкес келетінін таңдаңыз.',
+      step_5_t: 'Нормативтік негіз',
+      step_5_d: 'Жауаптың ҚР заңнамасының нақты бабымен байланысын тексеріңіз.',
+      step_6_t: 'Қателерді талдау',
+      step_6_d: 'Дұрыс және бұрыс әрекеттердің құқықтық салдары туралы түсіндірме алыңыз.',
+      cases_title: 'Интерактивті кейс-тренажер',
+      cases_sub: 'Құқық саласын таңдап, практикалық есептерді шешіңіз.',
+      guest_notice: 'Қонақ режимі: нәтижелер мен сертификатты сақтау үшін тіркеліңіз.',
+      score_label: 'Дұрыс жауаптар:',
+      btn_reset: 'Қайта бастау',
+      btn_claim_cert: 'Сертификат алу (>95%)',
+      case_list_title: 'Кейстер тізімі',
+      st_all: 'Барлығы',
+      st_unsolved: 'Шешілмегендер',
+      st_wrong: 'Қатемен',
+      st_bookmarked: 'Таңдаулы',
+      faq_title: 'Жиі қойылатын сұрақтар (FAQ)',
+      faq_sub: 'Платформа жұмысы, тіркелу және дербес деректерді қорғау туралы жиі қойылатын сұрақтар.',
+      team_title: 'Жоба командасы',
+      team_sub: 'Қазақстан Республикасы • ORTAQ 2026',
+      footer_rights: 'Барлық құқықтар қорғалған. Қазақстан Республикасы.',
+      privacy_link: 'Дербес деректерді өңдеу келісімі',
+      reg_modal_title: 'Пайдаланушы кабинеті: Тіркелу және Кіру',
+      label_iin: 'ЖСН / ИИН (12 сан) *',
+      label_fio: 'Тегі, Аты, Әкесінің аты (ТАӘ) *',
+      label_org: 'Оқу орны / Ұйым / Поток *',
+      label_phone: 'Телефон нөмірі *',
+      label_email: 'Электрондық пошта (Email) *',
+      label_pass_reg: 'Құпиясөз (кемінде 6 таңба) *',
+      consent_prefix: 'Мен',
+      consent_link: 'дербес деректерді жинауға және өңдеуге келісім',
+      consent_suffix: 'беремін (ҚР Заңы).',
+      btn_submit_reg: 'Тіркелу және бастау',
+      profile_modal_title: 'Жеке кабинет және сертификаттар',
+      profile_locked_note: 'ТАӘ мен ЖСН өзгертілмейді. Электрондық пошта мен құпиясөзді жаңартуға болады.',
+      label_new_email: 'Жаңа электрондық пошта',
+      label_new_pass: 'Жаңа құпиясөз (өзгертпесеңіз, бос қалдырыңыз)',
+      btn_save_profile: 'Сақтау',
+      login_modal_title: 'Әкімші панеліне кіру',
+      login_note: 'Қолжетімділік тек жоба иесі берген логин мен құпиясөз бойынша ашылады.',
+      label_login: 'Логин',
+      label_pass: 'Құпиясөз',
+      btn_admin_enter: 'Кіру',
+      privacy_title: 'Дербес деректерді жинауға және өңдеуге келісім',
+      btn_understand: 'Таныстым',
+      btn_logout: 'Шығу',
+      tab_cases: 'Кейстер',
+      tab_certs: 'Сертификаттар (ЖСН)',
+      tab_users: 'Пайдаланушылар',
+      tab_access: 'Доступ және журнал',
+      tab_bulk: 'JSON резерв',
+      ws_prev: '← Алдыңғы кейс',
+      ws_next: 'Келесі кейс →',
+      ws_basis: 'Құқықтық негіздеме:',
+      ws_hint_btn: 'Кеңес (НҚА)',
+      ws_bookmark_btn: '★ Таңдаулыға',
+      err_iin: 'Қате ЖСН/ИИН. 12 саннан тұратын жарамды ҚР ЖСН енгізіңіз.',
+      err_fio: 'Толық аты-жөніңізді енгізіңіз (кемінде 2 сөз).',
+      err_org: 'Оқу орнын немесе ұйымды көрсетіңіз.',
+      err_phone: 'Дұрыс телефон нөмірін енгізіңіз (мысалы: +77001234567).',
+      err_email: 'Жарамды электрондық пошта енгізіңіз.',
+      err_pass: 'Құпиясөз кемінде 6 таңбадан тұруы керек.',
+      err_consent: 'Жалғастыру үшін дербес деректерді өңдеуге келісім беруіңіз қажет.',
+      err_login: 'Логин немесе құпиясөз қате.'
+    },
+    ru: {
+      brand_sub: 'Юридический тренажёр',
+      nav_home: 'Главная',
+      nav_goals: 'Цели',
+      nav_method: 'Методика',
+      nav_cases: 'Кейсы',
+      nav_faq: 'FAQ',
+      nav_team: 'Команда',
+      btn_register: 'Регистрация / Вход',
+      btn_profile: 'Личный кабинет',
+      btn_logout_user: 'Выйти',
+      btn_login: 'Админ',
+      hero_badge: 'На основе законодательства Республики Казахстан',
+      hero_title: 'Правовая грамотность через практические юридические кейсы',
+      hero_desc: 'Интерактивный юридический практикум для пользователей любого возраста — от школьников до взрослых граждан. Каждый раздел вынесен на отдельную страницу.',
+      hero_start: 'Начать тренажёр',
+      hero_reg: 'Регистрация пользователя',
+      stat_branches: 'Отраслей права',
+      stat_cases: 'Практических кейсов',
+      stat_law: 'Ссылки на статьи НПА РК',
+      preview_tag: 'Пример кейса • Трудовое право',
+      preview_q: 'Работодатель задерживает зарплату на два месяца. Как должен поступить работник?',
+      preview_opt1: 'Не предпринимать ничего и ждать выплаты',
+      preview_opt2: '✓ Обратиться с письменным требованием, в инспекцию труда или суд',
+      preview_opt3: 'Угрожать работодателю публикациями в социальных сетях',
+      preview_foot: 'Правовая основа: Трудовой кодекс РК, статья 113',
+      pages_title: 'Разделы проекта',
+      pages_sub: 'Откройте нужный раздел на отдельной странице:',
+      goals_title: 'Цели проекта',
+      goals_sub: 'Переход от сухой теории к навыкам принятия законных решений в реальной жизни.',
+      goal_1_t: 'Правовое мышление',
+      goal_1_d: 'Развитие способности своевременно распознавать правовую проблему в повседневных и рабочих ситуациях.',
+      goal_2_t: 'Применение законодательства',
+      goal_2_d: 'Формирование навыка выбора верного алгоритма действий с опорой на кодексы и законы Республики Казахстан.',
+      goal_3_t: 'Права и обязанности',
+      goal_3_d: 'Понимание своих прав и ответственности пользователями любого возраста — от школьников до старшего поколения.',
+      goal_4_t: 'Профилактика правонарушений',
+      goal_4_d: 'Предупреждение интернет-мошенничества, трудовых конфликтов и нарушений прав потребителей.',
+      method_title: 'Методика обучения и алгоритм',
+      method_sub: 'Каждый кейс построен по 6-этапной логике профессиональной юридической квалификации.',
+      step_1_t: 'Выбор отрасли',
+      step_1_d: 'Выберите одно из 8 правовых направлений или работайте по всей базе кейсов.',
+      step_2_t: 'Изучение фабулы',
+      step_2_d: 'Внимательно проанализируйте обстоятельства предложенной жизненной или учебной ситуации.',
+      step_3_t: 'Правовая квалификация',
+      step_3_d: 'Определите, какие права нарушены и какие факты имеют юридическое значение.',
+      step_4_t: 'Выбор решения',
+      step_4_d: 'Выберите из предложенных вариантов действие, соответствующее нормам закона.',
+      step_5_t: 'Нормативная база',
+      step_5_d: 'Сопоставьте выбранное решение с конкретной статьёй законодательства РК.',
+      step_6_t: 'Разбор последствий',
+      step_6_d: 'Получите развёрнутое обоснование правильного ответа и последствий ошибочных действий.',
+      cases_title: 'Интерактивный кейс-тренажёр',
+      cases_sub: 'Выберите отрасль права и приступайте к решению практических ситуаций.',
+      guest_notice: 'Гостевой режим: зарегистрируйтесь или войдите по ИИН, чтобы сохранить прогресс и получить сертификат.',
+      score_label: 'Правильных ответов:',
+      btn_reset: 'Сбросить',
+      btn_claim_cert: 'Получить сертификат (>95%)',
+      case_list_title: 'Список кейсов',
+      st_all: 'Все',
+      st_unsolved: 'Нерешённые',
+      st_wrong: 'С ошибкой',
+      st_bookmarked: 'Избранное',
+      faq_title: 'Часто задаваемые вопросы (FAQ)',
+      faq_sub: 'Ответы о работе платформы, регистрации и защите персональных данных.',
+      team_title: 'Команда проекта',
+      team_sub: 'Республика Казахстан • ORTAQ 2026',
+      footer_rights: 'Все права защищены. Республика Казахстан.',
+      privacy_link: 'Согласие на сбор и обработку персональных данных',
+      reg_modal_title: 'Аккаунт пользователя: Регистрация и Вход',
+      label_iin: 'ИИН (12 цифр) *',
+      label_fio: 'Фамилия, Имя, Отчество (ФИО) *',
+      label_org: 'Учебное заведение / Организация / Поток *',
+      label_phone: 'Номер телефона *',
+      label_email: 'Электронная почта (Email) *',
+      label_pass_reg: 'Пароль (минимум 6 символов) *',
+      consent_prefix: 'Я даю',
+      consent_link: 'согласие на сбор и обработку персональных данных',
+      consent_suffix: '(Закон РК № 94-V).',
+      btn_submit_reg: 'Зарегистрироваться и начать',
+      profile_modal_title: 'Личный кабинет и сертификаты',
+      profile_locked_note: 'ФИО и ИИН изменению не подлежат. Доступно обновление только email и пароля.',
+      label_new_email: 'Электронная почта (Email)',
+      label_new_pass: 'Новый пароль (оставьте пустым, если менять не нужно)',
+      btn_save_profile: 'Сохранить изменения',
+      login_modal_title: 'Вход в панель администратора',
+      login_note: 'Доступ осуществляется строго по логину и паролю, выданным владельцем проекта.',
+      label_login: 'Логин',
+      label_pass: 'Пароль',
+      btn_admin_enter: 'Войти',
+      privacy_title: 'Согласие на сбор и обработку персональных данных',
+      btn_understand: 'Ознакомлен(а)',
+      btn_logout: 'Выйти',
+      tab_cases: 'Кейсы',
+      tab_certs: 'Сертификаты (ИИН)',
+      tab_users: 'Пользователи',
+      tab_access: 'Доступы и журнал',
+      tab_bulk: 'JSON резерв',
+      ws_prev: '← Предыдущий кейс',
+      ws_next: 'Следующий кейс →',
+      ws_basis: 'Правовое обоснование:',
+      ws_hint_btn: 'Подсказка (НПА)',
+      ws_bookmark_btn: '★ В избранное',
+      err_iin: 'Некорректный ИИН. Введите действительный 12-значный ИИН РК.',
+      err_fio: 'Укажите полное ФИО (минимум 2 слова).',
+      err_org: 'Укажите учебное заведение или организацию.',
+      err_phone: 'Введите корректный номер телефона (например: +77001234567).',
+      err_email: 'Введите корректный адрес электронной почты.',
+      err_pass: 'Пароль должен содержать не менее 6 символов.',
+      err_consent: 'Для регистрации необходимо дать согласие на обработку персональных данных.',
+      err_login: 'Неверный логин или пароль.'
+    }
+  };
+
+  const FAQ_DATA = [
+    {
+      q: { kk: 'Legal Case тренажері кімдерге арналған?', ru: 'Для кого предназначен тренажёр Legal Case?' },
+      a: {
+        kk: 'Платформа мектеп оқушыларына, колледж және ЖОО студенттеріне, сондай-ақ өз құқықтарын білгісі келетін кез келген жастағы азаматтарға арналған.',
+        ru: 'Платформа создана для всех категорий пользователей: школьников, студентов колледжей и вузов, а также граждан любого возраста, желающих разбираться в своих правах.'
+      }
+    },
+    {
+      q: { kk: 'Сертификатты қалай алуға болады?', ru: 'Как получить именной сертификат Legal Case?' },
+      a: {
+        kk: 'Тіркелген пайдаланушы кемінде 10 кейсті шешіп, 95%-дан жоғары нәтиже көрсеткен кезде ЖСН негізінде именной сертификат автоматты түрде ашылады.',
+        ru: 'Зарегистрированный пользователь должен решить минимум 10 кейсов с точностью строго выше 95%, после чего становится доступен именной сертификат с привязкой к ИИН.'
+      }
+    },
+    {
+      q: { kk: 'Тіркелу кезінде ЖСН (ИИН) не үшін сұралады және деректер қалай қорғалады?', ru: 'Зачем при регистрации запрашивается ИИН и как защищаются данные?' },
+      a: {
+        kk: 'ЖСН пайдаланушыны бірегей сәйкестендіру және сертификатты растау үшін қолданылады. Деректерді өңдеу ҚР «Дербес деректер және оларды қорғау туралы» Заңына сәйкес жүргізіледі.',
+        ru: 'ИИН используется для однозначной идентификации пользователя, учёта прогресса и верификации сертификата. Обработка осуществляется строго с согласия субъекта по Закону РК № 94-V.'
+      }
+    },
+    {
+      q: { kk: 'Тренажерде қандай құқық салалары қамтылған?', ru: 'Какие отрасли права охватывает тренажёр?' },
+      a: {
+        kk: 'Платформа 8 негізгі бағытты біріктіреді: еңбек, азаматтық, тұтынушылар құқығы, цифрлық, әкімшілік, қылмыстық, конституциялық және рим құқығы.',
+        ru: 'Платформа объединяет 8 направлений: трудовое, гражданское, права потребителей, цифровое, административное, уголовное, конституционное и римское право.'
+      }
+    }
+  ];
+
+  const PRIVACY_TEXT = {
+    kk: `
+      <p><strong>Қазақстан Республикасының 2013 жылғы 21 мамырдағы № 94-V «Дербес деректер және оларды қорғау туралы» Заңына сәйкес:</strong></p>
+      <p>Мен, осы веб-платформада (<strong>Legal Case</strong>) тіркелу нысанын толтыра отырып, жоба әкімшілігіне менің келесі дербес деректерімді жинауға, жүйелеуге, сақтауға, нақтылауға және пайдалануға өз еркіммен және саналы түрде келісім беремін:</p>
+      <ul>
+        <li>Тегі, аты, әкесінің аты (ТАӘ) және оқу орны/ұйымы;</li>
+        <li>Жеке сәйкестендіру нөмірі (ЖСН / ИИН);</li>
+        <li>Байланыс телефон нөмірі мен электрондық поштасы;</li>
+        <li>Құқықтық кейстерді шешу нәтижелері және берілген сертификат деректері.</li>
+      </ul>
+      <p><strong>Деректерді өңдеу мақсаты:</strong> білім беру тренажерінде пайдаланушыны сәйкестендіру, жеке прогресті есепке алу және сертификат қалыптастыру.</p>
+    `,
+    ru: `
+      <p><strong>В соответствии с Законом Республики Казахстан от 21 мая 2013 года № 94-V «О персональных данных и их защите»:</strong></p>
+      <p>Я, заполняя регистрационную форму на веб-платформе <strong>Legal Case</strong>, свободно, своей волей и в своём интересе даю согласие администрации проекта на сбор, систематизацию, хранение, уточнение и использование следующих моих персональных данных:</p>
+      <ul>
+        <li>Фамилия, имя, отчество (ФИО) и учебное заведение/организация;</li>
+        <li>Индивидуальный идентификационный номер (ИИН);</li>
+        <li>Контактный номер телефона и электронная почта;</li>
+        <li>Статистика прохождения кейсов и сведения о выданных сертификатах.</li>
+      </ul>
+      <p><strong>Цель обработки данных:</strong> идентификация пользователя на образовательной платформе, учёт прогресса обучения и формирование именного сертификата.</p>
+    `
+  };
+
+  let state = {
+    lang: localStorage.getItem(STORAGE_KEYS.LANG) || 'kk',
+    cases: [],
+    selectedCategory: 'all',
+    statusFilter: 'all',
+    publicSearch: '',
+    selectedCaseId: null,
+    hintShownForCase: null,
+    progress: {},
+    userProgressMap: {},
+    bookmarks: [],
+    caseStats: {},
+    certificates: [],
+    auditLog: [],
+    users: [],
+    currentUser: null,
+    admins: [],
+    activeAdmin: null,
+    editorOpen: false,
+    editingCaseId: null,
+    editorLang: 'ru',
+    maskIinInAdmin: false,
+    adminCaseSearch: '',
+    adminCaseCatFilter: 'all',
+    adminCaseStatusFilter: 'all',
+    adminUserSearch: '',
+    adminCertSearch: '',
+    parsedBackupCache: null
+  };
+
+  function logAudit(action, details) {
+    const actor = state.activeAdmin ? state.activeAdmin.login : (state.currentUser ? `user:${state.currentUser.iin}` : 'system');
+    state.auditLog.unshift({
+      ts: new Date().toISOString(),
+      actor,
+      action,
+      details
+    });
+    if (state.auditLog.length > 150) state.auditLog = state.auditLog.slice(0, 150);
+    localStorage.setItem(STORAGE_KEYS.AUDIT_LOG, JSON.stringify(state.auditLog));
+  }
+
+  function injectSharedModals() {
+    const root = document.getElementById('sharedModalsRoot');
+    if (!root) return;
+    root.innerHTML = `
+      <!-- REGISTRATION / USER LOGIN MODAL -->
+      <div class="modal-backdrop" id="registerModal" aria-hidden="true">
+        <div class="modal">
+          <div class="modal-head">
+            <h3 data-i18n="reg_modal_title"></h3>
+            <button type="button" class="modal-close" data-close="registerModal">&times;</button>
+          </div>
+          <div class="lang-pills" style="margin-bottom:12px;">
+            <button type="button" class="lang-pill-btn active" data-authmode="register">Регистрация / Тіркелу</button>
+            <button type="button" class="lang-pill-btn" data-authmode="login">Вход по ИИН / Кіру</button>
+          </div>
+          <div class="modal-body-scroll">
+            <form id="registerForm" novalidate>
+              <div class="form-group">
+                <label for="regIin" data-i18n="label_iin"></label>
+                <input type="text" id="regIin" maxlength="12" inputmode="numeric" placeholder="070221500000" required />
+                <small class="field-hint" id="iinError"></small>
+              </div>
+              <div class="form-group">
+                <label for="regFullName" data-i18n="label_fio"></label>
+                <input type="text" id="regFullName" placeholder="Оспанов Әділет Мұратұлы" required />
+                <small class="field-hint" id="fioError"></small>
+              </div>
+              <div class="form-group">
+                <label for="regOrg" data-i18n="label_org"></label>
+                <input type="text" id="regOrg" placeholder="КазУМОиМЯ им. Абылай хана, 2 курс" required />
+                <small class="field-hint" id="orgError"></small>
+              </div>
+              <div class="form-group">
+                <label for="regPhone" data-i18n="label_phone"></label>
+                <input type="tel" id="regPhone" placeholder="+7 (700) 000-00-00" required />
+                <small class="field-hint" id="phoneError"></small>
+              </div>
+              <div class="form-group">
+                <label for="regEmail" data-i18n="label_email"></label>
+                <input type="email" id="regEmail" placeholder="name@example.com" required />
+                <small class="field-hint" id="emailError"></small>
+              </div>
+              <div class="form-group">
+                <label for="regPass" data-i18n="label_pass_reg"></label>
+                <input type="password" id="regPass" placeholder="••••••••" required />
+                <small class="field-hint" id="passRegError"></small>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" id="regConsent" required />
+                <label for="regConsent">
+                  <span data-i18n="consent_prefix"></span>
+                  <button type="button" class="link-btn" id="openConsentFromReg" data-i18n="consent_link"></button>
+                  <span data-i18n="consent_suffix"></span>
+                </label>
+              </div>
+              <small class="field-hint" id="consentError"></small>
+              <button type="submit" class="btn btn-gold btn-full" data-i18n="btn_submit_reg"></button>
+            </form>
+
+            <form id="userLoginForm" style="display:none;" novalidate>
+              <div class="form-group">
+                <label for="loginUserIin" data-i18n="label_iin"></label>
+                <input type="text" id="loginUserIin" maxlength="12" inputmode="numeric" placeholder="070221500000" required />
+              </div>
+              <div class="form-group">
+                <label for="loginUserPass" data-i18n="label_pass"></label>
+                <input type="password" id="loginUserPass" placeholder="••••••••" required />
+              </div>
+              <small class="field-hint" id="userLoginError"></small>
+              <button type="submit" class="btn btn-gold btn-full">Войти в кабинет / Кіру</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- PERSONAL CABINET -->
+      <div class="modal-backdrop" id="profileModal" aria-hidden="true">
+        <div class="modal modal-lg">
+          <div class="modal-head">
+            <h3 data-i18n="profile_modal_title"></h3>
+            <button type="button" class="modal-close" data-close="profileModal">&times;</button>
+          </div>
+          <div class="modal-body-scroll">
+            <p class="modal-note" data-i18n="profile_locked_note"></p>
+            <div class="locked-box">
+              <div class="locked-row"><span class="locked-label">ФИО / ТАӘ:</span><span class="locked-val" id="profFioDisplay">—</span></div>
+              <div class="locked-row"><span class="locked-label">ИИН / ЖСН:</span><span class="locked-val" id="profIinDisplay">—</span></div>
+              <div class="locked-row"><span class="locked-label">Организация / Оқу орны:</span><span class="locked-val" id="profOrgDisplay">—</span></div>
+              <div class="locked-row"><span class="locked-label">Результат / Нәтиже:</span><span class="locked-val" id="profStatsDisplay">—</span></div>
+            </div>
+
+            <div id="profCertSection" style="margin-bottom:16px;"></div>
+
+            <form id="profileForm" novalidate>
+              <div class="form-group">
+                <label for="profEmail" data-i18n="label_new_email"></label>
+                <input type="email" id="profEmail" required />
+                <small class="field-hint" id="profEmailError"></small>
+              </div>
+              <div class="form-group">
+                <label for="profNewPass" data-i18n="label_new_pass"></label>
+                <input type="password" id="profNewPass" placeholder="••••••••" />
+                <small class="field-hint" id="profPassError"></small>
+              </div>
+              <small class="field-ok" id="profSavedMsg"></small>
+              <button type="submit" class="btn btn-gold btn-full" data-i18n="btn_save_profile"></button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- CERTIFICATE VIEW / PRINT MODAL -->
+      <div class="modal-backdrop" id="certViewModal" aria-hidden="true">
+        <div class="modal modal-lg">
+          <div class="modal-head">
+            <h3>Сертификат LEGAL CASE</h3>
+            <div class="header-actions">
+              <button type="button" class="btn btn-gold btn-sm" id="printCertBtn">Печать / PDF</button>
+              <button type="button" class="modal-close" data-close="certViewModal">&times;</button>
+            </div>
+          </div>
+          <div class="modal-body-scroll" id="certViewBody"></div>
+        </div>
+      </div>
+
+      <!-- CASE PREVIEW MODAL -->
+      <div class="modal-backdrop" id="casePreviewModal" aria-hidden="true">
+        <div class="modal modal-lg">
+          <div class="modal-head">
+            <h3>Предпросмотр кейса (глазами студента)</h3>
+            <button type="button" class="modal-close" data-close="casePreviewModal">&times;</button>
+          </div>
+          <div class="modal-body-scroll" id="casePreviewBody"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN LOGIN MODAL -->
+      <div class="modal-backdrop" id="loginModal" aria-hidden="true">
+        <div class="modal">
+          <div class="modal-head">
+            <h3 data-i18n="login_modal_title"></h3>
+            <button type="button" class="modal-close" data-close="loginModal">&times;</button>
+          </div>
+          <div class="modal-body-scroll">
+            <p class="modal-note" data-i18n="login_note"></p>
+            <form id="adminLoginForm">
+              <div class="form-group">
+                <label for="adminLoginInput" data-i18n="label_login"></label>
+                <input type="text" id="adminLoginInput" autocomplete="username" required />
+              </div>
+              <div class="form-group">
+                <label for="adminPassInput" data-i18n="label_pass"></label>
+                <input type="password" id="adminPassInput" autocomplete="current-password" required />
+              </div>
+              <small class="field-hint" id="loginError"></small>
+              <button type="submit" class="btn btn-gold btn-full" data-i18n="btn_admin_enter"></button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRIVACY MODAL -->
+      <div class="modal-backdrop" id="privacyModal" aria-hidden="true">
+        <div class="modal modal-lg">
+          <div class="modal-head">
+            <h3 data-i18n="privacy_title"></h3>
+            <button type="button" class="modal-close" data-close="privacyModal">&times;</button>
+          </div>
+          <div class="modal-scroll" id="privacyContent"></div>
+          <div class="modal-foot">
+            <button type="button" class="btn btn-gold" data-close="privacyModal" data-i18n="btn_understand"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN PANEL MODAL -->
+      <div class="modal-backdrop" id="adminPanelModal" aria-hidden="true">
+        <div class="modal modal-xl">
+          <div class="modal-head">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <h3>LEGAL CASE — Admin Control</h3>
+              <span class="user-pill" id="currentAdminBadge">Owner</span>
+            </div>
+            <div class="header-actions">
+              <button type="button" class="btn btn-outline btn-xs" id="toggleMaskIinBtn">Скрыть ИИН</button>
+              <button type="button" class="btn btn-outline btn-sm" id="adminLogoutBtn" data-i18n="btn_logout"></button>
+              <button type="button" class="modal-close" data-close="adminPanelModal">&times;</button>
+            </div>
+          </div>
+
+          <div class="admin-kpi-grid" id="adminKpiGrid"></div>
+
+          <div class="admin-tabs">
+            <button type="button" class="admin-tab active" data-tab="tabCases" data-i18n="tab_cases"></button>
+            <button type="button" class="admin-tab" data-tab="tabCerts" data-i18n="tab_certs"></button>
+            <button type="button" class="admin-tab" data-tab="tabUsers" data-i18n="tab_users"></button>
+            <button type="button" class="admin-tab" data-tab="tabAccess" data-i18n="tab_access"></button>
+            <button type="button" class="admin-tab" data-tab="tabBulk" data-i18n="tab_bulk"></button>
+          </div>
+
+          <div class="modal-body-scroll">
+            <!-- TAB 1: CASE MANAGER -->
+            <div class="admin-tab-content active" id="tabCases">
+              <div class="admin-top-bar">
+                <div>Всего в базе: <strong id="adminTotalCases">0</strong></div>
+                <button type="button" class="btn btn-gold btn-sm" id="toggleCaseEditorBtn">+ Новый кейс</button>
+              </div>
+
+              <div class="case-editor-card" id="caseEditorCard" style="display:none;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <strong id="caseEditorHeading" style="color:var(--gold);font-size:13px;">Новый кейс</strong>
+                    <div class="lang-pills" style="margin:0;">
+                      <button type="button" class="lang-pill-btn active" data-edlang="ru">RU</button>
+                      <button type="button" class="lang-pill-btn" data-edlang="kk">KZ</button>
+                    </div>
+                  </div>
+                  <div class="row-actions">
+                    <button type="button" class="btn btn-outline btn-xs" id="previewDraftCaseBtn">Предпросмотр</button>
+                    <button type="button" class="btn btn-outline btn-xs" id="autoTranslateBtn">Автоперевод (RU ↔ KZ)</button>
+                  </div>
+                </div>
+
+                <form id="addCaseForm" class="admin-form-grid">
+                  <div class="form-group">
+                    <label>Отрасль / Сала</label>
+                    <select id="newCaseCategory" required></select>
+                  </div>
+                  <div class="form-group">
+                    <label>Статья НПА / Бап</label>
+                    <input type="text" id="newCaseLaw" placeholder="ҚР ЕК, 113-бап / ТК РК, ст. 113" required />
+                  </div>
+
+                  <!-- RU FIELDS -->
+                  <div class="form-group full-col ed-lang-ru">
+                    <label>Вопрос / Заголовок (RU)</label>
+                    <input type="text" id="newCaseTitleRu" />
+                  </div>
+                  <div class="form-group full-col ed-lang-ru">
+                    <label>Фабула кейса (RU)</label>
+                    <textarea id="newCaseDescRu" rows="2"></textarea>
+                  </div>
+                  <div class="form-group full-col ed-lang-ru">
+                    <label>Варианты ответа — по 1 на строку (RU)</label>
+                    <textarea id="newCaseOptsRu" rows="3"></textarea>
+                  </div>
+                  <div class="form-group full-col ed-lang-ru">
+                    <label>Обоснование (RU)</label>
+                    <input type="text" id="newCaseExpRu" />
+                  </div>
+
+                  <!-- KZ FIELDS -->
+                  <div class="form-group full-col ed-lang-kk" style="display:none;">
+                    <label>Сұрақ / Тақырыбы (KZ)</label>
+                    <input type="text" id="newCaseTitleKk" />
+                  </div>
+                  <div class="form-group full-col ed-lang-kk" style="display:none;">
+                    <label>Кейс сипаттамасы (KZ)</label>
+                    <textarea id="newCaseDescKk" rows="2"></textarea>
+                  </div>
+                  <div class="form-group full-col ed-lang-kk" style="display:none;">
+                    <label>Жауап нұсқалары — әрқайсысы жаңа жолдан (KZ)</label>
+                    <textarea id="newCaseOptsKk" rows="3"></textarea>
+                  </div>
+                  <div class="form-group full-col ed-lang-kk" style="display:none;">
+                    <label>Түсіндірме (KZ)</label>
+                    <input type="text" id="newCaseExpKk" />
+                  </div>
+
+                  <div class="form-group">
+                    <label>Номер верного ответа (1–4)</label>
+                    <input type="number" id="newCaseCorrect" min="1" max="4" value="1" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Статус публикации</label>
+                    <select id="newCaseStatus">
+                      <option value="published">Опубликован сразу</option>
+                      <option value="review">На проверке (черновик)</option>
+                    </select>
+                  </div>
+
+                  <small class="field-hint full-col" id="translateStatusMsg"></small>
+                  <div class="full-col" style="display:flex;gap:8px;justify-content:flex-end;">
+                    <button type="button" class="btn btn-outline btn-sm" id="cancelCaseEditorBtn">Отмена</button>
+                    <button type="submit" class="btn btn-gold btn-sm" id="saveCaseSubmitBtn">Сохранить кейс</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="admin-filter-row">
+                <input type="text" id="adminCaseSearchInput" placeholder="Поиск по заголовку, статье НПА или ID..." />
+                <select id="adminCaseCatSelect"></select>
+                <select id="adminCaseStatusSelect">
+                  <option value="all">Все статусы</option>
+                  <option value="published">Опубликованные</option>
+                  <option value="review">На проверке</option>
+                </select>
+              </div>
+
+              <div id="adminCasesTableWrap" class="table-wrap"></div>
+            </div>
+
+            <!-- TAB 2: CERTIFICATES BY IIN -->
+            <div class="admin-tab-content" id="tabCerts">
+              <div class="case-editor-card">
+                <strong style="display:block;color:var(--gold);font-size:13px;margin-bottom:10px;">Ручная выдача сертификата по ИИН</strong>
+                <form id="issueCertForm" class="admin-form-grid">
+                  <div class="form-group">
+                    <label>ИИН участника (12 цифр) *</label>
+                    <input type="text" id="certIssueIin" maxlength="12" inputmode="numeric" placeholder="070221500000" required />
+                  </div>
+                  <div class="form-group">
+                    <label>ФИО участника *</label>
+                    <input type="text" id="certIssueFio" placeholder="Подтянется из базы или введите вручную" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Учебное заведение / Поток</label>
+                    <input type="text" id="certIssueOrg" placeholder="КазУМОиМЯ / ORTAQ 2026" />
+                  </div>
+                  <div class="form-group">
+                    <label>Основание выдачи *</label>
+                    <input type="text" id="certIssueReason" value="Очное тестирование / ORTAQ 2026" required />
+                  </div>
+                  <div class="full-col" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <small class="field-hint" id="certIssueMsg"></small>
+                    <button type="submit" class="btn btn-gold btn-sm">Выдать сертификат по ИИН</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="admin-filter-row">
+                <input type="text" id="adminCertSearchInput" placeholder="Поиск сертификата по ИИН, ФИО или номеру..." />
+              </div>
+
+              <div id="adminCertsTableWrap" class="table-wrap"></div>
+            </div>
+
+            <!-- TAB 3: USERS -->
+            <div class="admin-tab-content" id="tabUsers">
+              <div class="admin-toolbar">
+                <span>Зарегистрировано: <strong id="adminUsersCount">0</strong> (порог сертификата: &gt;95% при ≥10 кейсах)</span>
+                <button type="button" class="btn btn-outline btn-sm" id="exportUsersCsvBtn">Экспорт CSV</button>
+              </div>
+              <div class="admin-filter-row">
+                <input type="text" id="adminUserSearchInput" placeholder="Поиск по ИИН, ФИО или учебному заведению..." />
+              </div>
+              <div id="adminUsersTableWrap" class="table-wrap"></div>
+            </div>
+
+            <!-- TAB 4: ADMIN ACCESS & AUDIT LOG -->
+            <div class="admin-tab-content" id="tabAccess">
+              <p class="modal-note" id="accessRoleNote">Выдача логинов и паролей участникам команды (только для Owner).</p>
+              <form id="createAdminForm" class="inline-form">
+                <input type="text" id="subAdminName" placeholder="Имя (например, Инкар)" required />
+                <input type="text" id="subAdminLogin" placeholder="Логин" required />
+                <input type="text" id="subAdminPass" placeholder="Пароль" required />
+                <button type="submit" class="btn btn-gold btn-sm">Выдать доступ</button>
+              </form>
+              <div id="adminAccountsList" class="table-wrap" style="margin-bottom:18px;"></div>
+
+              <div class="admin-toolbar">
+                <strong style="color:var(--gold);">Журнал действий в системе</strong>
+                <button type="button" class="btn btn-outline btn-xs" id="clearAuditLogBtn">Очистить журнал</button>
+              </div>
+              <div id="adminAuditLogWrap" class="table-wrap"></div>
+            </div>
+
+            <!-- TAB 5: JSON BACKUP / IMPORT / RESET -->
+            <div class="admin-tab-content" id="tabBulk">
+              <div class="admin-toolbar">
+                <span class="modal-note" style="margin:0;">Резервное копирование всей базы (кейсы, пользователи, сертификаты, журнал)</span>
+                <div class="row-actions">
+                  <button type="button" class="btn btn-gold btn-sm" id="exportFullBackupBtn">Скачать полный JSON-бэкап</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="exportJsonBtn">Только кейсы (JSON)</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Загрузить JSON-файл или вставить JSON вручную:</label>
+                <input type="file" id="jsonFileUploadInput" accept=".json,application/json" style="margin-bottom:8px;" />
+                <textarea id="bulkJsonInput" rows="5" placeholder='Вставьте массив кейсов [...] или полный файл бэкапа {"cases":[...], "users":[...], "certificates":[...]}'></textarea>
+              </div>
+
+              <div class="row-actions" style="margin-bottom:10px;">
+                <button type="button" class="btn btn-outline btn-sm" id="inspectJsonBtn">1. Проверить JSON перед импортом</button>
+                <button type="button" class="btn btn-gold btn-sm" id="importMergeJsonBtn">2а. Импорт (объединить без перезаписи)</button>
+                <button type="button" class="btn btn-outline btn-sm" id="importReplaceJsonBtn">2б. Импорт (полностью заменить)</button>
+              </div>
+
+              <div id="backupPreviewBox" class="backup-preview-box" style="display:none;"></div>
+
+              <hr class="divider" />
+              <div class="admin-toolbar">
+                <span class="modal-note" style="margin:0;">Сброс к исходному демо-набору перед демонстрацией жюри ORTAQ 2026:</span>
+                <button type="button" class="btn btn-outline btn-xs" id="resetDemoDataBtn">Сбросить базу до демо-версии</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function loadStorage() {
+    const savedCases = localStorage.getItem(STORAGE_KEYS.CASES);
+    state.cases = savedCases ? JSON.parse(savedCases) : [...INITIAL_CASES];
+    if (!savedCases) localStorage.setItem(STORAGE_KEYS.CASES, JSON.stringify(state.cases));
+
+    state.users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
+    state.currentUser = JSON.parse(localStorage.getItem(STORAGE_KEYS.CURRENT_USER) || 'null');
+    state.userProgressMap = JSON.parse(localStorage.getItem(STORAGE_KEYS.USER_PROGRESS_MAP) || '{}');
+    state.bookmarks = JSON.parse(localStorage.getItem(STORAGE_KEYS.BOOKMARKS) || '[]');
+    state.caseStats = JSON.parse(localStorage.getItem(STORAGE_KEYS.CASE_STATS) || '{}');
+    state.certificates = JSON.parse(localStorage.getItem(STORAGE_KEYS.CERTIFICATES) || '[]');
+    state.auditLog = JSON.parse(localStorage.getItem(STORAGE_KEYS.AUDIT_LOG) || '[]');
+    state.admins = JSON.parse(localStorage.getItem(STORAGE_KEYS.ADMINS) || '[]');
+    state.activeAdmin = JSON.parse(localStorage.getItem(STORAGE_KEYS.ACTIVE_ADMIN) || 'null');
+
+    if (state.currentUser && state.userProgressMap[state.currentUser.iin]) {
+      state.progress = { ...state.userProgressMap[state.currentUser.iin] };
+    } else {
+      state.progress = JSON.parse(localStorage.getItem(STORAGE_KEYS.PROGRESS) || '{}');
+    }
+
+    const published = getPublishedCases();
+    if (published.length > 0) state.selectedCaseId = published[0].id;
+  }
+
+  function getPublishedCases() {
+    return state.cases.filter((c) => c.status !== 'review');
+  }
+
+  function saveCases() { localStorage.setItem(STORAGE_KEYS.CASES, JSON.stringify(state.cases)); }
+  function saveUsers() { localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(state.users)); }
+  function saveCertificates() { localStorage.setItem(STORAGE_KEYS.CERTIFICATES, JSON.stringify(state.certificates)); }
+  function saveBookmarks() { localStorage.setItem(STORAGE_KEYS.BOOKMARKS, JSON.stringify(state.bookmarks)); }
+  function saveCaseStats() { localStorage.setItem(STORAGE_KEYS.CASE_STATS, JSON.stringify(state.caseStats)); }
+
+  function saveProgress() {
+    localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(state.progress));
+    if (state.currentUser) {
+      state.userProgressMap[state.currentUser.iin] = { ...state.progress };
+      localStorage.setItem(STORAGE_KEYS.USER_PROGRESS_MAP, JSON.stringify(state.userProgressMap));
+    }
+  }
+
+  function computeProgressMetrics(progressObj) {
+    const pub = getPublishedCases();
+    const answeredIds = Object.keys(progressObj || {}).filter((id) => pub.some((c) => c.id === id));
+    const correctCount = answeredIds.filter((id) => {
+      const c = pub.find((item) => item.id === id);
+      return c && progressObj[id] === c.correct;
+    }).length;
+    const totalSolved = answeredIds.length;
+    const accuracy = totalSolved > 0 ? Math.round((correctCount / totalSolved) * 1000) / 10 : 0;
+    const eligible = totalSolved >= CERT_MIN_SOLVED && accuracy > CERT_MIN_ACCURACY;
+    return { totalSolved, correctCount, accuracy, eligible, totalPublished: pub.length };
+  }
+
+  function formatIinDisplay(iin) {
+    if (!iin) return '—';
+    if (state.maskIinInAdmin && iin.length === 12) {
+      return iin.slice(0, 6) + '******';
+    }
+    return iin;
+  }
+
+  function validateKazakhstanIIN(iin) {
+    if (!/^\d{12}$/.test(iin)) return false;
+    const month = parseInt(iin.slice(2, 4), 10);
+    const day = parseInt(iin.slice(4, 6), 10);
+    const centuryGender = parseInt(iin.slice(6, 7), 10);
+    if (month < 1 || month > 12) return false;
+    if (day < 1 || day > 31) return false;
+    if (centuryGender < 1 || centuryGender > 6) return false;
+
+    const digits = iin.split('').map(Number);
+    const w1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+    const w2 = [3, 4, 5, 6, 7, 8, 9, 10, 11, 1, 2];
+    let sum = 0;
+    for (let i = 0; i < 11; i++) sum += digits[i] * w1[i];
+    let check = sum % 11;
+    if (check === 10) {
+      sum = 0;
+      for (let i = 0; i < 11; i++) sum += digits[i] * w2[i];
+      check = sum % 11;
+    }
+    return check === digits[11];
+  }
+
+  function t(key) {
+    return (I18N[state.lang] && I18N[state.lang][key]) || key;
+  }
+
+  function applyTranslations() {
+    document.documentElement.lang = state.lang;
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (I18N[state.lang][key]) el.textContent = I18N[state.lang][key];
+    });
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.lang === state.lang);
+    });
+
+    const privacyEl = document.getElementById('privacyContent');
+    if (privacyEl) privacyEl.innerHTML = PRIVACY_TEXT[state.lang];
+
+    const pubCases = getPublishedCases();
+    const statCases = document.getElementById('statCasesCount');
+    if (statCases) statCases.textContent = pubCases.length;
+
+    const statBranches = document.getElementById('statBranches');
+    if (statBranches) statBranches.textContent = LEGAL_CATEGORIES.length - 1;
+
+    renderUserStatus();
+    renderCategoryFilters();
+    renderCaseList();
+    renderWorkspace();
+    renderFAQ();
+  }
+
+  function renderUserStatus() {
+    const area = document.getElementById('userStatusArea');
+    const banner = document.getElementById('trainerUserBanner');
+    const heroRegBtn = document.getElementById('heroRegBtn');
+
+    if (heroRegBtn) {
+      heroRegBtn.style.display = state.currentUser ? 'none' : 'inline-flex';
+    }
+
+    if (area) {
+      if (state.currentUser) {
+        const firstName = escapeHtml(state.currentUser.fio.split(' ')[0]);
+        area.innerHTML = `
+          <button type="button" class="btn btn-outline btn-sm" id="openProfileBtn">${t('btn_profile')} (${firstName})</button>
+          <button type="button" class="btn btn-outline btn-sm" id="logoutUserBtn">${t('btn_logout_user')}</button>
+          <button type="button" class="btn btn-gold btn-sm" id="openLoginBtn">${state.activeAdmin ? 'Admin' : t('btn_login')}</button>
+        `;
+      } else {
+        area.innerHTML = `
+          <button type="button" class="btn btn-outline btn-sm" id="openRegisterBtn">${t('btn_register')}</button>
+          <button type="button" class="btn btn-gold btn-sm" id="openLoginBtn">${state.activeAdmin ? 'Admin' : t('btn_login')}</button>
+        `;
+      }
+    }
+
+    if (banner) {
+      if (state.currentUser) {
+        const orgText = state.currentUser.org ? ` • ${escapeHtml(state.currentUser.org)}` : '';
+        banner.innerHTML = `<strong>${escapeHtml(state.currentUser.fio)}</strong> • ИИН: ${state.currentUser.iin.slice(0, 6)}******${orgText}`;
+      } else {
+        banner.innerHTML = `<span>${t('guest_notice')}</span>`;
+      }
+    }
+
+    const regBtn = document.getElementById('openRegisterBtn');
+    if (regBtn) regBtn.onclick = () => openModal('registerModal');
+
+    const profBtn = document.getElementById('openProfileBtn');
+    if (profBtn) profBtn.onclick = () => openProfileModal();
+
+    const logoutUserBtn = document.getElementById('logoutUserBtn');
+    if (logoutUserBtn) {
+      logoutUserBtn.onclick = () => {
+        state.currentUser = null;
+        state.progress = {};
+        localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
+        renderUserStatus();
+        renderCaseList();
+        renderWorkspace();
+      };
+    }
+
+    const loginBtn = document.getElementById('openLoginBtn');
+    if (loginBtn) {
+      loginBtn.onclick = () => {
+        if (state.activeAdmin) openAdminPanel();
+        else openModal('loginModal');
+      };
+    }
+  }
+
+  function renderCategoryFilters() {
+    const bar = document.getElementById('categoryFilters');
+    if (!bar) return;
+    const pub = getPublishedCases();
+    bar.innerHTML = LEGAL_CATEGORIES.map((cat) => {
+      const count = cat.id === 'all' ? pub.length : pub.filter((c) => c.category === cat.id).length;
+      const active = state.selectedCategory === cat.id ? 'active' : '';
+      return `<button type="button" class="filter-chip ${active}" data-cat="${cat.id}">${cat[state.lang]} (${count})</button>`;
+    }).join('');
+
+    bar.querySelectorAll('.filter-chip').forEach((btn) => {
+      btn.onclick = () => {
+        state.selectedCategory = btn.dataset.cat;
+        const filtered = getFilteredCases();
+        if (filtered.length > 0 && !filtered.some((c) => c.id === state.selectedCaseId)) {
+          state.selectedCaseId = filtered[0].id;
+        }
+        renderCategoryFilters();
+        renderCaseList();
+        renderWorkspace();
+      };
+    });
+  }
+
+  function getFilteredCases() {
+    let list = getPublishedCases();
+    if (state.selectedCategory !== 'all') {
+      list = list.filter((c) => c.category === state.selectedCategory);
+    }
+    if (state.statusFilter === 'unsolved') {
+      list = list.filter((c) => state.progress[c.id] === undefined);
+    } else if (state.statusFilter === 'wrong') {
+      list = list.filter((c) => state.progress[c.id] !== undefined && state.progress[c.id] !== c.correct);
+    } else if (state.statusFilter === 'bookmarked') {
+      list = list.filter((c) => state.bookmarks.includes(c.id));
+    }
+    if (state.publicSearch.trim()) {
+      const q = state.publicSearch.trim().toLowerCase();
+      list = list.filter((c) => {
+        const text = `${c.title.ru} ${c.title.kk} ${c.desc.ru} ${c.desc.kk} ${c.law}`.toLowerCase();
+        return text.includes(q);
+      });
+    }
+    return list;
+  }
+
+  function getCategoryLabel(catId) {
+    const found = LEGAL_CATEGORIES.find((c) => c.id === catId);
+    return found ? found[state.lang] : catId;
+  }
+
+  function renderCaseList() {
+    const list = document.getElementById('caseList');
+    if (!list) return;
+    const filtered = getFilteredCases();
+    const countEl = document.getElementById('filteredCount');
+    if (countEl) countEl.textContent = filtered.length;
+
+    if (filtered.length === 0) {
+      list.innerHTML = `<div style="padding:16px;font-size:13px;color:var(--ink-muted);">По выбранному фильтру кейсов нет.</div>`;
+      updateScoreDisplay();
+      return;
+    }
+
+    list.innerHTML = filtered.map((item, idx) => {
+      const active = item.id === state.selectedCaseId ? 'active' : '';
+      const answered = state.progress[item.id] !== undefined;
+      const isRight = answered && state.progress[item.id] === item.correct;
+      const star = state.bookmarks.includes(item.id) ? '★ ' : '';
+      const badge = answered ? (isRight ? '✓' : '✕') : `#${idx + 1}`;
+      return `
+        <button type="button" class="case-item-btn ${active}" data-id="${item.id}">
+          <div class="case-item-meta">
+            <span>${star}${getCategoryLabel(item.category)}</span>
+            <span>${badge}</span>
+          </div>
+          <div class="case-item-title">${escapeHtml(item.title[state.lang])}</div>
+        </button>
+      `;
+    }).join('');
+
+    list.querySelectorAll('.case-item-btn').forEach((btn) => {
+      btn.onclick = () => {
+        state.selectedCaseId = btn.dataset.id;
+        state.hintShownForCase = null;
+        renderCaseList();
+        renderWorkspace();
+      };
+    });
+
+    updateScoreDisplay();
+  }
+
+  function renderWorkspace() {
+    const ws = document.getElementById('caseWorkspace');
+    if (!ws) return;
+    const filtered = getFilteredCases();
+    const currentIndex = filtered.findIndex((c) => c.id === state.selectedCaseId);
+    const current = filtered[currentIndex] || filtered[0];
+
+    if (!current) {
+      ws.innerHTML = '<p style="color:var(--ink-muted);">Кейсы не найдены / Кейстер табылмады. Измените фильтр.</p>';
+      return;
+    }
+
+    state.selectedCaseId = current.id;
+    const chosen = state.progress[current.id];
+    const hasAnswered = chosen !== undefined;
+    const isBookmarked = state.bookmarks.includes(current.id);
+    const showHint = state.hintShownForCase === current.id;
+
+    const optionsHtml = current.options[state.lang].map((opt, idx) => {
+      let cls = 'option-btn';
+      if (hasAnswered) {
+        if (idx === current.correct) cls += ' is-correct';
+        else if (idx === chosen) cls += ' is-wrong';
+      }
+      return `<button type="button" class="${cls}" data-opt="${idx}" ${hasAnswered ? 'disabled' : ''}>${idx + 1}. ${escapeHtml(opt)}</button>`;
+    }).join('');
+
+    const hintHtml = (!hasAnswered && showHint)
+      ? `<div class="hint-box"><strong>Нормативный ориентир:</strong> ${escapeHtml(current.law)}</div>`
+      : '';
+
+    const explanationHtml = hasAnswered
+      ? `<div class="explanation-box">
+          <strong>${t('ws_basis')} ${escapeHtml(current.law)}</strong>
+          <div>${escapeHtml(current.explanation[state.lang])}</div>
+        </div>`
+      : '';
+
+    ws.innerHTML = `
+      <div class="ws-meta">
+        <span>${getCategoryLabel(current.category)} • ${currentIndex + 1} / ${filtered.length}</span>
+        <div class="ws-tools">
+          <button type="button" class="btn btn-outline btn-xs" id="toggleHintBtn">${t('ws_hint_btn')}</button>
+          <button type="button" class="btn btn-outline btn-xs" id="toggleBookmarkBtn">${isBookmarked ? '★ В избранном' : t('ws_bookmark_btn')}</button>
+        </div>
+      </div>
+      <h3 class="ws-title">${escapeHtml(current.title[state.lang])}</h3>
+      <div class="ws-desc">${escapeHtml(current.desc[state.lang])}</div>
+      ${hintHtml}
+      <div class="options-stack">${optionsHtml}</div>
+      ${explanationHtml}
+      <div class="ws-nav">
+        <button type="button" class="btn btn-outline btn-sm" id="prevCaseBtn" ${currentIndex <= 0 ? 'disabled' : ''}>${t('ws_prev')}</button>
+        <button type="button" class="btn btn-gold btn-sm" id="nextCaseBtn" ${currentIndex >= filtered.length - 1 ? 'disabled' : ''}>${t('ws_next')}</button>
+      </div>
+    `;
+
+    const hintBtn = document.getElementById('toggleHintBtn');
+    if (hintBtn) {
+      hintBtn.onclick = () => {
+        state.hintShownForCase = showHint ? null : current.id;
+        renderWorkspace();
+      };
+    }
+
+    const bmBtn = document.getElementById('toggleBookmarkBtn');
+    if (bmBtn) {
+      bmBtn.onclick = () => {
+        if (isBookmarked) state.bookmarks = state.bookmarks.filter((id) => id !== current.id);
+        else state.bookmarks.push(current.id);
+        saveBookmarks();
+        renderCaseList();
+        renderWorkspace();
+      };
+    }
+
+    ws.querySelectorAll('.option-btn').forEach((btn) => {
+      btn.onclick = () => {
+        const picked = parseInt(btn.dataset.opt, 10);
+        state.progress[current.id] = picked;
+        saveProgress();
+
+        if (!state.caseStats[current.id]) state.caseStats[current.id] = { attempts: 0, wrong: 0 };
+        state.caseStats[current.id].attempts += 1;
+        if (picked !== current.correct) state.caseStats[current.id].wrong += 1;
+        saveCaseStats();
+
+        renderCaseList();
+        renderWorkspace();
+      };
+    });
+
+    const prevBtn = document.getElementById('prevCaseBtn');
+    if (prevBtn && currentIndex > 0) {
+      prevBtn.onclick = () => {
+        state.selectedCaseId = filtered[currentIndex - 1].id;
+        state.hintShownForCase = null;
+        renderCaseList();
+        renderWorkspace();
+      };
+    }
+
+    const nextBtn = document.getElementById('nextCaseBtn');
+    if (nextBtn && currentIndex < filtered.length - 1) {
+      nextBtn.onclick = () => {
+        state.selectedCaseId = filtered[currentIndex + 1].id;
+        state.hintShownForCase = null;
+        renderCaseList();
+        renderWorkspace();
+      };
+    }
+  }
+
+  function updateScoreDisplay() {
+    const el = document.getElementById('scoreDisplay');
+    const fill = document.getElementById('trainerProgressFill');
+    const meta = document.getElementById('trainerProgressMeta');
+    const claimBtn = document.getElementById('claimCertBtn');
+    const metrics = computeProgressMetrics(state.progress);
+
+    if (el) {
+      el.textContent = `${metrics.correctCount} / ${metrics.totalSolved} (${metrics.accuracy}%)`;
+    }
+    if (fill) {
+      const pctOfAll = metrics.totalPublished > 0 ? Math.min(100, Math.round((metrics.totalSolved / metrics.totalPublished) * 100)) : 0;
+      fill.style.width = `${pctOfAll}%`;
+    }
+    if (meta) {
+      meta.innerHTML = `
+        <span>Решено: ${metrics.totalSolved} из ${metrics.totalPublished} • Точность: <strong>${metrics.accuracy}%</strong></span>
+        <span>Условие сертификата: &gt;${CERT_MIN_ACCURACY}% при ≥${CERT_MIN_SOLVED} кейсах</span>
+      `;
+    }
+    if (claimBtn) {
+      claimBtn.style.display = metrics.eligible ? 'inline-flex' : 'none';
+      claimBtn.onclick = () => handleAutoCertificateClaim();
+    }
+  }
+
+  function handleAutoCertificateClaim() {
+    if (!state.currentUser) {
+      alert('Для оформления именного сертификата по ИИН сначала зарегистрируйтесь или войдите в кабинет.');
+      openModal('registerModal');
+      return;
+    }
+    const metrics = computeProgressMetrics(state.progress);
+    if (!metrics.eligible) {
+      alert(`Для сертификата нужно решить минимум ${CERT_MIN_SOLVED} кейсов с точностью строго выше ${CERT_MIN_ACCURACY}%.`);
+      return;
+    }
+
+    let cert = state.certificates.find((c) => c.iin === state.currentUser.iin && c.status === 'active');
+    if (!cert) {
+      cert = {
+        certId: `LC-2026-${String(state.certificates.length + 101).padStart(4, '0')}`,
+        iin: state.currentUser.iin,
+        fio: state.currentUser.fio,
+        org: state.currentUser.org || 'Республика Казахстан',
+        accuracy: metrics.accuracy,
+        solved: metrics.totalSolved,
+        issueType: 'auto',
+        reason: `Автовыдача: ${metrics.correctCount}/${metrics.totalSolved} (${metrics.accuracy}%)`,
+        issuedAt: new Date().toISOString(),
+        status: 'active',
+        revokeReason: ''
+      };
+      state.certificates.unshift(cert);
+      saveCertificates();
+      logAudit('ISSUE_CERT_AUTO', `${cert.certId} для ИИН ${cert.iin} (${cert.accuracy}%)`);
+    }
+    openCertificateModal(cert);
+  }
+
+  function openCertificateModal(cert) {
+    const body = document.getElementById('certViewBody');
+    if (!body || !cert) return;
+    const dateStr = new Date(cert.issuedAt).toLocaleDateString('ru-RU');
+    const revokedHtml = cert.status === 'revoked'
+      ? `<div class="cert-revoked-banner">СЕРТИФИКАТ АННУЛИРОВАН • Причина: ${escapeHtml(cert.revokeReason || 'Отозван администратором')}</div>`
+      : '';
+
+    body.innerHTML = `
+      ${revokedHtml}
+      <div class="cert-sheet" id="certPrintArea">
+        <div class="cert-kicker">РЕСПУБЛИКА КАЗАХСТАН • ORTAQ 2026 • LEGAL CASE</div>
+        <h2 class="cert-title">СЕРТИФИКАТ / СЕРТИФИКАТ</h2>
+        <p style="font-size:13px;color:var(--ink-muted);margin:0;">Настоящим подтверждается, что участник</p>
+        <div class="cert-recipient">${escapeHtml(cert.fio)}</div>
+        <p style="font-size:13.5px;margin:10px auto;max-width:540px;">
+          успешно прошёл(а) интерактивный практикум по основам законодательства Республики Казахстан на платформе <strong>LEGAL CASE</strong>.
+        </p>
+        <div class="cert-meta-grid">
+          <div><span style="color:var(--ink-muted);">Регистрационный номер:</span><br><strong>${escapeHtml(cert.certId)}</strong></div>
+          <div><span style="color:var(--ink-muted);">ИИН / ЖСН:</span><br><strong>${escapeHtml(cert.iin)}</strong></div>
+          <div><span style="color:var(--ink-muted);">Учебное заведение / Поток:</span><br><strong>${escapeHtml(cert.org || '—')}</strong></div>
+          <div><span style="color:var(--ink-muted);">Результат / Основание:</span><br><strong>${cert.accuracy ? cert.accuracy + '% • ' : ''}${escapeHtml(cert.reason)}</strong></div>
+          <div><span style="color:var(--ink-muted);">Дата выдачи:</span><br><strong>${dateStr}</strong></div>
+          <div><span style="color:var(--ink-muted);">Команда разработчиков:</span><br><strong>ҚАЙРАТ (КазУМОиМЯ)</strong></div>
+        </div>
+      </div>
+    `;
+    openModal('certViewModal');
+  }
+
+  function renderFAQ() {
+    const list = document.getElementById('faqList');
+    if (!list) return;
+    list.innerHTML = FAQ_DATA.map((item) => `
+      <div class="faq-item">
+        <button type="button" class="faq-q">
+          <span>${escapeHtml(item.q[state.lang])}</span>
+          <span>+</span>
+        </button>
+        <div class="faq-a">${escapeHtml(item.a[state.lang])}</div>
+      </div>
+    `).join('');
+
+    list.querySelectorAll('.faq-q').forEach((btn) => {
+      btn.onclick = () => btn.parentElement.classList.toggle('open');
+    });
+  }
+
+  function openModal(id) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.classList.add('open');
+      el.scrollTop = 0;
+    }
+  }
+
+  function closeModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  }
+
+  function openProfileModal() {
+    if (!state.currentUser) return;
+    const metrics = computeProgressMetrics(state.progress);
+    document.getElementById('profFioDisplay').textContent = state.currentUser.fio;
+    document.getElementById('profIinDisplay').textContent = state.currentUser.iin;
+    document.getElementById('profOrgDisplay').textContent = state.currentUser.org || '—';
+    document.getElementById('profStatsDisplay').textContent = `Решено ${metrics.totalSolved} из ${metrics.totalPublished} • Точность ${metrics.accuracy}%`;
+    document.getElementById('profEmail').value = state.currentUser.email || '';
+    document.getElementById('profNewPass').value = '';
+    document.getElementById('profEmailError').textContent = '';
+    document.getElementById('profPassError').textContent = '';
+    document.getElementById('profSavedMsg').textContent = '';
+
+    const userCerts = state.certificates.filter((c) => c.iin === state.currentUser.iin);
+    const certBox = document.getElementById('profCertSection');
+    if (userCerts.length > 0) {
+      certBox.innerHTML = `
+        <div class="locked-box">
+          <div style="font-weight:600;color:var(--gold);margin-bottom:8px;">Ваши сертификаты (${userCerts.length}):</div>
+          ${userCerts.map((c) => `
+            <div class="locked-row" style="align-items:center;">
+              <span><strong>${escapeHtml(c.certId)}</strong> (${c.status === 'active' ? 'Активен' : 'Отозван'})</span>
+              <button type="button" class="btn btn-gold btn-xs" data-open-user-cert="${escapeHtml(c.certId)}">Открыть / Печать</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      certBox.querySelectorAll('[data-open-user-cert]').forEach((btn) => {
+        btn.onclick = () => {
+          const found = state.certificates.find((x) => x.certId === btn.dataset.openUserCert);
+          if (found) openCertificateModal(found);
+        };
+      });
+    } else if (metrics.eligible) {
+      certBox.innerHTML = `<button type="button" class="btn btn-gold btn-full" id="profClaimCertBtn">Сформировать именной сертификат (${metrics.accuracy}%)</button>`;
+      document.getElementById('profClaimCertBtn').onclick = () => handleAutoCertificateClaim();
+    } else {
+      certBox.innerHTML = `<p class="modal-note">Для получения сертификата решите минимум ${CERT_MIN_SOLVED} кейсов с точностью выше ${CERT_MIN_ACCURACY}%.</p>`;
+    }
+
+    openModal('profileModal');
+  }
+
+  function initRegistrationAndProfile() {
+    document.querySelectorAll('[data-authmode]').forEach((btn) => {
+      btn.onclick = () => {
+        const mode = btn.dataset.authmode;
+        document.querySelectorAll('[data-authmode]').forEach((b) => b.classList.toggle('active', b === btn));
+        document.getElementById('registerForm').style.display = mode === 'register' ? 'block' : 'none';
+        document.getElementById('userLoginForm').style.display = mode === 'login' ? 'block' : 'none';
+      };
+    });
+
+    const userLoginForm = document.getElementById('userLoginForm');
+    if (userLoginForm) {
+      userLoginForm.onsubmit = (e) => {
+        e.preventDefault();
+        const iin = document.getElementById('loginUserIin').value.trim();
+        const pass = document.getElementById('loginUserPass').value;
+        const errEl = document.getElementById('userLoginError');
+        errEl.textContent = '';
+
+        const found = state.users.find((u) => u.iin === iin && u.pass === pass);
+        if (!found) {
+          errEl.textContent = 'Пользователь с таким ИИН не найден или пароль неверный.';
+          return;
+        }
+        state.currentUser = found;
+        localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(found));
+        state.progress = { ...(state.userProgressMap[found.iin] || {}) };
+        saveProgress();
+
+        closeModal('registerModal');
+        renderUserStatus();
+        renderCaseList();
+        renderWorkspace();
+      };
+    }
+
+    const form = document.getElementById('registerForm');
+    if (form) {
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        const iin = document.getElementById('regIin').value.trim();
+        const fio = document.getElementById('regFullName').value.trim();
+        const org = document.getElementById('regOrg').value.trim();
+        const phone = document.getElementById('regPhone').value.trim();
+        const email = document.getElementById('regEmail').value.trim();
+        const pass = document.getElementById('regPass').value;
+        const consent = document.getElementById('regConsent').checked;
+
+        document.getElementById('iinError').textContent = '';
+        document.getElementById('fioError').textContent = '';
+        document.getElementById('orgError').textContent = '';
+        document.getElementById('phoneError').textContent = '';
+        document.getElementById('emailError').textContent = '';
+        document.getElementById('passRegError').textContent = '';
+        document.getElementById('consentError').textContent = '';
+
+        let valid = true;
+        if (!validateKazakhstanIIN(iin)) {
+          document.getElementById('iinError').textContent = t('err_iin');
+          valid = false;
+        }
+        if (fio.split(/\s+/).length < 2) {
+          document.getElementById('fioError').textContent = t('err_fio');
+          valid = false;
+        }
+        if (org.length < 2) {
+          document.getElementById('orgError').textContent = t('err_org');
+          valid = false;
+        }
+        if (!/^\+?\d[\d\s\-()]{9,16}$/.test(phone)) {
+          document.getElementById('phoneError').textContent = t('err_phone');
+          valid = false;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          document.getElementById('emailError').textContent = t('err_email');
+          valid = false;
+        }
+        if (pass.length < 6) {
+          document.getElementById('passRegError').textContent = t('err_pass');
+          valid = false;
+        }
+        if (!consent) {
+          document.getElementById('consentError').textContent = t('err_consent');
+          valid = false;
+        }
+
+        if (!valid) return;
+
+        const existing = state.users.find((u) => u.iin === iin);
+        const userRecord = {
+          iin,
+          fio,
+          org,
+          phone,
+          email,
+          pass,
+          consentDate: existing ? existing.consentDate : new Date().toISOString()
+        };
+
+        const existingIdx = state.users.findIndex((u) => u.iin === iin);
+        if (existingIdx >= 0) state.users[existingIdx] = userRecord;
+        else state.users.push(userRecord);
+
+        state.currentUser = userRecord;
+        saveUsers();
+        localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(userRecord));
+
+        // Carry over guest progress to newly registered account
+        state.userProgressMap[iin] = { ...(state.userProgressMap[iin] || {}), ...state.progress };
+        state.progress = { ...state.userProgressMap[iin] };
+        saveProgress();
+
+        closeModal('registerModal');
+        renderUserStatus();
+        if (!window.location.pathname.endsWith('cases.html')) {
+          window.location.href = 'cases.html';
+        }
+      };
+    }
+
+    const profForm = document.getElementById('profileForm');
+    if (profForm) {
+      profForm.onsubmit = (e) => {
+        e.preventDefault();
+        if (!state.currentUser) return;
+
+        const email = document.getElementById('profEmail').value.trim();
+        const newPass = document.getElementById('profNewPass').value;
+        document.getElementById('profEmailError').textContent = '';
+        document.getElementById('profPassError').textContent = '';
+        document.getElementById('profSavedMsg').textContent = '';
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          document.getElementById('profEmailError').textContent = t('err_email');
+          return;
+        }
+        if (newPass && newPass.length < 6) {
+          document.getElementById('profPassError').textContent = t('err_pass');
+          return;
+        }
+
+        const updatedUser = {
+          ...state.currentUser,
+          email,
+          pass: newPass ? newPass : state.currentUser.pass
+        };
+
+        state.currentUser = updatedUser;
+        localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(updatedUser));
+
+        const idx = state.users.findIndex((u) => u.iin === updatedUser.iin);
+        if (idx >= 0) {
+          state.users[idx] = { ...state.users[idx], email: updatedUser.email, pass: updatedUser.pass };
+          saveUsers();
+        }
+
+        renderUserStatus();
+        document.getElementById('profSavedMsg').textContent = state.lang === 'kk' ? 'Деректер сақталды.' : 'Изменения сохранены.';
+      };
+    }
+  }
+
+  async function translateText(text, langpair) {
+    if (!text.trim()) return '';
+    const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(langpair)}`;
+    const res = await fetch(url);
+    const data = await res.json();
+    return (data && data.responseData && data.responseData.translatedText) ? data.responseData.translatedText : text;
+  }
+
+  function resetCaseEditor() {
+    state.editingCaseId = null;
+    document.getElementById('addCaseForm').reset();
+    document.getElementById('caseEditorHeading').textContent = 'Новый кейс';
+    document.getElementById('saveCaseSubmitBtn').textContent = 'Сохранить кейс';
+    document.getElementById('translateStatusMsg').textContent = '';
+  }
+
+  function openCaseEditorForEdit(caseObj, isDuplicate = false) {
+    state.editorOpen = true;
+    state.editingCaseId = isDuplicate ? null : caseObj.id;
+    document.getElementById('caseEditorCard').style.display = 'block';
+    document.getElementById('caseEditorHeading').textContent = isDuplicate ? `Копия кейса (${caseObj.id})` : `Редактирование (${caseObj.id})`;
+    document.getElementById('saveCaseSubmitBtn').textContent = isDuplicate ? 'Создать копию' : 'Обновить кейс';
+
+    document.getElementById('newCaseCategory').value = caseObj.category;
+    document.getElementById('newCaseLaw').value = caseObj.law || '';
+    document.getElementById('newCaseTitleRu').value = caseObj.title.ru || '';
+    document.getElementById('newCaseDescRu').value = caseObj.desc.ru || '';
+    document.getElementById('newCaseOptsRu').value = (caseObj.options.ru || []).join('\n');
+    document.getElementById('newCaseExpRu').value = caseObj.explanation.ru || '';
+
+    document.getElementById('newCaseTitleKk').value = caseObj.title.kk || '';
+    document.getElementById('newCaseDescKk').value = caseObj.desc.kk || '';
+    document.getElementById('newCaseOptsKk').value = (caseObj.options.kk || []).join('\n');
+    document.getElementById('newCaseExpKk').value = caseObj.explanation.kk || '';
+
+    document.getElementById('newCaseCorrect').value = (Number(caseObj.correct) || 0) + 1;
+    document.getElementById('newCaseStatus').value = isDuplicate ? 'review' : (caseObj.status || 'published');
+    document.getElementById('translateStatusMsg').textContent = '';
+  }
+
+  function showCasePreviewModal(caseObj) {
+    const body = document.getElementById('casePreviewBody');
+    const lang = state.lang;
+    const opts = (caseObj.options[lang] || caseObj.options.ru || []).map((o, idx) => {
+      const isCorr = idx === Number(caseObj.correct);
+      return `<div class="option-btn ${isCorr ? 'is-correct' : ''}" style="margin-bottom:8px;">${idx + 1}. ${escapeHtml(o)} ${isCorr ? '✓ (Верный)' : ''}</div>`;
+    }).join('');
+    body.innerHTML = `
+      <div class="ws-meta"><span>${getCategoryLabel(caseObj.category)}</span><span>${escapeHtml(caseObj.status === 'review' ? 'Черновик' : 'Опубликован')}</span></div>
+      <h3 class="ws-title">${escapeHtml(caseObj.title[lang] || caseObj.title.ru)}</h3>
+      <div class="ws-desc">${escapeHtml(caseObj.desc[lang] || caseObj.desc.ru)}</div>
+      <div>${opts}</div>
+      <div class="explanation-box">
+        <strong>${escapeHtml(caseObj.law)}</strong>
+        <div>${escapeHtml(caseObj.explanation[lang] || caseObj.explanation.ru)}</div>
+      </div>
+    `;
+    openModal('casePreviewModal');
+  }
+
+  function initAdmin() {
+    const loginForm = document.getElementById('adminLoginForm');
+    if (!loginForm) return;
+    loginForm.onsubmit = (e) => {
+      e.preventDefault();
+      const login = document.getElementById('adminLoginInput').value.trim();
+      const pass = document.getElementById('adminPassInput').value.trim();
+      document.getElementById('loginError').textContent = '';
+
+      if (login === OWNER_ACCOUNT.login && pass === OWNER_ACCOUNT.pass) {
+        state.activeAdmin = OWNER_ACCOUNT;
+      } else {
+        const sub = state.admins.find((a) => a.login === login && a.pass === pass);
+        if (sub) state.activeAdmin = { ...sub, isOwner: false };
+      }
+
+      if (!state.activeAdmin) {
+        document.getElementById('loginError').textContent = t('err_login');
+        return;
+      }
+
+      localStorage.setItem(STORAGE_KEYS.ACTIVE_ADMIN, JSON.stringify(state.activeAdmin));
+      logAudit('ADMIN_LOGIN', `Вход: ${state.activeAdmin.name}`);
+      loginForm.reset();
+      closeModal('loginModal');
+      renderUserStatus();
+      openAdminPanel();
+    };
+
+    document.getElementById('adminLogoutBtn').onclick = () => {
+      logAudit('ADMIN_LOGOUT', `Выход: ${state.activeAdmin ? state.activeAdmin.login : ''}`);
+      state.activeAdmin = null;
+      localStorage.removeItem(STORAGE_KEYS.ACTIVE_ADMIN);
+      closeModal('adminPanelModal');
+      renderUserStatus();
+    };
+
+    document.getElementById('toggleMaskIinBtn').onclick = () => {
+      state.maskIinInAdmin = !state.maskIinInAdmin;
+      document.getElementById('toggleMaskIinBtn').textContent = state.maskIinInAdmin ? 'Показать ИИН' : 'Скрыть ИИН';
+      renderAdminTables();
+    };
+
+    document.querySelectorAll('.admin-tab').forEach((tab) => {
+      tab.onclick = () => {
+        document.querySelectorAll('.admin-tab').forEach((t) => t.classList.remove('active'));
+        document.querySelectorAll('.admin-tab-content').forEach((c) => c.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+      };
+    });
+
+    const editorCard = document.getElementById('caseEditorCard');
+    document.getElementById('toggleCaseEditorBtn').onclick = () => {
+      if (state.editorOpen && state.editingCaseId) {
+        resetCaseEditor();
+        return;
+      }
+      state.editorOpen = !state.editorOpen;
+      if (state.editorOpen) resetCaseEditor();
+      editorCard.style.display = state.editorOpen ? 'block' : 'none';
+    };
+    document.getElementById('cancelCaseEditorBtn').onclick = () => {
+      resetCaseEditor();
+      state.editorOpen = false;
+      editorCard.style.display = 'none';
+    };
+
+    document.querySelectorAll('.lang-pill-btn[data-edlang]').forEach((btn) => {
+      btn.onclick = () => {
+        state.editorLang = btn.dataset.edlang;
+        document.querySelectorAll('.lang-pill-btn[data-edlang]').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.ed-lang-ru').forEach((el) => el.style.display = state.editorLang === 'ru' ? 'block' : 'none');
+        document.querySelectorAll('.ed-lang-kk').forEach((el) => el.style.display = state.editorLang === 'kk' ? 'block' : 'none');
+      };
+    });
+
+    document.getElementById('previewDraftCaseBtn').onclick = () => {
+      const optsKk = document.getElementById('newCaseOptsKk').value.split('\n').map((s) => s.trim()).filter(Boolean);
+      const optsRu = document.getElementById('newCaseOptsRu').value.split('\n').map((s) => s.trim()).filter(Boolean);
+      showCasePreviewModal({
+        category: document.getElementById('newCaseCategory').value,
+        law: document.getElementById('newCaseLaw').value.trim() || 'НПА РК',
+        status: document.getElementById('newCaseStatus').value,
+        title: { kk: document.getElementById('newCaseTitleKk').value, ru: document.getElementById('newCaseTitleRu').value },
+        desc: { kk: document.getElementById('newCaseDescKk').value, ru: document.getElementById('newCaseDescRu').value },
+        options: { kk: optsKk.length ? optsKk : optsRu, ru: optsRu.length ? optsRu : optsKk },
+        correct: Math.max(0, (parseInt(document.getElementById('newCaseCorrect').value, 10) || 1) - 1),
+        explanation: { kk: document.getElementById('newCaseExpKk').value, ru: document.getElementById('newCaseExpRu').value }
+      });
+    };
+
+    document.getElementById('autoTranslateBtn').onclick = async () => {
+      const statusMsg = document.getElementById('translateStatusMsg');
+      statusMsg.style.color = '#eab308';
+      statusMsg.textContent = 'Переводим... Проверьте перевод перед публикацией.';
+
+      try {
+        if (state.editorLang === 'ru') {
+          const titleRu = document.getElementById('newCaseTitleRu').value;
+          const descRu = document.getElementById('newCaseDescRu').value;
+          const optsRu = document.getElementById('newCaseOptsRu').value.split('\n').filter((s) => s.trim());
+          const expRu = document.getElementById('newCaseExpRu').value;
+
+          document.getElementById('newCaseTitleKk').value = await translateText(titleRu, 'ru|kk');
+          document.getElementById('newCaseDescKk').value = await translateText(descRu, 'ru|kk');
+          document.getElementById('newCaseExpKk').value = await translateText(expRu, 'ru|kk');
+
+          const trOpts = [];
+          for (const o of optsRu) trOpts.push(await translateText(o, 'ru|kk'));
+          document.getElementById('newCaseOptsKk').value = trOpts.join('\n');
+        } else {
+          const titleKk = document.getElementById('newCaseTitleKk').value;
+          const descKk = document.getElementById('newCaseDescKk').value;
+          const optsKk = document.getElementById('newCaseOptsKk').value.split('\n').filter((s) => s.trim());
+          const expKk = document.getElementById('newCaseExpKk').value;
+
+          document.getElementById('newCaseTitleRu').value = await translateText(titleKk, 'kk|ru');
+          document.getElementById('newCaseDescRu').value = await translateText(descKk, 'kk|ru');
+          document.getElementById('newCaseExpRu').value = await translateText(expKk, 'kk|ru');
+
+          const trOpts = [];
+          for (const o of optsKk) trOpts.push(await translateText(o, 'kk|ru'));
+          document.getElementById('newCaseOptsRu').value = trOpts.join('\n');
+        }
+
+        document.getElementById('newCaseStatus').value = 'review';
+        statusMsg.style.color = '#22c55e';
+        statusMsg.textContent = 'Перевод выполнен. Установлен статус «На проверке» — проверьте и опубликуйте.';
+      } catch (err) {
+        statusMsg.style.color = '#f87171';
+        statusMsg.textContent = 'Ошибка автоперевода (проверьте сеть/лимит API): ' + err.message;
+      }
+    };
+
+    const catSelect = document.getElementById('newCaseCategory');
+    catSelect.innerHTML = LEGAL_CATEGORIES.filter((c) => c.id !== 'all')
+      .map((c) => `<option value="${c.id}">${c.kk} / ${c.ru}</option>`)
+      .join('');
+
+    const adminCatFilter = document.getElementById('adminCaseCatSelect');
+    adminCatFilter.innerHTML = LEGAL_CATEGORIES
+      .map((c) => `<option value="${c.id}">${c.ru}</option>`)
+      .join('');
+
+    document.getElementById('adminCaseSearchInput').oninput = (e) => {
+      state.adminCaseSearch = e.target.value;
+      renderAdminTables();
+    };
+    adminCatFilter.onchange = (e) => {
+      state.adminCaseCatFilter = e.target.value;
+      renderAdminTables();
+    };
+    document.getElementById('adminCaseStatusSelect').onchange = (e) => {
+      state.adminCaseStatusFilter = e.target.value;
+      renderAdminTables();
+    };
+    document.getElementById('adminUserSearchInput').oninput = (e) => {
+      state.adminUserSearch = e.target.value;
+      renderAdminTables();
+    };
+    document.getElementById('adminCertSearchInput').oninput = (e) => {
+      state.adminCertSearch = e.target.value;
+      renderAdminTables();
+    };
+
+    document.getElementById('addCaseForm').onsubmit = (e) => {
+      e.preventDefault();
+      const optsKk = document.getElementById('newCaseOptsKk').value.split('\n').map((s) => s.trim()).filter(Boolean);
+      const optsRu = document.getElementById('newCaseOptsRu').value.split('\n').map((s) => s.trim()).filter(Boolean);
+
+      if (optsKk.length < 2 || optsRu.length < 2) {
+        alert('Заполните минимум 2 варианта ответа на обоих языках (RU и KZ).');
+        return;
+      }
+
+      const payload = {
+        id: state.editingCaseId || ('lc-' + Date.now()),
+        category: catSelect.value,
+        law: document.getElementById('newCaseLaw').value.trim(),
+        status: document.getElementById('newCaseStatus').value || 'published',
+        title: {
+          kk: document.getElementById('newCaseTitleKk').value.trim() || document.getElementById('newCaseTitleRu').value.trim(),
+          ru: document.getElementById('newCaseTitleRu').value.trim() || document.getElementById('newCaseTitleKk').value.trim()
+        },
+        desc: {
+          kk: document.getElementById('newCaseDescKk').value.trim() || document.getElementById('newCaseDescRu').value.trim(),
+          ru: document.getElementById('newCaseDescRu').value.trim() || document.getElementById('newCaseDescKk').value.trim()
+        },
+        options: { kk: optsKk, ru: optsRu },
+        correct: Math.max(0, Math.min(optsKk.length - 1, parseInt(document.getElementById('newCaseCorrect').value, 10) - 1)),
+        explanation: {
+          kk: document.getElementById('newCaseExpKk').value.trim() || document.getElementById('newCaseExpRu').value.trim(),
+          ru: document.getElementById('newCaseExpRu').value.trim() || document.getElementById('newCaseExpKk').value.trim()
+        }
+      };
+
+      if (state.editingCaseId) {
+        const idx = state.cases.findIndex((x) => x.id === state.editingCaseId);
+        if (idx >= 0) state.cases[idx] = payload;
+        logAudit('EDIT_CASE', `Изменён кейс ${payload.id}: ${payload.title.ru}`);
+      } else {
+        state.cases.unshift(payload);
+        logAudit('ADD_CASE', `Добавлен кейс ${payload.id}: ${payload.title.ru}`);
+      }
+
+      saveCases();
+      resetCaseEditor();
+      state.editorOpen = false;
+      editorCard.style.display = 'none';
+      applyTranslations();
+      renderAdminTables();
+    };
+
+    // Autofill FIO & Org when typing valid 12-digit IIN in manual certificate form
+    document.getElementById('certIssueIin').oninput = (e) => {
+      const val = e.target.value.trim();
+      if (val.length === 12) {
+        const u = state.users.find((x) => x.iin === val);
+        if (u) {
+          document.getElementById('certIssueFio').value = u.fio;
+          document.getElementById('certIssueOrg').value = u.org || '';
+        }
+      }
+    };
+
+    document.getElementById('issueCertForm').onsubmit = (e) => {
+      e.preventDefault();
+      const iin = document.getElementById('certIssueIin').value.trim();
+      const fio = document.getElementById('certIssueFio').value.trim();
+      const org = document.getElementById('certIssueOrg').value.trim();
+      const reason = document.getElementById('certIssueReason').value.trim();
+      const msg = document.getElementById('certIssueMsg');
+      msg.textContent = '';
+
+      if (!validateKazakhstanIIN(iin)) {
+        msg.style.color = '#f87171';
+        msg.textContent = 'Некорректный 12-значный ИИН РК.';
+        return;
+      }
+      if (fio.split(/\s+/).length < 2) {
+        msg.style.color = '#f87171';
+        msg.textContent = 'Укажите полное ФИО участника.';
+        return;
+      }
+
+      const uProg = state.userProgressMap[iin];
+      const metrics = uProg ? computeProgressMetrics(uProg) : null;
+
+      const cert = {
+        certId: `LC-2026-${String(state.certificates.length + 101).padStart(4, '0')}`,
+        iin,
+        fio,
+        org: org || 'Республика Казахстан',
+        accuracy: metrics ? metrics.accuracy : null,
+        solved: metrics ? metrics.totalSolved : 0,
+        issueType: 'manual',
+        reason,
+        issuedAt: new Date().toISOString(),
+        status: 'active',
+        revokeReason: ''
+      };
+
+      state.certificates.unshift(cert);
+      saveCertificates();
+      logAudit('ISSUE_CERT_MANUAL', `${cert.certId} для ИИН ${iin} (${fio})`);
+      e.target.reset();
+      document.getElementById('certIssueReason').value = 'Очное тестирование / ORTAQ 2026';
+      msg.style.color = '#22c55e';
+      msg.textContent = `Сертификат ${cert.certId} успешно выдан для ИИН ${iin}.`;
+      renderAdminTables();
+    };
+
+    document.getElementById('createAdminForm').onsubmit = (e) => {
+      e.preventDefault();
+      if (!state.activeAdmin || !state.activeAdmin.isOwner) {
+        alert('Только владелец проекта (Owner) может выдавать логины администраторам.');
+        return;
+      }
+      const name = document.getElementById('subAdminName').value.trim();
+      const login = document.getElementById('subAdminLogin').value.trim();
+      const pass = document.getElementById('subAdminPass').value.trim();
+      state.admins.push({ name, login, pass });
+      localStorage.setItem(STORAGE_KEYS.ADMINS, JSON.stringify(state.admins));
+      logAudit('GRANT_ADMIN', `Выдан доступ: ${name} (${login})`);
+      e.target.reset();
+      renderAdminTables();
+    };
+
+    document.getElementById('clearAuditLogBtn').onclick = () => {
+      if (!state.activeAdmin || !state.activeAdmin.isOwner) {
+        alert('Только Owner может очищать журнал.');
+        return;
+      }
+      state.auditLog = [];
+      localStorage.setItem(STORAGE_KEYS.AUDIT_LOG, '[]');
+      renderAdminTables();
+    };
+
+    document.getElementById('exportUsersCsvBtn').onclick = () => {
+      const rows = [['ИИН', 'ФИО', 'Организация', 'Телефон', 'Email', 'Решено', 'Точность %', 'Порог >95%']];
+      state.users.forEach((u) => {
+        const m = computeProgressMetrics(state.userProgressMap[u.iin] || {});
+        rows.push([u.iin, u.fio, u.org || '', u.phone, u.email || '', m.totalSolved, m.accuracy, m.eligible ? 'Да' : 'Нет']);
+      });
+      const csv = '\uFEFF' + rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\n');
+      downloadFile(`legal_case_users_${new Date().toISOString().slice(0, 10)}.csv`, csv, 'text/csv;charset=utf-8;');
+    };
+
+    document.getElementById('exportJsonBtn').onclick = () => {
+      downloadFile(`legal_case_cases_${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(state.cases, null, 2), 'application/json');
+    };
+
+    document.getElementById('exportFullBackupBtn').onclick = () => {
+      const backup = {
+        app: 'LEGAL CASE',
+        exportedAt: new Date().toISOString(),
+        cases: state.cases,
+        users: state.users,
+        userProgressMap: state.userProgressMap,
+        certificates: state.certificates,
+        caseStats: state.caseStats,
+        admins: state.admins
+      };
+      logAudit('EXPORT_BACKUP', 'Выгружен полный JSON-бэкап');
+      downloadFile(`legal_case_full_backup_${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(backup, null, 2), 'application/json');
+    };
+
+    document.getElementById('jsonFileUploadInput').onchange = (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('bulkJsonInput').value = ev.target.result;
+        inspectJsonPayload();
+      };
+      reader.readAsText(file, 'utf-8');
+    };
+
+    function inspectJsonPayload() {
+      const box = document.getElementById('backupPreviewBox');
+      try {
+        const raw = JSON.parse(document.getElementById('bulkJsonInput').value.trim());
+        let summary = '';
+        if (Array.isArray(raw)) {
+          state.parsedBackupCache = { type: 'cases_array', cases: raw };
+          summary = `Обнаружен массив кейсов: <strong>${raw.length}</strong> шт.`;
+        } else if (raw && typeof raw === 'object' && Array.isArray(raw.cases)) {
+          state.parsedBackupCache = { type: 'full_backup', data: raw };
+          summary = `Обнаружен полный бэкап (${raw.exportedAt ? raw.exportedAt.slice(0, 10) : 'без даты'}):<br>
+            • Кейсов: <strong>${raw.cases.length}</strong><br>
+            • Пользователей: <strong>${Array.isArray(raw.users) ? raw.users.length : 0}</strong><br>
+            • Сертификатов: <strong>${Array.isArray(raw.certificates) ? raw.certificates.length : 0}</strong>`;
+        } else {
+          throw new Error('Ожидается массив кейсов [...] или объект бэкапа с полем "cases".');
+        }
+        box.style.display = 'block';
+        box.innerHTML = `<span style="color:#22c55e;">✓ Структура корректна.</span><br>${summary}`;
+        return state.parsedBackupCache;
+      } catch (err) {
+        state.parsedBackupCache = null;
+        box.style.display = 'block';
+        box.innerHTML = `<span style="color:#f87171;">✕ Ошибка JSON: ${escapeHtml(err.message)}</span>`;
+        return null;
+      }
+    }
+
+    document.getElementById('inspectJsonBtn').onclick = () => inspectJsonPayload();
+
+    function applyJsonImport(mode) {
+      const inspected = inspectJsonPayload();
+      if (!inspected) return;
+
+      const normalizeCase = (item, idx) => ({
+        id: item.id || `lc-imp-${Date.now()}-${idx}`,
+        category: item.category || 'civil',
+        law: item.law || 'Законодательство РК',
+        status: item.status || 'published',
+        title: item.title,
+        desc: item.desc,
+        options: item.options,
+        correct: Number(item.correct) || 0,
+        explanation: item.explanation
+      });
+
+      if (inspected.type === 'cases_array') {
+        const incoming = inspected.cases.map(normalizeCase);
+        if (mode === 'replace') {
+          state.cases = incoming;
+        } else {
+          const existingIds = new Set(state.cases.map((c) => c.id));
+          const novel = incoming.filter((c) => !existingIds.has(c.id));
+          state.cases = [...novel, ...state.cases];
+        }
+        saveCases();
+        logAudit('IMPORT_CASES', `Режим: ${mode}, загружено кейсов: ${incoming.length}`);
+      } else if (inspected.type === 'full_backup') {
+        const b = inspected.data;
+        const incomingCases = (b.cases || []).map(normalizeCase);
+        if (mode === 'replace') {
+          state.cases = incomingCases;
+          if (Array.isArray(b.users)) state.users = b.users;
+          if (Array.isArray(b.certificates)) state.certificates = b.certificates;
+          if (b.userProgressMap) state.userProgressMap = b.userProgressMap;
+          if (b.caseStats) state.caseStats = b.caseStats;
+        } else {
+          const cIds = new Set(state.cases.map((c) => c.id));
+          state.cases = [...incomingCases.filter((c) => !cIds.has(c.id)), ...state.cases];
+
+          if (Array.isArray(b.users)) {
+            const uIins = new Set(state.users.map((u) => u.iin));
+            state.users = [...state.users, ...b.users.filter((u) => !uIins.has(u.iin))];
+          }
+          if (Array.isArray(b.certificates)) {
+            const certIds = new Set(state.certificates.map((c) => c.certId));
+            state.certificates = [...state.certificates, ...b.certificates.filter((c) => !certIds.has(c.certId))];
+          }
+          if (b.userProgressMap) {
+            state.userProgressMap = { ...b.userProgressMap, ...state.userProgressMap };
+          }
+        }
+        saveCases();
+        saveUsers();
+        saveCertificates();
+        saveCaseStats();
+        localStorage.setItem(STORAGE_KEYS.USER_PROGRESS_MAP, JSON.stringify(state.userProgressMap));
+        logAudit('IMPORT_FULL_BACKUP', `Режим: ${mode}`);
+      }
+
+      document.getElementById('bulkJsonInput').value = '';
+      applyTranslations();
+      renderAdminTables();
+      alert('Импорт успешно выполнен.');
+    }
+
+    document.getElementById('importMergeJsonBtn').onclick = () => applyJsonImport('merge');
+    document.getElementById('importReplaceJsonBtn').onclick = () => {
+      if (confirm('Внимание: текущие данные будут полностью заменены данными из JSON. Продолжить?')) {
+        applyJsonImport('replace');
+      }
+    };
+
+    document.getElementById('resetDemoDataBtn').onclick = () => {
+      if (!confirm('Сбросить базу кейсов до исходного набора из cases.js?')) return;
+      state.cases = [...INITIAL_CASES];
+      saveCases();
+      logAudit('RESET_DEMO_CASES', 'База кейсов сброшена до демо-набора');
+      applyTranslations();
+      renderAdminTables();
+    };
+  }
+
+  function openAdminPanel() {
+    document.getElementById('currentAdminBadge').textContent = state.activeAdmin.name;
+    const isOwner = Boolean(state.activeAdmin && state.activeAdmin.isOwner);
+    document.getElementById('createAdminForm').style.display = isOwner ? 'grid' : 'none';
+    document.getElementById('accessRoleNote').textContent = isOwner
+      ? 'Вы вошли как Owner: доступно создание и удаление логинов администраторов.'
+      : 'Вы вошли как администратор: управление ролями доступно только владельцу (Owner).';
+    renderAdminTables();
+    openModal('adminPanelModal');
+  }
+
+  function renderAdminTables() {
+    const pubCount = getPublishedCases().length;
+    const activeCertsCount = state.certificates.filter((c) => c.status === 'active').length;
+    document.getElementById('adminKpiGrid').innerHTML = `
+      <div class="kpi-card"><span>Опубликовано кейсов</span><strong>${pubCount} / ${state.cases.length}</strong></div>
+      <div class="kpi-card"><span>Пользователей (ИИН)</span><strong>${state.users.length}</strong></div>
+      <div class="kpi-card"><span>Выдано сертификатов</span><strong>${activeCertsCount}</strong></div>
+      <div class="kpi-card"><span>Записей в журнале</span><strong>${state.auditLog.length}</strong></div>
+    `;
+
+    document.getElementById('adminTotalCases').textContent = state.cases.length;
+    document.getElementById('adminUsersCount').textContent = state.users.length;
+
+    // Filter cases for admin table
+    let filteredAdminCases = [...state.cases];
+    if (state.adminCaseCatFilter !== 'all') {
+      filteredAdminCases = filteredAdminCases.filter((c) => c.category === state.adminCaseCatFilter);
+    }
+    if (state.adminCaseStatusFilter !== 'all') {
+      filteredAdminCases = filteredAdminCases.filter((c) => (c.status || 'published') === state.adminCaseStatusFilter);
+    }
+    if (state.adminCaseSearch.trim()) {
+      const q = state.adminCaseSearch.trim().toLowerCase();
+      filteredAdminCases = filteredAdminCases.filter((c) =>
+        `${c.id} ${c.title.ru} ${c.title.kk} ${c.law}`.toLowerCase().includes(q)
+      );
+    }
+
+    document.getElementById('adminCasesTableWrap').innerHTML = `
+      <table>
+        <thead><tr><th>Кейс и статья НПА</th><th>Статистика</th><th>Статус</th><th>Действия</th></tr></thead>
+        <tbody>
+          ${filteredAdminCases.map((c) => {
+            const isReview = c.status === 'review';
+            const badge = isReview
+              ? '<span class="status-badge status-review">На проверке</span>'
+              : '<span class="status-badge status-published">Опубликован</span>';
+            const toggleBtn = isReview
+              ? `<button type="button" class="btn btn-gold btn-xs" data-pub-case="${c.id}">Опубликовать</button>`
+              : `<button type="button" class="btn btn-outline btn-xs" data-rev-case="${c.id}">В черновик</button>`;
+            const st = state.caseStats[c.id] || { attempts: 0, wrong: 0 };
+            const errRate = st.attempts > 0 ? Math.round((st.wrong / st.attempts) * 100) + '% ошибок' : 'нет попыток';
+            return `
+              <tr>
+                <td>
+                  <strong>${escapeHtml(c.title[state.lang] || c.title.ru || c.title.kk)}</strong><br>
+                  <small style="color:var(--ink-muted)">${getCategoryLabel(c.category)} • ${escapeHtml(c.law)}</small>
+                </td>
+                <td><small style="color:var(--ink-muted);">${st.attempts} поп. / ${errRate}</small></td>
+                <td>${badge}</td>
+                <td>
+                  <div class="row-actions">
+                    <button type="button" class="btn btn-outline btn-xs" data-prev-case="${c.id}" title="Предпросмотр">👁</button>
+                    <button type="button" class="btn btn-outline btn-xs" data-edit-case="${c.id}" title="Редактировать">✎</button>
+                    <button type="button" class="btn btn-outline btn-xs" data-dup-case="${c.id}" title="Создать копию">⧉</button>
+                    ${toggleBtn}
+                    <button type="button" class="btn btn-outline btn-xs" data-del-case="${c.id}" title="Удалить">✕</button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join('')}
+        </tbody>
+      </table>
+    `;
+
+    document.querySelectorAll('[data-prev-case]').forEach((btn) => {
+      btn.onclick = () => {
+        const item = state.cases.find((x) => x.id === btn.dataset.prevCase);
+        if (item) showCasePreviewModal(item);
+      };
+    });
+
+    document.querySelectorAll('[data-edit-case]').forEach((btn) => {
+      btn.onclick = () => {
+        const item = state.cases.find((x) => x.id === btn.dataset.editCase);
+        if (item) openCaseEditorForEdit(item, false);
+      };
+    });
+
+    document.querySelectorAll('[data-dup-case]').forEach((btn) => {
+      btn.onclick = () => {
+        const item = state.cases.find((x) => x.id === btn.dataset.dupCase);
+        if (item) openCaseEditorForEdit(item, true);
+      };
+    });
+
+    document.querySelectorAll('[data-pub-case]').forEach((btn) => {
+      btn.onclick = () => {
+        const item = state.cases.find((x) => x.id === btn.dataset.pubCase);
+        if (item) {
+          item.status = 'published';
+          saveCases();
+          logAudit('PUBLISH_CASE', `Опубликован кейс ${item.id}`);
+          applyTranslations();
+          renderAdminTables();
+        }
+      };
+    });
+
+    document.querySelectorAll('[data-rev-case]').forEach((btn) => {
+      btn.onclick = () => {
+        const item = state.cases.find((x) => x.id === btn.dataset.revCase);
+        if (item) {
+          item.status = 'review';
+          saveCases();
+          logAudit('DRAFT_CASE', `Переведён в черновик ${item.id}`);
+          applyTranslations();
+          renderAdminTables();
+        }
+      };
+    });
+
+    document.querySelectorAll('[data-del-case]').forEach((btn) => {
+      btn.onclick = () => {
+        if (!confirm('Удалить выбранный кейс?')) return;
+        const id = btn.dataset.delCase;
+        state.cases = state.cases.filter((c) => c.id !== id);
+        saveCases();
+        logAudit('DELETE_CASE', `Удалён кейс ${id}`);
+        applyTranslations();
+        renderAdminTables();
+      };
+    });
+
+    // Certificates table
+    let filteredCerts = [...state.certificates];
+    if (state.adminCertSearch.trim()) {
+      const q = state.adminCertSearch.trim().toLowerCase();
+      filteredCerts = filteredCerts.filter((c) =>
+        `${c.certId} ${c.iin} ${c.fio} ${c.org || ''}`.toLowerCase().includes(q)
+      );
+    }
+
+    document.getElementById('adminCertsTableWrap').innerHTML = `
+      <table>
+        <thead><tr><th>Номер</th><th>ИИН</th><th>ФИО и организация</th><th>Основание</th><th>Статус</th><th>Действия</th></tr></thead>
+        <tbody>
+          ${filteredCerts.length === 0 ? '<tr><td colspan="6" style="color:var(--ink-muted);">Сертификатов пока нет.</td></tr>' : filteredCerts.map((c) => {
+            const isRev = c.status === 'revoked';
+            const badge = isRev
+              ? `<span class="status-badge status-revoked">Отозван</span>`
+              : `<span class="status-badge status-published">Активен</span>`;
+            return `
+              <tr>
+                <td><strong>${escapeHtml(c.certId)}</strong><br><small style="color:var(--ink-muted);">${new Date(c.issuedAt).toLocaleDateString('ru-RU')}</small></td>
+                <td>${formatIinDisplay(c.iin)}</td>
+                <td><strong>${escapeHtml(c.fio)}</strong><br><small style="color:var(--ink-muted);">${escapeHtml(c.org || '—')}</small></td>
+                <td><small>${escapeHtml(c.reason)}</small></td>
+                <td>${badge}</td>
+                <td>
+                  <div class="row-actions">
+                    <button type="button" class="btn btn-gold btn-xs" data-view-cert="${escapeHtml(c.certId)}">Бланк</button>
+                    ${!isRev ? `<button type="button" class="btn btn-outline btn-xs" data-revoke-cert="${escapeHtml(c.certId)}">Отозвать</button>` : ''}
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join('')}
+        </tbody>
+      </table>
+    `;
+
+    document.querySelectorAll('[data-view-cert]').forEach((btn) => {
+      btn.onclick = () => {
+        const found = state.certificates.find((x) => x.certId === btn.dataset.viewCert);
+        if (found) openCertificateModal(found);
+      };
+    });
+
+    document.querySelectorAll('[data-revoke-cert]').forEach((btn) => {
+      btn.onclick = () => {
+        const found = state.certificates.find((x) => x.certId === btn.dataset.revokeCert);
+        if (!found) return;
+        const reason = prompt('Укажите причину аннулирования сертификата:', 'Ошибка в данных / повторная проверка');
+        if (reason === null) return;
+        found.status = 'revoked';
+        found.revokeReason = reason.trim() || 'Отозван администратором';
+        saveCertificates();
+        logAudit('REVOKE_CERT', `Отозван ${found.certId}: ${found.revokeReason}`);
+        renderAdminTables();
+      };
+    });
+
+    // Users table
+    let filteredUsers = [...state.users];
+    if (state.adminUserSearch.trim()) {
+      const q = state.adminUserSearch.trim().toLowerCase();
+      filteredUsers = filteredUsers.filter((u) =>
+        `${u.iin} ${u.fio} ${u.org || ''} ${u.email || ''}`.toLowerCase().includes(q)
+      );
+    }
+
+    document.getElementById('adminUsersTableWrap').innerHTML = `
+      <table>
+        <thead><tr><th>ИИН</th><th>ФИО и ВУЗ/Поток</th><th>Контакты</th><th>Прогресс</th><th>Порог &gt;95%</th></tr></thead>
+        <tbody>
+          ${filteredUsers.length === 0 ? '<tr><td colspan="5" style="color:var(--ink-muted);">Пользователей пока нет.</td></tr>' : filteredUsers.map((u) => {
+            const m = computeProgressMetrics(state.userProgressMap[u.iin] || {});
+            const passBadge = m.eligible
+              ? '<span class="status-badge status-published">Допущен</span>'
+              : `<span class="status-badge status-review">${m.accuracy}%</span>`;
+            return `
+              <tr>
+                <td>${formatIinDisplay(u.iin)}</td>
+                <td><strong>${escapeHtml(u.fio)}</strong><br><small style="color:var(--ink-muted);">${escapeHtml(u.org || '—')}</small></td>
+                <td><small>${escapeHtml(u.email || '—')}<br>${escapeHtml(u.phone)}</small></td>
+                <td>${m.correctCount}/${m.totalSolved} (${m.accuracy}%)</td>
+                <td>${passBadge}</td>
+              </tr>
+            `;
+          }).join('')}
+        </tbody>
+      </table>
+    `;
+
+    // Admins & Audit Log
+    const isOwner = Boolean(state.activeAdmin && state.activeAdmin.isOwner);
+    document.getElementById('adminAccountsList').innerHTML = `
+      <table>
+        <thead><tr><th>Имя</th><th>Логин</th><th>Пароль</th><th>Роль</th></tr></thead>
+        <tbody>
+          <tr><td>${OWNER_ACCOUNT.name}</td><td>${OWNER_ACCOUNT.login}</td><td>••••••••</td><td>Owner</td></tr>
+          ${state.admins.map((a, idx) => `
+            <tr>
+              <td>${escapeHtml(a.name)}</td>
+              <td>${escapeHtml(a.login)}</td>
+              <td>${isOwner ? escapeHtml(a.pass) : '••••••••'}</td>
+              <td>${isOwner ? `<button type="button" class="btn btn-outline btn-xs" data-del-admin="${idx}">Удалить</button>` : 'Admin'}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+
+    document.querySelectorAll('[data-del-admin]').forEach((btn) => {
+      btn.onclick = () => {
+        if (!isOwner) return;
+        const removed = state.admins[Number(btn.dataset.delAdmin)];
+        state.admins.splice(Number(btn.dataset.delAdmin), 1);
+        localStorage.setItem(STORAGE_KEYS.ADMINS, JSON.stringify(state.admins));
+        logAudit('REVOKE_ADMIN', `Удалён админ: ${removed ? removed.login : ''}`);
+        renderAdminTables();
+      };
+    });
+
+    document.getElementById('adminAuditLogWrap').innerHTML = `
+      <table>
+        <thead><tr><th>Время</th><th>Кто</th><th>Событие</th><th>Детали</th></tr></thead>
+        <tbody>
+          ${state.auditLog.length === 0 ? '<tr><td colspan="4" style="color:var(--ink-muted);">Журнал пуст.</td></tr>' : state.auditLog.slice(0, 50).map((entry) => `
+            <tr>
+              <td><small>${new Date(entry.ts).toLocaleString('ru-RU')}</small></td>
+              <td><small>${escapeHtml(entry.actor)}</small></td>
+              <td><strong>${escapeHtml(entry.action)}</strong></td>
+              <td><small>${escapeHtml(entry.details)}</small></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+  }
+
+  function downloadFile(filename, content, type) {
+    const blob = new Blob([content], { type });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    injectSharedModals();
+    loadStorage();
+    applyTranslations();
+    initRegistrationAndProfile();
+    initAdmin();
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.onclick = () => {
+        state.lang = btn.dataset.lang;
+        localStorage.setItem(STORAGE_KEYS.LANG, state.lang);
+        applyTranslations();
+      };
+    });
+
+    document.querySelectorAll('[data-stfilter]').forEach((btn) => {
+      btn.onclick = () => {
+        state.statusFilter = btn.dataset.stfilter;
+        document.querySelectorAll('[data-stfilter]').forEach((b) => b.classList.toggle('active', b === btn));
+        const filtered = getFilteredCases();
+        if (filtered.length > 0) state.selectedCaseId = filtered[0].id;
+        renderCaseList();
+        renderWorkspace();
+      };
+    });
+
+    const pubSearch = document.getElementById('publicCaseSearch');
+    if (pubSearch) {
+      pubSearch.oninput = (e) => {
+        state.publicSearch = e.target.value;
+        const filtered = getFilteredCases();
+        if (filtered.length > 0 && !filtered.some((c) => c.id === state.selectedCaseId)) {
+          state.selectedCaseId = filtered[0].id;
+        }
+        renderCaseList();
+        renderWorkspace();
+      };
+    }
+
+    const printCertBtn = document.getElementById('printCertBtn');
+    if (printCertBtn) printCertBtn.onclick = () => window.print();
+
+    const burgerBtn = document.getElementById('burgerBtn');
+    if (burgerBtn) {
+      burgerBtn.onclick = () => document.getElementById('mainNav').classList.toggle('open');
+    }
+
+    const heroRegBtn = document.getElementById('heroRegBtn');
+    if (heroRegBtn) heroRegBtn.onclick = () => openModal('registerModal');
+
+    const consentFromReg = document.getElementById('openConsentFromReg');
+    if (consentFromReg) consentFromReg.onclick = () => openModal('privacyModal');
+
+    const privacyFooterBtn = document.getElementById('openPrivacyFooterBtn');
+    if (privacyFooterBtn) privacyFooterBtn.onclick = () => openModal('privacyModal');
+
+    document.querySelectorAll('[data-close]').forEach((btn) => {
+      btn.onclick = () => closeModal(btn.dataset.close);
+    });
+
+    document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+      backdrop.onclick = (e) => {
+        if (e.target === backdrop) backdrop.classList.remove('open');
+      };
+    });
+
+    const resetBtn = document.getElementById('resetProgressBtn');
+    if (resetBtn) {
+      resetBtn.onclick = () => {
+        state.progress = {};
+        saveProgress();
+        renderCaseList();
+        renderWorkspace();
+      };
+    }
+  });
+})();
