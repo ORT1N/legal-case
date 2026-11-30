@@ -514,3 +514,6 @@ th { background: var(--bg-dark); color: var(--gold); position: sticky; top: 0; }
     color: #061121 !important;
   }
 }
+
+/* Competition edition */
+.lc-demo{padding:9px 16px;text-align:center;font-size:12px;background:#172943;color:#e8c875;border-bottom:1px solid #30445e}.lc-dashboard{margin:16px 0;padding:18px;border:1px solid #344866;border-radius:12px;background:#10213e;color:#fff}.lc-dashboard h3{margin:0 0 12px;font-size:16px}.lc-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}.lc-metrics span{padding:12px;background:#0b1528;border-radius:8px;font-size:12px}.lc-metrics b{display:block;font-size:23px;color:#e5b84b;margin-top:5px}.lc-dashboard details{margin-top:14px}.lc-dashboard summary{cursor:pointer}.lc-branches>div{display:grid;grid-template-columns:minmax(110px,1fr) 1fr 40px;gap:10px;align-items:center;margin:9px 0;font-size:12px}.lc-branches progress{width:100%;accent-color:#e5b84b}.lc-note{font-size:12px;color:#c6d5e8;margin:12px 0 0}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #e5b84b;outline-offset:3px}

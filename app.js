@@ -18,7 +18,8 @@
     CURRENT_USER: 'lc_current_user_v2',
     PROGRESS: 'lc_progress_v2',
     USER_PROGRESS_MAP: 'lc_user_progress_map_v3',
-    BOOKMARKS: 'lc_bookmarks_v3',
+    BOOKMARKS: 'lc_bookmarks_v4',
+    GUEST_PROGRESS: 'lc_guest_progress_v4',
     CASE_STATS: 'lc_case_stats_v3',
     CERTIFICATES: 'lc_certificates_v3',
     AUDIT_LOG: 'lc_audit_log_v3',
@@ -330,7 +331,7 @@
     editorOpen: false,
     editingCaseId: null,
     editorLang: 'ru',
-    maskIinInAdmin: false,
+    maskIinInAdmin: true,
     adminCaseSearch: '',
     adminCaseCatFilter: 'all',
     adminCaseStatusFilter: 'all',
@@ -535,7 +536,7 @@
               <span class="user-pill" id="currentAdminBadge">Owner</span>
             </div>
             <div class="header-actions">
-              <button type="button" class="btn btn-outline btn-xs" id="toggleMaskIinBtn">Скрыть ИИН</button>
+              <button type="button" class="btn btn-outline btn-xs" id="toggleMaskIinBtn">Показать ИИН</button>
               <button type="button" class="btn btn-outline btn-sm" id="adminLogoutBtn" data-i18n="btn_logout"></button>
               <button type="button" class="modal-close" data-close="adminPanelModal">&times;</button>
             </div>
@@ -762,18 +763,19 @@
     state.users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
     state.currentUser = JSON.parse(localStorage.getItem(STORAGE_KEYS.CURRENT_USER) || 'null');
     state.userProgressMap = JSON.parse(localStorage.getItem(STORAGE_KEYS.USER_PROGRESS_MAP) || '{}');
-    state.bookmarks = JSON.parse(localStorage.getItem(STORAGE_KEYS.BOOKMARKS) || '[]');
+    loadPersonalBookmarks();
     state.caseStats = JSON.parse(localStorage.getItem(STORAGE_KEYS.CASE_STATS) || '{}');
     state.certificates = JSON.parse(localStorage.getItem(STORAGE_KEYS.CERTIFICATES) || '[]');
     state.auditLog = JSON.parse(localStorage.getItem(STORAGE_KEYS.AUDIT_LOG) || '[]');
     state.admins = JSON.parse(localStorage.getItem(STORAGE_KEYS.ADMINS) || '[]');
     state.activeAdmin = JSON.parse(localStorage.getItem(STORAGE_KEYS.ACTIVE_ADMIN) || 'null');
 
-    if (state.currentUser && state.userProgressMap[state.currentUser.iin]) {
-      state.progress = { ...state.userProgressMap[state.currentUser.iin] };
-    } else {
-      state.progress = JSON.parse(localStorage.getItem(STORAGE_KEYS.PROGRESS) || '{}');
+    if (state.currentUser) {
+      state.currentUser = state.users.find(u => u.iin === state.currentUser.iin) || null;
     }
+    loadPersonalProgress();
+    loadPersonalBookmarks();
+    localStorage.removeItem(STORAGE_KEYS.PROGRESS);
 
     const published = getPublishedCases();
     if (published.length > 0) state.selectedCaseId = published[0].id;
@@ -786,11 +788,17 @@
   function saveCases() { localStorage.setItem(STORAGE_KEYS.CASES, JSON.stringify(state.cases)); }
   function saveUsers() { localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(state.users)); }
   function saveCertificates() { localStorage.setItem(STORAGE_KEYS.CERTIFICATES, JSON.stringify(state.certificates)); }
-  function saveBookmarks() { localStorage.setItem(STORAGE_KEYS.BOOKMARKS, JSON.stringify(state.bookmarks)); }
+  function bookmarkKey() { return STORAGE_KEYS.BOOKMARKS + ':' + (state.currentUser ? state.currentUser.iin : 'guest'); }
+  function loadPersonalBookmarks() { state.bookmarks = JSON.parse(localStorage.getItem(bookmarkKey()) || '[]'); }
+  function saveBookmarks() { localStorage.setItem(bookmarkKey(), JSON.stringify(state.bookmarks)); }
+  function loadPersonalProgress() {
+    state.progress = state.currentUser ? { ...(state.userProgressMap[state.currentUser.iin] || {}) } : JSON.parse(localStorage.getItem(STORAGE_KEYS.GUEST_PROGRESS) || '{}');
+    state.hintShownForCase = null;
+  }
   function saveCaseStats() { localStorage.setItem(STORAGE_KEYS.CASE_STATS, JSON.stringify(state.caseStats)); }
 
   function saveProgress() {
-    localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(state.progress));
+    if (!state.currentUser) localStorage.setItem(STORAGE_KEYS.GUEST_PROGRESS, JSON.stringify(state.progress));
     if (state.currentUser) {
       state.userProgressMap[state.currentUser.iin] = { ...state.progress };
       localStorage.setItem(STORAGE_KEYS.USER_PROGRESS_MAP, JSON.stringify(state.userProgressMap));
@@ -866,6 +874,8 @@
     const statBranches = document.getElementById('statBranches');
     if (statBranches) statBranches.textContent = LEGAL_CATEGORIES.length - 1;
 
+    const demo = document.getElementById('demoNotice');
+    if (demo) demo.textContent = state.lang === 'kk' ? 'Конкурстық прототип • Деректер осы браузерде сақталады. Нақты ЖСН мен құпия деректерді енгізбеңіз.' : 'Конкурсный прототип • Данные хранятся в этом браузере. Не вводите реальные ИИН и конфиденциальные данные.';
     renderUserStatus();
     renderCategoryFilters();
     renderCaseList();
@@ -917,8 +927,9 @@
     if (logoutUserBtn) {
       logoutUserBtn.onclick = () => {
         state.currentUser = null;
-        state.progress = {};
         localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
+        loadPersonalProgress();
+        loadPersonalBookmarks();
         renderUserStatus();
         renderCaseList();
         renderWorkspace();
@@ -1160,8 +1171,14 @@
         <span>Условие сертификата: &gt;${CERT_MIN_ACCURACY}% при ≥${CERT_MIN_SOLVED} кейсах</span>
       `;
     }
+    const dashboard = document.getElementById('learningDashboard');
+    if (dashboard) {
+      const kk = state.lang === 'kk';
+      const pub = getPublishedCases();
+      dashboard.innerHTML = `<h3>${kk ? 'Жеке оқу нәтижелері' : 'Личная аналитика обучения'}</h3><div class="lc-metrics"><span>${kk ? 'Шешілді' : 'Решено'} <b>${metrics.totalSolved}/${metrics.totalPublished}</b></span><span>${kk ? 'Дұрыс' : 'Верно'} <b>${metrics.correctCount}</b></span><span>${kk ? 'Қате' : 'Ошибки'} <b>${metrics.totalSolved-metrics.correctCount}</b></span><span>${kk ? 'Дәлдік' : 'Точность'} <b>${metrics.accuracy}%</b></span></div><details><summary>${kk ? 'Құқық салалары бойынша' : 'Результаты по отраслям права'}</summary><div class="lc-branches">${LEGAL_CATEGORIES.filter(c=>c.id!=='all').map(c=>{const items=pub.filter(x=>x.category===c.id);const done=items.filter(x=>state.progress[x.id]!==undefined);const correct=done.filter(x=>state.progress[x.id]===x.correct).length;return `<div><span>${escapeHtml(c[state.lang])}</span><progress max="${items.length||1}" value="${correct}"></progress><small>${correct}/${items.length}</small></div>`}).join('')}</div></details><p class="lc-note">${!state.currentUser ? (kk ? 'Қонақ режимі: тіркелгенде жаңа оқу басталады.' : 'Гостевой режим: при регистрации обучение начинается заново.') : (metrics.eligible ? (kk ? 'Сертификат алуға болады.' : 'Условия получения сертификата выполнены.') : (kk ? 'Сертификат үшін кемінде 10 кейс және 95%-дан жоғары дәлдік қажет.' : 'Для сертификата: минимум 10 кейсов и точность выше 95%.'))}</p>`;
+    }
     if (claimBtn) {
-      claimBtn.style.display = metrics.eligible ? 'inline-flex' : 'none';
+      claimBtn.style.display = state.currentUser && metrics.eligible ? 'inline-flex' : 'none';
       claimBtn.onclick = () => handleAutoCertificateClaim();
     }
   }
@@ -1331,7 +1348,9 @@
         }
         state.currentUser = found;
         localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(found));
-        state.progress = { ...(state.userProgressMap[found.iin] || {}) };
+        loadPersonalProgress();
+        loadPersonalBookmarks();
+        userLoginForm.reset();
         saveProgress();
 
         closeModal('registerModal');
@@ -1363,7 +1382,7 @@
 
         let valid = true;
         if (!validateKazakhstanIIN(iin)) {
-          document.getElementById('iinError').textContent = t('err_iin');
+          document.getElementById('iinError').textContent = !/^\d{12}$/.test(iin) ? (state.lang === 'kk' ? '12 цифр енгізіңіз.' : 'Введите ровно 12 цифр.') : (state.lang === 'kk' ? 'ЖСН құрылымы немесе бақылау цифры қате.' : 'Неверная структура или контрольная цифра ИИН.');
           valid = false;
         }
         if (fio.split(/\s+/).length < 2) {
@@ -1394,6 +1413,7 @@
         if (!valid) return;
 
         const existing = state.users.find((u) => u.iin === iin);
+        if (existing) { document.getElementById('iinError').textContent = state.lang === 'kk' ? 'Бұл ЖСН тіркелген. Аккаунтқа кіріңіз.' : 'Этот ИИН уже зарегистрирован. Войдите в аккаунт.'; return; }
         const userRecord = {
           iin,
           fio,
@@ -1404,21 +1424,25 @@
           consentDate: existing ? existing.consentDate : new Date().toISOString()
         };
 
-        const existingIdx = state.users.findIndex((u) => u.iin === iin);
-        if (existingIdx >= 0) state.users[existingIdx] = userRecord;
-        else state.users.push(userRecord);
+        state.users.push(userRecord);
 
         state.currentUser = userRecord;
         saveUsers();
         localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(userRecord));
 
-        // Carry over guest progress to newly registered account
-        state.userProgressMap[iin] = { ...(state.userProgressMap[iin] || {}), ...state.progress };
-        state.progress = { ...state.userProgressMap[iin] };
+        // New accounts never inherit guest or other account results.
+        state.userProgressMap[iin] = {};
+        state.progress = {};
+        state.bookmarks = [];
+        state.hintShownForCase = null;
+        saveBookmarks();
+        form.reset();
         saveProgress();
 
         closeModal('registerModal');
         renderUserStatus();
+        renderCaseList();
+        renderWorkspace();
         if (!window.location.pathname.endsWith('cases.html')) {
           window.location.href = 'cases.html';
         }
@@ -2276,6 +2300,13 @@
     loadStorage();
     applyTranslations();
     initRegistrationAndProfile();
+    ['regIin','loginUserIin','certIssueIin'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', () => { el.value = el.value.replace(/[^0-9]/g, '').slice(0,12); });
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { const open = [...document.querySelectorAll('.modal-backdrop.open')]; if (open.length) closeModal(open[open.length-1].id); }
+    });
     initAdmin();
 
     document.querySelectorAll('.lang-btn').forEach((btn) => {
@@ -2340,6 +2371,7 @@
     const resetBtn = document.getElementById('resetProgressBtn');
     if (resetBtn) {
       resetBtn.onclick = () => {
+        if (!confirm(state.lang === 'kk' ? 'Ағымдағы нәтижелерді өшіру керек пе?' : 'Сбросить текущие результаты?')) return;
         state.progress = {};
         saveProgress();
         renderCaseList();
