@@ -13,3 +13,17 @@ body.theme-navy{overflow-wrap:anywhere}.header-inner{min-height:64px;gap:8px;pad
 .theme-navy :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .clean-trainer.catalog-mode #categoryFilters .filter-chip{border-radius:18px;box-shadow:0 6px 18px #0001}
 @media(prefers-reduced-motion:no-preference){.hero-content,.hero-card{animation:lc-premium-enter .45s ease-out both}.hero-card{animation-delay:.08s}@keyframes lc-premium-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
+
+/* Premium Legal 5.4 */
+body[data-lc-accent="emerald"]{--gold:#65c9a2}body[data-lc-accent="blue"]{--gold:#8dbbff}
+body.site-light[data-lc-accent="emerald"]{--gold:#176747}body.site-light[data-lc-accent="blue"]{--gold:#245a9c}
+.site-light .hero-card,.site-light .card-link,.site-light .section-dark{background:var(--surface);color:var(--ink)}
+.site-light .hero-card-header,.site-light .preview-list li{color:var(--ink)}
+.lc-palette{max-width:100%;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px;font:inherit;font-size:12px}
+.lc-design-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px auto}
+.law-icon svg,.lc-nav-icon{width:22px;height:22px;flex-shrink:0;vertical-align:middle}
+.lc-nav-icon{width:17px;height:17px;margin-inline-end:5px}
+.clean-trainer.catalog-mode #categoryFilters:empty{min-height:96px;background:linear-gradient(100deg,var(--surface) 20%,var(--surface-hover) 50%,var(--surface) 80%);border-radius:18px;background-size:200% 100%}
+.lc-intro{position:fixed;inset:0;z-index:9999;display:grid;place-content:center;text-align:center;pointer-events:none;background:#0b1528;color:#e5b84b;font-size:clamp(24px,6vw,48px);letter-spacing:.12em}
+@media(prefers-reduced-motion:no-preference){.lc-intro{animation:lc-intro-out .65s ease both}@keyframes lc-intro-out{0%,45%{opacity:1}100%{opacity:0;visibility:hidden}}body>.section{animation:lc-premium-enter .3s ease-out both}.clean-trainer.catalog-mode #categoryFilters:empty{animation:lc-shimmer 1.3s linear infinite}@keyframes lc-shimmer{to{background-position:-200% 0}}}
+@media(prefers-reduced-motion:reduce){.lc-intro{display:none}}
