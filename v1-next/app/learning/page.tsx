@@ -6,7 +6,7 @@ import {LanguageSelect, useLocale} from '../locale';
 
 const copy = {
   kk: {
-    home: 'Басты бет', account: 'Аккаунт', title: 'Оқу',
+    home: 'Басты бет', account: 'Аккаунт', profile: 'Профиль', title: 'Оқу',
     modules: [
       ['Құқық академиясы', 'Пәндер мен деңгейлер каталогы'],
       ['Құқықтық кейстер', 'Жаттығулар және жауапты тексеру'],
@@ -16,7 +16,7 @@ const copy = {
     ],
   },
   ru: {
-    home: 'На главную', account: 'Аккаунт', title: 'Обучение',
+    home: 'На главную', account: 'Аккаунт', profile: 'Профиль', title: 'Обучение',
     modules: [
       ['Академия права', 'Каталог дисциплин и уровней'],
       ['Юридические кейсы', 'Учебные задания с проверкой ответов'],
@@ -26,7 +26,7 @@ const copy = {
     ],
   },
   en: {
-    home: 'Home', account: 'Account', title: 'Learning',
+    home: 'Home', account: 'Account', profile: 'Profile', title: 'Learning',
     modules: [
       ['Law academy', 'Browse disciplines and levels'],
       ['Legal cases', 'Practise with exercises and check your answers'],
@@ -35,7 +35,7 @@ const copy = {
       ['Study tools', 'Explore demos for learning paths, flashcards and other tools'],
     ],
   },
-} satisfies Record<Locale, {home: string; account: string; title: string; modules: string[][]}>;
+} satisfies Record<Locale, {home: string; account: string; profile: string; title: string; modules: string[][]}>;
 
 const routes = ['/academy', '/cases', '/simulator', '/exam', '/study'];
 
@@ -48,6 +48,7 @@ export default function Learning() {
       <div className="controls"><Link href="/account">{t.account}</Link><LanguageSelect/></div>
     </nav>
     <h1>{t.title}</h1>
+    <Link className="button" href="/profile">{t.profile}</Link>
     <ul className="grid learning-links">
       {t.modules.map(([name, description], index) => (
         <li key={routes[index]}>
