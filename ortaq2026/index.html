@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LEGAL CASE · ORTAQ 2026</title>
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../index.html"><img src="../logo.png" width="44" height="44" alt=""> LEGAL CASE</a>
+    <div class="languages" role="group" aria-label="Қазақша / Русский">
+      <button type="button" lang="kk" data-language="kk" aria-pressed="true">KZ</button>
+      <button type="button" lang="ru" data-language="ru" aria-pressed="false">RU</button>
+    </div>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="event">ORTAQ 2026</p>
+      <h1 data-text="title">Құқығыңды біл. Жауапкершілікпен әрекет ет.</h1>
+      <p data-text="intro">Студенттер құқық пен цифрлық қауіпсіздік туралы білімін күнделікті жағдайда қолдануды үйренеді.</p>
+      <a class="primary" href="#practice" data-text="begin">Демонстрацияны бастау</a>
+      <a href="../cases.html" data-text="library">Кейстер жинағы</a>
+    </section>
+    <noscript>Демонстрация үшін JavaScript қосыңыз. / Включите JavaScript для демонстрации.</noscript>
+    <section id="practice" aria-labelledby="practice-title">
+      <h2 id="practice-title" data-text="practice">Үш оқу жағдаяты</h2>
+      <p data-text="privacy">Барлық оқиға ойдан шығарылған. Жауаптар осы бет ашық тұрғанда ғана сақталады.</p>
+      <p id="progress"></p>
+      <h3 id="question" tabindex="-1"></h3>
+      <div id="choices" role="group" aria-labelledby="question"></div>
+      <p id="feedback" role="status"></p>
+      <button id="next" class="primary" type="button" hidden></button>
+    </section>
+    <section aria-labelledby="themes">
+      <h2 id="themes" data-text="themes">Байқау бағыттары</h2>
+      <ul>
+        <li data-text="law">Құқықтық сауаттылық</li>
+        <li data-text="digital">Цифрлық қауіпсіздік</li>
+        <li data-text="campus">Қауіпсіз кампус</li>
+        <li data-text="responsibility">Жауапты мінез-құлық</li>
+        <li data-text="security">Цифрлық инфрақұрылымды қорғау</li>
+      </ul>
+    </section>
+  </main>
+  <footer><strong data-text="team">Жоба командасы</strong><p data-text="names">Әділет, Рамина, Інкәр</p><a href="../team.html" data-text="about">Команда туралы</a></footer>
+</body>
+</html>
