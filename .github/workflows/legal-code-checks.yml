@@ -42,4 +42,3 @@ jobs:
           if (/\b(?:fetch|XMLHttpRequest)\s*\(/.test(feature)) throw new Error('Search must remain local to the page');
           console.log(`Checked ${glossary.length} glossary terms and all local page resources.`);
           NODE
-
