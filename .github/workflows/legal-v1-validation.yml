@@ -1,7 +1,7 @@
 name: LEGAL CASE v1 validation
 on:
   push:
-    branches: ['develop/legal-case-1.0']
+    branches: ['main', 'develop/legal-case-1.0']
 permissions:
   contents: read
 jobs:
