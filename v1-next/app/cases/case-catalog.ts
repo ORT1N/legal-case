@@ -1,7 +1,11 @@
 import type {Locale} from '../messages';
 import {laborCase} from './wage-delay';
+import {consumerCases} from './consumer-cases';
+
+export const caseCategories = ['labor', 'consumer'] as const;
 
 export type PracticeCase = {
+  category: typeof caseCategories[number];
   id: string;
   answers: readonly string[];
   correct: string;
@@ -20,6 +24,7 @@ export const cases: readonly PracticeCase[] = [
   laborCase,
   {
     id: 'lc-2',
+    category: 'labor',
     answers: ['14', '15', '16', '18'],
     correct: '16',
     source: 'https://www.gov.kz/org/sud/documents/details/44690',
@@ -50,4 +55,5 @@ export const cases: readonly PracticeCase[] = [
       },
     },
   },
+  ...consumerCases,
 ];

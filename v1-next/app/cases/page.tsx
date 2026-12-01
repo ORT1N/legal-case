@@ -5,7 +5,7 @@ import {useState} from 'react';
 import {formats, modes, grade} from '../../lib/case-engine.mjs';
 import {LearningProgress} from '../learning-progress';
 import {LanguageSelect, useLocale} from '../locale';
-import {cases} from './case-catalog';
+import {caseCategories, cases, type PracticeCase} from './case-catalog';
 
 const labels = [
   ['Юридический тренажёр','Форматы','Режимы','Технический пример, не юридический материал','Выберите символ A','Проверить','Результат','Ниже показана техническая демонстрация классического формата.'],
@@ -13,9 +13,9 @@ const labels = [
   ['Legal trainer','Formats','Modes','Technical example, not legal content','Select symbol A','Check','Result','The technical demonstration below shows the classic format.'],
 ];
 const catalogCopy = {
-  kk: {title: 'Оқу кейстері', search: 'Кейс іздеу', none: 'Сұрауыңызға сәйкес кейс табылмады.', status: 'Оқу нұсқасы. Құқықтық редактура жалғасуда.'},
-  ru: {title: 'Учебные кейсы', search: 'Поиск кейсов', none: 'По вашему запросу кейсы не найдены.', status: 'Учебная версия. Правовая редактура продолжается.'},
-  en: {title: 'Practice cases', search: 'Search cases', none: 'No cases match your search.', status: 'Practice edition. Editorial legal review is in progress.'},
+  kk: {title: 'Оқу кейстері', category: 'Құқық саласы', all: 'Барлық салалар', labor: 'Еңбек құқығы', consumer: 'Тұтынушылардың құқықтары', search: 'Кейс іздеу', none: 'Сұрауыңызға сәйкес кейс табылмады.', status: 'Оқу нұсқасы. Құқықтық редактура жалғасуда.'},
+  ru: {title: 'Учебные кейсы', category: 'Отрасль права', all: 'Все отрасли', labor: 'Трудовое право', consumer: 'Права потребителей', search: 'Поиск кейсов', none: 'По вашему запросу кейсы не найдены.', status: 'Учебная версия. Правовая редактура продолжается.'},
+  en: {title: 'Practice cases', category: 'Area of law', all: 'All areas', labor: 'Labour law', consumer: 'Consumer rights', search: 'Search cases', none: 'No cases match your search.', status: 'Practice edition. Editorial legal review is in progress.'},
 };
 
 const choices = ['', 'A', 'B'];
@@ -50,8 +50,12 @@ export default function Cases() {
   const t = labels[lang];
   const catalog = catalogCopy[locale];
   const [query, setQuery] = useState('');
+  const [category, setCategory] = useState<PracticeCase['category'] | 'all'>('all');
   const search = query.trim().toLocaleLowerCase(locale);
-  const results = cases.filter(({id, copy}) => copy[locale].title.toLocaleLowerCase(locale).includes(search) || id === search);
+  const results = cases.filter(item =>
+    (category === 'all' || item.category === category) &&
+    (item.copy[locale].title.toLocaleLowerCase(locale).includes(search) || item.id === search)
+  );
   return <main><section>
     <LanguageSelect/>
     <h1>{t[0]}</h1>
@@ -60,6 +64,12 @@ export default function Cases() {
       <p>{catalog.status}</p>
       <label className="case-search">{catalog.search}
         <input type="search" value={query} onChange={event => setQuery(event.target.value)}/>
+      </label>
+      <label className="case-search">{catalog.category}
+        <select value={category} onChange={event => setCategory(event.target.value as typeof category)}>
+          <option value="all">{catalog.all}</option>
+          {caseCategories.map(value => <option key={value} value={value}>{catalog[value]}</option>)}
+        </select>
       </label>
       {results.length ? (
         <ul className="grid learning-links">

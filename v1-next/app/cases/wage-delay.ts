@@ -1,6 +1,7 @@
 // Adapted from legacy exercise lc-1. The question is limited to Article 113(3).
 export const laborCase = {
   id: 'lc-1',
+  category: 'labor' as const,
   correct: 'debt-and-penalty',
   answers: ['debt', 'debt-and-penalty', 'penalty', 'neither'],
   source: 'https://www.gov.kz/org/shekaraknb/documents/details/1210?lang=ru',
