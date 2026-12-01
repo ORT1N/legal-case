@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css?v=v1-design-2" />
-<link rel="stylesheet" href="visual.css?v=home-2" />
-<link rel="stylesheet" href="ed-home.css?v=home-2"></head>
+<link rel="stylesheet" href="visual.css?v=final-1" />
+<link rel="stylesheet" href="ed-home.css?v=final-1"></head>
 <body class="theme-navy ed-home-page">
   <header class="header">
     <div class="container header-inner">
@@ -34,7 +34,8 @@
         <div class="lang-switch" role="group" aria-label="Language switch">
           <button type="button" class="lang-btn active" data-lang="kk">KZ</button>
           <button type="button" class="lang-btn" data-lang="ru">RU</button>
-          <a class="lang-btn ed-english" href="en.html" lang="en" hreflang="en" aria-label="English">EN</a>
+          <a class="lang-btn" href="en.html" lang="en" hreflang="en" aria-label="English">EN</a>
+
         </div>
         <div id="userStatusArea" class="user-area"></div>
         <button type="button" class="burger" id="burgerBtn" aria-label="Menu">
@@ -49,10 +50,14 @@
   <main class="ed-home container">
   <section class="ed-welcome">
     <h1><span data-home-kk="Құқықты тәжірибеде үйрен" data-home-ru="Изучай право на практике">Құқықты тәжірибеде үйрен</span></h1>
-    <p><span data-home-kk="Күнделікті құқықтық жағдайларды шешіп, таңдауыңа түсіндірме ал." data-home-ru="Решай повседневные правовые задачи и получай объяснение к каждому ответу.">Күнделікті құқықтық жағдайларды шешіп, таңдауыңа түсіндірме ал.</span></p>
+    <p><span data-home-kk="Қазақстанда құқықты түсініп, күнделікті жағдайларда сенімді шешім қабылда." data-home-ru="Разбирайся в праве Казахстана и принимай уверенные решения в повседневных ситуациях.">Қазақстанда құқықты түсініп, күнделікті жағдайларда сенімді шешім қабылда.</span></p>
     <div class="ed-actions">
-      <a href="cases.html" class="btn btn-gold"><span data-home-kk="Кейсті шешу" data-home-ru="Решить кейс">Кейсті шешу</span></a>
-      <a href="ortaq2026/" class="ed-secondary">ORTAQ 2026</a>
+      <a href="cases.html" class="btn btn-gold"><span data-home-kk="Оқуды бастау" data-home-ru="Начать обучение">Оқуды бастау</span></a>
+
+    </div>
+    <div class="ed-deadline" aria-label="Конкурс мерзімдері">
+      <div><span data-home-kk="Жобаны тапсыру" data-home-ru="Сдача проекта">Жобаны тапсыру</span><strong><time datetime="2026-12-04">4 желтоқсан</time></strong></div>
+      <div><span data-home-kk="Қорытынды конкурс" data-home-ru="Итоговый конкурс">Қорытынды конкурс</span><strong><time datetime="2026-12-10">10–11 желтоқсан 2026</time></strong></div>
     </div>
     <div class="ed-stats">
       <span><strong id="statCasesCount">150</strong> <span data-i18n="stat_cases">Практикалық кейс</span></span>
@@ -62,8 +67,8 @@
   <section class="ed-learning" aria-labelledby="ed-learning-title">
     <h2 id="ed-learning-title"><span data-home-kk="Оқу құралдары" data-home-ru="Учебные инструменты">Оқу құралдары</span></h2>
     <div class="ed-modules">
-      <a href="academy-preview.html" class="ed-module"><strong data-home-kk="Legal Academy" data-home-ru="Legal Academy">Legal Academy</strong><span data-home-kk="Құқықты зерделеу" data-home-ru="Изучай теорию">Құқықты зерделеу</span></a>
-      <a href="academy-preview.html#examTitle" class="ed-module"><strong data-home-kk="Емтихандар" data-home-ru="Экзамены">Емтихандар</strong><span data-home-kk="Біліміңді тексер" data-home-ru="Проверь знания">Біліміңді тексер</span></a>
+      <a href="academy-preview.html" class="ed-module"><strong data-home-kk="Legal Academy" data-home-ru="Legal Academy">Legal Academy</strong><span data-home-kk="Оқу материалдары" data-home-ru="Учебные материалы">Оқу материалдары</span></a>
+      <a href="academy-preview.html#examTitle" class="ed-module"><strong data-home-kk="Емтихандар" data-home-ru="Экзамены">Емтихандар</strong><span data-home-kk="Біліміңді бекіт" data-home-ru="Закрепи знания">Біліміңді бекіт</span></a>
       <button type="button" id="edProfile" class="ed-module"><strong data-home-kk="Менің үлгерімім" data-home-ru="Мой прогресс">Менің үлгерімім</strong><span data-home-kk="Нәтижелер мен сертификаттар" data-home-ru="Результаты и сертификаты">Нәтижелер мен сертификаттар</span></button>
     </div>
   </section>
@@ -88,7 +93,7 @@
       try { localStorage.setItem('lc_lang', homeLanguage); } catch {}
     }
   </script>
-  <script src="app.js?v=ortaq-guest-1"></script>
-<script src="visual.js?v=home-2"></script>
+  <script src="app.js?v=final-1"></script>
+<script src="visual.js?v=final-1"></script>
 <script src="ed-home.js?v=1"></script></body>
 </html>

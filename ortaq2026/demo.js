@@ -32,6 +32,31 @@ const translations = {
     step: (current, total) => `Ситуация ${current} из ${total}`,
     score: (correct, total) => `Правильные ответы: ${correct} из ${total}`,
     summary: "Это результат трёх учебных заданий."
+  },
+  en: {
+    "title": "Know your rights. Act responsibly.",
+    "intro": "Practise making informed choices about law and digital safety.",
+    "begin": "Start the demo",
+    "library": "Case library (KZ/RU)",
+    "practice": "Three practice scenarios",
+    "privacy": "All situations are fictional. Your answers stay on this page until you close or reload it.",
+    "themes": "Competition themes",
+    "law": "Legal literacy",
+    "digital": "Digital safety",
+    "campus": "Campus safety",
+    "responsibility": "Responsible behaviour",
+    "security": "Digital infrastructure protection",
+    "team": "Project team",
+    "names": "Adilet, Ramina, Inkar",
+    "about": "About the team (KZ/RU)",
+    "correct": "Correct.",
+    "wrong": "Here is a safer action.",
+    "next": "Next scenario",
+    "finish": "See result",
+    "restart": "Start again",
+    "summary": "This score is based on three practice scenarios.",
+    step: (current, total) => `Scenario ${current} of ${total}`,
+    score: (correct, total) => `Correct answers: ${correct} of ${total}`
   }
 };
 
@@ -47,6 +72,15 @@ const scenarios = [
       question: "Вам звонят от имени банка и просят назвать код из SMS. Как поступить?",
       choices: ["Назвать код", "Завершить звонок и связаться с банком по официальному каналу", "Отправить код сообщением"],
       explanation: "Сохраните код в тайне. Позвоните по номеру на карте или свяжитесь с банком через официальное приложение."
+    },
+    en: {
+      "question": "A caller claims to be from your bank and asks for a verification code. What should you do?",
+      "choices": [
+        "Give them the code",
+        "Hang up and contact the bank through an official channel",
+        "Send the code in a message"
+      ],
+      "explanation": "Keep the code private. Call the number on your card or contact the bank through its official app."
     }
   },
   {
@@ -60,6 +94,15 @@ const scenarios = [
       question: "В университетском чате травят студента. Как помочь?",
       choices: ["Поддержать студента и предложить обратиться в доверенную службу университета", "Переслать сообщения в открытый канал", "Призвать других написать этому студенту"],
       explanation: "Поговорите со студентом лично. С его согласия помогите связаться со службой поддержки университета."
+    },
+    en: {
+      "question": "Someone is being bullied in a university group chat. How can you help?",
+      "choices": [
+        "Support the student and offer to help them contact university support",
+        "Forward the messages to a public channel",
+        "Encourage more people to message the student"
+      ],
+      "explanation": "Check in privately. With the student’s consent, help them reach a trusted support service."
     }
   },
   {
@@ -73,11 +116,21 @@ const scenarios = [
       question: "При записи на курс непонятны условия оплаты и возврата. Как поступить?",
       choices: ["Заплатить сразу", "Ориентироваться на обещание в рекламе", "Запросить полные письменные условия до оплаты"],
       explanation: "До оплаты проверьте цену, состав услуги и условия возврата. Сохраните копию условий."
+    },
+    en: {
+      "question": "You want to enrol in a course, but the payment and refund terms are unclear. What should you do?",
+      "choices": [
+        "Pay immediately",
+        "Rely on the promise in the advertisement",
+        "Ask for the full written terms before paying"
+      ],
+      "explanation": "Check the price, what is included and the refund terms before you pay. Keep a copy of the terms."
     }
   }
 ];
 
-let language = "kk";
+const requestedLanguage = new URLSearchParams(location.search).get("lang");
+let language = Object.hasOwn(translations, requestedLanguage) ? requestedLanguage : "kk";
 let position = 0;
 let selected = null;
 let score = 0;
@@ -92,6 +145,7 @@ function render() {
   const strings = translations[language];
   const scenario = scenarios[position];
   document.documentElement.lang = language;
+  document.querySelector("#demo-home").href = language === "en" ? "../en.html" : "../index.html?lang=" + language;
   document.querySelectorAll("[data-text]").forEach(element => {
     element.textContent = strings[element.dataset.text];
   });

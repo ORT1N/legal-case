@@ -9,12 +9,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css?v=v1-design-2" />
-  <link rel="stylesheet" href="visual.css?v=home-2" />
+  <link rel="stylesheet" href="visual.css?v=final-1" />
   <link rel="stylesheet" href="legal-code.css?v=v7-1" />
   <script src="cases.js?v=5.1.3" defer></script>
   <script src="glossary.js?v=5.0" defer></script>
   <script src="app.js?v=ortaq-guest-1" defer></script>
-  <script src="visual.js?v=home-2" defer></script>
+  <script src="visual.js?v=final-1" defer></script>
   <script src="legal-code.js?v=v7-legal-code-2" defer></script>
 </head>
 <body class="theme-navy legal-code-page">
@@ -50,12 +50,37 @@
       <header class="code-heading">
         <p class="section-kicker" data-code-copy="kicker">LEGAL CODE · KZ / RU</p>
         <h1 data-code-copy="title">Құқықтық ұғымдар индексі</h1>
-        <p class="code-lead" dat…5932 tokens truncated…мпус</li>
-        <li data-text="responsibility">Жауапты мінез-құлық</li>
-        <li data-text="security">Цифрлық инфрақұрылымды қорғау</li>
-      </ul>
-    </section>
+        <p class="code-lead" data-code-copy="lead">Құқықтық терминдерді қазақ және орыс тілдерінде іздеңіз.</p>
+      </header>
+
+      <section class="code-tools" aria-label="Іздеу және сүзгі" data-code-aria="tools">
+        <label class="code-search-label" for="codeSearch" data-code-copy="searchLabel">Іздеу</label>
+        <div class="code-search-row">
+          <input id="codeSearch" type="search" autocomplete="off" spellcheck="false" aria-describedby="codePrivacy" />
+          <button type="button" class="btn btn-outline" id="codeClear" data-code-copy="clear">Тазарту</button>
+        </div>
+        <div class="code-filter-row">
+          <label for="codeCategory" data-code-copy="categoryLabel">Құқық саласы</label>
+          <select id="codeCategory"></select>
+        </div>
+        <p class="code-privacy" id="codePrivacy" data-code-copy="privacy">Іздеу сөзі тек осы бетте өңделеді және серверге жіберілмейді.</p>
+      </section>
+
+      <p class="code-count" id="codeCount" role="status" aria-live="polite"></p>
+      <div class="code-grid" id="codeResults" aria-describedby="codeCount"></div>
+      <p class="code-empty" id="codeEmpty" hidden data-code-copy="empty">Бұл сұрауға сәйкес ұғым табылмады.</p>
+
+      <aside class="code-disclaimer" data-code-copy="disclaimer">Анықтамалар оқу мақсатында берілген, құқықтық кеңес болып саналмайды. Нақты жағдайда қолданыстағы заңнаманы ресми дереккөзден тексеріңіз.</aside>
+      <p class="code-source"><a href="https://adilet.zan.kz/" target="_blank" rel="noopener noreferrer" data-code-copy="source">Қазақстан Республикасы нормативтік құқықтық актілерінің эталондық бақылау банкі — Әділет</a></p>
+    </div>
   </main>
-  <footer><strong data-text="team">Жоба командасы</strong><p data-text="names">Әділет, Рамина, Інкәр</p><a href="../team.html" data-text="about">Команда туралы</a></footer>
+
+  <div id="sharedModalsRoot"></div>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>LEGAL CASE</strong> — <span data-i18n="footer_rights">Қазақстан Республикасы</span></div>
+      <div class="footer-links"><a href="index.html" data-code-copy="home">Басты бет</a></div>
+    </div>
+  </footer>
 </body>
 </html>
