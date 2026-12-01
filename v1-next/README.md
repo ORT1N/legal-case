@@ -1,0 +1,2 @@
+# Isolated Next.js architecture
+No production database or credentials. Existing v1 static preview remains intact. Install dependencies and generate lockfile in a trusted development environment, audit resolved versions, then run npm run typecheck and npm run build. Tests require Node 22.18+ with --experimental-specifier-resolution not relied on: TypeScript imports must use explicit extensions for native Node execution. DemoSessions is an internal test adapter only, not a deployed authentication service. Browser checks and production integration remain pending.
