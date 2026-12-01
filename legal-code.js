@@ -17,6 +17,7 @@
     civil: { kk: 'Азаматтық құқық', ru: 'Гражданское право' },
     privacy: { kk: 'Дербес деректер', ru: 'Персональные данные' },
     constitutional: { kk: 'Конституциялық құқық', ru: 'Конституционное право' },
+    administrative: { kk: 'Әкімшілік құқық', ru: 'Административное право' },
     family: { kk: 'Отбасы құқығы', ru: 'Семейное право' },
     land: { kk: 'Жер құқығы', ru: 'Земельное право' },
     environmental: { kk: 'Экологиялық құқық', ru: 'Экологическое право' },
@@ -25,8 +26,8 @@
     ip: { kk: 'Зияткерлік меншік', ru: 'Интеллектуальная собственность' }
   };
   const categoryByTerm = [
-    'labor', 'labor', 'civil', 'civil', 'civil', 'civil', 'privacy', 'privacy',
-    'constitutional', 'constitutional', 'constitutional', 'civil', 'family',
+    'labor', 'labor', 'civil', 'civil', 'civil', 'civil', 'privacy', 'civil',
+    'administrative', 'constitutional', 'constitutional', 'civil', 'family',
     'land', 'environmental', 'tax', 'procedure', 'civil', 'ip', 'civil'
   ];
   const copy = {
