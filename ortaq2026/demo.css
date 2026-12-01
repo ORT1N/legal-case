@@ -30,3 +30,8 @@ a.primary { display: inline-flex; align-items: center; text-decoration: none; ma
 #choices button { text-align: start; }
 #feedback { color: #f7d995; }
 footer { padding: 1.5rem 0 2.5rem; }
+
+.topic-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .65rem; list-style: none; padding: 0; }
+.topic-list a { display: block; height: 100%; padding: .75rem; border: 1px solid var(--line); border-radius: .65rem; text-decoration: none; }
+.topic-list a:hover strong { text-decoration: underline; }
+.topic-list span { display: block; color: #edf3fc; }

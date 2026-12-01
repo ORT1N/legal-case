@@ -1,7 +1,7 @@
 "use strict";
 
 const cachePrefix = "legal-case-ortaq-demo-";
-const cacheVersion = cachePrefix + "1";
+const cacheVersion = cachePrefix + "2";
 const scope = new URL(self.registration.scope);
 const shell = new URL("./", scope);
 const index = new URL("index.html", scope);
