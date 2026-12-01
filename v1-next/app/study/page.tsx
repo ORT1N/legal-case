@@ -1,7 +1,8 @@
 'use client';
 
+import Link from 'next/link';
 import {useState} from 'react';
-import {modules, pathProgress, nextReview, searchTerms, libraryItems, reviewQueue, compareSkills} from '../../lib/study-tools.mjs';
+import {modules, pathProgress, nextReview, libraryItems, reviewQueue, compareSkills} from '../../lib/study-tools.mjs';
 import {LearningProgress} from '../learning-progress';
 import {LanguageSelect, useLocale} from '../locale';
 
@@ -18,7 +19,6 @@ function StudyTools({position, setPosition, lang}: {
 }) {
   const [tab, setTab] = useState(0);
   const [due, setDue] = useState<number | null>(null);
-  const [query, setQuery] = useState('');
   const [fixed, setFixed] = useState(false);
   const t = labels[lang];
 
@@ -28,8 +28,7 @@ function StudyTools({position, setPosition, lang}: {
       <p>{t[3]}: {pathProgress(['a', 'b'], position === 1 ? ['a'] : [])}%</p></>,
     <><p>A → A</p><button onClick={() => setDue(nextReview(0, 0))}>{t[4]}</button>
       {due !== null && <p>{t[5]}: {due / 60000}</p>}</>,
-    <><label>{t[6]}<input value={query} onChange={event => setQuery(event.target.value)}/></label>
-      {searchTerms([], query, lang).length === 0 && <p>{t[7]}</p>}</>,
+    <Link className="button primary" href="/study/dictionary">{modules[2][lang + 1]}</Link>,
     <p>{libraryItems([]).length === 0 ? t[7] : ''}</p>,
     <><p>{t[8]}: {reviewQueue([{id: 'a', correct: false}, ...(fixed ? [{id: 'a', correct: true}] : [])]).length}</p>
       <button onClick={() => setFixed(true)}>{t[4]}</button></>,
@@ -44,7 +43,7 @@ function StudyTools({position, setPosition, lang}: {
     </div>
     <article className="tile">
       <h2>{modules[tab][lang + 1]}</h2>
-      <p>{t[1]}</p>
+      {tab !== 2 && <p>{t[1]}</p>}
       {tools[tab]}
     </article>
   </>;

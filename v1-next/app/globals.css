@@ -21,9 +21,12 @@ button.primary{background:#d4af37;color:#0b1528}
 .case-catalog{padding:0 0 24px}
 .case-search{display:grid;gap:4px;max-width:24rem;margin-bottom:16px}
 .case-search input{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--ink);background:var(--panel)}
-.daily-case-links{display:flex;flex-wrap:wrap;gap:12px}
+.daily-case-links,.dictionary-links{display:flex;flex-wrap:wrap;gap:12px}
 .profile-appearance{max-width:28rem;margin-bottom:20px}
 .profile-appearance select{margin-top:12px}
 .faq-groups{display:grid;gap:16px}
 .faq-groups summary{cursor:pointer}
 .legal-nav{padding-top:16px}
+.dictionary-terms{display:grid;gap:16px;margin:0}
+.dictionary-terms dt{font-weight:700;font-size:1.2rem}
+.dictionary-terms dd{margin:0}
