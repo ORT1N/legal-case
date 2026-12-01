@@ -20,7 +20,8 @@ type Props = ProgressItem & {
 export function LearningProgress(props: Props) {
   const {state, reload} = useAccount();
   const session = state.status === 'ready' && hasConfirmedEmail(state.session) ? state.session : null;
-  return <LearningWorkspace key={session?.user.id ?? 'guest'} {...props}
+  const workspaceKey = [session?.user.id ?? 'guest', props.module, props.item].join(':');
+  return <LearningWorkspace key={workspaceKey} {...props}
     status={state.status} session={session} reload={reload}/>;
 }
 
@@ -64,7 +65,7 @@ function LearningWorkspace({module, item, maximum, children, status, session, re
       } else if (!response.ok) {
         setNotice(failure);
       } else if (save) {
-        setNotice('saved');
+        if (revision.current === before) setNotice('saved');
       } else {
         const rows = await response.json();
         if (controller.signal.aborted || revision.current !== before) return;
