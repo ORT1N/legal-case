@@ -24,7 +24,7 @@ function renderLabels(){
  document.querySelectorAll('[data-ui]').forEach(el=>el.textContent=t(el.dataset.ui));
  setText('academyTitle',t('title'));setText('academySubtitle',t('subtitle'));setText('notice',t('notice'));$('englishNotice').hidden=lang!=='en';setText('englishNotice',t('englishNotice'));
  setText('courseCatalogTitle',t('catalog'));setText('courseCatalogSub',t('catalogSub'));setText('libraryTitle',t('libraryTitle'));setText('searchLabel',t('search'));$('query').placeholder=t('searchPlaceholder');
- setText('examTitle',t('exam'));setText('categoryLabel',t('category'));setText('passLabel',t('pass'));setText('start',t('start'));setText('dailyKicker',t('daily'));setText('continueCourse',t('continue'));setText('footerVersion','v1.1.1');if($('saveStatus').textContent)setText('saveStatus',t('saved'));
+ setText('examTitle',t('exam'));setText('categoryLabel',t('category'));setText('passLabel',t('pass'));setText('start',t('start'));setText('dailyKicker',t('daily'));setText('continueCourse',t('continue'));setText('footerVersion','v1.2.0');if($('saveStatus').textContent)setText('saveStatus',t('saved'));
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
  renderCatalog();renderCategorySelect();renderCourse();renderSearch();renderDaily();renderExam();
 }
