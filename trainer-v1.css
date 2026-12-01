@@ -1,0 +1,57 @@
+/* LEGAL CASE trainer polish v1.2.0 */
+.clean-trainer .section{padding-block:clamp(20px,3vw,42px) clamp(28px,4vw,56px)}
+.clean-trainer .section-head{max-width:1200px;margin:0 auto 20px}
+.clean-trainer .section-head h1{margin:0 0 10px;font-size:clamp(26px,3vw,42px);line-height:1.12;letter-spacing:-.03em}
+.clean-trainer .section-head p{max-width:68ch;margin:0 0 14px;color:var(--ink-muted)}
+.clean-trainer:not(.catalog-mode) .section-head{margin-bottom:12px}
+.clean-trainer:not(.catalog-mode) .section-head h1{font-size:clamp(24px,2.5vw,34px)}
+.clean-trainer:not(.catalog-mode) .cloud-entry{min-height:38px;padding:8px 12px}
+.clean-trainer .clean-actions{gap:8px;margin:0 0 10px}
+.clean-trainer .clean-actions button{min-height:40px;border-radius:11px;transition:background-color .18s ease,border-color .18s ease,transform .18s ease}
+.clean-trainer .clean-actions button:hover{border-color:var(--gold);background:var(--surface-hover)}
+.clean-trainer.catalog-mode #categoryFilters{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px}
+.clean-trainer.catalog-mode #categoryFilters .filter-chip{min-height:82px;padding:16px 18px;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:linear-gradient(135deg,var(--surface),color-mix(in srgb,var(--surface) 76%,var(--gold) 24%));transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.clean-trainer.catalog-mode #categoryFilters .filter-chip:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--gold) 65%,var(--line));box-shadow:0 12px 28px #0002}
+.clean-trainer.catalog-mode #categoryFilters .filter-chip:focus-visible,.clean-trainer .status-pill:focus-visible,.clean-trainer .option-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.clean-trainer.catalog-mode #categoryFilters .law-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#c39b3b1c;color:var(--gold);font-size:21px;flex:0 0 auto}
+.clean-trainer.catalog-mode #categoryFilters .law-name{font-weight:700;line-height:1.3}
+.clean-trainer.catalog-mode #categoryFilters .law-count{margin-left:auto;padding:4px 8px;border:1px solid var(--line);border-radius:9px;color:var(--ink-muted);font-size:12px}
+.clean-trainer:not(.catalog-mode) .subfilter-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.clean-trainer .status-pills{display:flex;gap:7px;flex-wrap:wrap}
+.clean-trainer .status-pill{min-height:38px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink-muted);font:inherit;font-size:13px;cursor:pointer}
+.clean-trainer .status-pill.active,.clean-trainer .status-pill[aria-pressed=true]{background:var(--surface-hover);border-color:var(--gold);color:var(--gold)}
+.clean-trainer .case-search-box{flex:1 1 240px;max-width:420px;min-width:min(100%,240px)}
+.clean-trainer .case-search-box input{width:100%;min-height:40px;border:1px solid var(--line);border-radius:11px;background:var(--bg-dark);color:var(--ink);padding:9px 12px;font:inherit}
+.clean-trainer:not(.catalog-mode) .clean-stats{margin:8px 0}
+.clean-trainer:not(.catalog-mode) .trainer-layout{max-width:1000px;margin:14px auto 0}
+.clean-trainer .case-workspace{padding:clamp(16px,2.4vw,30px);border-radius:20px;background:linear-gradient(150deg,var(--surface),color-mix(in srgb,var(--surface) 90%,var(--gold) 10%));box-shadow:0 14px 40px #0002}
+.clean-trainer .case-workspace h2,.clean-trainer .case-workspace h3{line-height:1.3}
+.clean-trainer .option-btn{width:100%;margin-top:9px;padding:14px 16px;border:1px solid var(--line);border-radius:13px;background:var(--bg-dark);color:var(--ink);text-align:left;line-height:1.45;transition:border-color .18s ease,background-color .18s ease}
+.clean-trainer .option-btn:hover{border-color:var(--gold);background:var(--surface-hover)}
+.clean-trainer .option-btn.is-correct{border-color:#55c99a;background:#12382f}
+.clean-trainer .option-btn.is-wrong{border-color:#ef7b78;background:#3a2227}
+.clean-trainer .footer{margin-top:0}
+@media(max-width:680px){
+ .clean-trainer .section{padding-block:16px 32px}
+ .clean-trainer .section-head{margin-bottom:14px}
+ .clean-trainer .section-head h1{font-size:27px}
+ .clean-trainer:not(.catalog-mode) .section-head h1{font-size:24px}
+ .clean-trainer.catalog-mode #categoryFilters{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .clean-trainer.catalog-mode #categoryFilters .filter-chip{min-height:72px;padding:11px 10px;gap:8px;border-radius:14px}
+ .clean-trainer.catalog-mode #categoryFilters .law-icon{width:34px;height:34px;border-radius:10px;font-size:18px}
+ .clean-trainer.catalog-mode #categoryFilters .law-name{font-size:13px}
+ .clean-trainer.catalog-mode #categoryFilters .law-count{font-size:11px;padding:3px 6px}
+ .clean-trainer:not(.catalog-mode) .subfilter-bar{padding:10px;margin:6px 0 12px}
+ .clean-trainer .status-pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ .clean-trainer .status-pill{padding-inline:8px;font-size:12px}
+ .clean-trainer .case-search-box{max-width:none;min-width:100%}
+ .clean-trainer .case-workspace{padding:16px;border-radius:16px}
+ .clean-trainer .clean-actions{justify-content:flex-end}
+}
+@media(max-width:360px){
+ .clean-trainer.catalog-mode #categoryFilters{grid-template-columns:1fr}
+ .clean-trainer.catalog-mode #categoryFilters .filter-chip{min-height:64px}
+}
+@media(prefers-reduced-motion:reduce){
+ .clean-trainer .clean-actions button,.clean-trainer.catalog-mode #categoryFilters .filter-chip,.clean-trainer .option-btn{transition:none}
+}
