@@ -311,7 +311,7 @@
   };
 
   let state = {
-    lang: localStorage.getItem(STORAGE_KEYS.LANG) || 'kk',
+    lang: ['kk', 'ru'].includes(localStorage.getItem(STORAGE_KEYS.LANG)) ? localStorage.getItem(STORAGE_KEYS.LANG) : 'kk',
     cases: [],
     selectedCategory: 'all',
     statusFilter: 'all',
@@ -865,14 +865,16 @@
   }
 
   function applyTranslations() {
-    document.documentElement.lang = state.lang;
+    if (document.documentElement.lang !== 'en') document.documentElement.lang = state.lang;
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
       if (I18N[state.lang][key]) el.textContent = I18N[state.lang][key];
     });
 
-    document.querySelectorAll('.lang-btn').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.lang === state.lang);
+    document.querySelectorAll('.lang-btn[data-lang]').forEach((btn) => {
+      const selected = btn.dataset.lang === state.lang;
+      btn.classList.toggle('active', selected);
+      btn.setAttribute('aria-pressed', String(selected));
     });
 
     const privacyEl = document.getElementById('privacyContent');
@@ -2348,7 +2350,7 @@
     });
     initAdmin();
 
-    document.querySelectorAll('.lang-btn').forEach((btn) => {
+    document.querySelectorAll('.lang-btn[data-lang]').forEach((btn) => {
       btn.onclick = () => {
         state.lang = btn.dataset.lang;
         localStorage.setItem(STORAGE_KEYS.LANG, state.lang);
