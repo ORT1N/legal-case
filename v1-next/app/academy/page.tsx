@@ -1,5 +1,40 @@
 'use client';
-import {useState} from 'react';
-import {disciplines,levels,lessons,published} from '../../lib/academy.mjs';
-const labels=[['Құқық академиясы','Пән','Деңгей','Тексерілген сабақтар әзірге жоқ','Оқу үлгерімі: дерек жоқ'],['Академия права','Дисциплина','Уровень','Проверенные уроки пока отсутствуют','Прогресс: нет данных'],['Law academy','Discipline','Level','No reviewed lessons yet','Progress: no data']];
-export default function Academy(){const [lang,setLang]=useState(0);const [subject,setSubject]=useState(0);const [level,setLevel]=useState(0);const t=labels[lang];return <main lang={['kk','ru','en'][lang]}><section><select aria-label="KZ / RU / EN" value={lang} onChange={e=>setLang(Number(e.target.value))}>{['KZ','RU','EN'].map((x,i)=><option key={x} value={i}>{x}</option>)}</select><h1>{t[0]}</h1><label>{t[1]} <select value={subject} onChange={e=>setSubject(Number(e.target.value))}>{disciplines.map((x,i)=><option key={i} value={i}>{x[lang]}</option>)}</select></label><label>{t[2]} <select value={level} onChange={e=>setLevel(Number(e.target.value))}>{levels.map((x,i)=><option key={i} value={i}>{x[lang]}</option>)}</select></label><article className="tile"><h2>{disciplines[subject][lang]}</h2><p>{levels[level][lang]}</p>{published(lessons).length===0&&<p>{t[3]}</p>}<p>{t[4]}</p></article></section></main>}
+
+import {disciplines, levels, lessons, published} from '../../lib/academy.mjs';
+import {LearningProgress} from '../learning-progress';
+import {LanguageSelect, useLocale} from '../locale';
+
+const labels = [
+  ['Құқық академиясы', 'Пән', 'Деңгей', 'Тексерілген сабақтар әзірге жоқ'],
+  ['Академия права', 'Дисциплина', 'Уровень', 'Проверенные уроки пока отсутствуют'],
+  ['Law academy', 'Discipline', 'Level', 'No reviewed lessons yet'],
+];
+
+export default function Academy() {
+  const lang = ['kk', 'ru', 'en'].indexOf(useLocale());
+  const t = labels[lang];
+
+  return <main><section>
+    <LanguageSelect/>
+    <h1>{t[0]}</h1>
+    <LearningProgress module="academy" item="catalog-v1" maximum={disciplines.length * levels.length - 1}>
+      {(position, setPosition) => {
+        const subject = Math.floor(position / levels.length);
+        const level = position % levels.length;
+        return <>
+          <label>{t[1]} <select value={subject} onChange={event => setPosition(Number(event.target.value) * levels.length + level)}>
+            {disciplines.map((name, index) => <option key={name[2]} value={index}>{name[lang]}</option>)}
+          </select></label>
+          <label>{t[2]} <select value={level} onChange={event => setPosition(subject * levels.length + Number(event.target.value))}>
+            {levels.map((name, index) => <option key={name[2]} value={index}>{name[lang]}</option>)}
+          </select></label>
+          <article className="tile">
+            <h2>{disciplines[subject][lang]}</h2>
+            <p>{levels[level][lang]}</p>
+            {published(lessons).length === 0 && <p>{t[3]}</p>}
+          </article>
+        </>;
+      }}
+    </LearningProgress>
+  </section></main>;
+}

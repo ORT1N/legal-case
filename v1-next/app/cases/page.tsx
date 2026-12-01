@@ -1,5 +1,56 @@
 'use client';
+
 import {useState} from 'react';
-import {formats,modes,grade} from '../../lib/case-engine.mjs';
-const labels=[['Юридический тренажёр','Форматы','Режимы','Технический пример, не юридический материал','Выберите символ A','Проверить','Результат','Доступна только техническая демонстрация классического формата.'],['Құқықтық тренажер','Форматтар','Режимдер','Техникалық мысал, құқықтық материал емес','A таңбасын таңдаңыз','Тексеру','Нәтиже','Тек классикалық форматтың техникалық көрсетілімі қолжетімді.'],['Legal trainer','Formats','Modes','Technical example, not legal content','Select symbol A','Check','Result','Only a technical demonstration of the classic format is available.']];
-export default function Cases(){const [lang,L]=useState(0);const [answer,A]=useState('');const [result,R]=useState<number|null>(null);const t=labels[lang];return <main lang={['ru','kk','en'][lang]}><section><select aria-label="Language" value={lang} onChange={e=>L(Number(e.target.value))}>{['RU','KZ','EN'].map((x,i)=><option key={x} value={i}>{x}</option>)}</select><h1>{t[0]}</h1><p>{t[7]}</p><div className="grid"><article className="tile"><h2>{t[1]}</h2><ul>{formats.map(x=><li key={x[2]}>{x[lang]}</li>)}</ul></article><article className="tile"><h2>{t[2]}</h2><ul>{modes.map(x=><li key={x[2]}>{x[lang]}</li>)}</ul></article><article className="tile"><h2>{t[3]}</h2><p>{t[4]}</p>{['A','B'].map(x=><label key={x}><input type="radio" name="answer" checked={answer===x} onChange={()=>{A(x);R(null)}}/>{x}</label>)}<button disabled={!answer} onClick={()=>R(grade(['A'],[answer]))}>{t[5]}</button><p aria-live="polite">{result!==null?t[6]+': '+result+'%':''}</p></article></div></section></main>}
+import {formats, modes, grade} from '../../lib/case-engine.mjs';
+import {LearningProgress} from '../learning-progress';
+import {LanguageSelect, useLocale} from '../locale';
+
+const labels = [
+  ['Юридический тренажёр','Форматы','Режимы','Технический пример, не юридический материал','Выберите символ A','Проверить','Результат','Доступна только техническая демонстрация классического формата.'],
+  ['Құқықтық тренажер','Форматтар','Режимдер','Техникалық мысал, құқықтық материал емес','A таңбасын таңдаңыз','Тексеру','Нәтиже','Тек классикалық форматтың техникалық көрсетілімі қолжетімді.'],
+  ['Legal trainer','Formats','Modes','Technical example, not legal content','Select symbol A','Check','Result','Only a technical demonstration of the classic format is available.'],
+];
+const choices = ['', 'A', 'B'];
+
+function CaseDemo({position, setPosition, labels: t}: {
+  position: number;
+  setPosition: (position: number) => void;
+  labels: string[];
+}) {
+  const [checkedPosition, setCheckedPosition] = useState<number | null>(null);
+  const result = checkedPosition === position ? grade(['A'], [choices[position]]) : null;
+  return <article className="tile">
+    <h2>{t[3]}</h2>
+    <p>{t[4]}</p>
+    {choices.slice(1).map((choice, index) => (
+      <label key={choice}>
+        <input type="radio" name="answer" checked={position === index + 1}
+          onChange={() => {
+            setCheckedPosition(null);
+            setPosition(index + 1);
+          }}/>{choice}
+      </label>
+    ))}
+    <button disabled={!position} onClick={() => setCheckedPosition(position)}>{t[5]}</button>
+    <p aria-live="polite">{result !== null ? t[6] + ': ' + result + '%' : ''}</p>
+  </article>;
+}
+
+export default function Cases() {
+  const lang = ['ru', 'kk', 'en'].indexOf(useLocale());
+  const t = labels[lang];
+  return <main><section>
+    <LanguageSelect/>
+    <h1>{t[0]}</h1>
+    <p>{t[7]}</p>
+    <LearningProgress module="cases" item="classic-demo-v1" maximum={choices.length - 1}>
+      {(position, setPosition) => (
+        <div className="grid">
+          <article className="tile"><h2>{t[1]}</h2><ul>{formats.map(row => <li key={row[2]}>{row[lang]}</li>)}</ul></article>
+          <article className="tile"><h2>{t[2]}</h2><ul>{modes.map(row => <li key={row[2]}>{row[lang]}</li>)}</ul></article>
+          <CaseDemo position={position} setPosition={setPosition} labels={t}/>
+        </div>
+      )}
+    </LearningProgress>
+  </section></main>;
+}

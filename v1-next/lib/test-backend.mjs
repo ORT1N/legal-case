@@ -1,33 +1,78 @@
-// Server-only adapter; no credentials or tokens persisted.
-export function config(env){
- const ref=env.LEGAL_TEST_PROJECT_REF,key=env.LEGAL_TEST_PUBLISHABLE_KEY;
- if(env.LEGAL_TEST_BACKEND!=='enabled'||!/^[a-z]{20}$/.test(ref||'')||ref!=='rtnhwidbopocjpaxtnrb'||!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key||''))return null;
- return {url:'https://'+ref+'.supabase.co',key};
+// Server-side adapter for the isolated STAGING project.
+const stagingRef = 'rtnhwidbopocjpaxtnrb';
+const modules = ['academy', 'cases', 'simulator', 'exam', 'study'];
+
+export function config(env) {
+  const {LEGAL_TEST_BACKEND, LEGAL_TEST_PROJECT_REF, LEGAL_TEST_PUBLISHABLE_KEY} = env;
+  if (LEGAL_TEST_BACKEND !== 'enabled' || LEGAL_TEST_PROJECT_REF !== stagingRef ||
+      !/^sb_publishable_[A-Za-z0-9_-]+$/.test(LEGAL_TEST_PUBLISHABLE_KEY ?? '')) return null;
+  return {url: `https://${stagingRef}.supabase.co`, key: LEGAL_TEST_PUBLISHABLE_KEY};
 }
-export function progressInput(x){
- if(!x||typeof x!=='object'||Object.keys(x).some(k=>!['module','item','position'].includes(k)))return null;
- if(!['academy','cases','simulator','exam','study'].includes(x.module)||typeof x.item!=='string'||!/^[a-zA-Z0-9_-]{1,80}$/.test(x.item)||!Number.isInteger(x.position)||x.position<0||x.position>100000)return null;
- return {module:x.module,item:x.item,position:x.position};
+
+function validItem(module, item) {
+  return modules.includes(module) && typeof item === 'string' && /^[a-zA-Z0-9_-]{1,80}$/.test(item);
 }
-export async function handle(request,env,transport=fetch){
- const reply=(status,data)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json','Cache-Control':'private, no-store'}});
- const c=config(env);if(!c)return reply(503,{error:'backend_disabled'});
- const token=request.headers.get('authorization');if(!token||!/^Bearer [A-Za-z0-9_.-]{20,8192}$/.test(token))return reply(401,{error:'unauthorized'});
- const headers={apikey:c.key,Authorization:token};
- try{
- const auth=await transport(c.url+'/auth/v1/user',{headers,cache:'no-store',redirect:'error'});
- if(!auth.ok)return reply(401,{error:'unauthorized'});
- const u=await auth.json();if(!/^[0-9a-f-]{36}$/i.test(u.id||'')||u.is_anonymous!==false||!u.email_confirmed_at)return reply(403,{error:'verified_account_required'});
- const endpoint=c.url+'/rest/v1/v1_learning_position';
- if(request.method==='GET'){
- const response=await transport(endpoint+'?select=module,item,position&user_id=eq.'+u.id,{headers,cache:'no-store',redirect:'error'});
- return response.ok?reply(200,await response.json()):reply(502,{error:'storage_error'});
- }
- if(request.method!=='POST')return reply(405,{error:'method'});
- const raw=await request.text();if(raw.length>2048)return reply(413,{error:'too_large'});
- let input;try{input=progressInput(JSON.parse(raw))}catch{return reply(400,{error:'invalid_input'})}
- if(!input)return reply(400,{error:'invalid_input'});
- const response=await transport(endpoint+'?on_conflict=user_id,module,item',{method:'POST',headers:{...headers,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({...input,user_id:u.id}),cache:'no-store',redirect:'error'});
- return response.ok?reply(200,{saved:true}):reply(502,{error:'storage_error'});
- }catch{return reply(503,{error:'backend_unavailable'})}
+
+export function progressInput(input) {
+  if (!input || typeof input !== 'object' ||
+      Object.keys(input).some(key => !['module', 'item', 'position'].includes(key))) return null;
+  const {module, item, position} = input;
+  if (!validItem(module, item) || !Number.isInteger(position) || position < 0 || position > 100000) return null;
+  return {module, item, position};
+}
+
+export async function handle(request, env, transport = fetch) {
+  const reply = (status, data) => Response.json(data, {status, headers: {'Cache-Control': 'private, no-store'}});
+  const backend = config(env);
+  if (!backend) return reply(503, {error: 'backend_disabled'});
+  const token = request.headers.get('authorization');
+  if (!token || !/^Bearer [A-Za-z0-9_.-]{20,8192}$/.test(token)) return reply(401, {error: 'unauthorized'});
+  const headers = {apikey: backend.key, Authorization: token};
+  const options = {headers, cache: 'no-store', redirect: 'error'};
+  try {
+    const auth = await transport(backend.url + '/auth/v1/user', options);
+    if (auth.status === 401 || auth.status === 403) return reply(401, {error: 'unauthorized'});
+    if (!auth.ok) return reply(503, {error: 'backend_unavailable'});
+    const user = await auth.json();
+    if (!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(user.id ?? '') ||
+        user.is_anonymous !== false || !user.email_confirmed_at) {
+      return reply(403, {error: 'verified_account_required'});
+    }
+    const endpoint = new URL(backend.url + '/rest/v1/v1_learning_position');
+
+    if (request.method === 'GET') {
+      const query = new URL(request.url).searchParams;
+      const moduleName = query.get('module');
+      const item = query.get('item');
+      endpoint.searchParams.set('select', 'module,item,position');
+      endpoint.searchParams.set('user_id', 'eq.' + user.id);
+      if (moduleName !== null || item !== null) {
+        if (!validItem(moduleName, item) || query.getAll('module').length !== 1 || query.getAll('item').length !== 1) {
+          return reply(400, {error: 'invalid_input'});
+        }
+        endpoint.searchParams.set('module', 'eq.' + moduleName);
+        endpoint.searchParams.set('item', 'eq.' + item);
+      }
+      const response = await transport(endpoint.href, options);
+      return response.ok ? reply(200, await response.json()) : reply(502, {error: 'storage_error'});
+    }
+
+    if (request.method !== 'POST') return reply(405, {error: 'method'});
+    if (Number(request.headers.get('content-length')) > 2048) return reply(413, {error: 'too_large'});
+    const raw = await request.text();
+    if (raw.length > 2048) return reply(413, {error: 'too_large'});
+    let input;
+    try { input = progressInput(JSON.parse(raw)); } catch { return reply(400, {error: 'invalid_input'}); }
+    if (!input) return reply(400, {error: 'invalid_input'});
+    endpoint.searchParams.set('on_conflict', 'user_id,module,item');
+    const response = await transport(endpoint.href, {
+      ...options,
+      method: 'POST',
+      headers: {...headers, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal'},
+      body: JSON.stringify({...input, user_id: user.id}),
+    });
+    return response.ok ? reply(200, {saved: true}) : reply(502, {error: 'storage_error'});
+  } catch {
+    return reply(503, {error: 'backend_unavailable'});
+  }
 }
