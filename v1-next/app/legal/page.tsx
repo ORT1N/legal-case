@@ -1,4 +1,52 @@
 'use client';
+
+import Link from 'next/link';
 import {LanguageSelect, useLocale} from '../locale';
-const copy={kk:['ҚР заңнамасы','Құқықтық көмек','Ресми құқықтық ақпарат','Мемлекеттік қызметтер','Бұл бөлім заңгердің жеке кеңесін алмастырмайды.'],ru:['Законодательство РК','Правовая помощь','Официальная правовая информация','Государственные услуги','Раздел не заменяет индивидуальную консультацию юриста.'],en:['Kazakhstan legislation','Legal help','Official legal information','Government services','This section does not replace individual legal advice.']} as const;
-export default function Legal(){const lang=useLocale();const t=copy[lang];return <main><section><LanguageSelect/><h1>{t[0]}</h1><article className="tile"><h2>{t[2]}</h2><a href="https://adilet.zan.kz/">Әділет ↗</a></article></section><section><h2>{t[1]}</h2><article className="tile"><h3>{t[3]}</h3><a href="https://egov.kz/">eGov ↗</a></article><p>{t[4]}</p></section></main>}
+import {messages} from '../messages';
+
+const copy = {
+  kk: {
+    title: 'Құқықтық ресурстар', code: 'ҚР заңнамасы', literacy: 'Құқықтық сауаттылық',
+    sources: 'Ресми құқықтық ақпарат', services: 'Мемлекеттік қызметтер', exercises: 'Оқу кейстері',
+    educational: 'Бұл бөлім заңгердің жеке кеңесін алмастырмайды.',
+  },
+  ru: {
+    title: 'Правовые ресурсы', code: 'Законодательство РК', literacy: 'Правовая грамотность',
+    sources: 'Официальная правовая информация', services: 'Государственные услуги', exercises: 'Учебные кейсы',
+    educational: 'Раздел не заменяет индивидуальную консультацию юриста.',
+  },
+  en: {
+    title: 'Legal resources', code: 'Kazakhstan legislation', literacy: 'Legal literacy',
+    sources: 'Official legal information', services: 'Government services', exercises: 'Practice cases',
+    educational: 'This section does not replace individual legal advice.',
+  },
+};
+
+export default function Legal() {
+  const locale = useLocale();
+  const t = copy[locale];
+
+  return <main>
+    <nav className="account-nav legal-nav" aria-label={t.title}>
+      <Link href="/">{messages[locale][0]}</Link>
+      <LanguageSelect/>
+    </nav>
+    <h1>{t.title}</h1>
+    <section id="legislation" aria-labelledby="legislation-title">
+      <h2 id="legislation-title">{t.code}</h2>
+      <article className="tile">
+        <h3>{t.sources}</h3>
+        <a className="button" href="https://adilet.zan.kz/">Әділет ↗</a>
+      </article>
+    </section>
+    <section id="literacy" aria-labelledby="literacy-title">
+      <h2 id="literacy-title">{t.literacy}</h2>
+      <article className="tile">
+        <h3>{t.services}</h3>
+        <a className="button" href="https://egov.kz/">eGov ↗</a>
+        <p>{t.educational}</p>
+        <Link className="button" href="/cases">{t.exercises}</Link>
+      </article>
+    </section>
+  </main>;
+}
