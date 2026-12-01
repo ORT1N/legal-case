@@ -1,70 +1,34 @@
-.ed-home{padding-block:clamp(20px,3vw,44px);display:grid;gap:20px}.ed-home h1,.ed-home h2,.ed-home h3,.ed-home p{margin:0}.ed-welcome,.ed-daily,.ed-module,.ed-stats>div{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.5vw,32px);min-width:0}.ed-welcome{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px}.ed-welcome h1{font-size:clamp(28px,4vw,52px);line-height:1.12;letter-spacing:-.035em;margin:10px 0}.ed-welcome p,.ed-module p,.ed-daily p{color:var(--ink-muted)}.ed-kicker{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--gold)!important}.ed-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.ed-emblem img{width:clamp(90px,13vw,180px);height:auto;object-fit:contain}.ed-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ed-stats>div{display:grid;gap:4px;padding:16px}.ed-stats strong{font-size:clamp(22px,3vw,34px);color:var(--gold)}.ed-stats span{font-size:13px;color:var(--ink-muted)}.ed-modules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.ed-module{display:grid;gap:10px;text-align:start;color:var(--ink);font:inherit;text-decoration:none;cursor:pointer}.ed-module:hover,.ed-module:focus-visible{border-color:var(--gold)}.ed-icon{font-size:24px;color:var(--gold);background:var(--surface-hover);border-radius:12px;width:46px;height:46px;display:grid;place-items:center}.ed-module:nth-child(2) .ed-icon{color:#729eea}.ed-module:nth-child(3) .ed-icon{color:#65b995}.ed-module:nth-child(4) .ed-icon{color:#a38bdc}.ed-module h3{font-size:18px}.ed-module p{font-size:14px}.ed-arrow{justify-self:end;color:var(--gold)}.ed-daily{display:grid;gap:12px}.ed-daily a{color:var(--gold)}#edDailyOptions{display:grid;gap:8px}#edDailyOptions button{font:inherit;text-align:start;background:var(--surface-hover);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:44px;overflow-wrap:anywhere}#edDailyOptions button[data-result="correct"]{border-color:var(--success)}#edDailyOptions button[data-result="wrong"]{border-color:var(--danger)}.ed-home-page .brand-logo{width:56px;height:56px}.ed-account{font-size:12px!important;min-height:40px;white-space:nowrap}.ed-account-dialog{width:min(420px,calc(100% - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:24px}.ed-account-dialog::backdrop{background:#0008}.ed-account-dialog button,.ed-account-dialog a{display:block;width:100%;margin-top:10px;text-align:center}.ed-home-page .lc-demo{font-size:11px}@media(max-width:1000px){.ed-modules{grid-template-columns:repeat(2,minmax(0,1fr))}.ed-home-page .brand-logo{width:40px;height:40px}}@media(max-width:520px){.ed-welcome{grid-template-columns:minmax(0,1fr)}.ed-emblem{display:none}.ed-module{padding:14px}.ed-module h3{font-size:15px}.ed-stats>div{padding:10px}.ed-stats span{font-size:11px}.ed-home-page .brand-title{font-size:10px}.ed-home-page .header-actions{gap:3px}.ed-home-page .burger{display:none}.ed-account{padding:7px!important}.ed-home-page .brand-logo{width:34px;height:34px}}
-
-/* LEGAL CASE redesign v1.0.0 — home */
-.ed-home { gap: clamp(18px, 2.5vw, 28px); }
-.ed-welcome {
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(420px 260px at 100% 10%, rgba(229, 184, 75, .12), transparent 75%),
-    linear-gradient(135deg, var(--surface), #102b48);
-  border-color: rgba(229, 184, 75, .28);
-  box-shadow: var(--lc-shadow);
+/* Learning dashboard */
+.ed-home { max-width: 1080px; display: grid; gap: clamp(20px, 3vw, 32px); padding-block: clamp(18px, 4vw, 48px); }
+.ed-home h1, .ed-home h2, .ed-home p { margin: 0; }
+.ed-welcome, .ed-daily { padding: clamp(18px, 4vw, 42px); background: var(--surface); border: 1px solid var(--line); border-radius: 20px; }
+.ed-welcome h1 { margin-bottom: 12px; max-width: 24ch; line-height: 1.12; font-size: clamp(29px, 5.2vw, 52px); letter-spacing: -.035em; }
+.ed-welcome p { max-width: 48ch; color: var(--ink-muted); font-size: 1rem; }
+.ed-actions { display: flex; flex-wrap: wrap; align-items: center; column-gap: 18px; row-gap: 8px; margin-top: 20px; }
+.ed-actions > * { min-height: 44px; }
+.ed-secondary { display: inline-flex; align-items: center; color: var(--ink); text-underline-offset: .22em; }
+.ed-stats { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--ink-muted); font-size: .875rem; }
+.ed-stats strong { color: var(--ink); }
+.ed-learning h2, .ed-daily h2 { font-size: clamp(18px, 2.4vw, 24px); }
+.ed-modules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.ed-module { display: grid; gap: 4px; min-width: 0; text-align: start; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; font: inherit; color: var(--ink); background: var(--surface); cursor: pointer; }
+.ed-module span, .ed-daily p { color: var(--ink-muted); font-size: .875rem; }
+.ed-module:hover, .ed-module:focus-visible { border-color: var(--gold); background: var(--surface-hover); }
+.ed-daily { display: grid; gap: 12px; }
+.ed-daily a { color: var(--gold); }
+.ed-kicker { font-weight: 700; color: var(--gold); }
+.ed-english { display: inline-flex; align-items: center; text-decoration: none; }
+.ed-en-nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ed-en-nav a { color: var(--ink); padding: 8px; text-underline-offset: .2em; }
+#edDailyOptions{display:grid;gap:8px}#edDailyOptions button{font:inherit;text-align:start;background:var(--surface-hover);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:44px;overflow-wrap:anywhere}#edDailyOptions button[data-result="correct"]{border-color:var(--success)}#edDailyOptions button[data-result="wrong"]{border-color:var(--danger)}\n.ed-account{font-size:12px!important;min-height:40px;white-space:nowrap}.ed-account-dialog{width:min(420px,calc(100% - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:24px}.ed-account-dialog::backdrop{background:#0008}.ed-account-dialog button,.ed-account-dialog a{display:block;width:100%;margin-top:10px;text-align:center}
+@media (max-width: 620px) {
+  .ed-modules { grid-template-columns: minmax(0, 1fr); }
+  .ed-home-page .burger { display: none; }
+  .ed-home-page .header-actions { gap: 3px; }
+  .ed-home-page .brand-logo { width: 34px; height: 34px; }
+  .ed-home-page .brand-title { font-size: 11px; }
+  .ed-account { padding-inline: 8px !important; }
 }
-.ed-welcome::after {
-  content: "";
-  position: absolute;
-  width: 240px;
-  height: 240px;
-  right: 7%;
-  bottom: -175px;
-  border: 1px solid rgba(229, 184, 75, .16);
-  border-radius: 50%;
-  pointer-events: none;
-}
-.ed-welcome > * { position: relative; z-index: 1; }
-.ed-kicker { color: #f0ca70 !important; }
-.ed-welcome h1 { max-width: 760px; }
-.ed-emblem {
-  display: grid;
-  place-items: center;
-  width: clamp(140px, 18vw, 220px);
-  aspect-ratio: 1;
-  border: 1px solid rgba(229, 184, 75, .22);
-  border-radius: 28px;
-  background: rgba(6, 17, 33, .28);
-}
-.ed-emblem img { width: 78%; }
-.ed-module {
-  position: relative;
-  min-height: 190px;
-  border-color: rgba(167, 182, 200, .17);
-  transition: transform .18s ease, border-color .18s ease, background .18s ease;
-}
-.ed-module:hover {
-  transform: translateY(-3px);
-  border-color: rgba(229, 184, 75, .5);
-  background: var(--surface-hover);
-}
-.ed-icon {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
-  background: rgba(229, 184, 75, .12);
-  color: var(--gold);
-}
-.ed-arrow { color: var(--gold); }
-.ed-daily {
-  border-color: rgba(229, 184, 75, .3);
-  background: linear-gradient(135deg, var(--surface), #10253e);
-}
-@media (max-width: 520px) {
-  .ed-welcome { border-radius: 18px; }
-  .ed-module { min-height: 160px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ed-module { transition: none; }
-  .ed-module:hover { transform: none; }
+@media (max-width: 360px) {
+  .ed-home-page .brand-logo { display: none; }
 }
