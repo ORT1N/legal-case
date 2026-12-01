@@ -1,7 +1,7 @@
 // Server-only adapter; no credentials or tokens persisted.
 export function config(env){
  const ref=env.LEGAL_TEST_PROJECT_REF,key=env.LEGAL_TEST_PUBLISHABLE_KEY;
- if(env.LEGAL_TEST_BACKEND!=='enabled'||!/^[a-z]{20}$/.test(ref||'')||ref==='vcnawbobdwnjltwuonmq'||!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key||''))return null;
+ if(env.LEGAL_TEST_BACKEND!=='enabled'||!/^[a-z]{20}$/.test(ref||'')||ref!=='rtnhwidbopocjpaxtnrb'||!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key||''))return null;
  return {url:'https://'+ref+'.supabase.co',key};
 }
 export function progressInput(x){
