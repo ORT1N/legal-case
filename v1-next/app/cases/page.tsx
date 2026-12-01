@@ -1,14 +1,16 @@
 'use client';
 
+import Link from 'next/link';
 import {useState} from 'react';
 import {formats, modes, grade} from '../../lib/case-engine.mjs';
 import {LearningProgress} from '../learning-progress';
 import {LanguageSelect, useLocale} from '../locale';
+import {laborCase} from './lc-1/content';
 
 const labels = [
-  ['Юридический тренажёр','Форматы','Режимы','Технический пример, не юридический материал','Выберите символ A','Проверить','Результат','Доступна только техническая демонстрация классического формата.'],
-  ['Құқықтық тренажер','Форматтар','Режимдер','Техникалық мысал, құқықтық материал емес','A таңбасын таңдаңыз','Тексеру','Нәтиже','Тек классикалық форматтың техникалық көрсетілімі қолжетімді.'],
-  ['Legal trainer','Formats','Modes','Technical example, not legal content','Select symbol A','Check','Result','Only a technical demonstration of the classic format is available.'],
+  ['Юридический тренажёр','Форматы','Режимы','Технический пример, не юридический материал','Выберите символ A','Проверить','Результат','Ниже показана техническая демонстрация классического формата.'],
+  ['Құқықтық тренажер','Форматтар','Режимдер','Техникалық мысал, құқықтық материал емес','A таңбасын таңдаңыз','Тексеру','Нәтиже','Төменде классикалық форматтың техникалық көрсетілімі берілген.'],
+  ['Legal trainer','Formats','Modes','Technical example, not legal content','Select symbol A','Check','Result','The technical demonstration below shows the classic format.'],
 ];
 const choices = ['', 'A', 'B'];
 
@@ -37,11 +39,13 @@ function CaseDemo({position, setPosition, labels: t}: {
 }
 
 export default function Cases() {
-  const lang = ['ru', 'kk', 'en'].indexOf(useLocale());
+  const locale = useLocale();
+  const lang = ['ru', 'kk', 'en'].indexOf(locale);
   const t = labels[lang];
   return <main><section>
     <LanguageSelect/>
     <h1>{t[0]}</h1>
+    <p><Link className="button primary" href="/cases/lc-1">{laborCase.copy[locale].title}</Link></p>
     <p>{t[7]}</p>
     <LearningProgress module="cases" item="classic-demo-v1" maximum={choices.length - 1}>
       {(position, setPosition) => (

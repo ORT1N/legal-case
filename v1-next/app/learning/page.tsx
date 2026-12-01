@@ -1,0 +1,62 @@
+'use client';
+
+import Link from 'next/link';
+import type {Locale} from '../messages';
+import {LanguageSelect, useLocale} from '../locale';
+
+const copy = {
+  kk: {
+    home: 'Басты бет', account: 'Аккаунт', title: 'Оқу',
+    modules: [
+      ['Құқық академиясы', 'Пәндер мен деңгейлер каталогы'],
+      ['Құқықтық кейстер', 'Жаттығулар және жауапты тексеру'],
+      ['Симулятор', 'Шешім қабылдаудың оқу сценарийі'],
+      ['Емтихандар', 'Техникалық сынақ және уақыт шектеуі'],
+      ['Оқу құралдары', 'Бағыттар, карточкалар және басқа құралдардың көрсетілімі'],
+    ],
+  },
+  ru: {
+    home: 'На главную', account: 'Аккаунт', title: 'Обучение',
+    modules: [
+      ['Академия права', 'Каталог дисциплин и уровней'],
+      ['Юридические кейсы', 'Учебные задания с проверкой ответов'],
+      ['Симулятор', 'Учебный сценарий принятия решений'],
+      ['Экзамены', 'Технический тест с ограничением по времени'],
+      ['Учебные инструменты', 'Демонстрации маршрутов, карточек и других инструментов'],
+    ],
+  },
+  en: {
+    home: 'Home', account: 'Account', title: 'Learning',
+    modules: [
+      ['Law academy', 'Browse disciplines and levels'],
+      ['Legal cases', 'Practise with exercises and check your answers'],
+      ['Simulator', 'Practise decision-making in a training scenario'],
+      ['Exams', 'Try a timed technical test'],
+      ['Study tools', 'Explore demos for learning paths, flashcards and other tools'],
+    ],
+  },
+} satisfies Record<Locale, {home: string; account: string; title: string; modules: string[][]}>;
+
+const routes = ['/academy', '/cases', '/simulator', '/exam', '/study'];
+
+export default function Learning() {
+  const t = copy[useLocale()];
+
+  return <main id="learning" tabIndex={-1}><section>
+    <nav className="account-nav" aria-label={t.title}>
+      <Link href="/">{t.home}</Link>
+      <div className="controls"><Link href="/account">{t.account}</Link><LanguageSelect/></div>
+    </nav>
+    <h1>{t.title}</h1>
+    <ul className="grid learning-links">
+      {t.modules.map(([name, description], index) => (
+        <li key={routes[index]}>
+          <Link className="tile" href={routes[index]}>
+            <h2>{name}</h2>
+            <p>{description}</p>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  </section></main>;
+}

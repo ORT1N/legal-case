@@ -15,10 +15,19 @@ export function LocaleProvider({children}: {children: ReactNode}) {
   const [lang, selectLang] = useState<Locale>('kk');
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(localeKey);
-      if (saved === 'kk' || saved === 'ru' || saved === 'en') selectLang(saved);
-    } catch {}
+    let saved: string | null = null;
+    try { saved = localStorage.getItem(localeKey); } catch {}
+    if (saved === 'kk' || saved === 'ru' || saved === 'en') {
+      selectLang(saved);
+      return;
+    }
+    for (const preferred of navigator.languages) {
+      const code = preferred.toLowerCase().split('-')[0];
+      if (code === 'kk' || code === 'ru' || code === 'en') {
+        selectLang(code);
+        return;
+      }
+    }
   }, []);
 
   useEffect(() => {
