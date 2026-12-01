@@ -1,0 +1,24 @@
+{
+  "id": "./",
+  "name": "LEGAL CASE · ORTAQ 2026",
+  "short_name": "LEGAL CASE",
+  "description": "Құқықтық оқу жағдаяттары / Учебные правовые ситуации",
+  "lang": "kk",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1525",
+  "theme_color": "#0b1525",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
