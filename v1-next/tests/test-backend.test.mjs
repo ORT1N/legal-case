@@ -45,3 +45,27 @@ test('revocation and temporary Auth errors do not reach storage', async () => {
     assert.equal((await handle(request, env, transport)).status, expectedStatus);
   }
 });
+
+test('progress body limit counts bytes and cancels an oversized stream', async () => {
+  let cancelled = false;
+  const body = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new TextEncoder().encode('ә'.repeat(1025)));
+    },
+    cancel() {
+      cancelled = true;
+    },
+  });
+  const request = new Request('https://example.test/api/progress', {
+    method: 'POST',
+    headers: {Authorization: 'Bearer ' + 'a'.repeat(30)},
+    body,
+    duplex: 'half',
+  });
+  const transport = url => {
+    assert.ok(url.endsWith('/auth/v1/user'));
+    return Response.json({id: '11111111-1111-4111-8111-111111111111', is_anonymous: false, email_confirmed_at: 'now'});
+  };
+  assert.equal((await handle(request, env, transport)).status, 413);
+  assert.equal(cancelled, true);
+});

@@ -1,5 +1,6 @@
 // Server-side adapter for the isolated STAGING project.
 const stagingRef = 'rtnhwidbopocjpaxtnrb';
+const maxBodyBytes = 2048;
 const modules = ['academy', 'cases', 'simulator', 'exam', 'study'];
 
 export function config(env) {
@@ -19,6 +20,27 @@ export function progressInput(input) {
   const {module, item, position} = input;
   if (!validItem(module, item) || !Number.isInteger(position) || position < 0 || position > 100000) return null;
   return {module, item, position};
+}
+
+async function readProgressBody(request) {
+  if (!request.body) return '';
+  const reader = request.body.getReader();
+  const bytes = new Uint8Array(maxBodyBytes);
+  let size = 0;
+  try {
+    while (true) {
+      const {done, value} = await reader.read();
+      if (done) return new TextDecoder().decode(bytes.subarray(0, size));
+      if (value.byteLength > maxBodyBytes - size) {
+        void reader.cancel().catch(() => {});
+        return null;
+      }
+      bytes.set(value, size);
+      size += value.byteLength;
+    }
+  } finally {
+    reader.releaseLock();
+  }
 }
 
 export async function handle(request, env, transport = fetch) {
@@ -58,9 +80,9 @@ export async function handle(request, env, transport = fetch) {
     }
 
     if (request.method !== 'POST') return reply(405, {error: 'method'});
-    if (Number(request.headers.get('content-length')) > 2048) return reply(413, {error: 'too_large'});
-    const raw = await request.text();
-    if (raw.length > 2048) return reply(413, {error: 'too_large'});
+    if (Number(request.headers.get('content-length')) > maxBodyBytes) return reply(413, {error: 'too_large'});
+    const raw = await readProgressBody(request);
+    if (raw === null) return reply(413, {error: 'too_large'});
     let input;
     try { input = progressInput(JSON.parse(raw)); } catch { return reply(400, {error: 'invalid_input'}); }
     if (!input) return reply(400, {error: 'invalid_input'});
