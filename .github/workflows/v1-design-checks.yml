@@ -57,5 +57,5 @@ jobs:
             ['home design', home, 'LEGAL CASE redesign v1.0.0'],
             ['footer release number', script, 'v1.1.0']
           ]) if (!source.includes(required)) throw new Error('Missing ' + label + ' marker');
-          console.log('Checked 10 pages, local assets, responsive rules, and v1.0.0 undefined');
+          console.log('Checked 10 pages, local assets, responsive rules, and v1.0.0 v1.1.0 footer');
           NODE
