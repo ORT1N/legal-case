@@ -1,0 +1,1 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {messages,copy} from './i18n.mjs';test('all languages complete',()=>{for(const l of ['kk','ru','en']){assert.equal(messages[l].length,37);assert.ok(messages[l].every(x=>typeof x==='string'&&x.length>0))}});test('fallback',()=>assert.equal(copy('unknown'),messages.kk));

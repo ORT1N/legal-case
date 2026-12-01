@@ -1,0 +1,2 @@
+# Staging alpha.18
+Project rtnhwidbopocjpaxtnrb, eu-central-1, quoted recurring cost $0. Applied reviewed learning position SQL exclusively to staging. SQL transaction tested two synthetic identities under authenticated role and simulated JWT claims: own reads, own update, denied cross-user update and insert, anonymous read isolation. Rolled back fixtures; zero progress rows remain. Security advisor returned no lints. Real Auth browser and REST tests pending. Backend disabled by default; pinned to staging ref. Never use real personal data. Production untouched.

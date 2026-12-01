@@ -1,0 +1,24 @@
+name: LEGAL CASE v1 validation
+on:
+  push:
+    branches: ['develop/legal-case-1.0']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: node --test v1/*.test.mjs
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: v1-next
+      - run: npm run test
+        working-directory: v1-next
+      - run: npm run typecheck
+        working-directory: v1-next
+      - run: npm run build
+        working-directory: v1-next
