@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import {useEffect, useRef, useState, type ReactNode} from 'react';
+import {useCallback, useEffect, useRef, useState, type ReactNode} from 'react';
 import type {Session} from '@supabase/supabase-js';
 import {useLocale} from './locale';
 import {hasConfirmedEmail, useAccount} from './account/auth-client';
@@ -35,17 +35,19 @@ function LearningWorkspace({module, item, maximum, children, status, session, re
   const [busy, setBusy] = useState(false);
   const active = useRef<AbortController | null>(null);
   const revision = useRef(0);
+  const attemptedResume = useRef(false);
+  const accessToken = session?.access_token;
 
   useEffect(() => () => active.current?.abort(), []);
 
-  async function sync(action: 'save' | 'restore') {
-    if (!session || active.current) return;
+  const sync = useCallback(async (action: 'save' | 'restore', position?: number) => {
+    if (!accessToken || active.current) return;
     const controller = new AbortController();
     active.current = controller;
     const save = action === 'save';
     const before = revision.current;
     const failure = save ? 'saveFailed' : 'restoreFailed';
-    const headers = {Authorization: 'Bearer ' + session.access_token};
+    const headers = {Authorization: 'Bearer ' + accessToken};
     setNotice(null);
     setBusy(true);
     try {
@@ -82,7 +84,17 @@ function LearningWorkspace({module, item, maximum, children, status, session, re
       if (active.current === controller) active.current = null;
       if (!controller.signal.aborted) setBusy(false);
     }
-  }
+  }, [accessToken, module, item, maximum]);
+
+  useEffect(() => {
+    if (!accessToken || new URLSearchParams(window.location.search).get('resume') !== '1') return;
+    const timer = window.setTimeout(() => {
+      if (attemptedResume.current || revision.current > 0 || active.current) return;
+      attemptedResume.current = true;
+      void sync('restore');
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [accessToken, sync]);
 
   return <>
     {children(position, value => {
@@ -95,7 +107,7 @@ function LearningWorkspace({module, item, maximum, children, status, session, re
       {session ? (
         <>
           <div className="progress-actions">
-            <button disabled={busy} onClick={() => void sync('save')}>{t.save}</button>
+            <button disabled={busy} onClick={() => void sync('save', position)}>{t.save}</button>
             <button disabled={busy} onClick={() => void sync('restore')}>{t.restore}</button>
           </div>
           {module === 'exam' && <p>{t.exam}</p>}

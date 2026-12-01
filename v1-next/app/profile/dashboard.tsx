@@ -94,7 +94,7 @@ function ProgressList({token, exercises}: {token: string; exercises: Exercises})
     {result.kind === 'ready' && (saved.length ? (
       <ul className="grid learning-links">
         {saved.map(entry => <li key={entry.module + ':' + entry.item}>
-          <Link className="tile" href={entry.href}>{entry.title[locale]}</Link>
+          <Link className="tile" href={{pathname: entry.href, query: {resume: "1"}}}>{entry.title[locale]}</Link>
         </li>)}
       </ul>
     ) : <>
