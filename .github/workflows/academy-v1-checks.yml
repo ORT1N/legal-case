@@ -1,0 +1,47 @@
+name: LEGAL ACADEMY v1.1 checks
+
+on:
+  pull_request:
+    paths:
+      - "academy-preview.html"
+      - "academy-preview.css"
+      - "academy-preview.js"
+      - "cases.js"
+      - ".github/workflows/academy-v1-checks.yml"
+
+jobs:
+  academy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Academy JavaScript syntax
+        run: node --check academy-preview.js
+      - name: Check page controls and local assets
+        run: |
+          node --input-type=module <<'NODE'
+          import { existsSync, readFileSync } from 'node:fs';
+          const html = readFileSync('academy-preview.html', 'utf8');
+          const js = readFileSync('academy-preview.js', 'utf8');
+          const ids = new Set([...html.matchAll(/id="([^"]+)"/g)].map(m => m[1]));
+          for (const [, id] of js.matchAll(/\$\('([^']+)'\)/g)) {
+            if (!ids.has(id)) throw new Error('Academy script expects missing element #' + id);
+          }
+          for (const [, raw] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+            if (/^(?:https?:|#|mailto:|tel:)/i.test(raw)) continue;
+            const asset = raw.split(/[?#]/, 1)[0];
+            if (asset && !existsSync(asset)) throw new Error('Missing local Academy asset: ' + asset);
+          }
+          for (const required of ['data-lang="kk"', 'data-lang="ru"', 'data-lang="en"', 'id="courseCatalog"', 'id="lessonChoices"', 'id="courseProgress"', 'v1.1.0']) {
+            if (!html.includes(required)) throw new Error('Missing Academy control: ' + required);
+          }
+          for (const required of ['lc_academy_progress_v1', 'English case texts', 'function finishExam']) {
+            if (!js.includes(required)) throw new Error('Missing Academy behavior: ' + required);
+          }
+          if (/\b(?:fetch|XMLHttpRequest)\s*\(/.test(js)) throw new Error('Academy must not make external requests');
+          console.log('Academy markup, KZ/RU/EN controls, local-only progress, and assets checked.');
+          NODE

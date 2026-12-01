@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=v1-design-1" />
+  <link rel="stylesheet" href="style.css?v=v1-design-2" />
 <link rel="stylesheet" href="visual.css?v=v7-legal-code-2" />
 </head>
 <body class="theme-navy">
@@ -45,7 +45,19 @@
 <div class="container v5-tools" id="v5Tools"></div>
   <aside id="demoNotice" class="lc-demo" role="note">Конкурсный прототип / Конкурстық прототип</aside>
 
-  <section class="container v5-project"><h1>Жоба паспорты / Паспорт проекта</h1><p id="v5Passport"></p><p>16 + 120 • KZ / RU • ORTAQ 2026</p><h2>Құқықтық сөздік / Юридический словарь</h2><input id="v5Search" placeholder="Іздеу / Поиск" aria-label="Поиск / Іздеу"><div id="v5Glossary"></div><p><a href="https://adilet.zan.kz/">Әділет — официальный источник / ресми дереккөз</a></p></section><div id="sharedModalsRoot"></div>
+  <section class="container v5-project"><h1>Жоба паспорты / Паспорт проекта</h1><p id="v5Passport"></p><p>16 + 120 • KZ / RU • ORTAQ 2026</p>
+  <p class="project-credit"><span id="developerCreditLabel">Сайт әзірлеушісі</span><strong>Оспанов Әділет</strong></p>
+  <script>
+    (() => {
+      const label = document.getElementById('developerCreditLabel');
+      const update = () => {
+        const lang = document.documentElement.lang;
+        label.textContent = lang === 'ru' ? 'Разработчик сайта' : lang === 'en' ? 'Website developer' : 'Сайт әзірлеушісі';
+      };
+      update();
+      new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    })();
+  </script><h2>Құқықтық сөздік / Юридический словарь</h2><input id="v5Search" placeholder="Іздеу / Поиск" aria-label="Поиск / Іздеу"><div id="v5Glossary"></div><p><a href="https://adilet.zan.kz/">Әділет — официальный источник / ресми дереккөз</a></p></section><div id="sharedModalsRoot"></div>
 
   <footer class="footer">
     <div class="container footer-inner">
@@ -59,6 +71,6 @@
   <script src="cases.js?v=5.0"></script>
   <script src="glossary.js?v=5.0"></script>
   <script src="app.js?v=ortaq-guest-1"></script>
-<script src="visual.js?v=v1-design-1"></script>
+<script src="visual.js?v=v1-design-2"></script>
 </body>
 </html>
