@@ -1,0 +1,1 @@
+export default function Page(){return <main><h1>LEGAL CASE — ORTAQ 2026</h1><p>Isolated architecture preview. Production authentication is not connected.</p></main>}
