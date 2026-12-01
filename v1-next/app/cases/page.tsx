@@ -5,13 +5,19 @@ import {useState} from 'react';
 import {formats, modes, grade} from '../../lib/case-engine.mjs';
 import {LearningProgress} from '../learning-progress';
 import {LanguageSelect, useLocale} from '../locale';
-import {laborCase} from './lc-1/content';
+import {cases} from './case-catalog';
 
 const labels = [
   ['Юридический тренажёр','Форматы','Режимы','Технический пример, не юридический материал','Выберите символ A','Проверить','Результат','Ниже показана техническая демонстрация классического формата.'],
   ['Құқықтық тренажер','Форматтар','Режимдер','Техникалық мысал, құқықтық материал емес','A таңбасын таңдаңыз','Тексеру','Нәтиже','Төменде классикалық форматтың техникалық көрсетілімі берілген.'],
   ['Legal trainer','Formats','Modes','Technical example, not legal content','Select symbol A','Check','Result','The technical demonstration below shows the classic format.'],
 ];
+const catalogCopy = {
+  kk: {title: 'Оқу кейстері', search: 'Кейс іздеу', none: 'Сұрауыңызға сәйкес кейс табылмады.', status: 'Оқу нұсқасы. Құқықтық редактура жалғасуда.'},
+  ru: {title: 'Учебные кейсы', search: 'Поиск кейсов', none: 'По вашему запросу кейсы не найдены.', status: 'Учебная версия. Правовая редактура продолжается.'},
+  en: {title: 'Practice cases', search: 'Search cases', none: 'No cases match your search.', status: 'Practice edition. Editorial legal review is in progress.'},
+};
+
 const choices = ['', 'A', 'B'];
 
 function CaseDemo({position, setPosition, labels: t}: {
@@ -42,10 +48,27 @@ export default function Cases() {
   const locale = useLocale();
   const lang = ['ru', 'kk', 'en'].indexOf(locale);
   const t = labels[lang];
+  const catalog = catalogCopy[locale];
+  const [query, setQuery] = useState('');
+  const search = query.trim().toLocaleLowerCase(locale);
+  const results = cases.filter(({id, copy}) => copy[locale].title.toLocaleLowerCase(locale).includes(search) || id === search);
   return <main><section>
     <LanguageSelect/>
     <h1>{t[0]}</h1>
-    <p><Link className="button primary" href="/cases/lc-1">{laborCase.copy[locale].title}</Link></p>
+    <section className="case-catalog">
+      <h2>{catalog.title}</h2>
+      <p>{catalog.status}</p>
+      <label className="case-search">{catalog.search}
+        <input type="search" value={query} onChange={event => setQuery(event.target.value)}/>
+      </label>
+      {results.length ? (
+        <ul className="grid learning-links">
+          {results.map(({id, copy}) => (
+            <li key={id}><Link className="tile" href={'/cases/' + id}>{copy[locale].title}</Link></li>
+          ))}
+        </ul>
+      ) : <p role="status">{catalog.none}</p>}
+    </section>
     <p>{t[7]}</p>
     <LearningProgress module="cases" item="classic-demo-v1" maximum={choices.length - 1}>
       {(position, setPosition) => (
