@@ -117,6 +117,7 @@ function AccountForm({client, session, callbackError, recoveredUser}: {
               setPasswordUser(session.user.id);
             }}>{t.changePassword}</button>
           )}
+          {signedIn && <Link className="button" href="/profile">{t.progress}</Link>}
           <button type="button" disabled={busy} onClick={logout}>{t.logout}</button>
         </div>
       </div>
