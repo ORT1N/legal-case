@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css?v=5.0" />
 <link rel="stylesheet" href="visual.css?v=v7-legal-code-2" />
+  <link rel="stylesheet" href="legal-help.css?v=1" />
 </head>
 <body class="theme-navy">
   <header class="header">
@@ -52,6 +53,20 @@
         <h1 data-i18n="faq_title">Жиі қойылатын сұрақтар (FAQ)</h1>
         <p data-i18n="faq_sub">Платформа жұмысы, тіркелу және дербес деректерді қорғау туралы жиі қойылатын сұрақтар.</p>
       </div>
+      <div class="legal-help-tools" aria-label="LEGAL HELP">
+        <div class="legal-help-search">
+          <label for="legalHelpSearch"><span data-help-label="label"></span></label>
+          <input id="legalHelpSearch" type="search" autocomplete="off" aria-controls="faqList" />
+          <button id="legalHelpClear" type="button" hidden></button>
+        </div>
+        <p class="legal-help-meta" id="legalHelpCount" role="status" aria-live="polite"></p>
+        <div class="legal-help-links" aria-label="Quick links">
+          <a href="cases.html"><span data-help-kk="Кейстер" data-help-ru="Кейсы">Кейстер</span></a>
+          <a href="legal-code.html"><span data-help-kk="Құқықтық база" data-help-ru="Правовая база">Құқықтық база</span></a>
+          <a href="cloud-auth.html"><span data-help-kk="Кіру және тіркелу" data-help-ru="Вход и регистрация">Кіру және тіркелу</span></a>
+        </div>
+        <p class="legal-help-empty" id="legalHelpEmpty" role="status" hidden></p>
+      </div>
       <div class="faq-list" id="faqList"></div>
     </div>
   </section>
@@ -70,6 +85,6 @@
   <script src="cases.js?v=5.0"></script>
   <script src="glossary.js?v=5.0"></script>
   <script src="app.js?v=ortaq-guest-1"></script>
-<script src="visual.js?v=v7-legal-code-1"></script>
+<script src="visual.js?v=v7-legal-code-2"></script>\n  <script src="legal-help.js?v=1"></script>
 </body>
 </html>
