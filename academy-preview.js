@@ -24,7 +24,7 @@ function renderLabels(){
  document.querySelectorAll('[data-ui]').forEach(el=>el.textContent=t(el.dataset.ui));
  setText('academyTitle',t('title'));setText('academySubtitle',t('subtitle'));setText('notice',t('notice'));$('englishNotice').hidden=lang!=='en';setText('englishNotice',t('englishNotice'));
  setText('courseCatalogTitle',t('catalog'));setText('courseCatalogSub',t('catalogSub'));setText('libraryTitle',t('libraryTitle'));setText('searchLabel',t('search'));$('query').placeholder=t('searchPlaceholder');
- setText('examTitle',t('exam'));setText('categoryLabel',t('category'));setText('passLabel',t('pass'));setText('start',t('start'));setText('dailyKicker',t('daily'));setText('footerVersion','v1.1.0');
+ setText('examTitle',t('exam'));setText('categoryLabel',t('category'));setText('passLabel',t('pass'));setText('start',t('start'));setText('dailyKicker',t('daily'));setText('continueCourse',t('continue'));setText('footerVersion','v1.1.1');if($('saveStatus').textContent)setText('saveStatus',t('saved'));
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
  renderCatalog();renderCategorySelect();renderCourse();renderSearch();renderDaily();renderExam();
 }
@@ -44,7 +44,7 @@ function renderCourse(){
  setText('courseHeading',catName(c));setText('courseMeta',done+' / '+list.length+' '+t('lessons')+' · '+pct+'%');$('courseProgress').value=pct;
  const current=list[Math.min(lessonIndex,Math.max(0,list.length-1))];
  if(!current){setText('lessonTitle',t('examEmpty'));setText('lessonDesc','');setText('lessonLaw','');$('lessonChoices').replaceChildren();return}
- setText('lessonBadge',t('lesson'));setText('lessonNumber',(lessonIndex+1)+' '+t('of')+' '+list.length);setText('lessonTitle',caseField(current.title));setText('lessonDesc',caseField(current.desc));setText('lessonLaw',current.law||'');
+ setText('lessonBadge',t('lesson'));setText('lessonNumber',(lessonIndex+1)+' / '+list.length);setText('lessonTitle',caseField(current.title));setText('lessonDesc',caseField(current.desc));setText('lessonLaw',current.law||'');
  const choices=$('lessonChoices');choices.replaceChildren();const options=current.options[lang]||current.options.ru||current.options.kk||[];
  options.forEach((option,index)=>{const b=document.createElement('button');b.type='button';b.className='academy-choice';b.textContent=option;if(lessonAnswered){b.disabled=true;if(index===current.correct)b.dataset.result='correct';else if(index===lessonAnswer)b.dataset.result='wrong'}else b.onclick=()=>answerLesson(current,index);choices.append(b)});
  $('lessonFeedback').hidden=!lessonAnswered;$('nextLesson').hidden=!lessonAnswered;
