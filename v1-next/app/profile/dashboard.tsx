@@ -6,24 +6,25 @@ import {hasConfirmedEmail, useAccount} from '../account/auth-client';
 import {accountCopy} from '../account/copy';
 import {LanguageSelect, useLocale} from '../locale';
 import type {Locale} from '../messages';
+import {ThemeSelect} from '../theme';
 
 const copy = {
   kk: {
-    profile: 'Профиль', positions: 'Сақталған оқу орындары',
+    profile: 'Профиль', appearance: 'Сыртқы көрініс', positions: 'Сақталған оқу орындары',
     guest: 'Сақталған оқу орындарын көру үшін аккаунтқа кіріңіз.',
     empty: 'Сақталған оқу орындары әзірге жоқ.',
     failed: 'Оқу орындарын жүктеу мүмкін болмады.',
     learning: 'Оқуға өту',
   },
   ru: {
-    profile: 'Профиль', positions: 'Сохранённые учебные позиции',
+    profile: 'Профиль', appearance: 'Оформление', positions: 'Сохранённые учебные позиции',
     guest: 'Войдите в аккаунт, чтобы увидеть сохранённые позиции.',
     empty: 'Сохранённых учебных позиций пока нет.',
     failed: 'Не удалось загрузить учебные позиции.',
     learning: 'Перейти к обучению',
   },
   en: {
-    profile: 'Profile', positions: 'Saved learning positions',
+    profile: 'Profile', appearance: 'Appearance', positions: 'Saved learning positions',
     guest: 'Sign in to see your saved positions.',
     empty: 'There are no saved learning positions yet.',
     failed: 'Could not load your learning positions.',
@@ -117,6 +118,10 @@ export default function Dashboard({exercises}: {exercises: Exercises}) {
       <div className="controls"><Link href="/account">{auth.account}</Link><LanguageSelect/></div>
     </nav>
     <h1>{t.profile}</h1>
+    <details className="profile-appearance">
+      <summary>{t.appearance}</summary>
+      <ThemeSelect/>
+    </details>
     {session && <ProgressList key={session.user.id} token={session.access_token} exercises={exercises}/>}
     {state.status === 'ready' && !session && <>
       <p>{t.guest}</p>

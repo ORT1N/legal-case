@@ -22,3 +22,5 @@ button.primary{background:#d4af37;color:#0b1528}
 .case-search{display:grid;gap:4px;max-width:24rem;margin-bottom:16px}
 .case-search input{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--ink);background:var(--panel)}
 .daily-case-links{display:flex;flex-wrap:wrap;gap:12px}
+.profile-appearance{max-width:28rem;margin-bottom:20px}
+.profile-appearance select{margin-top:12px}
