@@ -1,0 +1,43 @@
+name: LEGAL HELP checks
+
+on:
+  pull_request:
+    paths:
+      - "faq.html"
+      - "legal-help.css"
+      - "legal-help.js"
+      - ".github/workflows/legal-help-checks.yml"
+
+jobs:
+  legal-help:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: node --check legal-help.js
+      - name: Check FAQ resources and bilingual controls
+        run: |
+          node --input-type=module <<'NODE'
+          import { existsSync, readFileSync } from 'node:fs';
+
+          const page = readFileSync('faq.html', 'utf8');
+          const feature = readFileSync('legal-help.js', 'utf8');
+          for (const required of ['legal-help.css?v=1', 'legal-help.js?v=1', 'id="legalHelpSearch"', 'id="faqList"', 'data-help-kk=', 'data-help-ru=']) {
+            if (!page.includes(required)) throw new Error('Missing FAQ element: ' + required);
+          }
+          for (const [, raw] of page.matchAll(/(?:src|href)="([^"]+)"/g)) {
+            if (/^(?:https?:|#|mailto:|tel:)/i.test(raw)) continue;
+            const path = raw.split(/[?#]/, 1)[0];
+            if (path && !existsSync(path)) throw new Error('Missing local resource: ' + path);
+          }
+          if (/\b(?:fetch|XMLHttpRequest)\s*\(/.test(feature)) throw new Error('FAQ search must stay local to the page');
+          for (const term of ['Көрсетілгені:', 'Показано:', 'legal-code.html', 'cloud-auth.html']) {
+            if (!feature.includes(term) && !page.includes(term)) throw new Error('Missing bilingual help content: ' + term);
+          }
+          console.log('FAQ search controls, language copy, and local resources are present.');
+          NODE
