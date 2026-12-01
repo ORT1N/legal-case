@@ -100,7 +100,6 @@ function ProgressList({token, exercises}: {token: string; exercises: Exercises})
       </ul>
     ) : <>
       <p>{t.empty}</p>
-      <Link className="button" href="/learning">{t.learning}</Link>
     </>)}
   </section>;
 }
@@ -118,6 +117,7 @@ export default function Dashboard({exercises}: {exercises: Exercises}) {
       <div className="controls"><Link href="/account">{auth.account}</Link><LanguageSelect/></div>
     </nav>
     <h1>{t.profile}</h1>
+    <Link className="button" href="/learning">{t.learning}</Link>
     <details className="profile-appearance">
       <summary>{t.appearance}</summary>
       <ThemeSelect/>
