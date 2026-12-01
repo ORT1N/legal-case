@@ -1,0 +1,45 @@
+name: LEGAL CASE v7 static checks
+
+on:
+  push:
+    branches:
+      - codex/v7-legal-code
+  pull_request:
+
+jobs:
+  legal-code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check legal-code.js
+          node --check visual.js
+      - name: Check local page resources and glossary
+        run: |
+          node --input-type=module <<'NODE'
+          import { existsSync, readFileSync } from 'node:fs';
+          import { fileURLToPath } from 'node:url';
+
+          const page = readFileSync('legal-code.html', 'utf8');
+          const glossarySource = readFileSync('glossary.js', 'utf8');
+          const match = glossarySource.match(/const LC_GLOSSARY\s*=\s*(\[[\s\S]*?\]);/);
+          if (!match) throw new Error('LC_GLOSSARY definition was not found');
+          const glossary = JSON.parse(match[1]);
+          if (!Array.isArray(glossary) || glossary.length === 0) throw new Error('Glossary is empty');
+
+          for (const [, raw] of page.matchAll(/(?:src|href)="([^"]+)"/g)) {
+            if (/^(?:https?:|#|mailto:|tel:)/i.test(raw)) continue;
+            const path = raw.split(/[?#]/, 1)[0];
+            if (path && !existsSync(path)) throw new Error(`Missing local resource: ${path}`);
+          }
+          const feature = readFileSync('legal-code.js', 'utf8');
+          if (/\b(?:fetch|XMLHttpRequest)\s*\(/.test(feature)) throw new Error('Search must remain local to the page');
+          console.log(`Checked ${glossary.length} glossary terms and all local page resources.`);
+          NODE
+
