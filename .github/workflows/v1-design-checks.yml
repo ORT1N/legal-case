@@ -46,7 +46,7 @@ jobs:
           for (const path of pages) {
             const html = readFileSync(path, 'utf8');
             if (!html.includes('style.css?v=v1-design-2')) throw new Error('Missing v1 styles in ' + path);
-            if (!html.includes('global-design.css?v=phase1')) throw new Error('Missing global design in ' + path);
+            if (!html.includes('global-design.css?v=phase2')) throw new Error('Missing global design in ' + path);
             for (const [, raw] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
               if (/^(?:https?:|#|mailto:|tel:)/i.test(raw)) continue;
               const asset = raw.split(/[?#]/, 1)[0];
@@ -54,16 +54,16 @@ jobs:
             }
           }
           const css = readFileSync('style.css', 'utf8');
-          const home = readFileSync('ed-home.css', 'utf8');
+          const home = readFileSync('index.html', 'utf8');
           const global = readFileSync('global-design.css', 'utf8');
           const script = readFileSync('visual.js', 'utf8');
           for (const [label, source, required] of [
             ['shared design', css, '--lc-shadow'],
             ['mobile rules', css, '@media (max-width: 600px)'],
-            ['home design', home, 'LEGAL CASE redesign v1.0.0'],
+            ['home design', home, 'ed-home.css'],
             ['global design tokens', global, '--font-display'],
             ['global responsive rules', global, '@media (max-width: 700px)'],
-            ['footer release number', script, 'v1.1.1']
+            ['footer release number', script, 'build-info.json']
           ]) if (!source.includes(required)) throw new Error('Missing ' + label + ' marker');
           console.log('Checked 12 pages, local assets, shared design tokens, responsive rules, and footer');
           NODE

@@ -27,3 +27,20 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){try{if(!sessionStora
 
 (()=>{const root=document.documentElement,nav=document.getElementById('mainNav');if(!nav)return;const a=document.createElement('a');a.href='academy-preview.html';a.className='lc-academy-link';const update=()=>{a.textContent=root.lang==='en'?'Legal Academy':root.lang==='kk'?'Академия · сынақ':'Академия · бета'};update();if(root.lang!=='en')nav.append(a);const codeLink=document.createElement('a');codeLink.href='legal-code.html';codeLink.className='lc-code-link';const codeText=()=>{codeLink.textContent=root.lang==='en'?'Legal concepts':root.lang==='kk'?'Құқықтық ұғымдар':'Правовые понятия'};codeText();if(root.lang!=='en')nav.append(codeLink);new MutationObserver(()=>{update();codeText();if(root.lang==='en'){a.remove();codeLink.remove()}else{nav.append(a,codeLink)}}).observe(root,{attributes:true,attributeFilter:['lang']});const footer=document.querySelector('.footer-inner');if(footer&&root.lang!=='en'){const p=document.createElement('a');p.href='academy-preview.html';p.textContent='Legal Academy / Exam Beta';footer.append(p)}})();
 
+
+(async function displayBuildRevision() {
+  const footer = document.querySelector('.footer-inner');
+  if (!footer || !/^https?:$/.test(location.protocol)) return;
+  try {
+    const response = await fetch('build-info.json', { cache: 'no-cache' });
+    if (!response.ok) return;
+    const { revision } = await response.json();
+    if (!/^[a-f0-9]{40}$/.test(revision)) return;
+    const link = document.createElement('a');
+    link.href = 'https://github.com/ORT1N/legal-case/commit/' + revision;
+    link.textContent = 'LEGAL CASE · ' + revision.slice(0, 7);
+    footer.append(link);
+  } catch {
+    // Local and offline previews may have no deployment metadata.
+  }
+})();
