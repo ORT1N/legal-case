@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+
+test('academy presents recent local practice results in all supported languages', () => {
+  const html = read('academy-preview.html');
+  const script = read('academy-preview.js');
+  assert.match(html, /id="examHistoryTitle"/);
+  assert.match(html, /id="examHistoryNote"/);
+  assert.match(html, /id="examHistory"[^>]*aria-live="polite"/);
+  for (const message of [
+    'examHistory:.*Соңғы сынақтар',
+    'examHistory:.*Последние пробные результаты',
+    'examHistory:.*Recent practice results',
+    'официальная оценка или сертификат',
+    'official grades or certificates',
+  ]) assert.match(script, new RegExp(message));
+  assert.match(script, /function renderExamHistory\(\)/);
+  assert.match(script, /Number\.isInteger\(e\.score\).*Date\.parse\(e\.at\)/);
+  assert.match(script, /progress\.exams=progress\.exams\.slice\(0,10\)/);
+  assert.match(script, /item\.textContent=/);
+});

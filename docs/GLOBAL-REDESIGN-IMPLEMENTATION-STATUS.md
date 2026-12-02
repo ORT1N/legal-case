@@ -2,6 +2,8 @@
 
 Implementation reviewed against `main` on 2026-12-02. Confirmed Pages build `4471f709a080946afdaf264f7e7e4d60fe543096` (run 46944248168) contains the LEGAL AI header work from PR #56. Live build info, all three AI pages, and service worker v19 were checked. This report distinguishes observed code from the intended acceptance criteria in `LEGAL-CASE-GLOBAL-REDESIGN.md`. A feature is not considered complete because a route, card, or database module name exists.
 
+Proposed work on `codex/academy-local-exam-history`: the Academy now presents up to ten locally stored practice-exam results in KZ/RU/EN, filters malformed local entries, and labels them as non-official. The 63-test local regression suite, JavaScript syntax check, and whitespace check pass. This change is not included in the live site until merged and deployed.
+
 ## Delivered in this change set
 
 - Replaced the disabled `admin.html` notice with a real sign-in entry for the existing Supabase Auth account.
