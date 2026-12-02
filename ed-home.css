@@ -58,3 +58,22 @@
   .ed-home-page .brand-logo { display: none; }
 }
 
+@media (min-width: 769px) and (max-width: 1000px) {
+  .ed-home-page .header-inner { gap: 10px; }
+  .ed-home-page .nav {
+    display: none;
+    position: absolute;
+    top: 74px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-dark);
+  }
+  .ed-home-page .nav.open { display: flex; }
+  .ed-home-page .burger { display: flex; }
+}
+
