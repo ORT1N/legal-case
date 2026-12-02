@@ -22,7 +22,16 @@
 .ed-en-nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .ed-en-nav a { color: var(--ink); padding: 8px; text-underline-offset: .2em; }
 #edDailyOptions{display:grid;gap:8px}#edDailyOptions button{font:inherit;text-align:start;background:var(--surface-hover);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:44px;overflow-wrap:anywhere}#edDailyOptions button[data-result="correct"]{border-color:var(--success)}#edDailyOptions button[data-result="wrong"]{border-color:var(--danger)}\n.ed-account{font-size:12px!important;min-height:40px;white-space:nowrap}.ed-account-dialog{width:min(420px,calc(100% - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:24px}.ed-account-dialog::backdrop{background:#0008}.ed-account-dialog button,.ed-account-dialog a{display:block;width:100%;margin-top:10px;text-align:center}
+/* Shared hierarchy for KZ, RU and EN home pages. */
+.ed-home .ed-welcome .ed-kicker { margin-bottom: 10px; font-size: .78rem; letter-spacing: .08em; }
+.ed-home .ed-welcome h1 { margin-bottom: 12px; }
+.ed-home .ed-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; border: 0; gap: 12px; }
+.ed-home .ed-stats > span { display: grid; align-content: start; gap: 5px; min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.ed-home .ed-stats > span > span { color: var(--ink-muted); }
+.ed-module-arrow { justify-self: end; align-self: end; color: var(--gold) !important; font-size: 1.2rem !important; }
+.ed-module:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
 @media (max-width: 620px) {
+  .ed-home .ed-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); }
   .ed-modules { grid-template-columns: minmax(0, 1fr); }
   .ed-home-page .header-actions { gap: 3px; }
   .ed-home-page .brand-logo { width: 34px; height: 34px; }
