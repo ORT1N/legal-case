@@ -10,7 +10,10 @@
     try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
   };
   const write = (key, value) => {
-    try { localStorage.setItem(key, value); } catch { /* Settings remain usable for this page. */ }
+    try {
+      localStorage.setItem(key, value);
+      localStorage.setItem('lc_design_preferences_updated_at', String(Date.now()));
+    } catch { /* Settings remain usable for this page. */ }
   };
   const language = () => root.lang === 'en' ? 'en' : root.lang === 'kk' ? 'kk' : 'ru';
   const labels = {
@@ -162,6 +165,23 @@
       write('lc_design_accent', accentControl.value);
     });
   }
+
+  window.addEventListener('lc-design-preferences-updated', () => {
+    const savedTheme = read('lc_clean_theme', 'dark');
+    theme = ['dark', 'light', 'system'].includes(savedTheme) ? savedTheme : 'dark';
+    const savedScale = read('lc_design_text_scale', '100');
+    textScale = ['100', '112', '125'].includes(savedScale) ? savedScale : '100';
+    const savedMotion = read('lc_design_motion', 'system');
+    motion = ['system', 'off'].includes(savedMotion) ? savedMotion : 'system';
+    highContrast = read('lc_design_contrast', 'off') === 'on';
+    if (accentControl) {
+      const savedAccent = read('lc_design_accent', 'gold');
+      body.dataset.lcAccent = ['gold', 'emerald', 'blue'].includes(savedAccent) ? savedAccent : 'gold';
+      accentControl.value = body.dataset.lcAccent;
+    }
+    applyContrast();
+    translateControls();
+  });
 
   if (darkScheme.addEventListener) darkScheme.addEventListener('change', () => { if (theme === 'system') applyTheme(); });
   else darkScheme.addListener(() => { if (theme === 'system') applyTheme(); });
