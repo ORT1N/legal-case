@@ -1,0 +1,14 @@
+{
+  "name": "LEGAL CASE — Правовой тренажёр",
+  "short_name": "LEGAL CASE",
+  "description": "Учебная платформа с практическими правовыми кейсами Казахстана.",
+  "lang": "ru-KZ",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B1528",
+  "theme_color": "#0B1528",
+  "icons": [
+    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
