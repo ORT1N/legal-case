@@ -4,6 +4,10 @@ on:
   pull_request:
     paths:
       - "academy-preview.html"
+      - "manifest.webmanifest"
+      - "pwa.js"
+      - "sw.js"
+      - "v1/pwa.test.mjs"
       - "academy-preview.css"
       - "academy-preview.js"
       - "cases.js"
@@ -36,7 +40,7 @@ jobs:
             const asset = raw.split(/[?#]/, 1)[0];
             if (asset && !existsSync(asset)) throw new Error('Missing local Academy asset: ' + asset);
           }
-          for (const required of ['data-lang="kk"', 'data-lang="ru"', 'data-lang="en"', 'id="courseCatalog"', 'id="lessonChoices"', 'id="courseProgress"', 'v1.1.1']) {
+          for (const required of ['data-lang="kk"', 'data-lang="ru"', 'data-lang="en"', 'id="courseCatalog"', 'id="lessonChoices"', 'id="courseProgress"', 'v1.1.2']) {
             if (!html.includes(required)) throw new Error('Missing Academy control: ' + required);
           }
           for (const required of ['lc_academy_progress_v1', 'English case texts', 'function finishExam']) {
