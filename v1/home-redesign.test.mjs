@@ -127,8 +127,10 @@ test('shared home design supports mobile, visible focus and reduced motion', () 
   assert.match(css, /prefers-reduced-motion: reduce/);
 });
 
-test('English home displays the actual number of legal areas', () => {
+test('all homepages display the actual number of legal areas', () => {
+  const home = read('index.html');
   const page = read('en.html');
-  assert.match(page, /<strong>8<\/strong> legal areas/);
-  assert.doesNotMatch(page, /<strong>16<\/strong> legal categories/);
+  assert.match(home, /id="statBranches">16<\/strong>/);
+  assert.match(page, /<strong>16<\/strong> legal areas/);
+  assert.doesNotMatch(page, /<strong>8<\/strong> legal areas/);
 });

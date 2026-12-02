@@ -18,5 +18,5 @@ test('mobile homepage navigation stays available and supports keyboard and outsi
   assert.match(app, /if \(event\.target\.closest\('a'\)\) closeMobileNav\(\)/);
   assert.match(app, /englishDocument = document\.documentElement\.lang === 'en' && !englishAvailable/);
   assert.match(read('en.html'), /aria-controls="mainNav" aria-expanded="false"/);
-  assert.match(read('index.html'), /id="statBranches">8</);
+  assert.match(read('index.html'), /id="statBranches">16</);
 });
