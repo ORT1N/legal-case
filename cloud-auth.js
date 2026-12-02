@@ -43,7 +43,18 @@
       syncFailed: 'Синхрондау орындалмады. Қайта кіріп, интернет байланысын тексеріңіз.',
       syncSkipped: 'Қолдау көрсетілмейтін {count} жергілікті жазба есепке алынбады.',
       confirmReplace: 'Тек салыстыру кезінде көрсетілген айырмашылығы бар жауаптарды бұлттағылардың орнына жергілікті жауаптармен ауыстыру керек пе?',
-      syncStale: 'Бұлттағы прогресс салыстырудан кейін өзгерді. Ештеңе ауыстырылған жоқ; қайта салыстырыңыз.'
+      syncStale: 'Бұлттағы прогресс салыстырудан кейін өзгерді. Ештеңе ауыстырылған жоқ; қайта салыстырыңыз.',
+      designSyncTitle: 'Дизайн баптауларын синхрондау',
+      designSyncIntro: 'Расталған аккаунтқа кіргенде, жаңа дизайн баптаулары осы құрылғы мен аккаунт арасында синхрондалады. Тек тақырып, екпін түсі, мәтін өлшемі, контраст және анимация сақталады; жауаптар, ЖСН және байланыс деректері қосылмайды. Төмендегі батырмалармен баптауларды қолмен де сақтауға не қолдануға болады.',
+      designSave: 'Осы құрылғы баптауларын аккаунтқа сақтау',
+      designRestore: 'Аккаунт баптауларын осы құрылғыға қолдану',
+      designAutoSaved: 'Осы құрылғыдағы жаңа дизайн баптаулары аккаунтпен синхрондалды.',
+      designAutoRestored: 'Аккаунттағы дизайн баптаулары осы құрылғымен синхрондалды.',
+      designSyncConflict: 'Құрылғы мен аккаунт баптаулары бір уақытта өзгерген. Төмендегі батырмалармен қай нұсқаны қолданатыныңызды таңдаңыз.',
+      designSaved: 'Осы құрылғының дизайн баптаулары аккаунтқа сақталды.',
+      designRestored: 'Аккаунттың дизайн баптаулары осы құрылғыда қолданылды.',
+      designMissing: 'Аккаунтта әлі сақталған дизайн баптаулары жоқ.',
+      designSyncFailed: 'Баптауларды синхрондау мүмкін болмады. Байланысты тексеріп, қайта кіріңіз.'
     },
     ru: {
       brand: 'Правовой тренажёр', home: '← На главную', title: 'Облачный аккаунт',
@@ -86,7 +97,18 @@
       syncFailed: 'Не удалось синхронизировать ответы. Проверьте вход в аккаунт и соединение.',
       syncSkipped: 'Пропущено некорректных локальных записей: {count}.',
       confirmReplace: 'Заменить в облаке только те ответы, которые отличались при сравнении, значениями из браузера?',
-      syncStale: 'Облачный прогресс изменился после сравнения. Ответы не заменены; сравните данные ещё раз.'
+      syncStale: 'Облачный прогресс изменился после сравнения. Ответы не заменены; сравните данные ещё раз.',
+      designSyncTitle: 'Синхронизация оформления',
+      designSyncIntro: 'После входа в подтверждённый аккаунт более новые настройки оформления синхронизируются между устройством и аккаунтом. Передаются только тема, акцент, размер текста, контраст и анимация; ответы, ИИН и контакты не включаются. Ниже настройки также можно сохранить или применить вручную.',
+      designSave: 'Сохранить настройки этого устройства в аккаунте',
+      designRestore: 'Применить настройки аккаунта на этом устройстве',
+      designAutoSaved: 'Новые настройки оформления этого устройства синхронизированы с аккаунтом.',
+      designAutoRestored: 'Настройки оформления аккаунта синхронизированы с этим устройством.',
+      designSyncConflict: 'Настройки устройства и аккаунта менялись одновременно. Выберите нужную версию кнопкой ниже.',
+      designSaved: 'Настройки оформления этого устройства сохранены в аккаунте.',
+      designRestored: 'Настройки оформления аккаунта применены на этом устройстве.',
+      designMissing: 'В аккаунте пока нет сохранённых настроек оформления.',
+      designSyncFailed: 'Не удалось синхронизировать настройки. Проверьте подключение и войдите снова.'
     },
     en: {
       brand: 'Legal learning platform', home: '← Home', title: 'Cloud account',
@@ -129,7 +151,18 @@
       syncFailed: 'Could not synchronize answers. Check your sign-in and connection.',
       syncSkipped: 'Skipped invalid local entries: {count}.',
       confirmReplace: 'Replace only the cloud answers shown as different in the comparison with answers from this browser?',
-      syncStale: 'Cloud progress changed after comparison. Nothing was replaced; compare again.'
+      syncStale: 'Cloud progress changed after comparison. Nothing was replaced; compare again.',
+      designSyncTitle: 'Appearance settings sync',
+      designSyncIntro: 'After you sign in to a confirmed account, newer appearance settings sync between this device and your account. Only theme, accent, text size, contrast and motion are stored; answers, IIN and contact details are excluded. You can also save or apply settings manually below.',
+      designSave: 'Save this device’s settings to the account',
+      designRestore: 'Apply account settings on this device',
+      designAutoSaved: 'New appearance settings on this device were synced to the account.',
+      designAutoRestored: 'Account appearance settings were synced to this device.',
+      designSyncConflict: 'Device and account settings changed at the same time. Choose which version to use with a button below.',
+      designSaved: 'This device’s appearance settings were saved to the account.',
+      designRestored: 'The account’s appearance settings were applied on this device.',
+      designMissing: 'No appearance settings have been saved to this account yet.',
+      designSyncFailed: 'Could not sync settings. Check your connection and sign in again.'
     }
   };
   const el = id => document.getElementById(id);
@@ -162,6 +195,10 @@
   let syncMeta = null;
   let syncNotice = '';
   let syncNoticeOverride = '';
+  let designPreferencesApi = null;
+  let designSyncBusy = false;
+  let designSyncNotice = '';
+  let syncedDesignUserId = null;
 
   function render() {
     const t = copy[lang];
@@ -181,6 +218,10 @@
     el('guest').hidden = !ready || !!session;
     el('account').hidden = !ready || !session;
     el('account-email').textContent = session?.user?.email || '';
+    const canSyncDesign = !!session?.user?.email_confirmed_at && session.user.is_anonymous !== true;
+    el('designSync').hidden = !ready || !canSyncDesign;
+    for (const id of ['designSave', 'designRestore']) el(id).disabled = designSyncBusy || busy || !canSyncDesign;
+    el('designSyncStatus').textContent = copy[lang][designSyncNotice] || '';
     el('password').autocomplete = mode === 'login' ? 'current-password' : 'new-password';
     el('submit').textContent = t[mode];
     el('resend').hidden = !canResend;
@@ -417,6 +458,84 @@
     }
   }
 
+  async function syncDesignPreferences(direction) {
+    if (!ready || !session?.user?.email_confirmed_at || session.user.is_anonymous === true || designSyncBusy) return;
+    designSyncBusy = true;
+    designSyncNotice = '';
+    render();
+    try {
+      if (!designPreferencesApi) designPreferencesApi = await import('./design-preferences.mjs');
+      if (direction === 'save') {
+        const preferences = { ...designPreferencesApi.readDesignPreferences(localStorage), updatedAt: Date.now() };
+        const { data, error } = await auth.updateUser({ data: { lc_design_preferences: preferences } });
+        if (error) throw error;
+        if (data.user && session) session = { ...session, user: data.user };
+        designSyncNotice = 'designSaved';
+      } else {
+        const { data, error } = await auth.getUser();
+        if (error) throw error;
+        const preferences = designPreferencesApi.applyDesignPreferences(
+          localStorage,
+          data.user?.user_metadata?.lc_design_preferences
+        );
+        if (!preferences) {
+          designSyncNotice = 'designMissing';
+          return;
+        }
+        window.dispatchEvent(new Event('lc-design-preferences-updated'));
+        designSyncNotice = 'designRestored';
+      }
+    } catch {
+      designSyncNotice = 'designSyncFailed';
+    } finally {
+      designSyncBusy = false;
+      render();
+    }
+  }
+
+  async function syncDesignPreferencesAfterSignIn() {
+    const userId = session?.user?.id;
+    if (!ready || !session?.user?.email_confirmed_at || session.user.is_anonymous === true ||
+        !userId || syncedDesignUserId === userId || designSyncBusy) return;
+    syncedDesignUserId = userId;
+    designSyncBusy = true;
+    designSyncNotice = '';
+    render();
+    try {
+      if (!designPreferencesApi) designPreferencesApi = await import('./design-preferences.mjs');
+      const { data, error } = await auth.getUser();
+      if (error || data.user?.id !== userId) throw error || new Error('Account changed during settings sync');
+      const localPreferences = designPreferencesApi.readDesignPreferences(localStorage);
+      const remotePreferences = data.user.user_metadata?.lc_design_preferences;
+      const resolution = designPreferencesApi.resolveDesignPreferences(
+        localPreferences,
+        remotePreferences,
+        designPreferencesApi.hasSavedDesignPreferences(localStorage)
+      );
+      if (!resolution) return;
+      if (resolution.direction === 'conflict') {
+        designSyncNotice = 'designSyncConflict';
+        return;
+      }
+      if (resolution.direction === 'save') {
+        const preferences = { ...resolution.preferences, updatedAt: Date.now() };
+        const result = await auth.updateUser({ data: { lc_design_preferences: preferences } });
+        if (result.error) throw result.error;
+        if (result.data.user && session) session = { ...session, user: result.data.user };
+        designSyncNotice = 'designAutoSaved';
+      } else {
+        designPreferencesApi.applyDesignPreferences(localStorage, resolution.preferences);
+        window.dispatchEvent(new Event('lc-design-preferences-updated'));
+        designSyncNotice = 'designAutoRestored';
+      }
+    } catch {
+      designSyncNotice = 'designSyncFailed';
+    } finally {
+      designSyncBusy = false;
+      render();
+    }
+  }
+
   function message(key, error = false) {
     notice = key;
     isError = error;
@@ -529,6 +648,8 @@
   el('syncUpload').onclick = () => transferProgress('upload');
   el('syncReplace').onclick = () => transferProgress('replace');
   el('syncRestore').onclick = () => transferProgress('restore');
+  el('designSave').onclick = () => syncDesignPreferences('save');
+  el('designRestore').onclick = () => syncDesignPreferences('restore');
 
   async function init() {
     render();
@@ -548,6 +669,8 @@
       notice = '';
       auth.onAuthStateChange((event, nextSession) => {
         if (session?.user?.id !== nextSession?.user?.id) {
+          syncedDesignUserId = null;
+          designSyncNotice = '';
           syncPlan = null;
           syncMeta = null;
           syncNotice = '';
@@ -563,6 +686,7 @@
           isError = false;
         }
         render();
+        if (event === 'SIGNED_IN' || event === 'INITIAL_SESSION') void syncDesignPreferencesAfterSignIn();
       });
       if (linkError || (hasCallback && !code && !(hash && type === 'signup'))) {
         canResend = true;
@@ -585,6 +709,7 @@
     } finally {
       busy = false;
       render();
+      void syncDesignPreferencesAfterSignIn();
     }
   }
 

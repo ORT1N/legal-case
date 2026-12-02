@@ -16,6 +16,12 @@
 #status, #account-email { color: var(--ink); overflow-wrap: anywhere; }
 #status[data-error="true"] { color: var(--danger); }
 .cloud-card button:disabled { opacity: .6; cursor: wait; }
+.design-sync { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.design-sync h2 { margin-top: 0; }
+.design-sync > p { color: var(--ink-muted); line-height: 1.5; }
+.design-sync-actions { display: grid; gap: 8px; margin-top: 14px; }
+.design-sync-actions button { width: 100%; padding: 10px 12px; white-space: normal; }
+#designSyncStatus { min-height: 1.5em; margin-bottom: 0; overflow-wrap: anywhere; }
 .progress-sync { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
 .progress-sync h2 { margin-top: 0; }
 .progress-sync > p { color: var(--ink-muted); line-height: 1.5; }
