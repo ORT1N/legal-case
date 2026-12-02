@@ -141,6 +141,12 @@ test('personal homepage summarizes only the signed-in learner progress', () => {
   assert.doesNotMatch(app.match(/function renderPersonalHome\(\) \{[\s\S]*?\n  \}/)?.[0] || '', /iin|fio|email/i);
 });
 
+test('English desktop brand keeps its label visible over the dark header', () => {
+  const css = read('ed-home.css');
+  assert.match(css, /\.ed-home-page \.brand-text \{ display: flex; \}/);
+  assert.match(css, /\.ed-home-page \.brand-title \{ display: block; color: #fff; \}/);
+});
+
 test('all homepages display the actual number of legal areas', () => {
   const home = read('index.html');
   const page = read('en.html');
