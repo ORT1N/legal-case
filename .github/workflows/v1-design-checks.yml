@@ -11,6 +11,7 @@ on:
       - "ed-home.js"
       - "ed-home.css"
       - "v1/mobile-navigation.test.mjs"
+      - "v1/design-system.test.mjs"
       - "cloud-auth.html"
       - "cloud-auth.css"
       - "cloud-auth.js"
