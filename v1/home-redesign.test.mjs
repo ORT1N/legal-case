@@ -126,3 +126,9 @@ test('shared home design supports mobile, visible focus and reduced motion', () 
   assert.match(css, /focus-visible/);
   assert.match(css, /prefers-reduced-motion: reduce/);
 });
+
+test('English home displays the actual number of legal areas', () => {
+  const page = read('en.html');
+  assert.match(page, /<strong>8<\/strong> legal areas/);
+  assert.doesNotMatch(page, /<strong>16<\/strong> legal categories/);
+});

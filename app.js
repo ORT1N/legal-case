@@ -30,6 +30,7 @@
       nav_cases: 'Кейстер',
       nav_faq: 'FAQ',
       nav_team: 'Команда',
+      nav_menu: 'Мәзірді ашу',
       btn_register: 'Тіркелу / Кіру',
       btn_profile: 'Жеке кабинет',
       btn_logout_user: 'Шығу',
@@ -142,6 +143,7 @@
       nav_cases: 'Кейсы',
       nav_faq: 'FAQ',
       nav_team: 'Команда',
+      nav_menu: 'Открыть меню',
       btn_register: 'Регистрация / Вход',
       btn_profile: 'Личный кабинет',
       btn_logout_user: 'Выйти',
@@ -248,7 +250,7 @@
     },
     en: {
       brand_sub: 'Legal learning platform', nav_home: 'Home', nav_goals: 'Goals', nav_method: 'Method',
-      nav_cases: 'Cases', nav_faq: 'FAQ', nav_team: 'Team', btn_register: 'Cloud account',
+      nav_cases: 'Cases', nav_faq: 'FAQ', nav_team: 'Team', nav_menu: 'Open navigation', btn_register: 'Cloud account',
       btn_profile: 'Local profile', btn_logout_user: 'Sign out', btn_login: 'Sign in',
       cases_title: 'Interactive case trainer', cases_sub: 'Choose an area of law and work through practice cases.',
       guest_notice: 'Guest progress is saved in this browser. Create a cloud account to keep a separate online copy.',
@@ -326,7 +328,8 @@
     lang: (() => {
       const saved = localStorage.getItem(STORAGE_KEYS.LANG);
       const englishAvailable = Boolean(document.querySelector('.lang-btn[data-lang="en"]'));
-      return saved === 'en' && englishAvailable ? 'en' : ['kk', 'ru'].includes(saved) ? saved : 'kk';
+      const englishDocument = document.documentElement.lang === 'en' && !englishAvailable;
+      return englishDocument || (saved === 'en' && englishAvailable) ? 'en' : ['kk', 'ru'].includes(saved) ? saved : 'kk';
     })(),
     cases: [],
     selectedCategory: 'all',
@@ -2570,8 +2573,23 @@
     if (printCertBtn) printCertBtn.onclick = () => window.print();
 
     const burgerBtn = document.getElementById('burgerBtn');
-    if (burgerBtn) {
-      burgerBtn.onclick = () => document.getElementById('mainNav').classList.toggle('open');
+    const mainNav = document.getElementById('mainNav');
+    const closeMobileNav = () => {
+      if (!burgerBtn || !mainNav) return;
+      mainNav.classList.remove('open');
+      burgerBtn.setAttribute('aria-expanded', 'false');
+    };
+    if (burgerBtn && mainNav) {
+      burgerBtn.onclick = () => {
+        const expanded = burgerBtn.getAttribute('aria-expanded') === 'true';
+        mainNav.classList.toggle('open', !expanded);
+        burgerBtn.setAttribute('aria-expanded', String(!expanded));
+      };
+      mainNav.addEventListener('click', (event) => { if (event.target.closest('a')) closeMobileNav(); });
+      document.addEventListener('click', (event) => {
+        if (mainNav.classList.contains('open') && !mainNav.contains(event.target) && !burgerBtn.contains(event.target)) closeMobileNav();
+      });
+      document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMobileNav(); });
     }
 
     const heroRegBtn = document.getElementById('heroRegBtn');

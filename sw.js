@@ -1,14 +1,14 @@
 /* Offline shell for the public learning experience. Auth/admin are always network-only. */
 'use strict';
 
-const CACHE_NAME = 'legal-case-learning-shell-v1';
+const CACHE_NAME = 'legal-case-learning-shell-v2';
 const SHELL = [
   './', './index.html', './en.html', './cases.html', './goals.html', './methodology.html',
   './faq.html', './team.html', './project.html', './legal-code.html',
   './legal-ai-kk.html', './legal-ai-ru.html', './legal-ai-en.html', './academy-preview.html',
   './favicon.svg', './logo.png', './style.css?v=v1-design-2', './visual.css?v=global-redesign-2',
-  './ed-home.css?v=final-2', './global-design.css?v=phase2', './app.js?v=global-redesign-2',
-  './cases.js?v=5.1.3', './glossary.js?v=5.0', './visual.js?v=design-system-1',
+  './ed-home.css?v=final-3', './global-design.css?v=phase2', './app.js?v=global-redesign-3',
+  './cases.js?v=5.1.4', './glossary.js?v=5.0', './visual.js?v=design-system-1',
   './design-controls.js?v=1', './ed-home.js?v=global-redesign-2',
   './academy-preview.css', './academy-preview.js', './legal-code.css', './legal-code.js'
 ];

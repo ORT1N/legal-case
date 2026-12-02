@@ -15,6 +15,7 @@
 .ed-module span, .ed-daily p { color: var(--ink-muted); font-size: .875rem; }
 .ed-module:hover, .ed-module:focus-visible { border-color: var(--gold); background: var(--surface-hover); }
 .ed-daily { display: grid; gap: 12px; }
+.ed-home-page .burger { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
 .ed-daily a { color: var(--gold); }
 .ed-kicker { font-weight: 700; color: var(--gold); }
 .ed-english { display: inline-flex; align-items: center; text-decoration: none; }
@@ -23,7 +24,6 @@
 #edDailyOptions{display:grid;gap:8px}#edDailyOptions button{font:inherit;text-align:start;background:var(--surface-hover);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:44px;overflow-wrap:anywhere}#edDailyOptions button[data-result="correct"]{border-color:var(--success)}#edDailyOptions button[data-result="wrong"]{border-color:var(--danger)}\n.ed-account{font-size:12px!important;min-height:40px;white-space:nowrap}.ed-account-dialog{width:min(420px,calc(100% - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:24px}.ed-account-dialog::backdrop{background:#0008}.ed-account-dialog button,.ed-account-dialog a{display:block;width:100%;margin-top:10px;text-align:center}
 @media (max-width: 620px) {
   .ed-modules { grid-template-columns: minmax(0, 1fr); }
-  .ed-home-page .burger { display: none; }
   .ed-home-page .header-actions { gap: 3px; }
   .ed-home-page .brand-logo { width: 34px; height: 34px; }
   .ed-home-page .brand-title { font-size: 11px; }
