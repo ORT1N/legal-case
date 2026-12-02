@@ -37,7 +37,7 @@
       btn_register: 'Тіркелу / Кіру',
       btn_profile: 'Жеке кабинет',
       btn_logout_user: 'Шығу',
-      btn_login: 'Админ',
+      btn_login: 'Кіру',
       hero_badge: 'Қазақстан Республикасының заңнамасы негізінде',
       hero_title: 'Құқықтық сауаттылық — практикалық кейстер арқылы',
       hero_desc: 'Мектеп оқушыларынан бастап кез келген жастағы азаматтарға арналған интерактивті құқықтық практикум. Әрбір бөлім жеке бетте орналасқан.',
@@ -153,7 +153,7 @@
       btn_register: 'Регистрация / Вход',
       btn_profile: 'Личный кабинет',
       btn_logout_user: 'Выйти',
-      btn_login: 'Админ',
+      btn_login: 'Войти',
       hero_badge: 'На основе законодательства Республики Казахстан',
       hero_title: 'Правовая грамотность через практические юридические кейсы',
       hero_desc: 'Интерактивный юридический практикум для пользователей любого возраста — от школьников до взрослых граждан. Каждый раздел вынесен на отдельную страницу.',
@@ -994,12 +994,12 @@
         area.innerHTML = `
           <button type="button" class="btn btn-outline btn-sm" id="openProfileBtn">${t('btn_profile')} (${firstName})</button>
           <button type="button" class="btn btn-outline btn-sm" id="logoutUserBtn">${t('btn_logout_user')}</button>
-          <button type="button" class="btn btn-gold btn-sm" id="openLoginBtn">${state.activeAdmin ? 'Admin' : t('btn_login')}</button>
+          <button type="button" class="btn btn-gold btn-sm" id="openLoginBtn">${t('btn_login')}</button>
         `;
       } else {
         area.innerHTML = `
           <button type="button" class="btn btn-outline btn-sm" id="openRegisterBtn">${t('btn_register')}</button>
-          <button type="button" class="btn btn-gold btn-sm" id="openLoginBtn">${state.activeAdmin ? 'Admin' : t('btn_login')}</button>
+          <button type="button" class="btn btn-gold btn-sm" id="openLoginBtn">${t('btn_login')}</button>
         `;
       }
     }
