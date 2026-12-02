@@ -44,3 +44,17 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){try{if(!sessionStora
     // Local and offline previews may have no deployment metadata.
   }
 })();
+
+(function linkLegalSources() {
+  const footer = document.querySelector('.footer-inner');
+  if (!footer) return;
+  const link = document.createElement('a');
+  link.textContent = 'LEGAL AI';
+  function updateLink() {
+    const language = document.documentElement.lang;
+    link.href = 'legal-ai-' + (['ru', 'kk', 'en'].includes(language) ? language : 'kk') + '.html';
+  }
+  updateLink();
+  footer.append(link);
+  new MutationObserver(updateLink).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();
