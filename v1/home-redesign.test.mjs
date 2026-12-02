@@ -9,8 +9,8 @@ test('Kazakh/Russian and English homepages share the redesign assets', () => {
   const home = read('index.html');
   const english = read('en.html');
 
-  assert.match(home, /global-design\.css\?v=phase1/);
-  assert.match(english, /global-design\.css\?v=phase1/);
+  assert.match(home, /global-design\.css\?v=phase2/);
+  assert.match(english, /global-design\.css\?v=phase2/);
   assert.match(english, /<html lang="en">/i);
   assert.match(english, /href="en\.html" class="active" aria-current="page">Home/);
 });
@@ -22,7 +22,7 @@ test('all public pages load the shared global design tokens', () => {
   ];
 
   for (const page of publicPages) {
-    assert.match(read(page), /global-design\.css\?v=phase1/, `${page} must use the shared design system`);
+    assert.match(read(page), /global-design\.css\?v=phase2/, `${page} must use the shared design system`);
   }
 });
 

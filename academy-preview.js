@@ -24,16 +24,22 @@ function renderLabels(){
  document.querySelectorAll('[data-ui]').forEach(el=>el.textContent=t(el.dataset.ui));
  setText('academyTitle',t('title'));setText('academySubtitle',t('subtitle'));setText('notice',t('notice'));$('englishNotice').hidden=lang!=='en';setText('englishNotice',t('englishNotice'));
  setText('courseCatalogTitle',t('catalog'));setText('courseCatalogSub',t('catalogSub'));setText('libraryTitle',t('libraryTitle'));setText('searchLabel',t('search'));$('query').placeholder=t('searchPlaceholder');
- setText('examTitle',t('exam'));setText('categoryLabel',t('category'));setText('passLabel',t('pass'));setText('start',t('start'));setText('dailyKicker',t('daily'));setText('continueCourse',t('continue'));setText('footerVersion','v1.1.1');if($('saveStatus').textContent)setText('saveStatus',t('saved'));
+ setText('examTitle',t('exam'));setText('categoryLabel',t('category'));setText('passLabel',t('pass'));setText('start',t('start'));setText('dailyKicker',t('daily'));setText('continueCourse',t('continue'));if($('saveStatus').textContent)setText('saveStatus',t('saved'));
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
  renderCatalog();renderCategorySelect();renderCourse();renderSearch();renderDaily();renderExam();
+}
+function createCategoryIcon(id){
+ const paths={all:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',labor:'M3 7h18v14H3z M8 7V3h8v4 M3 12h18',civil:'M12 3v18 M5 21h14 M3 7h18 M6 7l-4 8h8z M18 7l-4 8h8z',consumer:'M3 3h2l3 12h11l2-9H6 M9 20h1 M18 20h1',digital:'M3 4h18v13H3z M8 21h8 M12 17v4',admin:'M2 8l10-5 10 5 M4 10h16 M6 10v9 M12 10v9 M18 10v9 M3 21h18',criminal:'M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6z',constitutional:'M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h6',roman:'M3 7l9-4 9 4 M5 10h14 M7 10v8 M17 10v8 M3 21h18'};
+ const wrap=document.createElement('span');wrap.className='academy-course-icon';wrap.setAttribute('aria-hidden','true');
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.7');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');
+ const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',paths[id]||paths.civil);svg.append(path);wrap.append(svg);return wrap;
 }
 function renderCatalog(){
  const box=$('courseCatalog');box.replaceChildren();
  const cats=[{id:'all',kk:t('all'),ru:t('all')},...LEGAL_CATEGORIES.filter(c=>c.id!=='all')];
  for(const c of cats){const list=casesFor(c.id),rec=recordFor(c.id),done=rec.done.filter(id=>list.some(x=>x.id===id)).length,pct=list.length?Math.round(done*100/list.length):0;
   const b=document.createElement('button');b.type='button';b.className='academy-course';b.setAttribute('aria-pressed',String(c.id===category));
-  const icon=document.createElement('span');icon.className='academy-course-icon';icon.setAttribute('aria-hidden','true');icon.textContent=c.id==='all'?'▦':({'labor':'⚒','civil':'⚖','consumer':'🛒','digital':'⌘','admin':'🏛','criminal':'🛡','constitutional':'📜','roman':'🏺'}[c.id]||'⚖');
+  const icon=createCategoryIcon(c.id);
   const body=document.createElement('span'),strong=document.createElement('strong'),small=document.createElement('small'),bar=document.createElement('progress');strong.textContent=catName(c);small.textContent=list.length+' '+t('lessons')+' · '+pct+'%';bar.max=100;bar.value=pct;body.append(strong,small,bar);b.append(icon,body);b.onclick=()=>selectCourse(c.id);box.append(b)
  }
 }
