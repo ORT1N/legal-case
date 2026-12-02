@@ -410,3 +410,4 @@ body[data-lc-motion="off"] *::after {
 }
 .skip-link:focus { transform: translateY(0); outline: 3px solid currentColor; outline-offset: 2px; }
 [id="mainContent"]:focus { outline: none; }
+.lc-install-button[hidden] { display: none; }
