@@ -99,7 +99,7 @@ test('all redesigned public pages load the shared preference controls', () => {
 
   for (const page of pages) {
     assert.match(read(page), /design-controls\.js\?v=1/, `${page} must load the design controls`);
-    assert.match(read(page), /global-design\.css\?v=phase3/, `${page} must load current shared design tokens`);
+    assert.match(read(page), /global-design\.css\?v=phase4/, `${page} must load current shared design tokens`);
     assert.match(read(page), /href="favicon\.svg"/, `${page} must use the shared favicon`);
   }
   assert.match(read('favicon.svg'), /viewBox="0 0 64 64"/);
