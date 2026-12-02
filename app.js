@@ -786,7 +786,6 @@
     }
     loadPersonalProgress();
     loadPersonalBookmarks();
-    localStorage.removeItem(STORAGE_KEYS.PROGRESS);
 
     const published = getPublishedCases();
     if (published.length > 0) state.selectedCaseId = published[0].id;

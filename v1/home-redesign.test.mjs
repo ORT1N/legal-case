@@ -57,6 +57,7 @@ test('public home menu no longer offers the demo reset action', () => {
   assert.notEqual(start, -1);
   assert.doesNotMatch(app.slice(start, end), /v5Demo|Демо без ИИН|ЖСН-сыз демо/);
   assert.doesNotMatch(app, /function startDemo\(/);
+  assert.doesNotMatch(app, /removeItem\(STORAGE_KEYS\.PROGRESS\)/);
 });
 
 test('event branding and the public jury demo entry are retired', () => {
