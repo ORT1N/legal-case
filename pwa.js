@@ -2,6 +2,15 @@
   'use strict';
   if (!('serviceWorker' in navigator) || location.protocol !== 'https:') return;
 
+  if (navigator.serviceWorker.controller) {
+    let refreshed = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (refreshed) return;
+      refreshed = true;
+      window.location.reload();
+    });
+  }
+
   const status = document.createElement('p');
   status.className = 'lc-network-status';
   status.setAttribute('role', 'status');

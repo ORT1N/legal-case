@@ -7,7 +7,8 @@ const read = (file) => readFileSync(new URL(file, root), 'utf8');
 
 test('offline learning shell is versioned and excludes authenticated routes', () => {
   const worker = read('sw.js');
-  assert.match(worker, /legal-case-learning-shell-v3/);
+  assert.match(worker, /legal-case-learning-shell-v4/);
+  assert.match(worker, /app\.js\?v=global-redesign-4/);
   assert.match(worker, /admin\|cloud-auth/);
   assert.match(worker, /request\.method !== 'GET'/);
   assert.match(worker, /url\.origin !== self\.location\.origin/);
@@ -21,6 +22,7 @@ test('service worker cache contains static learning pages and no user records', 
   }
   assert.doesNotMatch(worker, /localStorage|sessionStorage|service_role|SUPABASE_SERVICE_ROLE/);
   assert.doesNotMatch(worker, /'\.\/admin\.html'|'\.\/cloud-auth\.html'/);
+  assert.match(worker, /pwa\.js\?v=2/);
   const shell = worker.match(/const SHELL = \[([\s\S]*?)\];/)?.[1] || '';
   const assets = [...shell.matchAll(/'([^']+)'/g)].map((match) => match[1].split('?')[0]);
   assert.ok(assets.length > 0);
@@ -34,8 +36,11 @@ test('public content pages expose the app manifest and register the offline shel
   for (const page of ['academy-preview.html', 'cases.html', 'en.html', 'faq.html', 'goals.html', 'index.html', 'legal-code.html', 'legal-ai-en.html', 'legal-ai-kk.html', 'legal-ai-ru.html', 'methodology.html', 'project.html', 'team.html']) {
     const html = read(page);
     assert.match(html, /manifest\.webmanifest/, `${page} should expose the manifest`);
-    assert.match(html, /pwa\.js/, `${page} should register the service worker`);
+    assert.match(html, /pwa\.js\?v=2/, `${page} should register the latest offline update behavior`);
+    assert.doesNotMatch(html, /app\.js\?v=global-redesign-3/);
   }
   assert.doesNotMatch(read('admin.html'), /manifest\.webmanifest|pwa\.js/);
   assert.doesNotMatch(read('cloud-auth.html'), /manifest\.webmanifest|pwa\.js/);
+  assert.match(read('pwa.js'), /controllerchange/);
+  assert.match(read('pwa.js'), /window\.location\.reload\(\)/);
 });

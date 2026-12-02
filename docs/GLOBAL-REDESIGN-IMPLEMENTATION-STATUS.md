@@ -1,6 +1,6 @@
 # LEGAL CASE Global Redesign — implementation status
 
-Status reviewed against deployed `main` revision `b3709a7` on 2026-12-02. This report distinguishes observed code from the intended acceptance criteria in `LEGAL-CASE-GLOBAL-REDESIGN.md`. A feature is not considered complete because a route, card, or database module name exists.
+Status reviewed against deployed `main` revision `8143617` on 2026-12-02. This report distinguishes observed code from the intended acceptance criteria in `LEGAL-CASE-GLOBAL-REDESIGN.md`. A feature is not considered complete because a route, card, or database module name exists.
 
 ## Delivered in this change set
 
@@ -12,6 +12,8 @@ Status reviewed against deployed `main` revision `b3709a7` on 2026-12-02. This r
 - Added English to the cloud sign-in screen; KZ/RU/EN controls use the existing language preference.
 - Added an English interface option for the case catalog and trainer controls. Case descriptions, answer options, explanations, and legal citations remain in Kazakh/Russian and are disclosed as such.
 - Added an English interface for LEGAL CODE search, filters, notices, and legal-area labels. Glossary terms and definitions remain in Kazakh/Russian and the page says so explicitly.
+- Added English UI and content for Goals, Methodology, FAQ, and Team pages. The FAQ now explains the legacy IIN form, email-based cloud sign-in, and the inactive official certificate verification status without claiming those features are complete.
+- Updated the methodology and FAQ to match the 16 categories in the current catalog. The PWA shell now reloads once after an offline-shell update so users do not remain on a mixed old/new interface.
 - Restored the mobile menu button on both homepages, with a 44 px touch target, expanded-state announcements, and close-on-selection, outside click, or Escape behavior. Both homepages display the 16 categories present in the case catalog.
 - Added automated checks for the MFA gate, server-side access check, all 40 module names, local page resources, and the three admin languages.
 - The additive `public.v1_case_progress` table is enabled in the selected production and staging Supabase projects with row-ownership policies and no DELETE privilege. It currently contains zero learner rows; no local answers have been transferred. Two pre-existing staging learning-position rows remain untouched.
@@ -45,10 +47,10 @@ Status reviewed against deployed `main` revision `b3709a7` on 2026-12-02. This r
 
 ## Release checks and remaining gates
 
-- `node --test v1/*.test.mjs`: 38 tests passed before the homepage navigation release; this change adds a regression check keeping the category count consistent across languages.
+- `node --test v1/*.test.mjs`: 42 tests pass locally on the current unreleased branch, covering admin access gates, cloud progress safeguards, content languages, the 16-category count, PWA update behavior, and mobile navigation.
 - `node --check` passes for `admin.js`, `cloud-auth.js`, `cloud-config.js`, `app.js`, and shared scripts.
 - At release commit `7da2e83`, GitHub Actions completed the Node regression suite, `npm ci`, Next.js tests, TypeScript typecheck, and production build successfully. The local host does not have `npm`, so package commands were verified in CI.
-- GitHub Pages deployment completed successfully for `b3709a7`; the live `build-info.json` reports that revision. The homepage and English homepage load, and the mobile menu opens and closes using Escape at a 390 px viewport. The case catalog contains 16 categories; the English page count was found stale and is corrected in the current change.
+- GitHub Pages deployment completed successfully for `8143617`; the live `build-info.json` reports that revision. The homepage and English homepage load, and the mobile menu opens and closes using Escape at a 390 px viewport. The case catalog contains 16 categories and both homepage counts match.
 - Browser sign-in and TOTP enrollment with the account holder's authenticator, physical-device checks, screen-reader checks, and measured performance checks remain outstanding.
 - The production Supabase security advisory still reports leaked-password protection disabled and three pre-existing authenticated-callable `SECURITY DEFINER` functions. No new finding resulted from the additive progress table.
 - Admin module access was previously granted to the new account for one year (expires 2027-12-02). The dashboard's real MFA enrollment/sign-in must be completed by the account holder; no password or one-time code is collected by this workflow.
@@ -57,4 +59,4 @@ Status reviewed against deployed `main` revision `b3709a7` on 2026-12-02. This r
 
 ## Safe rollout and rollback
 
-Cloud progress shipped in PR #15 at `7447a17`; the English catalog shipped in PR #16 at `7da2e83`; accessible mobile navigation shipped in PR #18 at `b3709a7`. The current category-count correction is staged for review. The pre-change source remains on `backup/global-redesign-baseline-cd44fd5`, with the prior `backup/global-redesign-baseline-4f7796f` retained. Revert application code to roll back the interface; keep the Supabase table and any future learner rows. No account data, localStorage, case content, or progress was migrated or deleted.
+Cloud progress shipped in PR #15 at `7447a17`; the English catalog shipped in PR #16 at `7da2e83`; accessible mobile navigation shipped in PR #18 at `b3709a7`; count consistency shipped in PR #19 at `74ba105`; and the LEGAL CODE English interface shipped in PR #20 at `8143617`. English content for Goals, Methodology, FAQ, and Team, plus automatic refresh after a service-worker update, is staged for the next release. The pre-change source remains on `backup/global-redesign-baseline-cd44fd5`, with the prior `backup/global-redesign-baseline-4f7796f` retained. Revert application code to roll back the interface; keep the Supabase table and any future learner rows. No account data, localStorage, case content, or progress was migrated or deleted.
