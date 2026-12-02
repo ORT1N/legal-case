@@ -7,7 +7,7 @@ const read = (file) => readFileSync(new URL(file, root), 'utf8');
 
 test('offline learning shell is versioned and excludes authenticated routes', () => {
   const worker = read('sw.js');
-  assert.match(worker, /legal-case-learning-shell-v4/);
+  assert.match(worker, /legal-case-learning-shell-v5/);
   assert.match(worker, /app\.js\?v=global-redesign-4/);
   assert.match(worker, /admin\|cloud-auth/);
   assert.match(worker, /request\.method !== 'GET'/);
@@ -23,6 +23,7 @@ test('service worker cache contains static learning pages and no user records', 
   assert.doesNotMatch(worker, /localStorage|sessionStorage|service_role|SUPABASE_SERVICE_ROLE/);
   assert.doesNotMatch(worker, /'\.\/admin\.html'|'\.\/cloud-auth\.html'/);
   assert.match(worker, /pwa\.js\?v=2/);
+  assert.match(worker, /site-search\.js\?v=1/);
   const shell = worker.match(/const SHELL = \[([\s\S]*?)\];/)?.[1] || '';
   const assets = [...shell.matchAll(/'([^']+)'/g)].map((match) => match[1].split('?')[0]);
   assert.ok(assets.length > 0);
