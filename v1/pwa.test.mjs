@@ -7,7 +7,7 @@ const read = (file) => readFileSync(new URL(file, root), 'utf8');
 
 test('offline learning shell is versioned and excludes authenticated routes', () => {
   const worker = read('sw.js');
-  assert.match(worker, /legal-case-learning-shell-v2/);
+  assert.match(worker, /legal-case-learning-shell-v3/);
   assert.match(worker, /admin\|cloud-auth/);
   assert.match(worker, /request\.method !== 'GET'/);
   assert.match(worker, /url\.origin !== self\.location\.origin/);
@@ -25,7 +25,7 @@ test('service worker cache contains static learning pages and no user records', 
   const assets = [...shell.matchAll(/'([^']+)'/g)].map((match) => match[1].split('?')[0]);
   assert.ok(assets.length > 0);
   for (const asset of assets) {
-    const path = asset === './' ? 'index.html' : asset.replace(/^\.\//, '');
+    const path = asset === './' ? 'index.html' : asset.replace(/^\.\//, '').split('?')[0];
     assert.ok(existsSync(new URL(path, root)), `offline asset ${path} must exist`);
   }
 });

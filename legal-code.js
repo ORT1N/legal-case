@@ -13,17 +13,17 @@
   if (!search || !categorySelect || !results || !count || !empty || !clear) return;
 
   const categories = {
-    labor: { kk: 'Еңбек құқығы', ru: 'Трудовое право' },
-    civil: { kk: 'Азаматтық құқық', ru: 'Гражданское право' },
-    privacy: { kk: 'Дербес деректер', ru: 'Персональные данные' },
-    constitutional: { kk: 'Конституциялық құқық', ru: 'Конституционное право' },
-    administrative: { kk: 'Әкімшілік құқық', ru: 'Административное право' },
-    family: { kk: 'Отбасы құқығы', ru: 'Семейное право' },
-    land: { kk: 'Жер құқығы', ru: 'Земельное право' },
-    environmental: { kk: 'Экологиялық құқық', ru: 'Экологическое право' },
-    tax: { kk: 'Салық құқығы', ru: 'Налоговое право' },
-    procedure: { kk: 'Процестік құқық', ru: 'Процессуальное право' },
-    ip: { kk: 'Зияткерлік меншік', ru: 'Интеллектуальная собственность' }
+    labor: { kk: 'Еңбек құқығы', ru: 'Трудовое право', en: 'Labor law' },
+    civil: { kk: 'Азаматтық құқық', ru: 'Гражданское право', en: 'Civil law' },
+    privacy: { kk: 'Дербес деректер', ru: 'Персональные данные', en: 'Personal data' },
+    constitutional: { kk: 'Конституциялық құқық', ru: 'Конституционное право', en: 'Constitutional law' },
+    administrative: { kk: 'Әкімшілік құқық', ru: 'Административное право', en: 'Administrative law' },
+    family: { kk: 'Отбасы құқығы', ru: 'Семейное право', en: 'Family law' },
+    land: { kk: 'Жер құқығы', ru: 'Земельное право', en: 'Land law' },
+    environmental: { kk: 'Экологиялық құқық', ru: 'Экологическое право', en: 'Environmental law' },
+    tax: { kk: 'Салық құқығы', ru: 'Налоговое право', en: 'Tax law' },
+    procedure: { kk: 'Процестік құқық', ru: 'Процессуальное право', en: 'Procedural law' },
+    ip: { kk: 'Зияткерлік меншік', ru: 'Интеллектуальная собственность', en: 'Intellectual property' }
   };
   const categoryByTerm = [
     'labor', 'labor', 'civil', 'civil', 'civil', 'civil', 'privacy', 'civil',
@@ -50,10 +50,22 @@
       disclaimer: 'Определения даны в учебных целях и не являются юридической консультацией. Для конкретной ситуации проверяйте действующее законодательство по официальному источнику.',
       source: 'Эталонный контрольный банк нормативных правовых актов Республики Казахстан — Әділет', home: 'Главная',
       pageTitle: 'Индекс правовых понятий — LEGAL CASE', toolsLabel: 'Поиск и фильтр'
+    },
+    en: {
+      notice: 'English interface · legal terms and definitions below are currently in Kazakh and Russian',
+      kicker: 'LEGAL CODE · KZ / RU', title: 'Legal Terms Index',
+      lead: 'Browse legal terms in Kazakh and Russian. English translations are not yet available.',
+      searchLabel: 'Search', placeholder: 'Enter a Kazakh or Russian term or definition', clear: 'Clear',
+      categoryLabel: 'Legal area', all: 'All areas',
+      privacy: 'Your search is processed on this page only and is not sent to a server.',
+      count: n => `Terms shown: ${n}`, empty: 'No matching terms were found.',
+      disclaimer: 'Definitions are for learning purposes and are not legal advice. For a specific situation, verify current legislation using an official source.',
+      source: 'Official Legal Information System of the Republic of Kazakhstan — Adilet', home: 'Home',
+      pageTitle: 'Legal Terms Index — LEGAL CASE', toolsLabel: 'Search and filter'
     }
   };
 
-  const lang = () => root.lang === 'ru' ? 'ru' : 'kk';
+  const lang = () => ['ru', 'en'].includes(root.lang) ? root.lang : 'kk';
   const normalize = value => String(value || '').toLocaleLowerCase(lang()).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').trim();
 
   function fillCategories() {
