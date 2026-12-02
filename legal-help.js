@@ -1,1 +1,78 @@
-(()=>{'use strict';const root=document.documentElement,list=document.getElementById('faqList'),input=document.getElementById('legalHelpSearch'),clear=document.getElementById('legalHelpClear'),count=document.getElementById('legalHelpCount'),empty=document.getElementById('legalHelpEmpty');if(!root||!list||!input)return;const strings={kk:{label:'Сұрақтардан іздеу',placeholder:'Сұрағыңызды жазыңыз',clear:'Тазарту',shown:(n,total)=>'Көрсетілгені: '+n+' / '+total,empty:'Сәйкес сұрақ табылмады.',links:'Жылдам өту'},ru:{label:'Поиск по вопросам',placeholder:'Введите вопрос или ключевое слово',clear:'Очистить',shown:(n,total)=>'Показано: '+n+' из '+total,empty:'Подходящих вопросов не найдено.',links:'Быстрый переход'}};function lang(){return root.lang==='kk'?'kk':'ru'}function translate(){const s=strings[lang()];document.querySelectorAll('[data-help-label]').forEach(el=>{el.textContent=s[el.dataset.helpLabel]});document.querySelectorAll('[data-help-kk][data-help-ru]').forEach(el=>{el.textContent=lang()==='kk'?el.dataset.helpKk:el.dataset.helpRu});input.placeholder=s.placeholder;input.setAttribute('aria-label',s.label);clear.textContent=s.clear;empty.textContent=s.empty;document.querySelectorAll('.legal-help-links').forEach(el=>el.setAttribute('aria-label',s.links));filter()}function filter(){const q=input.value.trim().toLocaleLowerCase(lang());const items=[...list.querySelectorAll('.faq-item')];let visible=0;for(const item of items){const match=!q||item.textContent.toLocaleLowerCase(lang()).includes(q);item.hidden=!match;if(match)visible++}count.textContent=strings[lang()].shown(visible,items.length);empty.hidden=visible!==0;clear.hidden=input.value.length===0}input.addEventListener('input',filter);clear.addEventListener('click',()=>{input.value='';filter();input.focus()});new MutationObserver(filter).observe(list,{childList:true,subtree:true});new MutationObserver(translate).observe(root,{attributes:true,attributeFilter:['lang']});translate()})();
+(() => {
+  'use strict';
+
+  const root = document.documentElement;
+  const list = document.getElementById('faqList');
+  const input = document.getElementById('legalHelpSearch');
+  const clear = document.getElementById('legalHelpClear');
+  const count = document.getElementById('legalHelpCount');
+  const empty = document.getElementById('legalHelpEmpty');
+  if (!root || !list || !input || !clear || !count || !empty) return;
+
+  const strings = {
+    kk: {
+      label: 'Сұрақтардан іздеу', placeholder: 'Сұрағыңызды жазыңыз', clear: 'Тазарту',
+      shown: (n, total) => `Көрсетілгені: ${n} / ${total}`,
+      empty: 'Сәйкес сұрақ табылмады.', links: 'Жылдам өту'
+    },
+    ru: {
+      label: 'Поиск по вопросам', placeholder: 'Введите вопрос или ключевое слово', clear: 'Очистить',
+      shown: (n, total) => `Показано: ${n} из ${total}`,
+      empty: 'Подходящих вопросов не найдено.', links: 'Быстрый переход'
+    },
+    en: {
+      label: 'Search questions', placeholder: 'Enter a question or keyword', clear: 'Clear',
+      shown: (n, total) => `Showing ${n} of ${total}`,
+      empty: 'No matching questions found.', links: 'Quick links'
+    }
+  };
+
+  function lang() {
+    return Object.hasOwn(strings, root.lang) ? root.lang : 'kk';
+  }
+
+  function filter() {
+    const locale = lang();
+    const query = input.value.trim().toLocaleLowerCase(locale);
+    const items = [...list.querySelectorAll('.faq-item')];
+    let visible = 0;
+    for (const item of items) {
+      const matches = !query || item.textContent.toLocaleLowerCase(locale).includes(query);
+      item.hidden = !matches;
+      if (matches) visible++;
+    }
+    count.textContent = strings[locale].shown(visible, items.length);
+    empty.textContent = strings[locale].empty;
+    empty.hidden = visible !== 0;
+    clear.hidden = input.value.length === 0;
+  }
+
+  function translate() {
+    const locale = lang();
+    const copy = strings[locale];
+    document.querySelectorAll('[data-help-label]').forEach((element) => {
+      element.textContent = copy[element.dataset.helpLabel] || '';
+    });
+    document.querySelectorAll('[data-help-kk][data-help-ru]').forEach((element) => {
+      const labels = { kk: element.dataset.helpKk, ru: element.dataset.helpRu, en: element.dataset.helpEn };
+      element.textContent = labels[locale] || labels.ru || labels.kk || '';
+    });
+    input.placeholder = copy.placeholder;
+    input.setAttribute('aria-label', copy.label);
+    clear.textContent = copy.clear;
+    document.querySelectorAll('.legal-help-links').forEach((element) => {
+      element.setAttribute('aria-label', copy.links);
+    });
+    filter();
+  }
+
+  input.addEventListener('input', filter);
+  clear.addEventListener('click', () => {
+    input.value = '';
+    filter();
+    input.focus();
+  });
+  new MutationObserver(translate).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  new MutationObserver(filter).observe(list, { childList: true, subtree: true });
+  translate();
+})();

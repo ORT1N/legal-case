@@ -137,3 +137,11 @@ test('all homepages display the actual number of legal areas', () => {
   assert.match(home, new RegExp(`id="statBranches">${categories}<\\/strong>`));
   assert.match(page, new RegExp(`<strong>${categories}<\\/strong> legal areas`));
 });
+
+test('methodology and FAQ use the current 16-area catalog count', () => {
+  const app = read('app.js');
+  assert.match(app, /step_1_d: '16 құқықтық бағыттың бірін таңдаңыз/);
+  assert.match(app, /step_1_d: 'Выберите одно из 16 направлений/);
+  assert.match(app, /150 оқу кейсі 16 бағытқа бөлінген/);
+  assert.match(app, /150 учебных кейсов распределены по 16 направлениям/);
+});

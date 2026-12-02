@@ -27,7 +27,7 @@ jobs:
 
           const page = readFileSync('faq.html', 'utf8');
           const feature = readFileSync('legal-help.js', 'utf8');
-          for (const required of ['legal-help.css?v=1', 'legal-help.js?v=1', 'id="legalHelpSearch"', 'id="faqList"', 'data-help-kk=', 'data-help-ru=']) {
+          for (const required of ['legal-help.css?v=1', 'legal-help.js?v=2', 'id="legalHelpSearch"', 'id="faqList"', 'data-help-kk=', 'data-help-ru=']) {
             if (!page.includes(required)) throw new Error('Missing FAQ element: ' + required);
           }
           for (const [, raw] of page.matchAll(/(?:src|href)="([^"]+)"/g)) {

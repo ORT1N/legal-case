@@ -64,7 +64,7 @@
       method_title: 'Оқыту әдістемесі және алгоритм',
       method_sub: 'Әрбір кейс 6 кезеңдік кәсіби заңгерлік талдау логикасына негізделген.',
       step_1_t: 'Саланы таңдау',
-      step_1_d: '8 құқықтық бағыттың бірін таңдаңыз немесе аралас режимді қосыңыз.',
+      step_1_d: '16 құқықтық бағыттың бірін таңдаңыз немесе барлық кейстерді шолыңыз.',
       step_2_t: 'Жағдайды зерделеу',
       step_2_d: 'Ұсынылған өмірлік немесе кәсіби фабуланың мән-жайларын мұқият оқыңыз.',
       step_3_t: 'Құқықтық саралау',
@@ -177,7 +177,7 @@
       method_title: 'Методика обучения и алгоритм',
       method_sub: 'Каждый кейс построен по 6-этапной логике профессиональной юридической квалификации.',
       step_1_t: 'Выбор отрасли',
-      step_1_d: 'Выберите одно из 8 правовых направлений или работайте по всей базе кейсов.',
+      step_1_d: 'Выберите одно из 16 направлений или просматривайте все кейсы.',
       step_2_t: 'Изучение фабулы',
       step_2_d: 'Внимательно проанализируйте обстоятельства предложенной жизненной или учебной ситуации.',
       step_3_t: 'Правовая квалификация',
@@ -263,6 +263,38 @@
       case_search_placeholder: 'Search case text or legal reference…', sort_default: 'Default order',
       sort_title_asc: 'Title: A–Z', sort_title_desc: 'Title: Z–A', sort_label: 'Sort',
       cases_page_title: 'Legal Case — Case library',
+      page_goals_title: 'LEGAL CASE — Project goals',
+      page_method_title: 'LEGAL CASE — Learning methodology',
+      page_faq_title: 'LEGAL CASE — Frequently asked questions',
+      page_team_title: 'LEGAL CASE — Project team',
+      goals_title: 'Project goals',
+      goals_sub: 'Turn legal knowledge into practical decision-making skills.',
+      goal_1_t: 'Legal reasoning',
+      goal_1_d: 'Build the ability to identify legal issues in everyday situations.',
+      goal_2_t: 'Applying the law',
+      goal_2_d: 'Choose a sound course of action using the codes and laws of the Republic of Kazakhstan.',
+      goal_3_t: 'Rights and responsibilities',
+      goal_3_d: 'Help school pupils, students, and people of all ages understand their rights and responsibilities.',
+      goal_4_t: 'Preventing violations',
+      goal_4_d: 'Learn to prevent online fraud, employment disputes, and consumer conflicts.',
+      method_title: 'Learning method and steps',
+      method_sub: 'Each case follows a six-step approach to legal analysis.',
+      step_1_t: 'Choose an area',
+      step_1_d: 'Choose one of 16 areas of law or browse all cases.',
+      step_2_t: 'Review the situation',
+      step_2_d: 'Read the facts of the everyday or study scenario carefully.',
+      step_3_t: 'Identify the legal issue',
+      step_3_d: 'Determine which rights may be affected and which facts matter legally.',
+      step_4_t: 'Choose an action',
+      step_4_d: 'Select the option that best fits the applicable law.',
+      step_5_t: 'Check the legal source',
+      step_5_d: 'Compare the selected answer with the cited legislation of Kazakhstan.',
+      step_6_t: 'Review the outcome',
+      step_6_d: 'Read why the answer is correct and what risks other choices may involve.',
+      faq_title: 'Frequently asked questions',
+      faq_sub: 'Answers about the learning platform, accounts, and use of personal data.',
+      team_title: 'Project team',
+      team_sub: 'Republic of Kazakhstan · LEGAL CASE',
       back_catalog: '← Case catalog', exam_content_notice: 'The exam content is currently available in Kazakh and Russian.',
       english_content_notice: 'English interface. Case descriptions, explanations and legal references are currently available in Kazakh and Russian.'
     }
@@ -270,31 +302,35 @@
 
   const FAQ_DATA = [
     {
-      q: { kk: 'Legal Case тренажері кімдерге арналған?', ru: 'Для кого предназначен тренажёр Legal Case?' },
+      q: { kk: 'Legal Case тренажері кімдерге арналған?', ru: 'Для кого предназначен тренажёр Legal Case?', en: 'Who is the Legal Case learning platform for?' },
       a: {
         kk: 'Платформа мектеп оқушыларына, колледж және ЖОО студенттеріне, сондай-ақ өз құқықтарын білгісі келетін кез келген жастағы азаматтарға арналған.',
-        ru: 'Платформа создана для всех категорий пользователей: школьников, студентов колледжей и вузов, а также граждан любого возраста, желающих разбираться в своих правах.'
+        ru: 'Платформа создана для всех категорий пользователей: школьников, студентов колледжей и вузов, а также граждан любого возраста, желающих разбираться в своих правах.',
+        en: 'It is designed for school pupils, college and university students, and people of all ages who want to understand their rights.'
       }
     },
     {
-      q: { kk: 'Сертификатты қалай алуға болады?', ru: 'Как получить именной сертификат Legal Case?' },
+      q: { kk: 'Сертификатты қалай алуға болады?', ru: 'Как получить именной сертификат Legal Case?', en: 'How do I qualify for a certificate?' },
       a: {
-        kk: 'Тіркелген пайдаланушы кемінде 10 кейсті шешіп, 95%-дан жоғары нәтиже көрсеткен кезде ЖСН негізінде именной сертификат автоматты түрде ашылады.',
-        ru: 'Зарегистрированный пользователь должен решить минимум 10 кейсов с точностью строго выше 95%, после чего становится доступен именной сертификат с привязкой к ИИН.'
+        kk: 'Оқу нұсқасында сертификатқа арналған өлшемдер: кемінде 10 кейс және 95%-дан жоғары дәлдік. Бұл көрсеткіштер жобаның ресми сертификатты тексеру қызметі іске қосылды дегенді білдірмейді.',
+        ru: 'В учебной версии ориентир для сертификата — не менее 10 кейсов и точность выше 95%. Эти показатели не означают, что проверка официальных сертификатов уже запущена.',
+        en: 'The learning demo shows an eligibility target of at least 10 solved cases and accuracy above 95%. This does not mean official certificate verification is active.'
       }
     },
     {
-      q: { kk: 'Тіркелу кезінде ЖСН (ИИН) не үшін сұралады және деректер қалай қорғалады?', ru: 'Зачем при регистрации запрашивается ИИН и как защищаются данные?' },
+      q: { kk: 'Неге ескі тіркеу нысаны ЖСН сұрайды және басқа жол бар ма?', ru: 'Почему старая форма регистрации спрашивает ИИН и есть ли другой способ?', en: 'Why does the legacy registration form ask for an IIN, and is there another option?' },
       a: {
-        kk: 'ЖСН пайдаланушыны бірегей сәйкестендіру және сертификатты растау үшін қолданылады. Деректерді өңдеу ҚР «Дербес деректер және оларды қорғау туралы» Заңына сәйкес жүргізіледі.',
-        ru: 'ИИН используется для однозначной идентификации пользователя, учёта прогресса и верификации сертификата. Обработка осуществляется строго с согласия субъекта по Закону РК № 94-V.'
+        kk: 'Ескі жергілікті тіркеу нысанында ЖСН өрісі бар. Бұл демо-нұсқада нақты немесе құпия деректерді енгізбеңіз; бұлттық аккаунтқа электрондық пошта қолданылады. ЖСН-ды LEGAL AI-ге жібермеңіз және ескі нысанды қолданар алдында деректер туралы хабарламаны оқыңыз.',
+        ru: 'В старой локальной форме регистрации есть поле ИИН. В этой учебной версии не вводите реальные или конфиденциальные данные; для облачного аккаунта используется электронная почта. Не отправляйте ИИН в LEGAL AI и перед использованием старой формы прочитайте уведомление о данных.',
+        en: 'The legacy local registration form includes an IIN field. Do not enter real or confidential data in this learning demo; the cloud account uses email. Never send an IIN to LEGAL AI, and review the data notice before using the legacy form.'
       }
     },
     {
-      q: { kk: 'Тренажерде қандай құқық салалары қамтылған?', ru: 'Какие отрасли права охватывает тренажёр?' },
+      q: { kk: 'Тренажерде қандай құқық салалары қамтылған?', ru: 'Какие отрасли права охватывает тренажёр?', en: 'Which areas of law are included?' },
       a: {
-        kk: 'Платформа 8 негізгі бағытты біріктіреді: еңбек, азаматтық, тұтынушылар құқығы, цифрлық, әкімшілік, қылмыстық, конституциялық және рим құқығы.',
-        ru: 'Платформа объединяет 8 направлений: трудовое, гражданское, права потребителей, цифровое, административное, уголовное, конституционное и римское право.'
+        kk: 'Каталогта 150 оқу кейсі 16 бағытқа бөлінген: еңбек, азаматтық, тұтынушылар, цифрлық, әкімшілік, қылмыстық, конституциялық, рим, отбасы, жер, экологиялық, салық, процестік, халықаралық құқық, зияткерлік меншік және кәсіпкерлік құқық.',
+        ru: 'В каталоге 150 учебных кейсов распределены по 16 направлениям: трудовое, гражданское, защита потребителей, цифровое, административное, уголовное, конституционное, римское, семейное, земельное, экологическое, налоговое, процессуальное, международное, интеллектуальная собственность и предпринимательское право.',
+        en: 'The catalog contains 150 learning cases across 16 areas: labor, civil, consumer, digital, administrative, criminal, constitutional, Roman, family, land, environmental, tax, procedural, international, intellectual property, and business law.'
       }
     }
   ];
