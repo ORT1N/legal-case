@@ -12,6 +12,9 @@
       admin:'Administration',home:'Home',language:'Language',loginTitle:'Sign in to the admin panel',loginIntro:'Use your confirmed LEGAL CASE account. An authenticator app is required for access.',email:'Email address',password:'Password',login:'Sign in',securityNote:'Your password is sent only to Supabase Auth and is not stored by this page.',mfaTitle:'Verify your sign-in',mfaIntro:'Enter the one-time code from your authenticator app.',enrollNotice:'OWNER access requires multi-factor authentication. Add LEGAL CASE to an authenticator app, then verify the code.',manualKey:'Manual setup key',copyKey:'Copy key',otpLabel:'Authenticator code',verify:'Verify',cancel:'Sign out',deniedTitle:'No active admin permissions',deniedIntro:'You are signed in, but no active admin modules were found for this account.',logout:'Sign out',loading:'Checking your secure session…',dashboardTitle:'Control center',dashboardIntro:'The server verified your current multi-factor session and permissions.',signedInAs:'Signed in as',secureSession:'Secure session',mfaVerified:'MFA verified',activeModules:'Active modules',modulesTitle:'Admin modules',modulesIntro:'This list came from Supabase after session and permission checks.',refresh:'Refresh modules',moduleRoadmap:'This panel shows current permissions. Working tools for each module are being connected in stages; module cards do not change data.',privatePanel:'Restricted administration area',groupOverview:'Overview',groupUsers:'Users and access',groupEducation:'Education and practice',groupLegal:'Legal services',groupContent:'Content and design',groupCommunication:'Communications',groupSecurity:'Security',groupAnalytics:'Analytics',groupInfra:'Infrastructure',loadError:'Could not verify admin permissions. Check your connection and try again.',noModules:'This account has no active admin permissions.',authError:'Sign-in failed. Check your email and password.',mfaError:'Could not verify the code. Enter a fresh code.',enrollError:'Could not set up the authenticator app. Refresh the page and try again.',copied:'Key copied.',copyError:'Could not copy the key. Select it manually.',signedOut:'You have signed out.',expired:'Your session ended. Sign in again.'
     }
   };
+  Object.assign(copy.kk, { moduleRoadmap:'Көптеген карточкалар тек құқықтарды көрсетеді. Translation Center нұсқалары черновик болып қалады; жариялау әлі қосылмаған.', translationTitle:'Аударма орталығы', translationDraftOnly:'Сақталған нұсқалар черновик болып қалады және жарияланған сайтты өзгертпейді.', translationClose:'Модульдерге оралу', translationKey:'Ресурс кілті', translationLocale:'Тіл', translationLoad:'Нұсқалар тарихын жүктеу', translationBody:'Черновик мәтіні', translationLimit:'4 000 таңбаға дейін', translationSave:'Жаңа нұсқаны сақтау', translationHistory:'Нұсқалар тарихы', translationEmpty:'Бұл кілт пен тіл үшін черновик жоқ.', translationLoaded:'Черновик тарихы жүктелді.', translationSaved:'Жаңа черновик нұсқасы сақталды.', translationConflict:'Нұсқаны басқа біреу өзгерткен. Қайта жүктеп, жаңартыңыз.', translationError:'Черновикті жүктеу не сақтау мүмкін болмады.', translationReloadConfirm:'Қайта жүктеу сақталмаған мәтінді алмастырады. Жалғастыру керек пе?', translationOpen:'Аудармаларды өңдеу' });
+  Object.assign(copy.ru, { moduleRoadmap:'Большинство карточек только показывают права. Версии в центре переводов остаются черновиками; публикация пока не подключена.', translationTitle:'Центр переводов', translationDraftOnly:'Сохранённые версии остаются черновиками и не меняют опубликованный сайт.', translationClose:'К модулям', translationKey:'Ключ ресурса', translationLocale:'Язык', translationLoad:'Загрузить историю', translationBody:'Текст черновика', translationLimit:'До 4 000 символов', translationSave:'Сохранить новую версию', translationHistory:'История версий', translationEmpty:'Для этого ключа и языка черновиков пока нет.', translationLoaded:'История черновиков загружена.', translationSaved:'Новая версия черновика сохранена.', translationConflict:'Версия уже изменилась. Загрузите историю и повторите правку.', translationError:'Не удалось загрузить или сохранить черновик.', translationReloadConfirm:'Загрузка истории заменит несохранённый текст. Продолжить?', translationOpen:'Открыть переводы' });
+  Object.assign(copy.en, { moduleRoadmap:'Most cards only show permissions. Translation Center revisions remain drafts; publishing is not connected yet.', translationTitle:'Translation center', translationDraftOnly:'Saved revisions stay as drafts and do not change the published site.', translationClose:'Back to modules', translationKey:'Resource key', translationLocale:'Language', translationLoad:'Load revision history', translationBody:'Draft text', translationLimit:'Up to 4,000 characters', translationSave:'Save new revision', translationHistory:'Revision history', translationEmpty:'No draft exists for this key and language yet.', translationLoaded:'Draft history loaded.', translationSaved:'New draft revision saved.', translationConflict:'This draft changed elsewhere. Reload the history before saving.', translationError:'Could not load or save the draft.', translationReloadConfirm:'Reloading history will replace unsaved text. Continue?', translationOpen:'Open translations' });
   const groups = [
     ['groupOverview',['admin-dashboard']],
     ['groupUsers',['user-management','role-management','access-center']],
@@ -37,6 +40,12 @@
   let userEmail = '';
   let activeStatus = '';
   let activeStatusError = true;
+  let translationExpectedRevision = null;
+  let translationLoadedFor = '';
+  let translationOriginalBody = '';
+  let translationBackFocus = null;
+  let translationBusy = false;
+  let activeModules = [];
 
   try { const saved = localStorage.getItem('lc_lang'); if (saved === 'kk' || saved === 'ru' || saved === 'en') lang = saved; } catch {}
 
@@ -102,6 +111,7 @@
       const { data, error } = await client.rpc('lc_my_admin_modules');
       if (error) throw error;
       const modules = Array.isArray(data) ? data : [];
+      activeModules = modules;
       if (!modules.length) {
         setView('deniedView');
         status('noModules');
@@ -162,7 +172,123 @@
     const title = document.createElement('strong');
     title.textContent = String(module.title || module.slug || '');
     card.append(mark, title);
+    if (module.slug === 'translation-center') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.textContent = t('translationOpen');
+      action.addEventListener('click', () => openTranslationCenter(action));
+      card.append(action);
+    }
     return card;
+  }
+
+  function translationToken() {
+    return `${byId('translationKey').value.trim()}\u0000${byId('translationLocale').value}`;
+  }
+  function translationHasUnsavedText() {
+    return !byId('translationEditForm').hidden && byId('translationBody').value !== translationOriginalBody;
+  }
+  function updateTranslationSaveState() {
+    byId('saveTranslation').disabled = translationBusy || !translationLoadedFor || translationLoadedFor !== translationToken();
+    byId('loadTranslation').disabled = translationBusy;
+    byId('translationKey').disabled = translationBusy;
+    byId('translationLocale').disabled = translationBusy;
+    byId('translationBody').disabled = translationBusy;
+  }
+  function setTranslationBusy(value) {
+    translationBusy = value;
+    updateTranslationSaveState();
+  }
+  function openTranslationCenter(button) {
+    translationBackFocus = button;
+    byId('moduleGroups').hidden = true;
+    byId('moduleNotice').hidden = true;
+    byId('translationPanel').hidden = false;
+    byId('translationKey').focus();
+  }
+  function closeTranslationCenter() {
+    byId('translationPanel').hidden = true;
+    byId('moduleGroups').hidden = false;
+    byId('moduleNotice').hidden = false;
+    translationBackFocus?.focus();
+  }
+  function renderTranslationHistory(rows) {
+    const list = byId('translationHistoryList');
+    list.replaceChildren();
+    if (!rows.length) {
+      const empty = document.createElement('li');
+      empty.textContent = t('translationEmpty');
+      list.append(empty);
+      return;
+    }
+    for (const row of rows) {
+      const item = document.createElement('li');
+      const heading = document.createElement('strong');
+      heading.textContent = `#${row.revision} · ${new Date(row.created_at).toLocaleString(lang)}`;
+      const body = document.createElement('p');
+      body.textContent = String(row.body || '');
+      item.append(heading, body);
+      list.append(item);
+    }
+  }
+  async function loadTranslationHistory({ confirmChanges = true } = {}) {
+    const key = byId('translationKey').value.trim();
+    if (!byId('translationKey').reportValidity()) return;
+    const token = translationToken();
+    if (confirmChanges && translationHasUnsavedText() && !window.confirm(t('translationReloadConfirm'))) return;
+    setTranslationBusy(true);
+    try {
+      const { data, error } = await client.rpc('lc_translation_history', {
+        p_key: key,
+        p_locale: byId('translationLocale').value
+      });
+      if (error) throw error;
+      const rows = Array.isArray(data) ? data : [];
+      const latest = rows[0] || null;
+      translationExpectedRevision = latest ? Number(latest.revision) : 0;
+      translationLoadedFor = token;
+      translationOriginalBody = String(latest?.body || '');
+      byId('translationBody').value = translationOriginalBody;
+      byId('translationEditForm').hidden = false;
+      renderTranslationHistory(rows);
+      status('translationLoaded', false);
+    } catch {
+      status('translationError');
+    } finally {
+      setTranslationBusy(false);
+    }
+  }
+  async function saveTranslationDraft(event) {
+    event.preventDefault();
+    if (translationBusy || !byId('translationEditForm').reportValidity()) return;
+    const token = translationToken();
+    if (translationLoadedFor !== token || translationExpectedRevision === null) return;
+    setTranslationBusy(true);
+    try {
+      const { data, error } = await client.rpc('lc_save_translation_draft', {
+        p_key: byId('translationKey').value.trim(),
+        p_locale: byId('translationLocale').value,
+        p_expected: translationExpectedRevision,
+        p_body: byId('translationBody').value
+      });
+      if (error) {
+        if (error.code === '40001' || String(error.message || '').includes('Translation changed')) {
+          translationLoadedFor = '';
+          status('translationConflict');
+          return;
+        }
+        throw error;
+      }
+      translationExpectedRevision = Number(data);
+      translationOriginalBody = byId('translationBody').value;
+      await loadTranslationHistory({ confirmChanges: false });
+      status('translationSaved', false);
+    } catch {
+      status('translationError');
+    } finally {
+      setTranslationBusy(false);
+    }
   }
 
   async function beginAdminAccess(session) {
@@ -247,7 +373,10 @@
       try { localStorage.setItem('lc_lang', lang); } catch {}
       renderLanguage();
       const dashboard = byId('dashboardView');
-      if (!dashboard.hidden) byId('moduleNotice').textContent = t('moduleRoadmap');
+      if (!dashboard.hidden) {
+        byId('moduleNotice').textContent = t('moduleRoadmap');
+        renderModules(activeModules);
+      }
     }));
     byId('loginForm').addEventListener('submit', async event => {
       event.preventDefault();
@@ -271,6 +400,11 @@
     byId('deniedLogout').addEventListener('click', signOut);
     byId('logout').addEventListener('click', signOut);
     byId('refreshModules').addEventListener('click', loadModules);
+    byId('translationLoadForm').addEventListener('submit', event => { event.preventDefault(); loadTranslationHistory(); });
+    byId('translationEditForm').addEventListener('submit', saveTranslationDraft);
+    byId('closeTranslation').addEventListener('click', closeTranslationCenter);
+    byId('translationKey').addEventListener('input', updateTranslationSaveState);
+    byId('translationLocale').addEventListener('change', updateTranslationSaveState);
     byId('copySecret').addEventListener('click', async () => {
       const secret = byId('manualSecret').textContent;
       try { await navigator.clipboard.writeText(secret); status('copied', false); }
