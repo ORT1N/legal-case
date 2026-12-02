@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "style.css"
+      - "app.js"
+      - "cases.js"
       - "ed-home.css"
       - "global-design.css"
       - "ed-home.js"
@@ -16,6 +18,7 @@ on:
       - "manifest.webmanifest"
       - "v1/pwa.test.mjs"
       - "v1/case-progress-sync.test.mjs"
+      - "v1/english-case-catalog.test.mjs"
       - "supabase/migrations/**"
       - "docs/sql/rollback-v1-case-progress.sql"
       - "en.html"

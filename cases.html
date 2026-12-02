@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="manifest" href="manifest.webmanifest">
-  <title>Legal Case — Кейстер / Кейсы</title>
+  <title data-i18n="cases_page_title">Legal Case — Кейстер / Кейсы</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=v1-design-2" />
+  <link rel="stylesheet" href="style.css?v=v1-design-2-en" />
 <style>
 .clean-trainer .clean-actions{display:flex;gap:10px;justify-content:flex-end;margin-bottom:16px}.clean-actions button{padding:10px 16px;border:1px solid #a58a50;border-radius:8px;background:transparent;color:inherit;cursor:pointer}.clean-trainer .trainer-layout{display:block;max-width:850px;margin:auto}.clean-trainer .case-list-panel{display:none}.clean-trainer .case-workspace{width:100%;min-width:0}.clean-trainer .section-head{margin-bottom:20px}.clean-trainer .section-kicker,.clean-trainer #demoNotice,.clean-trainer #v5Tools{display:none}.clean-trainer.catalog-mode #categoryFilters{display:flex;flex-wrap:wrap;gap:8px}.clean-trainer.catalog-mode .filter-chip{min-height:40px}.clean-trainer.catalog-mode .trainer-layout,.clean-trainer.catalog-mode .clean-stats,.clean-trainer.catalog-mode #cleanBack{display:none}.clean-trainer:not(.catalog-mode) #categoryFilters,.clean-trainer:not(.catalog-mode) .subfilter-bar,.clean-trainer:not(.catalog-mode) #caseExplorer{display:none}.clean-stats{margin:12px 0}.clean-stats summary{cursor:pointer}.clean-trainer #learningDashboard,.clean-trainer #v5Achievements{display:none}.clean-trainer.clean-light{background:#f4f6f9;color:#17263b;--ink:#17263b;--ink-muted:#475569}.clean-light .case-workspace,.clean-light .filter-chip,.clean-light .option-btn,.clean-light .header{background:#fff;color:#17263b}.clean-light .option-btn.is-correct{background:#d1fae5}.clean-light .option-btn.is-wrong{background:#fee2e2}@media(max-width:600px){.clean-trainer.catalog-mode #categoryFilters{display:flex;flex-wrap:wrap;gap:8px}.clean-trainer .case-workspace{padding:14px}.clean-trainer .clean-actions{flex-wrap:wrap}.clean-trainer .ws-meta{flex-wrap:wrap}}
 </style><link rel="stylesheet" href="visual.css?v=global-redesign-2" /><link rel="stylesheet" href="global-design.css?v=phase2" />
@@ -38,6 +38,7 @@
         <div class="lang-switch" role="group" aria-label="Language switch">
           <button type="button" class="lang-btn active" data-lang="kk">KZ</button>
           <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
         </div>
         <div id="userStatusArea" class="user-area"></div>
         <button type="button" class="burger" id="burgerBtn" aria-label="Menu">
@@ -55,10 +56,11 @@
       <span class="section-kicker">03 / LEGAL CASE</span>
         <h1 data-i18n="cases_title">Интерактивті кейс-тренажер</h1>
         <p data-i18n="cases_sub">Құқық саласын таңдап, практикалық есептерді шешіңіз.</p>
-        <a class="btn btn-outline cloud-entry" href="cloud-auth.html"><span lang="kk">Бұлттық аккаунт</span><span lang="ru">Облачный аккаунт</span></a>
+        <a class="btn btn-outline cloud-entry" href="cloud-auth.html"><span lang="kk">Бұлттық аккаунт</span><span lang="ru">Облачный аккаунт</span><span lang="en">Cloud account</span></a>
+        <p class="lc-note" id="caseLanguageNotice" hidden></p>
       </div>
 
-      <div class="clean-actions"><button id="cleanBack" type="button">← Каталог / Каталог</button><button id="cleanTheme" type="button">☀ / ☾</button><button id="cleanFull" type="button">⛶</button></div><div class="filter-bar" id="categoryFilters"></div>
+      <div class="clean-actions"><button id="cleanBack" type="button" data-i18n="back_catalog">← Каталог / Каталог</button><button id="cleanTheme" type="button" aria-label="Toggle theme">☀ / ☾</button><button id="cleanFull" type="button" aria-label="Toggle full screen">⛶</button></div><div class="filter-bar" id="categoryFilters"></div>
 
       <div class="subfilter-bar">
         <div class="status-pills" id="statusFilterGroup">
@@ -68,14 +70,14 @@
           <button type="button" class="status-pill" data-stfilter="bookmarked" data-i18n="st_bookmarked">Таңдаулы</button>
         </div>
         <div class="case-search-box">
-          <input type="text" id="publicCaseSearch" placeholder="Іздеу / Поиск по тексту или статье..." />
+          <input type="text" id="publicCaseSearch" placeholder="Іздеу / Поиск по тексту или статье..." data-i18n-placeholder="case_search_placeholder" />
         </div>
         <label class="case-sort-control" for="caseSortSelect">
-          <span>Реттеу / Сортировка</span>
-          <select id="caseSortSelect" aria-label="Реттеу / Сортировка">
-            <option value="default">Әдепкі / По умолчанию</option>
-            <option value="title-asc">Атауы: A–Я / Название: А–Я</option>
-            <option value="title-desc">Атауы: Я–A / Название: Я–А</option>
+          <span data-i18n="sort_label">Реттеу / Сортировка</span>
+          <select id="caseSortSelect" aria-label="Реттеу / Сортировка" data-i18n-aria-label="sort_label">
+            <option value="default" data-i18n="sort_default">Әдепкі / По умолчанию</option>
+            <option value="title-asc" data-i18n="sort_title_asc">Атауы: A–Я / Название: А–Я</option>
+            <option value="title-desc" data-i18n="sort_title_desc">Атауы: Я–A / Название: Я–А</option>
           </select>
         </label>
       </div>
@@ -132,7 +134,7 @@
 
   <script src="cases.js?v=5.1.3"></script>
   <script src="glossary.js?v=5.0"></script>
-      <script src="app.js?v=case-explorer-1"></script>
+<script src="app.js?v=case-explorer-en-1"></script>
 <script>
 (()=>{const b=document.body;try{b.classList.toggle('clean-light',localStorage.getItem('lc_clean_theme')==='light')}catch(e){}document.getElementById('cleanTheme').onclick=()=>{b.classList.toggle('clean-light');try{localStorage.setItem('lc_clean_theme',b.classList.contains('clean-light')?'light':'dark')}catch(e){}};document.getElementById('cleanFull').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await b.requestFullscreen()}catch(e){}}})();
 </script><script src="visual.js?v=design-system-1"></script>

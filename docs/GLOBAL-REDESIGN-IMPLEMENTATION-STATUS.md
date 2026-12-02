@@ -1,6 +1,6 @@
 # LEGAL CASE Global Redesign — implementation status
 
-Status reviewed against `main` revision `dbd00c8` on 2026-12-02 and the current cloud-progress work. This report distinguishes observed code from the intended acceptance criteria in `LEGAL-CASE-GLOBAL-REDESIGN.md`. A feature is not considered complete because a route, card, or database module name exists.
+Status reviewed against `main` revision `7447a17` on 2026-12-02 and the current case-catalog English work. This report distinguishes observed code from the intended acceptance criteria in `LEGAL-CASE-GLOBAL-REDESIGN.md`. A feature is not considered complete because a route, card, or database module name exists.
 
 ## Delivered in this change set
 
@@ -10,6 +10,7 @@ Status reviewed against `main` revision `dbd00c8` on 2026-12-02 and the current 
 - Added a responsive access dashboard that categorizes all 40 registered module slugs. It shows permissions only; it does not claim that the underlying module operations have been implemented.
 - Centralized the public Supabase client configuration for the account and admin pages. No service-role or secret key is used.
 - Added English to the cloud sign-in screen; KZ/RU/EN controls use the existing language preference.
+- Added an English interface option for the case catalog and trainer controls. Case descriptions, answer options, explanations, and legal citations remain in Kazakh/Russian and are disclosed as such.
 - Added automated checks for the MFA gate, server-side access check, all 40 module names, local page resources, and the three admin languages.
 - The additive `public.v1_case_progress` table is enabled in the selected production and staging Supabase projects with row-ownership policies and no DELETE privilege. It currently contains zero learner rows; no local answers have been transferred. Two pre-existing staging learning-position rows remain untouched.
 - A data-preserving rollback script revokes table access without deleting the table or learner answers.
@@ -31,7 +32,7 @@ Status reviewed against `main` revision `dbd00c8` on 2026-12-02 and the current 
 | 10 Interactions | Forms, focus styles, modals, and some loading states exist. Cross-site consistency and operation-specific confirmations need review. | Partial |
 | 11 Icons | A small inline SVG set replaces emoji in the main legal category chips. A complete reusable licensed icon library is not present. | Partial |
 | 12 Motion | Reduced-motion handling exists. A complete motion system and manual motion preference are not verified. | Partial |
-| 13 Case catalog | Search/filter/catalog behavior, URL state, empty state, and regression checks exist. Filter coverage and scale testing against larger datasets remain. | Partial |
+| 13 Case catalog | Search/filter/catalog behavior, URL state, empty state, and regression checks exist. English controls and area labels are available, with a clear KZ/RU content notice. Filter coverage and scale testing against larger datasets remain. | Partial |
 | 14 Trainer | Case practice and scoring remain local by default. An account holder can explicitly compare answers, upload cloud-missing answers, replace selected conflicts, or restore missing cloud answers. Other requested exercise formats are incomplete. | Partial |
 | 15 LEGAL AI | Local legal-reference pages have official sources and explain that AI is unavailable. There is no model endpoint or secure server-side AI proxy. | Safe fallback |
 | 16 Education | Academy preview, lessons, and exam controls exist. Course depth, verified exam results, and certificate issuance are incomplete. | Partial |
@@ -42,16 +43,16 @@ Status reviewed against `main` revision `dbd00c8` on 2026-12-02 and the current 
 
 ## Release checks and remaining gates
 
-- `node --test v1/*.test.mjs`: 35 tests pass locally, including consent gates, conflict handling, local restore, payload shape, and RLS migration checks. GitHub Actions validation for the current cloud-progress change is pending.
+- `node --test v1/*.test.mjs`: 36 tests pass locally, including cloud-transfer safeguards and the English case-catalog controls. The catalog English change is not yet merged or deployed.
 - `node --check` passes for `admin.js`, `cloud-auth.js`, `cloud-config.js`, `app.js`, and shared scripts.
-- At release commit `981c415`, GitHub Actions completed `npm ci`, Next.js tests, TypeScript typecheck, and production build successfully. The local host does not have `npm`, so those package commands were verified in CI.
-- GitHub Pages build and deployment completed successfully for `981c415`; the live `build-info.json` reports the same revision, and the live admin/auth pages and client assets return HTTP 200 with the updated controls.
+- At release commit `7447a17`, GitHub Actions completed the Node regression suite, `npm ci`, Next.js tests, TypeScript typecheck, and production build successfully. The local host does not have `npm`, so package commands were verified in CI.
+- GitHub Pages build and deployment completed successfully for `7447a17`; the live `build-info.json` reports the same revision. The account page and cloud-progress helper return HTTP 200.
 - Browser sign-in and TOTP enrollment with the account holder's authenticator, physical-device checks, screen-reader checks, and measured performance checks remain outstanding.
-- The production Supabase security advisory currently reports leaked-password protection disabled and three authenticated-callable `SECURITY DEFINER` functions. Those findings require a deliberate review; no production setting or schema was changed here.
+- The production Supabase security advisory still reports leaked-password protection disabled and three pre-existing authenticated-callable `SECURITY DEFINER` functions. No new finding resulted from the additive progress table.
 - Admin module access was previously granted to the new account for one year (expires 2027-12-02). The dashboard's real MFA enrollment/sign-in must be completed by the account holder; no password or one-time code is collected by this workflow.
 - The TЗ does not define the role-to-module permission matrix, two-person approval rules in executable detail, or legal grounds for processing account/IIN data. These are not invented in this implementation.
 - The shared English home and account screens do not mean that the full legal case and learning content has been translated. The English home currently discloses the KZ/RU content limitation.
 
 ## Safe rollout and rollback
 
-The implementation is isolated on `codex/global-redesign-secure-admin`. The pre-change source remains on `backup/global-redesign-baseline-cd44fd5`, with the prior `backup/global-redesign-baseline-4f7796f` also retained. The code changes are additive at the app layer; rollback is to revert this change set. No Supabase schema or learner data is altered by this branch.
+Cloud progress shipped in PR #15 at `7447a17`; the selected English catalog change is isolated on `codex/case-catalog-english` and has not been deployed. The pre-change source remains on `backup/global-redesign-baseline-cd44fd5`, with the prior `backup/global-redesign-baseline-4f7796f` retained. Revert application code to roll back the interface; keep the Supabase table and any future learner rows. No account data, localStorage, case content, or progress was migrated or deleted.
