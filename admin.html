@@ -8,10 +8,10 @@
   <meta name="theme-color" content="#0B1528">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>Администрирование · LEGAL CASE</title>
-  <link rel="stylesheet" href="admin.css?v=owner-console-1">
+  <link rel="stylesheet" href="admin.css?v=translation-center-1">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
-  <script defer src="admin.js?v=owner-console-1"></script>
+  <script defer src="admin.js?v=translation-center-1"></script>
 </head>
 <body>
   <header class="topbar">
@@ -97,6 +97,22 @@
       </div>
       <div id="moduleGroups" class="module-groups" aria-live="polite"></div>
       <p id="moduleNotice" class="notice footer-notice" data-copy="moduleRoadmap">Эта панель показывает действующие права. Рабочие инструменты отдельных модулей подключаются поэтапно; карточка модуля сама по себе не меняет данные.</p>
+      <section id="translationPanel" class="panel translation-panel" hidden aria-labelledby="translationTitle">
+        <div class="translation-heading"><div><h2 id="translationTitle" data-copy="translationTitle">Центр переводов</h2><p class="muted" data-copy="translationDraftOnly">Сохранённые версии остаются черновиками и не меняют опубликованный сайт.</p></div><button id="closeTranslation" class="button secondary" type="button" data-copy="translationClose">К модулям</button></div>
+        <form id="translationLoadForm" class="translation-load-form">
+          <div class="translation-fields">
+            <div><label for="translationKey" data-copy="translationKey">Ключ ресурса</label><input id="translationKey" name="translationKey" type="text" autocomplete="off" maxlength="120" pattern="[a-z][a-z0-9_.-]{0,119}" placeholder="home.hero.title" required></div>
+            <div><label for="translationLocale" data-copy="translationLocale">Язык</label><select id="translationLocale" name="translationLocale"><option value="kk">Қазақша (KZ)</option><option value="ru">Русский (RU)</option><option value="en">English (EN)</option></select></div>
+          </div>
+          <button id="loadTranslation" class="button secondary" type="submit" data-copy="translationLoad">Загрузить историю</button>
+        </form>
+        <form id="translationEditForm" class="translation-edit-form" hidden>
+          <label for="translationBody" data-copy="translationBody">Текст черновика</label>
+          <textarea id="translationBody" name="translationBody" minlength="1" maxlength="4000" rows="8" required></textarea>
+          <div class="translation-save-row"><span class="muted small" data-copy="translationLimit">До 4 000 символов</span><button id="saveTranslation" class="button primary" type="submit" data-copy="translationSave">Сохранить новую версию</button></div>
+        </form>
+        <div class="translation-history"><h3 data-copy="translationHistory">История версий</h3><ol id="translationHistoryList" class="translation-history-list"></ol></div>
+      </section>
     </section>
 
     <p id="status" class="status" role="status" aria-live="polite" hidden></p>
