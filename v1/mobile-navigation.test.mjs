@@ -30,7 +30,7 @@ test('academy mobile navigation avoids duplicate routes and wraps the search con
   assert.match(academyStyles, /\.academy-nav\{[^}]*display:grid[^}]*grid-template-columns:repeat\(auto-fit/);
   assert.match(academyStyles, /\.academy-page \.academy-nav \.lc-search-trigger\{[^}]*min-width:0[^}]*white-space:normal/);
   assert.match(academyStyles, /@media\(max-width:360px\)\{\.academy-page \.academy-actions\.header-actions\{[^}]*flex:1 1 100%[^}]*max-width:100%/);
-  assert.match(academy, /academy-preview\.css\?v=v1\.1\.5/);
+  assert.match(academy, /academy-preview\.css\?v=v1\.1\.6/);
   assert.match(academy, /visual\.js\?v=design-system-2/);
 });
 
