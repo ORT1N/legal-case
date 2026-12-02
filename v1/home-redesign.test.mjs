@@ -128,6 +128,19 @@ test('shared home design supports mobile, visible focus and reduced motion', () 
   assert.match(css, /prefers-reduced-motion: reduce/);
 });
 
+test('personal homepage summarizes only the signed-in learner progress', () => {
+  const app = read('app.js');
+  const home = read('index.html');
+  const englishHome = read('en.html');
+  assert.match(home, /id="edPersonalHome"[^>]*hidden/);
+  assert.match(englishHome, /id="edPersonalHome"[^>]*hidden/);
+  assert.match(app, /panel\.hidden = !state\.currentUser/);
+  assert.match(app, /state\.currentUser\s*\?\s*`<button type="button" class="btn btn-outline btn-sm" id="openProfileBtn">/);
+  assert.match(app, /computeProgressMetrics\(state\.progress\)/);
+  assert.match(app, /state\.bookmarks\.filter\(\(id\) => savedIds\.has\(id\)\)/);
+  assert.doesNotMatch(app.match(/function renderPersonalHome\(\) \{[\s\S]*?\n  \}/)?.[0] || '', /iin|fio|email/i);
+});
+
 test('all homepages display the actual number of legal areas', () => {
   const home = read('index.html');
   const page = read('en.html');

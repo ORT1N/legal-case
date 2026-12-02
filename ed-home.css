@@ -30,7 +30,17 @@
 .ed-home .ed-stats > span > span { color: var(--ink-muted); }
 .ed-module-arrow { justify-self: end; align-self: end; color: var(--gold) !important; font-size: 1.2rem !important; }
 .ed-module:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+.ed-personal-home { display: grid; grid-template-columns: minmax(180px, .7fr) minmax(0, 1.6fr) auto; align-items: center; gap: 16px; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.ed-personal-home[hidden] { display: none; }
+.ed-personal-home h2 { font-size: clamp(1.1rem, 2vw, 1.45rem); }
+.ed-personal-home .ed-kicker { margin-bottom: 4px; font-size: .72rem; letter-spacing: .07em; }
+.ed-personal-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ed-personal-metrics > span { display: grid; gap: 2px; min-width: 0; }
+.ed-personal-metrics strong { color: var(--gold); font-size: 1.25rem; }
+.ed-personal-metrics span span { color: var(--ink-muted); font-size: .78rem; }
 @media (max-width: 620px) {
+  .ed-personal-home { grid-template-columns: minmax(0, 1fr); }
+  .ed-personal-home > .btn { width: fit-content; }
   .ed-home .ed-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); }
   .ed-modules { grid-template-columns: minmax(0, 1fr); }
   .ed-home-page .header-actions { gap: 3px; }

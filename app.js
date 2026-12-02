@@ -860,7 +860,7 @@
   function saveCertificates() { localStorage.setItem(STORAGE_KEYS.CERTIFICATES, JSON.stringify(state.certificates)); }
   function bookmarkKey() { return STORAGE_KEYS.BOOKMARKS + ':' + (state.currentUser ? state.currentUser.iin : sessionStorage.getItem('lc_demo5') ? 'demo' : 'guest'); }
   function loadPersonalBookmarks() { state.bookmarks = safeParse(localStorage.getItem(bookmarkKey()), []); }
-  function saveBookmarks() { localStorage.setItem(bookmarkKey(), JSON.stringify(state.bookmarks)); }
+  function saveBookmarks() { localStorage.setItem(bookmarkKey(), JSON.stringify(state.bookmarks)); renderPersonalHome(); }
   function loadPersonalProgress() {
     state.progress = state.currentUser ? { ...(state.userProgressMap[state.currentUser.iin] || {}) } : safeParse(sessionStorage.getItem('lc_demo5') ? sessionStorage.getItem('lc_demo_progress5') : localStorage.getItem(STORAGE_KEYS.GUEST_PROGRESS), {});
     state.hintShownForCase = null;
@@ -873,6 +873,7 @@
       state.userProgressMap[state.currentUser.iin] = { ...state.progress };
       localStorage.setItem(STORAGE_KEYS.USER_PROGRESS_MAP, JSON.stringify(state.userProgressMap));
     }
+    renderPersonalHome();
   }
 
   function computeProgressMetrics(progressObj) {
@@ -979,7 +980,9 @@
 
     if (area) {
       if (state.lang === 'en') {
-        area.innerHTML = `<a class="btn btn-outline btn-sm" href="cloud-auth.html">${t('btn_register')}</a>`;
+        area.innerHTML = state.currentUser
+          ? `<button type="button" class="btn btn-outline btn-sm" id="openProfileBtn">${t('btn_profile')}</button><button type="button" class="btn btn-outline btn-sm" id="logoutUserBtn">${t('btn_logout_user')}</button>`
+          : `<a class="btn btn-outline btn-sm" href="cloud-auth.html">${t('btn_register')}</a>`;
       } else if (state.currentUser) {
         const firstName = escapeHtml(state.currentUser.fio.split(' ')[0]);
         area.innerHTML = `
@@ -1027,6 +1030,26 @@
     if (loginBtn) {
       loginBtn.onclick = () => { window.location.href = 'cloud-auth.html'; };
     }
+    renderPersonalHome();
+  }
+
+  function renderPersonalHome() {
+    const panel = document.getElementById('edPersonalHome');
+    if (!panel) return;
+    panel.hidden = !state.currentUser;
+    if (!state.currentUser) return;
+
+    const metrics = computeProgressMetrics(state.progress);
+    const savedIds = new Set(getPublishedCases().map((item) => item.id));
+    const savedCount = state.bookmarks.filter((id) => savedIds.has(id)).length;
+    const title = document.getElementById('edPersonalTitle');
+    if (title) title.textContent = L('Рады видеть вас снова', 'Қайта оралғаныңызға қуаныштымыз', 'Welcome back');
+    const solved = document.getElementById('edSolvedCount');
+    const correct = document.getElementById('edCorrectCount');
+    const bookmarks = document.getElementById('edBookmarkCount');
+    if (solved) solved.textContent = String(metrics.totalSolved);
+    if (correct) correct.textContent = String(metrics.correctCount);
+    if (bookmarks) bookmarks.textContent = String(savedCount);
   }
 
   function renderCategoryFilters() {
