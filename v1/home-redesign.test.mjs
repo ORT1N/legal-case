@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
+import vm from 'node:vm';
 
 const root = new URL('../', import.meta.url);
 const read = (file) => readFileSync(new URL(file, root), 'utf8');
@@ -130,7 +131,9 @@ test('shared home design supports mobile, visible focus and reduced motion', () 
 test('all homepages display the actual number of legal areas', () => {
   const home = read('index.html');
   const page = read('en.html');
-  assert.match(home, /id="statBranches">16<\/strong>/);
-  assert.match(page, /<strong>16<\/strong> legal areas/);
-  assert.doesNotMatch(page, /<strong>8<\/strong> legal areas/);
+  const context = vm.createContext({});
+  vm.runInContext(read('cases.js'), context);
+  const categories = vm.runInContext('LEGAL_CATEGORIES.length - 1', context);
+  assert.match(home, new RegExp(`id="statBranches">${categories}<\\/strong>`));
+  assert.match(page, new RegExp(`<strong>${categories}<\\/strong> legal areas`));
 });
