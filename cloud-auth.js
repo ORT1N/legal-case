@@ -4,7 +4,7 @@
   const copy = {
     kk: {
       brand: 'Құқықтық тренажер', home: '← Басты бет', title: 'Бұлттық аккаунт',
-      intro: 'Электрондық пошта арқылы кіріңіз. Тренажердегі оқу нәтижелері осы браузерде сақталады.',
+      intro: 'Электрондық пошта арқылы кіріңіз. Жауаптар осы браузерде сақталады және оларды аккаунтқа тек өзіңіз көшіресіз.',
       login: 'Кіру', signup: 'Тіркелу', email: 'Электрондық пошта', password: 'Құпиясөз',
       modes: 'Аккаунтқа кіру немесе тіркелу', resend: 'Растау хатын қайта жіберу',
       signedIn: 'Аккаунтқа кірдіңіз', trainer: 'Тренажерге өту', logout: 'Шығу',
@@ -19,11 +19,35 @@
       limited: 'Сұрау тым көп жіберілді. Сәлден кейін қайталаңыз.',
       mailDenied: 'Бұл мекенжайға хат жіберу мүмкін болмады. Жоба әкімшісіне хабарласыңыз.',
       failed: 'Сұрау орындалмады. Қайта көріңіз.', network: 'Серверге қосылу мүмкін болмады. Байланысты тексеріп, қайталаңыз.',
-      unavailable: 'Авторизация жүктелмеді. Бетті жаңартыңыз.'
+      unavailable: 'Авторизация жүктелмеді. Бетті жаңартыңыз.',
+      syncTitle: 'Бұлттық оқу үлгерімі',
+      syncIntro: 'Жауаптарды аккаунтқа тек өз таңдауыңызбен көшіріңіз.',
+      syncSourceLabel: 'Осы браузердегі жауаптар',
+      syncPrivacy: 'Тек кейс идентификаторы мен таңдалған жауап нөмірі беріледі. ИИН, аты-жөні және байланыс деректері көшірілмейді.',
+      syncConsent: 'Жауаптарды тек осы таңдау бойынша жүктеуге не қалпына келтіруге келісемін.',
+      syncAnalyze: 'Прогресті салыстыру',
+      syncUpload: 'Бұлтта жоқ жауаптарды сақтау',
+      syncReplace: 'Айырмашылығы бар бұлттық жауаптарды ауыстыру',
+      syncRestore: 'Бұлттағы жетіспейтін жауаптарды осы браузерге қосу',
+      sourceGuest: 'Қонақ прогресі',
+      sourceProfile: 'Осы браузерде ашылған жергілікті профиль',
+      sourceDemo: 'Осы браузердегі уақытша демо',
+      syncAnalyzing: 'Салыстыру…',
+      syncReport: 'Браузерде: {local}; бұлтта: {cloud}; бірдей: {matching}; айырмашылығы бар: {conflicts}; тек браузерде: {localOnly}; тек бұлтта: {cloudOnly}. Деректер әлі көшірілмеді.',
+      syncSaved: 'Бұлтта болмаған {count} жауап сақталды. Бұрын болған жауаптар өзгерген жоқ.',
+      syncReplaced: 'Алдын ала көрсетілген {count} бұлттық жауап ауыстырылды.',
+      syncRestored: 'Браузерге {count} жауап қосылды. Онда бұрын болған жауаптар сақталды.',
+      syncNoChanges: 'Синхрондау қажет емес.',
+      syncConsentRequired: 'Алдымен жауаптарды көшіруге келісіміңізді белгілеңіз.',
+      syncNoSource: 'Таңдалған жергілікті прогресс табылмады.',
+      syncFailed: 'Синхрондау орындалмады. Қайта кіріп, интернет байланысын тексеріңіз.',
+      syncSkipped: 'Қолдау көрсетілмейтін {count} жергілікті жазба есепке алынбады.',
+      confirmReplace: 'Тек салыстыру кезінде көрсетілген айырмашылығы бар жауаптарды бұлттағылардың орнына жергілікті жауаптармен ауыстыру керек пе?',
+      syncStale: 'Бұлттағы прогресс салыстырудан кейін өзгерді. Ештеңе ауыстырылған жоқ; қайта салыстырыңыз.'
     },
     ru: {
       brand: 'Правовой тренажёр', home: '← На главную', title: 'Облачный аккаунт',
-      intro: 'Войдите по электронной почте. Учебные результаты тренажёра сохраняются в этом браузере.',
+      intro: 'Войдите по электронной почте. Ответы хранятся в этом браузере и попадут в облако только по вашему выбору.',
       login: 'Войти', signup: 'Зарегистрироваться', email: 'Электронная почта', password: 'Пароль',
       modes: 'Вход или регистрация', resend: 'Отправить письмо подтверждения ещё раз',
       signedIn: 'Вы вошли в аккаунт', trainer: 'Перейти в тренажёр', logout: 'Выйти',
@@ -38,11 +62,35 @@
       limited: 'Слишком много запросов. Попробуйте немного позже.',
       mailDenied: 'Отправить письмо на этот адрес не удалось. Обратитесь к администратору проекта.',
       failed: 'Запрос не выполнен. Попробуйте ещё раз.', network: 'Не удалось связаться с сервером. Проверьте соединение и повторите попытку.',
-      unavailable: 'Не удалось загрузить авторизацию. Обновите страницу.'
+      unavailable: 'Не удалось загрузить авторизацию. Обновите страницу.',
+      syncTitle: 'Облачный учебный прогресс',
+      syncIntro: 'Переносите ответы в аккаунт только по своему выбору.',
+      syncSourceLabel: 'Ответы в этом браузере',
+      syncPrivacy: 'Передаются только идентификатор кейса и номер выбранного ответа. ИИН, ФИО и контакты не копируются.',
+      syncConsent: 'Согласен переносить ответы только по своему выбору.',
+      syncAnalyze: 'Сравнить прогресс',
+      syncUpload: 'Сохранить отсутствующие в облаке ответы',
+      syncReplace: 'Заменить отличающиеся облачные ответы',
+      syncRestore: 'Добавить недостающие ответы в этот браузер',
+      sourceGuest: 'Прогресс гостя',
+      sourceProfile: 'Открытый локальный профиль этого браузера',
+      sourceDemo: 'Временное демо в этом браузере',
+      syncAnalyzing: 'Сравниваем…',
+      syncReport: 'В браузере: {local}; в облаке: {cloud}; совпадают: {matching}; различаются: {conflicts}; только в браузере: {localOnly}; только в облаке: {cloudOnly}. Данные ещё не перенесены.',
+      syncSaved: 'Сохранено новых ответов: {count}. Ранее сохранённые в облаке ответы не менялись.',
+      syncReplaced: 'Заменено ответов в облаке: {count}, после отдельного подтверждения.',
+      syncRestored: 'Добавлено в браузер ответов: {count}. Уже существовавшие локальные ответы сохранены.',
+      syncNoChanges: 'Синхронизация не требуется.',
+      syncConsentRequired: 'Отметьте согласие перед переносом ответов.',
+      syncNoSource: 'В выбранном локальном профиле нет ответов.',
+      syncFailed: 'Не удалось синхронизировать ответы. Проверьте вход в аккаунт и соединение.',
+      syncSkipped: 'Пропущено некорректных локальных записей: {count}.',
+      confirmReplace: 'Заменить в облаке только те ответы, которые отличались при сравнении, значениями из браузера?',
+      syncStale: 'Облачный прогресс изменился после сравнения. Ответы не заменены; сравните данные ещё раз.'
     },
     en: {
       brand: 'Legal learning platform', home: '← Home', title: 'Cloud account',
-      intro: 'Sign in with email. Practice results are stored in this browser.',
+      intro: 'Sign in with email. Answers stay in this browser until you explicitly sync them to your cloud account.',
       login: 'Sign in', signup: 'Create account', email: 'Email address', password: 'Password',
       modes: 'Sign in or create an account', resend: 'Resend confirmation email',
       signedIn: 'You are signed in', trainer: 'Open the case library', logout: 'Sign out',
@@ -57,7 +105,31 @@
       limited: 'Too many requests. Try again shortly.',
       mailDenied: 'We could not send email to this address. Contact the project administrator.',
       failed: 'The request failed. Please try again.', network: 'Could not reach the server. Check your connection and try again.',
-      unavailable: 'Could not load authentication. Refresh the page.'
+      unavailable: 'Could not load authentication. Refresh the page.',
+      syncTitle: 'Cloud learning progress',
+      syncIntro: 'Move answers to your account only when you choose to.',
+      syncSourceLabel: 'Answers in this browser',
+      syncPrivacy: 'Only case IDs and selected answer numbers are transferred. IIN, names and contact details are not copied.',
+      syncConsent: 'I agree to transfer answers only when I choose an action.',
+      syncAnalyze: 'Compare progress',
+      syncUpload: 'Save answers missing from the cloud',
+      syncReplace: 'Replace differing cloud answers',
+      syncRestore: 'Add missing answers to this browser',
+      sourceGuest: 'Guest progress',
+      sourceProfile: 'Open local profile in this browser',
+      sourceDemo: 'Temporary demo in this browser',
+      syncAnalyzing: 'Comparing…',
+      syncReport: 'In browser: {local}; in cloud: {cloud}; matching: {matching}; different: {conflicts}; browser only: {localOnly}; cloud only: {cloudOnly}. Nothing has been transferred yet.',
+      syncSaved: 'Saved {count} answers missing from the cloud. Existing cloud answers were left unchanged.',
+      syncReplaced: 'Replaced {count} cloud answers after your separate confirmation.',
+      syncRestored: 'Added {count} answers to this browser. Existing local answers were preserved.',
+      syncNoChanges: 'No synchronization is needed.',
+      syncConsentRequired: 'Check the consent box before transferring answers.',
+      syncNoSource: 'No answers were found in the selected local profile.',
+      syncFailed: 'Could not synchronize answers. Check your sign-in and connection.',
+      syncSkipped: 'Skipped invalid local entries: {count}.',
+      confirmReplace: 'Replace only the cloud answers shown as different in the comparison with answers from this browser?',
+      syncStale: 'Cloud progress changed after comparison. Nothing was replaced; compare again.'
     }
   };
   const el = id => document.getElementById(id);
@@ -84,6 +156,12 @@
   let notice = 'loading';
   let isError = false;
   let auth;
+  let client;
+  let syncBusy = false;
+  let syncPlan = null;
+  let syncMeta = null;
+  let syncNotice = '';
+  let syncNoticeOverride = '';
 
   function render() {
     const t = copy[lang];
@@ -109,6 +187,234 @@
     for (const id of ['email', 'password', 'submit', 'resend', 'logout']) el(id).disabled = busy;
     el('status').textContent = t[notice] || '';
     el('status').dataset.error = String(isError);
+    renderSync(t);
+  }
+
+  const readStoredObject = (storage, key) => {
+    try {
+      const value = JSON.parse(storage.getItem(key) || '{}');
+      return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+    } catch { return {}; }
+  };
+
+  function currentLocalProfile() {
+    try {
+      const user = JSON.parse(localStorage.getItem('lc_current_user_v2_competition5') || 'null');
+      return user && typeof user.iin === 'string' && user.iin.length > 0 ? user.iin : null;
+    } catch { return null; }
+  }
+
+  function sourceOptions(t) {
+    const choices = [{ value: 'guest', label: t.sourceGuest }];
+    if (currentLocalProfile()) choices.push({ value: 'profile', label: t.sourceProfile });
+    try {
+      if (sessionStorage.getItem('lc_demo5')) choices.push({ value: 'demo', label: t.sourceDemo });
+    } catch {}
+    return choices;
+  }
+
+  function localSourceSnapshot(source) {
+    if (source === 'profile') {
+      const iin = currentLocalProfile();
+      if (!iin) return null;
+      const profiles = readStoredObject(localStorage, 'lc_user_progress_map_v3_competition5');
+      return { progress: profiles[iin] || {}, localIdentity: iin };
+    }
+    if (source === 'demo') {
+      try { return { progress: readStoredObject(sessionStorage, 'lc_demo_progress5'), localIdentity: 'demo' }; }
+      catch { return null; }
+    }
+    return { progress: readStoredObject(localStorage, 'lc_guest_progress_v4_competition5'), localIdentity: 'guest' };
+  }
+
+  function formatSyncText(template, values = {}) {
+    return template.replace(/\{([A-Za-z]+)\}/g, (_, key) => String(values[key] ?? '0'));
+  }
+
+  function renderSync(t) {
+    const section = el('progressSync');
+    if (!section) return;
+    section.hidden = !ready || !session;
+    const selector = el('syncSource');
+    const choices = sourceOptions(t);
+    const previous = selector.value;
+    selector.replaceChildren(...choices.map(({ value, label }) => {
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = label;
+      return option;
+    }));
+    selector.value = choices.some(({ value }) => value === previous) ? previous : 'guest';
+
+    const local = syncMeta && syncMeta.source === selector.value ? localSourceSnapshot(selector.value) : null;
+    const samePlan = syncPlan && syncMeta && syncMeta.source === selector.value &&
+      syncMeta.localIdentity === local?.localIdentity &&
+      syncMeta.userId === session?.user?.id;
+    const consent = el('syncConsent').checked;
+    el('syncAnalyze').disabled = !ready || !session || syncBusy;
+    el('syncUpload').disabled = !samePlan || syncBusy || !consent || syncPlan.localOnly.length === 0;
+    el('syncReplace').disabled = !samePlan || syncBusy || !consent || syncPlan.conflicts.length === 0;
+    el('syncRestore').disabled = !samePlan || syncBusy || !consent || syncPlan.cloudRows.length === 0;
+    const summary = el('syncSummary');
+    if (syncNoticeOverride) summary.textContent = syncNoticeOverride;
+    else if (syncNotice) summary.textContent = t[syncNotice] || '';
+    else if (samePlan) {
+      summary.textContent = formatSyncText(t.syncReport, {
+        local: syncPlan.localRows.length, cloud: syncPlan.cloudRows.length,
+        matching: syncPlan.matching.length, conflicts: syncPlan.conflicts.length,
+        localOnly: syncPlan.localOnly.length, cloudOnly: syncPlan.cloudOnly.length
+      });
+      if (syncPlan.skipped) summary.textContent += ' ' + formatSyncText(t.syncSkipped, { count: syncPlan.skipped });
+    } else summary.textContent = '';
+  }
+
+  function clearSyncPlan() {
+    syncPlan = null;
+    syncMeta = null;
+    syncNotice = '';
+    syncNoticeOverride = '';
+    render();
+  }
+
+  async function verifiedSyncUser() {
+    const result = await auth.getUser();
+    if (result.error || !result.data?.user?.id || !result.data.user.email_confirmed_at || result.data.user.is_anonymous) {
+      throw new Error('A confirmed account session is required');
+    }
+    return result.data.user;
+  }
+
+  async function loadCloudProgress(userId) {
+    const result = await client.from('v1_case_progress')
+      .select('case_id,selected_option').eq('user_id', userId).limit(500);
+    if (result.error) throw result.error;
+    return Array.isArray(result.data) ? result.data : [];
+  }
+
+  function canonicalCloudRows(rows) {
+    return JSON.stringify(rows.map(({ case_id, selected_option }) => ({ case_id, selected_option }))
+      .sort((left, right) => left.case_id.localeCompare(right.case_id)));
+  }
+
+  async function analyzeProgress() {
+    if (!ready || !session || syncBusy) return;
+    const source = el('syncSource').value;
+    const local = localSourceSnapshot(source);
+    if (!local) { syncNotice = 'syncNoSource'; syncNoticeOverride = ''; render(); return; }
+    syncBusy = true;
+    syncPlan = null;
+    syncMeta = null;
+    syncNoticeOverride = '';
+    syncNotice = 'syncAnalyzing';
+    render();
+    try {
+      const user = await verifiedSyncUser();
+      const converted = window.LEGAL_CASE_PROGRESS_SYNC.toRows(local.progress);
+      const cloudRows = await loadCloudProgress(user.id);
+      syncPlan = window.LEGAL_CASE_PROGRESS_SYNC.plan(converted.rows, cloudRows);
+      syncPlan.cloudRows = cloudRows;
+      syncPlan.skipped = converted.skipped;
+      syncMeta = { userId: user.id, source, localIdentity: local.localIdentity };
+      syncNotice = '';
+    } catch {
+      syncPlan = null;
+      syncMeta = null;
+      syncNotice = 'syncFailed';
+    } finally {
+      syncBusy = false;
+      render();
+    }
+  }
+
+  function saveLocalSource(source, progress) {
+    const current = localSourceSnapshot(source);
+    if (!current) return false;
+    const merged = window.LEGAL_CASE_PROGRESS_SYNC.mergeLocal(current.progress,
+      window.LEGAL_CASE_PROGRESS_SYNC.toRows(progress).rows);
+    if (source === 'profile') {
+      if (current.localIdentity !== currentLocalProfile()) return false;
+      const profiles = readStoredObject(localStorage, 'lc_user_progress_map_v3_competition5');
+      profiles[current.localIdentity] = merged.progress;
+      localStorage.setItem('lc_user_progress_map_v3_competition5', JSON.stringify(profiles));
+    } else if (source === 'demo') {
+      sessionStorage.setItem('lc_demo_progress5', JSON.stringify(merged.progress));
+    } else {
+      localStorage.setItem('lc_guest_progress_v4_competition5', JSON.stringify(merged.progress));
+    }
+    return merged;
+  }
+
+  async function saveCloudRows(rows, userId, ignoreDuplicates) {
+    for (let index = 0; index < rows.length; index += 100) {
+      const payload = rows.slice(index, index + 100).map((row) => ({
+        user_id: userId, case_id: row.case_id, selected_option: row.selected_option,
+        updated_at: new Date().toISOString()
+      }));
+      const result = await client.from('v1_case_progress').upsert(payload, {
+        onConflict: 'user_id,case_id', ignoreDuplicates
+      });
+      if (result.error) throw result.error;
+    }
+  }
+
+  async function transferProgress(action) {
+    if (!syncPlan || !syncMeta || syncBusy) return;
+    if (!el('syncConsent').checked) { syncNotice = 'syncConsentRequired'; syncNoticeOverride = ''; render(); return; }
+    if (action === 'replace' && !window.confirm(copy[lang].confirmReplace)) return;
+    syncBusy = true;
+    syncNotice = 'syncAnalyzing';
+    syncNoticeOverride = '';
+    render();
+    try {
+      const user = await verifiedSyncUser();
+      const source = localSourceSnapshot(syncMeta.source);
+      const currentRows = source ? window.LEGAL_CASE_PROGRESS_SYNC.toRows(source.progress).rows : [];
+      if (user.id !== syncMeta.userId || !source || source.localIdentity !== syncMeta.localIdentity ||
+          JSON.stringify(currentRows) !== JSON.stringify(syncPlan.localRows)) {
+        syncPlan = null;
+        syncMeta = null;
+        throw new Error('The account or local progress changed after comparison');
+      }
+      if (action === 'upload') {
+        if (!syncPlan.localOnly.length) { syncNoticeOverride = copy[lang].syncNoChanges; return; }
+        await saveCloudRows(syncPlan.localOnly, user.id, true);
+        const cloudAfter = await loadCloudProgress(user.id);
+        const saved = syncPlan.localOnly.filter((row) =>
+          cloudAfter.some((cloud) => cloud.case_id === row.case_id && cloud.selected_option === row.selected_option)).length;
+        syncNoticeOverride = saved ? formatSyncText(copy[lang].syncSaved, { count: saved }) : copy[lang].syncNoChanges;
+      } else if (action === 'replace') {
+        if (!syncPlan.conflicts.length) { syncNoticeOverride = copy[lang].syncNoChanges; return; }
+        const currentCloudRows = await loadCloudProgress(user.id);
+        if (canonicalCloudRows(currentCloudRows) !== canonicalCloudRows(syncPlan.cloudRows)) {
+          syncPlan = null;
+          syncMeta = null;
+          syncNotice = 'syncStale';
+          return;
+        }
+        await saveCloudRows(syncPlan.conflicts, user.id, false);
+        const cloudAfter = await loadCloudProgress(user.id);
+        const replaced = syncPlan.conflicts.filter((row) =>
+          cloudAfter.some((cloud) => cloud.case_id === row.case_id && cloud.selected_option === row.selected_option)).length;
+        syncNoticeOverride = formatSyncText(copy[lang].syncReplaced, { count: replaced });
+      } else {
+        const result = saveLocalSource(syncMeta.source, Object.fromEntries(
+          syncPlan.cloudRows.map((row) => [row.case_id, row.selected_option])
+        ));
+        if (!result) throw new Error('The selected local profile is no longer available');
+        syncNoticeOverride = formatSyncText(copy[lang].syncRestored, { count: result.restored });
+      }
+      syncPlan = null;
+      syncMeta = null;
+      syncNotice = '';
+    } catch {
+      syncPlan = null;
+      syncMeta = null;
+      syncNotice = 'syncFailed';
+      syncNoticeOverride = '';
+    } finally {
+      syncBusy = false;
+      render();
+    }
   }
 
   function message(key, error = false) {
@@ -211,13 +517,25 @@
     mode = 'login';
     message('signedOut');
   });
+  el('syncAnalyze').onclick = analyzeProgress;
+  el('syncSource').onchange = () => {
+    el('syncConsent').checked = false;
+    clearSyncPlan();
+  };
+  el('syncConsent').onchange = () => {
+    if (el('syncConsent').checked && syncNotice === 'syncConsentRequired') syncNotice = '';
+    render();
+  };
+  el('syncUpload').onclick = () => transferProgress('upload');
+  el('syncReplace').onclick = () => transferProgress('replace');
+  el('syncRestore').onclick = () => transferProgress('restore');
 
   async function init() {
     render();
     try {
       const config = window.LEGAL_CASE_CLOUD_CONFIG;
       if (!config) throw new Error('Cloud configuration is unavailable');
-      const client = window.supabase.createClient(
+      client = window.supabase.createClient(
         config.projectUrl,
         config.publishableKey,
         { auth: { storageKey: config.storageKey, flowType: 'pkce', detectSessionInUrl: false } }
@@ -229,6 +547,13 @@
       ready = true;
       notice = '';
       auth.onAuthStateChange((event, nextSession) => {
+        if (session?.user?.id !== nextSession?.user?.id) {
+          syncPlan = null;
+          syncMeta = null;
+          syncNotice = '';
+          syncNoticeOverride = '';
+          el('syncConsent').checked = false;
+        }
         session = nextSession;
         if (event === 'SIGNED_OUT') {
           el('credentials').reset();
