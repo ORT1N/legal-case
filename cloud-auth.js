@@ -194,9 +194,9 @@
     render();
     try {
       const client = window.supabase.createClient(
-        'https://vcnawbobdwnjltwuonmq.supabase.co',
-        'sb_publishable_6REXIxCnpYYQ0rjvbXL_Mw_dkEPcC4K',
-        { auth: { storageKey: 'legal-case-cloud-v1', flowType: 'pkce', detectSessionInUrl: false } }
+        'https://nqjotxsxnnohkixmhnhc.supabase.co',
+        'sb_publishable_a-_LhZLn_YBAYdiYwfu5NA_LbqZm6kb',
+        { auth: { storageKey: 'legal-case-cloud-production-v1', flowType: 'pkce', detectSessionInUrl: false } }
       );
       auth = client.auth;
       const initial = await auth.getSession();
