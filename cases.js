@@ -1,13 +1,13 @@
 const LEGAL_CATEGORIES = [
-  { id: 'all', kk: 'Барлық салалар', ru: 'Все отрасли' },
-  { id: 'labor', kk: 'Еңбек құқығы', ru: 'Трудовое право' },
-  { id: 'civil', kk: 'Азаматтық құқық', ru: 'Гражданское право' },
-  { id: 'consumer', kk: 'Тұтынушылар құқығы', ru: 'Права потребителей' },
-  { id: 'digital', kk: 'Цифрлық құқық', ru: 'Цифровое право' },
-  { id: 'admin', kk: 'Әкімшілік құқық', ru: 'Административное право' },
-  { id: 'criminal', kk: 'Қылмыстық құқық', ru: 'Уголовное право' },
-  { id: 'constitutional', kk: 'Конституциялық құқық', ru: 'Конституционное право' },
-  { id: 'roman', kk: 'Рим құқығы', ru: 'Римское право' }
+  { id: 'all', kk: 'Барлық салалар', ru: 'Все отрасли', en: 'All areas' },
+  { id: 'labor', kk: 'Еңбек құқығы', ru: 'Трудовое право', en: 'Employment law' },
+  { id: 'civil', kk: 'Азаматтық құқық', ru: 'Гражданское право', en: 'Civil law' },
+  { id: 'consumer', kk: 'Тұтынушылар құқығы', ru: 'Права потребителей', en: 'Consumer rights' },
+  { id: 'digital', kk: 'Цифрлық құқық', ru: 'Цифровое право', en: 'Digital law' },
+  { id: 'admin', kk: 'Әкімшілік құқық', ru: 'Административное право', en: 'Administrative law' },
+  { id: 'criminal', kk: 'Қылмыстық құқық', ru: 'Уголовное право', en: 'Criminal law' },
+  { id: 'constitutional', kk: 'Конституциялық құқық', ru: 'Конституционное право', en: 'Constitutional law' },
+  { id: 'roman', kk: 'Рим құқығы', ru: 'Римское право', en: 'Roman law' }
 ];
 
 const INITIAL_CASES = [

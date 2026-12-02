@@ -245,6 +245,24 @@
       err_pass: 'Пароль должен содержать не менее 6 символов.',
       err_consent: 'Для регистрации необходимо дать согласие на обработку персональных данных.',
       err_login: 'Неверный логин или пароль.'
+    },
+    en: {
+      brand_sub: 'Legal learning platform', nav_home: 'Home', nav_goals: 'Goals', nav_method: 'Method',
+      nav_cases: 'Cases', nav_faq: 'FAQ', nav_team: 'Team', btn_register: 'Cloud account',
+      btn_profile: 'Local profile', btn_logout_user: 'Sign out', btn_login: 'Sign in',
+      cases_title: 'Interactive case trainer', cases_sub: 'Choose an area of law and work through practice cases.',
+      guest_notice: 'Guest progress is saved in this browser. Create a cloud account to keep a separate online copy.',
+      score_label: 'Correct answers:', btn_reset: 'Reset progress', btn_claim_cert: 'Certificate (>95%)',
+      case_list_title: 'Case list', st_all: 'All cases', st_unsolved: 'Unanswered', st_wrong: 'Review mistakes',
+      st_bookmarked: 'Bookmarks', footer_rights: 'All rights reserved. Republic of Kazakhstan.',
+      privacy_link: 'Personal data notice (Kazakh/Russian)', privacy_title: 'Personal data notice (Kazakh/Russian)',
+      btn_understand: 'Understood', ws_prev: '← Previous case', ws_next: 'Next case →',
+      ws_basis: 'Legal reference:', ws_hint_btn: 'Show legal reference', ws_bookmark_btn: '★ Save bookmark',
+      case_search_placeholder: 'Search case text or legal reference…', sort_default: 'Default order',
+      sort_title_asc: 'Title: A–Z', sort_title_desc: 'Title: Z–A', sort_label: 'Sort',
+      cases_page_title: 'Legal Case — Case library',
+      back_catalog: '← Case catalog', exam_content_notice: 'The exam content is currently available in Kazakh and Russian.',
+      english_content_notice: 'English interface. Case descriptions, explanations and legal references are currently available in Kazakh and Russian.'
     }
   };
 
@@ -305,7 +323,11 @@
   };
 
   let state = {
-    lang: ['kk', 'ru'].includes(localStorage.getItem(STORAGE_KEYS.LANG)) ? localStorage.getItem(STORAGE_KEYS.LANG) : 'kk',
+    lang: (() => {
+      const saved = localStorage.getItem(STORAGE_KEYS.LANG);
+      const englishAvailable = Boolean(document.querySelector('.lang-btn[data-lang="en"]'));
+      return saved === 'en' && englishAvailable ? 'en' : ['kk', 'ru'].includes(saved) ? saved : 'kk';
+    })(),
     cases: [],
     selectedCategory: 'all',
     statusFilter: 'all',
@@ -863,10 +885,18 @@
   }
 
   function applyTranslations() {
-    if (document.documentElement.lang !== 'en') document.documentElement.lang = state.lang;
+    document.documentElement.lang = state.lang;
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
       if (I18N[state.lang][key]) el.textContent = I18N[state.lang][key];
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      const value = I18N[state.lang][el.getAttribute('data-i18n-placeholder')];
+      if (value) el.setAttribute('placeholder', value);
+    });
+    document.querySelectorAll('[data-i18n-aria-label]').forEach((el) => {
+      const value = I18N[state.lang][el.getAttribute('data-i18n-aria-label')];
+      if (value) el.setAttribute('aria-label', value);
     });
 
     document.querySelectorAll('.lang-btn[data-lang]').forEach((btn) => {
@@ -876,7 +906,9 @@
     });
 
     const privacyEl = document.getElementById('privacyContent');
-    if (privacyEl) privacyEl.textContent = L('Учебная версия: используйте вымышленные данные. Хранилище браузера доступно владельцу устройства; серверная обработка персональных данных не настроена.','Оқу нұсқасы: тек ойдан шығарылған деректерді пайдаланыңыз. Браузер қоймасына құрылғы иесі қол жеткізе алады; дербес деректерді серверде өңдеу бапталмаған.');
+    const pageTitle = document.querySelector('title[data-i18n]');
+    if (pageTitle && I18N[state.lang][pageTitle.dataset.i18n]) document.title = I18N[state.lang][pageTitle.dataset.i18n];
+    if (privacyEl) privacyEl.textContent = L('Учебная версия: используйте вымышленные данные. Хранилище браузера доступно владельцу устройства; серверная обработка персональных данных не настроена.','Оқу нұсқасы: тек ойдан шығарылған деректерді пайдаланыңыз. Браузер қоймасына құрылғы иесі қол жеткізе алады; дербес деректерді серверде өңдеу бапталмаған.','Learning demo: use fictional data. Browser storage is accessible to the device owner; server-side personal-data processing is not configured.');
 
     const pubCases = getPublishedCases();
     const statCases = document.getElementById('statCasesCount');
@@ -886,7 +918,9 @@
     if (statBranches) statBranches.textContent = LEGAL_CATEGORIES.length - 1;
 
     const demo = document.getElementById('demoNotice');
-    if (demo) demo.textContent = state.lang === 'kk' ? 'Оқу нұсқасы • Деректер осы браузерде сақталады. Нақты ЖСН мен құпия деректерді енгізбеңіз.' : 'Учебная версия • Данные хранятся в этом браузере. Не вводите реальные ИИН и конфиденциальные данные.';
+    if (demo) demo.textContent = L('Учебная версия • Данные хранятся в этом браузере. Не вводите реальные ИИН и конфиденциальные данные.','Оқу нұсқасы • Деректер осы браузерде сақталады. Нақты ЖСН мен құпия деректерді енгізбеңіз.','Learning demo • Data stays in this browser. Do not enter real IIN or confidential information.');
+    const languageNotice = document.getElementById('caseLanguageNotice');
+    if (languageNotice) { languageNotice.textContent = I18N[state.lang].english_content_notice || ''; languageNotice.hidden = state.lang !== 'en'; }
     renderUserStatus();
     renderCategoryFilters();
     renderCaseList();
@@ -905,7 +939,9 @@
     }
 
     if (area) {
-      if (state.currentUser) {
+      if (state.lang === 'en') {
+        area.innerHTML = `<a class="btn btn-outline btn-sm" href="cloud-auth.html">${t('btn_register')}</a>`;
+      } else if (state.currentUser) {
         const firstName = escapeHtml(state.currentUser.fio.split(' ')[0]);
         area.innerHTML = `
           <button type="button" class="btn btn-outline btn-sm" id="openProfileBtn">${t('btn_profile')} (${firstName})</button>
@@ -1056,7 +1092,7 @@
 
   function getCategoryLabel(catId) {
     const found = LEGAL_CATEGORIES.find((c) => c.id === catId);
-    return found ? found[state.lang] : catId;
+    return found ? (found[state.lang] || found.ru || found.kk) : catId;
   }
 
   function renderCaseList() {
@@ -1068,7 +1104,7 @@
     if (countEl) countEl.textContent = filtered.length;
 
     if (filtered.length === 0) {
-      list.innerHTML = `<div class="case-empty-state" role="status"><p>${L('По этим условиям кейсов не найдено. Снимите часть фильтров или очистите поиск.','Бұл шарттар бойынша кейстер табылмады. Кейбір сүзгілерді алып тастаңыз немесе іздеуді тазалаңыз.')}</p><button type="button" class="btn btn-outline btn-xs" data-reset-case-filters>${L('Сбросить фильтры','Сүзгілерді тазарту')}</button></div>`;
+      list.innerHTML = `<div class="case-empty-state" role="status"><p>${L('По этим условиям кейсов не найдено. Снимите часть фильтров или очистите поиск.','Бұл шарттар бойынша кейстер табылмады. Кейбір сүзгілерді алып тастаңыз немесе іздеуді тазалаңыз.','No cases match these filters. Remove a filter or clear your search.')}</p><button type="button" class="btn btn-outline btn-xs" data-reset-case-filters>${L('Сбросить фильтры','Сүзгілерді тазарту','Reset filters')}</button></div>`;
       list.querySelector('[data-reset-case-filters]').onclick = () => {
         state.selectedCategory = 'all';
         state.statusFilter = 'all';
@@ -1104,7 +1140,7 @@
             <span>${star}${getCategoryLabel(item.category)}</span>
             <span>${badge}</span>
           </div>
-          <div class="case-item-title">${escapeHtml(item.title[state.lang])}</div>
+          <div class="case-item-title">${escapeHtml(localizeCase(item.title))}</div>
         </button>
       `;
     }).join('');
@@ -1137,10 +1173,10 @@
     state.explorerPage = Math.min(Math.max(1, state.explorerPage), pageCount);
     const start = (state.explorerPage - 1) * CASE_EXPLORER_PAGE_SIZE;
     const items = filtered.slice(start, start + CASE_EXPLORER_PAGE_SIZE);
-    meta.textContent = L(`Найдено кейсов: ${filtered.length}`, `Табылған кейстер: ${filtered.length}`);
+    meta.textContent = L(`Найдено кейсов: ${filtered.length}`, `Табылған кейстер: ${filtered.length}`, `${filtered.length} cases found`);
 
     if (!items.length) {
-      grid.innerHTML = `<div class="case-explorer-empty"><p>${L('Подходящих кейсов не найдено. Измените фильтры или поиск.', 'Сәйкес кейстер табылмады. Сүзгілерді немесе іздеуді өзгертіңіз.')}</p><button type="button" class="btn btn-outline" data-explorer-reset>${L('Сбросить фильтры', 'Сүзгілерді тазарту')}</button></div>`;
+      grid.innerHTML = `<div class="case-explorer-empty"><p>${L('Подходящих кейсов не найдено. Измените фильтры или поиск.', 'Сәйкес кейстер табылмады. Сүзгілерді немесе іздеуді өзгертіңіз.', 'No cases match. Change your filters or search.')}</p><button type="button" class="btn btn-outline" data-explorer-reset>${L('Сбросить фильтры', 'Сүзгілерді тазарту', 'Reset filters')}</button></div>`;
       grid.querySelector('[data-explorer-reset]').onclick = () => {
         state.selectedCategory = 'all'; state.statusFilter = 'all'; state.caseSort = 'default'; state.publicSearch = ''; state.explorerPage = 1;
         const search = document.getElementById('publicCaseSearch'); if (search) search.value = '';
@@ -1155,11 +1191,11 @@
     grid.innerHTML = items.map((item, index) => {
       const answered = state.progress[item.id] !== undefined;
       const isRight = answered && state.progress[item.id] === item.correct;
-      const status = answered ? (isRight ? L('Решён верно', 'Дұрыс шешілді') : L('Есть ошибка', 'Қате бар')) : L('Не пройден', 'Өтілмеген');
+      const status = answered ? (isRight ? L('Решён верно', 'Дұрыс шешілді', 'Solved correctly') : L('Есть ошибка', 'Қате бар', 'Review needed')) : L('Не пройден', 'Өтілмеген', 'Not started');
       const title = escapeHtml(localizeCase(item.title));
       const description = escapeHtml(localizeCase(item.desc));
-      const law = item.law ? `<p class="case-explorer-law"><strong>${L('Норма:', 'Норма:')}</strong> ${escapeHtml(item.law)}</p>` : '';
-      return `<article class="case-explorer-card"><div class="case-explorer-card-top"><span class="case-explorer-category">${escapeHtml(getCategoryLabel(item.category))}</span><span class="case-explorer-status" data-state="${answered ? (isRight ? 'done' : 'review') : 'new'}">${status}</span></div><h2>${title}</h2><p class="case-explorer-description">${description}</p>${law}<button type="button" class="btn btn-gold case-explorer-start" data-explorer-case="${escapeHtml(item.id)}">${L('Открыть кейс', 'Кейсті ашу')} <span aria-hidden="true">→</span></button></article>`;
+      const law = item.law ? `<p class="case-explorer-law"><strong>${L('Норма:', 'Норма:', 'Legal reference:')}</strong> ${escapeHtml(item.law)}</p>` : '';
+      return `<article class="case-explorer-card"><div class="case-explorer-card-top"><span class="case-explorer-category">${escapeHtml(getCategoryLabel(item.category))}</span><span class="case-explorer-status" data-state="${answered ? (isRight ? 'done' : 'review') : 'new'}">${status}</span></div><h2>${title}</h2><p class="case-explorer-description">${description}</p>${law}<button type="button" class="btn btn-gold case-explorer-start" data-explorer-case="${escapeHtml(item.id)}">${L('Открыть кейс', 'Кейсті ашу', 'Open case')} <span aria-hidden="true">→</span></button></article>`;
     }).join('');
 
     grid.querySelectorAll('[data-explorer-case]').forEach((button) => {
@@ -1173,7 +1209,7 @@
     });
 
     if (pageCount <= 1) { pagination.innerHTML = ''; return; }
-    pagination.innerHTML = `<button type="button" class="btn btn-outline" data-page="${state.explorerPage - 1}" ${state.explorerPage === 1 ? 'disabled' : ''} aria-label="${L('Предыдущая страница', 'Алдыңғы бет')}">← ${L('Назад', 'Артқа')}</button><span aria-live="polite">${L('Страница', 'Бет')} ${state.explorerPage} ${L('из', '/') } ${pageCount}</span><button type="button" class="btn btn-outline" data-page="${state.explorerPage + 1}" ${state.explorerPage === pageCount ? 'disabled' : ''} aria-label="${L('Следующая страница', 'Келесі бет')}">${L('Далее', 'Келесі')} →</button>`;
+    pagination.innerHTML = `<button type="button" class="btn btn-outline" data-page="${state.explorerPage - 1}" ${state.explorerPage === 1 ? 'disabled' : ''} aria-label="${L('Предыдущая страница', 'Алдыңғы бет', 'Previous page')}">← ${L('Назад', 'Артқа', 'Back')}</button><span aria-live="polite">${L('Страница', 'Бет', 'Page')} ${state.explorerPage} ${L('из', '/', 'of')} ${pageCount}</span><button type="button" class="btn btn-outline" data-page="${state.explorerPage + 1}" ${state.explorerPage === pageCount ? 'disabled' : ''} aria-label="${L('Следующая страница', 'Келесі бет', 'Next page')}">${L('Далее', 'Келесі', 'Next')} →</button>`;
     pagination.querySelectorAll('[data-page]').forEach((button) => {
       button.onclick = () => { state.explorerPage = Number(button.dataset.page); syncCatalogLocation(); renderCaseExplorer(filtered); document.getElementById('caseExplorer')?.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
     });
@@ -1187,7 +1223,7 @@
     const current = filtered[currentIndex] || filtered[0];
 
     if (!current) {
-      ws.innerHTML = '<p style="color:var(--ink-muted);">Кейсы не найдены / Кейстер табылмады. Измените фильтр.</p>';
+      ws.innerHTML = `<p style="color:var(--ink-muted);">${L('Кейсы не найдены. Измените фильтр.','Кейстер табылмады. Сүзгіні өзгертіңіз.','No cases found. Change your filters.')}</p>`;
       return;
     }
 
@@ -1197,7 +1233,8 @@
     const isBookmarked = state.bookmarks.includes(current.id);
     const showHint = state.hintShownForCase === current.id;
 
-    const optionsHtml = current.options[state.lang].map((opt, idx) => {
+    const contentLang = state.lang === 'en' ? 'ru' : state.lang;
+    const optionsHtml = (current.options[contentLang] || current.options.ru || []).map((opt, idx) => {
       let cls = 'option-btn';
       if (hasAnswered) {
         if (idx === current.correct) cls += ' is-correct';
@@ -1207,13 +1244,13 @@
     }).join('');
 
     const hintHtml = (!hasAnswered && showHint)
-      ? `<div class="hint-box"><strong>Нормативный ориентир:</strong> ${escapeHtml(current.law)}</div>`
+      ? `<div class="hint-box"><strong>${L('Нормативный ориентир:', 'Нормативтік бағдар:', 'Legal reference:')}</strong> ${escapeHtml(current.law)}</div>`
       : '';
 
     const explanationHtml = hasAnswered
       ? `<div class="explanation-box">
           <strong>${t('ws_basis')} ${escapeHtml(current.law)}</strong>
-          <div>${escapeHtml(current.explanation[state.lang])}</div>
+          <div>${escapeHtml(current.explanation[contentLang] || current.explanation.ru || '')}</div>
         </div>`
       : '';
 
@@ -1222,11 +1259,11 @@
         <span>${getCategoryLabel(current.category)} • ${currentIndex + 1} / ${filtered.length}</span>
         <div class="ws-tools">
           <button type="button" class="btn btn-outline btn-xs" id="toggleHintBtn">${t('ws_hint_btn')}</button>
-          <button type="button" class="btn btn-outline btn-xs" id="toggleBookmarkBtn">${isBookmarked ? '★ В избранном' : t('ws_bookmark_btn')}</button>
+          <button type="button" class="btn btn-outline btn-xs" id="toggleBookmarkBtn">${isBookmarked ? (state.lang === 'en' ? '★ Bookmarked' : state.lang === 'kk' ? '★ Таңдаулыда' : '★ В избранном') : t('ws_bookmark_btn')}</button>
         </div>
       </div>
-      <h3 class="ws-title">${escapeHtml(current.title[state.lang])}</h3>
-      <div class="ws-desc">${escapeHtml(current.desc[state.lang])}</div>
+      <h3 class="ws-title">${escapeHtml(current.title[contentLang] || current.title.ru || '')}</h3>
+      <div class="ws-desc">${escapeHtml(current.desc[contentLang] || current.desc.ru || '')}</div>
       ${hintHtml}
       <div class="options-stack">${optionsHtml}</div>
       ${explanationHtml}
@@ -1404,10 +1441,10 @@
     list.innerHTML = FAQ_DATA.map((item) => `
       <div class="faq-item">
         <button type="button" class="faq-q">
-          <span>${escapeHtml(item.q[state.lang])}</span>
+          <span>${escapeHtml(item.q[state.lang] || item.q.ru || item.q.kk)}</span>
           <span>+</span>
         </button>
-        <div class="faq-a">${escapeHtml(item.a[state.lang])}</div>
+        <div class="faq-a">${escapeHtml(item.a[state.lang] || item.a.ru || item.a.kk)}</div>
       </div>
     `).join('');
 
@@ -2438,7 +2475,7 @@
   }
 
 
-  function L(ru,kk){return state.lang==='kk'?kk:ru;}
+  function L(ru,kk,en=ru){return state.lang==='kk'?kk:state.lang==='en'?en:ru;}
   function renderAchievements(m){const el=document.getElementById('v5Achievements');if(!el)return;el.textContent=L('Достижения: ','Жетістіктер: ')+[[m.totalSolved>=1,L('Первый кейс','Алғашқы кейс')],[m.totalSolved>=10,L('10 кейсов','10 кейс')],[m.eligible,L('Правовой практикум','Құқықтық практикум')]].map(([ok,t])=>(ok?'✓ ':'○ ')+t).join(' • ');}
   let exam=null, examTimer=null;
   function startExam(){const pool=getPublishedCases().slice();for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}exam={items:pool.slice(0,10),answers:{},end:Date.now()+600000};drawExam();clearInterval(examTimer);examTimer=setInterval(()=>{if(!exam)return;const left=Math.max(0,Math.ceil((exam.end-Date.now())/1000));const t=document.getElementById('examClock');if(t)t.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(!left)finishExam();},250);}
