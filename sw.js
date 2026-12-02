@@ -1,7 +1,7 @@
 /* Offline shell for the public learning experience. Auth/admin are always network-only. */
 'use strict';
 
-const CACHE_NAME = 'legal-case-learning-shell-v18';
+const CACHE_NAME = 'legal-case-learning-shell-v19';
 const SHELL = [
   './', './index.html', './en.html', './cases.html', './goals.html', './methodology.html',
   './faq.html', './team.html', './project.html', './legal-code.html',
