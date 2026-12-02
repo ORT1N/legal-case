@@ -3,6 +3,7 @@
 
   const CERT_MIN_SOLVED = 10;
   const CERT_MIN_ACCURACY = 95; // strictly > 95%
+  const CASE_EXPLORER_PAGE_SIZE = 12;
 
   const STORAGE_KEYS = {
     LANG: 'lc_lang',
@@ -309,6 +310,8 @@
     selectedCategory: 'all',
     statusFilter: 'all',
     caseSort: 'default',
+    explorerPage: 1,
+    catalogView: 'catalog',
     publicSearch: '',
     selectedCaseId: null,
     hintShownForCase: null,
@@ -958,20 +961,18 @@
     bar.innerHTML = LEGAL_CATEGORIES.map((cat) => {
       const count = cat.id === 'all' ? pub.length : pub.filter((c) => c.category === cat.id).length;
       const active = state.selectedCategory === cat.id ? 'active' : '';
-      return `<button type="button" class="filter-chip ${active}" data-cat="${cat.id}">${cat[state.lang]} (${count})</button>`;
+      return `<button type="button" class="filter-chip ${active}" data-cat="${cat.id}" aria-pressed="${state.selectedCategory === cat.id}">${escapeHtml(cat[state.lang] || cat.ru || cat.kk)} (${count})</button>`;
     }).join('');
 
     bar.querySelectorAll('.filter-chip').forEach((btn) => {
       btn.onclick = () => {
         state.selectedCategory = btn.dataset.cat;
+        state.explorerPage = 1;
         const filtered = getFilteredCases();
-        if (filtered.length > 0 && !filtered.some((c) => c.id === state.selectedCaseId)) {
-          state.selectedCaseId = filtered[0].id;
-        }
+        if (filtered.length > 0 && !filtered.some((c) => c.id === state.selectedCaseId)) state.selectedCaseId = filtered[0].id;
         syncCatalogLocation();
         renderCategoryFilters();
         renderCaseList();
-        renderWorkspace();
       };
     });
   }
@@ -1013,8 +1014,12 @@
     const sort = params.get('sort');
     state.caseSort = ['default', 'title-asc', 'title-desc'].includes(sort) ? sort : 'default';
     state.publicSearch = (params.get('q') || '').slice(0, 120);
+    state.explorerPage = Math.max(1, Number.parseInt(params.get('page') || '1', 10) || 1);
     const selectedId = params.get('case');
-    if (selectedId && getPublishedCases().some((item) => item.id === selectedId)) {
+    const validSelectedId = selectedId && getPublishedCases().some((item) => item.id === selectedId);
+    state.catalogView = params.get('view') === 'trainer' && validSelectedId ? 'trainer' : 'catalog';
+    document.body.classList.toggle('catalog-mode', state.catalogView === 'catalog');
+    if (validSelectedId) {
       state.selectedCaseId = selectedId;
     }
     const filtered = getFilteredCases();
@@ -1038,7 +1043,9 @@
       status: state.statusFilter === 'all' ? '' : state.statusFilter,
       sort: state.caseSort === 'default' ? '' : state.caseSort,
       q: state.publicSearch.trim().slice(0, 120),
-      case: state.selectedCaseId || ''
+      page: state.explorerPage > 1 ? String(state.explorerPage) : '',
+      case: state.catalogView === 'trainer' ? (state.selectedCaseId || '') : '',
+      view: state.catalogView === 'trainer' ? 'trainer' : ''
     };
     for (const [key, value] of Object.entries(values)) {
       if (value) url.searchParams.set(key, value);
@@ -1056,6 +1063,7 @@
     const list = document.getElementById('caseList');
     if (!list) return;
     const filtered = getFilteredCases();
+    renderCaseExplorer(filtered);
     const countEl = document.getElementById('filteredCount');
     if (countEl) countEl.textContent = filtered.length;
 
@@ -1066,6 +1074,7 @@
         state.statusFilter = 'all';
         state.caseSort = 'default';
         state.publicSearch = '';
+        state.explorerPage = 1;
         const search = document.getElementById('publicCaseSearch');
         if (search) search.value = '';
         const sortControl = document.getElementById('caseSortSelect');
@@ -1111,6 +1120,63 @@
     });
 
     updateScoreDisplay();
+  }
+
+  function localizeCase(value) {
+    if (value && typeof value === 'object') return value[state.lang] || value.ru || value.kk || '';
+    return value || '';
+  }
+
+  function renderCaseExplorer(filtered) {
+    const grid = document.getElementById('caseExplorerGrid');
+    const meta = document.getElementById('caseExplorerMeta');
+    const pagination = document.getElementById('caseExplorerPagination');
+    if (!grid || !meta || !pagination) return;
+
+    const pageCount = Math.max(1, Math.ceil(filtered.length / CASE_EXPLORER_PAGE_SIZE));
+    state.explorerPage = Math.min(Math.max(1, state.explorerPage), pageCount);
+    const start = (state.explorerPage - 1) * CASE_EXPLORER_PAGE_SIZE;
+    const items = filtered.slice(start, start + CASE_EXPLORER_PAGE_SIZE);
+    meta.textContent = L(`Найдено кейсов: ${filtered.length}`, `Табылған кейстер: ${filtered.length}`);
+
+    if (!items.length) {
+      grid.innerHTML = `<div class="case-explorer-empty"><p>${L('Подходящих кейсов не найдено. Измените фильтры или поиск.', 'Сәйкес кейстер табылмады. Сүзгілерді немесе іздеуді өзгертіңіз.')}</p><button type="button" class="btn btn-outline" data-explorer-reset>${L('Сбросить фильтры', 'Сүзгілерді тазарту')}</button></div>`;
+      grid.querySelector('[data-explorer-reset]').onclick = () => {
+        state.selectedCategory = 'all'; state.statusFilter = 'all'; state.caseSort = 'default'; state.publicSearch = ''; state.explorerPage = 1;
+        const search = document.getElementById('publicCaseSearch'); if (search) search.value = '';
+        const sort = document.getElementById('caseSortSelect'); if (sort) sort.value = 'default';
+        document.querySelectorAll('[data-stfilter]').forEach((button) => button.classList.toggle('active', button.dataset.stfilter === 'all'));
+        syncCatalogLocation(); renderCategoryFilters(); renderCaseList();
+      };
+      pagination.innerHTML = '';
+      return;
+    }
+
+    grid.innerHTML = items.map((item, index) => {
+      const answered = state.progress[item.id] !== undefined;
+      const isRight = answered && state.progress[item.id] === item.correct;
+      const status = answered ? (isRight ? L('Решён верно', 'Дұрыс шешілді') : L('Есть ошибка', 'Қате бар')) : L('Не пройден', 'Өтілмеген');
+      const title = escapeHtml(localizeCase(item.title));
+      const description = escapeHtml(localizeCase(item.desc));
+      const law = item.law ? `<p class="case-explorer-law"><strong>${L('Норма:', 'Норма:')}</strong> ${escapeHtml(item.law)}</p>` : '';
+      return `<article class="case-explorer-card"><div class="case-explorer-card-top"><span class="case-explorer-category">${escapeHtml(getCategoryLabel(item.category))}</span><span class="case-explorer-status" data-state="${answered ? (isRight ? 'done' : 'review') : 'new'}">${status}</span></div><h2>${title}</h2><p class="case-explorer-description">${description}</p>${law}<button type="button" class="btn btn-gold case-explorer-start" data-explorer-case="${escapeHtml(item.id)}">${L('Открыть кейс', 'Кейсті ашу')} <span aria-hidden="true">→</span></button></article>`;
+    }).join('');
+
+    grid.querySelectorAll('[data-explorer-case]').forEach((button) => {
+      button.onclick = () => {
+        state.selectedCaseId = button.dataset.explorerCase;
+        state.catalogView = 'trainer';
+        state.hintShownForCase = null;
+        document.body.classList.remove('catalog-mode');
+        syncCatalogLocation(); renderCategoryFilters(); renderCaseList(); renderWorkspace();
+      };
+    });
+
+    if (pageCount <= 1) { pagination.innerHTML = ''; return; }
+    pagination.innerHTML = `<button type="button" class="btn btn-outline" data-page="${state.explorerPage - 1}" ${state.explorerPage === 1 ? 'disabled' : ''} aria-label="${L('Предыдущая страница', 'Алдыңғы бет')}">← ${L('Назад', 'Артқа')}</button><span aria-live="polite">${L('Страница', 'Бет')} ${state.explorerPage} ${L('из', '/') } ${pageCount}</span><button type="button" class="btn btn-outline" data-page="${state.explorerPage + 1}" ${state.explorerPage === pageCount ? 'disabled' : ''} aria-label="${L('Следующая страница', 'Келесі бет')}">${L('Далее', 'Келесі')} →</button>`;
+    pagination.querySelectorAll('[data-page]').forEach((button) => {
+      button.onclick = () => { state.explorerPage = Number(button.dataset.page); syncCatalogLocation(); renderCaseExplorer(filtered); document.getElementById('caseExplorer')?.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
+    });
   }
 
   function renderWorkspace() {
@@ -2402,6 +2468,7 @@
     document.querySelectorAll('[data-stfilter]').forEach((btn) => {
       btn.onclick = () => {
         state.statusFilter = btn.dataset.stfilter;
+        state.explorerPage = 1;
         document.querySelectorAll('[data-stfilter]').forEach((b) => b.classList.toggle('active', b === btn));
         const filtered = getFilteredCases();
         if (filtered.length > 0) state.selectedCaseId = filtered[0].id;
@@ -2415,6 +2482,7 @@
     if (pubSearch) {
       pubSearch.oninput = (e) => {
         state.publicSearch = e.target.value;
+        state.explorerPage = 1;
         const filtered = getFilteredCases();
         if (filtered.length > 0 && !filtered.some((c) => c.id === state.selectedCaseId)) {
           state.selectedCaseId = filtered[0].id;
@@ -2429,6 +2497,7 @@
     if (sortControl) {
       sortControl.onchange = (e) => {
         state.caseSort = ['default', 'title-asc', 'title-desc'].includes(e.target.value) ? e.target.value : 'default';
+        state.explorerPage = 1;
         const filtered = getFilteredCases();
         if (filtered.length && !filtered.some((item) => item.id === state.selectedCaseId)) {
           state.selectedCaseId = filtered[0].id;
@@ -2445,6 +2514,16 @@
       renderCaseList();
       renderWorkspace();
     });
+
+    const cleanBack = document.getElementById('cleanBack');
+    if (cleanBack) cleanBack.onclick = () => {
+      state.catalogView = 'catalog';
+      document.body.classList.add('catalog-mode');
+      syncCatalogLocation();
+      renderCategoryFilters();
+      renderCaseList();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
 
     const printCertBtn = document.getElementById('printCertBtn');
     if (printCertBtn) printCertBtn.onclick = () => window.print();

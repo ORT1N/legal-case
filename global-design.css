@@ -367,3 +367,26 @@ body[data-lc-motion="off"] *::after {
   .lc-settings-panel { max-height: calc(100dvh - 82px - env(safe-area-inset-bottom)); }
   .lc-settings-panel .lc-setting-field select { min-height: 46px; }
 }
+
+/* Public case explorer */
+.case-explorer { display: grid; gap: 16px; margin: 20px 0 28px; }
+.case-explorer-meta { color: var(--ink-muted); font-size: .9rem; }
+.case-explorer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.case-explorer-card { display: flex; min-width: 0; flex-direction: column; gap: 12px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--lc-shadow); }
+.case-explorer-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.case-explorer-category, .case-explorer-status { display: inline-flex; align-items: center; min-height: 28px; padding: 4px 9px; border-radius: 999px; background: var(--surface-hover); color: var(--ink-muted); font-size: .75rem; font-weight: 700; }
+.case-explorer-status[data-state="done"] { background: color-mix(in srgb, #16a34a 14%, var(--surface)); color: #16803b; }
+.case-explorer-status[data-state="review"] { background: color-mix(in srgb, #d97706 14%, var(--surface)); color: #a64b08; }
+.case-explorer-card h2 { margin: 0; color: var(--ink); font-size: 1.15rem; line-height: 1.35; }
+.case-explorer-description { display: -webkit-box; overflow: hidden; margin: 0; color: var(--ink-muted); line-height: 1.55; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+.case-explorer-law { margin: 0; padding-top: 10px; border-top: 1px solid var(--line); color: var(--ink-muted); font-size: .84rem; }
+.case-explorer-start { display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
+.case-explorer-pagination { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.case-explorer-pagination > span { color: var(--ink-muted); font-size: .9rem; }
+.case-explorer-pagination button { min-height: 44px; }
+.case-explorer-empty { grid-column: 1 / -1; padding: 24px; border: 1px dashed var(--line); border-radius: var(--radius-lg); color: var(--ink-muted); text-align: center; }
+.clean-trainer.catalog-mode .subfilter-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, .8fr) minmax(170px, .55fr); align-items: center; gap: 12px; }
+.clean-trainer.catalog-mode .status-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+.clean-trainer.catalog-mode .status-pill { min-height: 40px; }
+@media (max-width: 900px) { .case-explorer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .clean-trainer.catalog-mode .subfilter-bar { grid-template-columns: 1fr 1fr; } .clean-trainer.catalog-mode .status-pills { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .case-explorer-grid { grid-template-columns: 1fr; gap: 12px; } .case-explorer-card { padding: 16px; } .clean-trainer.catalog-mode .subfilter-bar { grid-template-columns: 1fr; } .clean-trainer.catalog-mode .status-pills { grid-column: auto; } .case-explorer-pagination { gap: 8px; } .case-explorer-pagination button { padding-inline: 10px; } }
