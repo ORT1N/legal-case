@@ -7,10 +7,17 @@ on:
       - "ed-home.css"
       - "global-design.css"
       - "ed-home.js"
+      - "cloud-auth.html"
+      - "cloud-auth.css"
+      - "cloud-auth.js"
+      - "case-progress-sync.js"
       - "pwa.js"
       - "sw.js"
       - "manifest.webmanifest"
       - "v1/pwa.test.mjs"
+      - "v1/case-progress-sync.test.mjs"
+      - "supabase/migrations/**"
+      - "docs/sql/rollback-v1-case-progress.sql"
       - "en.html"
       - "visual.js"
       - "academy-preview.html"
@@ -40,6 +47,12 @@ jobs:
         run: node --check visual.js
       - name: Check offline worker syntax
         run: node --check sw.js
+      - name: Check cloud progress sync syntax
+        run: |
+          node --check cloud-auth.js
+          node --check case-progress-sync.js
+      - name: Run application regression tests
+        run: node --test v1/*.test.mjs
       - name: Check versioned design assets and responsive rules
         run: |
           node --input-type=module <<'NODE'

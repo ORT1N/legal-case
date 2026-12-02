@@ -7,12 +7,13 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>Бұлттық аккаунт · LEGAL CASE</title>
   <link rel="stylesheet" href="style.css?v=v1-design-2">
-  <link rel="stylesheet" href="cloud-auth.css?v=5.3.0">
+  <link rel="stylesheet" href="cloud-auth.css?v=5.3.1">
   <link rel="stylesheet" href="visual.css?v=global-redesign-2">
   <link rel="stylesheet" href="global-design.css?v=phase2">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
-  <script defer src="cloud-auth.js?v=production-2"></script>
+  <script defer src="case-progress-sync.js?v=1"></script>
+  <script defer src="cloud-auth.js?v=production-3"></script>
   <script defer src="visual.js?v=design-system-1"></script>
   <script defer src="design-controls.js?v=1"></script>
 </head>
@@ -36,7 +37,7 @@
     <a class="cloud-back" href="index.html" data-text="home">← Басты бет</a>
     <section class="cloud-card card" aria-labelledby="heading">
       <h1 id="heading" data-text="title">Бұлттық аккаунт</h1>
-      <p class="cloud-intro" data-text="intro">Электрондық пошта арқылы кіріңіз. Тренажердегі оқу нәтижелері осы браузерде сақталады.</p>
+      <p class="cloud-intro" data-text="intro">Войдите по электронной почте. Ответы хранятся в этом браузере и попадут в облако только по вашему выбору.</p>
       <div id="guest" hidden>
         <div class="cloud-modes" role="group" id="modes">
           <button class="btn btn-outline" type="button" data-mode="login" data-text="login">Кіру</button>
@@ -62,6 +63,21 @@
           <a href="cases.html" class="btn btn-gold" data-text="trainer">Тренажерге өту</a>
           <button id="logout" type="button" class="btn btn-outline" data-text="logout">Шығу</button>
         </div>
+        <section id="progressSync" class="progress-sync" aria-labelledby="syncTitle" hidden>
+          <h2 id="syncTitle" data-text="syncTitle">Синхронизация прогресса</h2>
+          <p data-text="syncIntro">Переносите ответы только по своему выбору. Данные локального профиля и ИИН не передаются.</p>
+          <label for="syncSource" data-text="syncSourceLabel">Локальные данные</label>
+          <select id="syncSource" aria-describedby="syncPrivacy"></select>
+          <p id="syncPrivacy" class="sync-privacy" data-text="syncPrivacy">Передаются только идентификатор кейса и номер выбранного ответа. Существующие ответы не заменяются без отдельного подтверждения.</p>
+          <label class="sync-consent"><input id="syncConsent" type="checkbox"><span data-text="syncConsent">Понимаю, какие ответы будут переданы между этим браузером и облачным аккаунтом.</span></label>
+          <div class="sync-actions">
+            <button id="syncAnalyze" type="button" class="btn btn-outline" data-text="syncAnalyze">Сравнить данные</button>
+            <button id="syncUpload" type="button" class="btn btn-gold" data-text="syncUpload" disabled>Сохранить отсутствующие в облаке</button>
+            <button id="syncReplace" type="button" class="btn btn-outline" data-text="syncReplace" disabled>Заменить отличающиеся ответы</button>
+            <button id="syncRestore" type="button" class="btn btn-outline" data-text="syncRestore" disabled>Добавить отсутствующие в этот браузер</button>
+          </div>
+          <p id="syncSummary" role="status" aria-live="polite"></p>
+        </section>
       </div>
       <p id="status" role="status" aria-live="polite"></p>
       <noscript>JavaScript қосыңыз. / Включите JavaScript.</noscript>

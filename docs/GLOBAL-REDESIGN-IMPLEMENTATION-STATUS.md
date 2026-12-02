@@ -1,6 +1,6 @@
 # LEGAL CASE Global Redesign — implementation status
 
-Snapshot taken during development from `main` baseline `cd44fd5` on 2026-12-02. This report distinguishes observed code from the intended acceptance criteria in `LEGAL-CASE-GLOBAL-REDESIGN.md`. A feature is not considered complete because a route, card, or database module name exists.
+Status reviewed against `main` revision `dbd00c8` on 2026-12-02 and the current cloud-progress work. This report distinguishes observed code from the intended acceptance criteria in `LEGAL-CASE-GLOBAL-REDESIGN.md`. A feature is not considered complete because a route, card, or database module name exists.
 
 ## Delivered in this change set
 
@@ -11,7 +11,9 @@ Snapshot taken during development from `main` baseline `cd44fd5` on 2026-12-02. 
 - Centralized the public Supabase client configuration for the account and admin pages. No service-role or secret key is used.
 - Added English to the cloud sign-in screen; KZ/RU/EN controls use the existing language preference.
 - Added automated checks for the MFA gate, server-side access check, all 40 module names, local page resources, and the three admin languages.
-- No database migration, user-data import, localStorage reset, paid service, AI provider, or CAMPUS intake was added in this change set.
+- The additive `public.v1_case_progress` table is enabled in the selected production and staging Supabase projects with row-ownership policies and no DELETE privilege. It currently contains zero learner rows; no local answers have been transferred. Two pre-existing staging learning-position rows remain untouched.
+- A data-preserving rollback script revokes table access without deleting the table or learner answers.
+- No localStorage reset, paid service, AI provider, or CAMPUS intake was added.
 
 ## Design blocks
 
@@ -30,17 +32,17 @@ Snapshot taken during development from `main` baseline `cd44fd5` on 2026-12-02. 
 | 11 Icons | A small inline SVG set replaces emoji in the main legal category chips. A complete reusable licensed icon library is not present. | Partial |
 | 12 Motion | Reduced-motion handling exists. A complete motion system and manual motion preference are not verified. | Partial |
 | 13 Case catalog | Search/filter/catalog behavior, URL state, empty state, and regression checks exist. Filter coverage and scale testing against larger datasets remain. | Partial |
-| 14 Trainer | Local case practice and scoring exist. Progress is not yet authoritative cloud data and all requested exercise formats are not implemented. | Partial |
+| 14 Trainer | Case practice and scoring remain local by default. An account holder can explicitly compare answers, upload cloud-missing answers, replace selected conflicts, or restore missing cloud answers. Other requested exercise formats are incomplete. | Partial |
 | 15 LEGAL AI | Local legal-reference pages have official sources and explain that AI is unavailable. There is no model endpoint or secure server-side AI proxy. | Safe fallback |
 | 16 Education | Academy preview, lessons, and exam controls exist. Course depth, verified exam results, and certificate issuance are incomplete. | Partial |
-| 17 Personal account | Legacy local profile and separate email-based cloud account exist. Progress/account migration and cross-device synchronization are not completed. | Partial |
+| 17 Personal account | Legacy local profile and separate email-based cloud account remain separate. A consent-based transfer tool syncs case answer indexes; IIN, names, email, and contact details stay out of its payload. Full account migration and seamless cross-device synchronization are incomplete. | Partial |
 | 18 LEGAL ADMIN | Production has 40 module records and 12 accepted role names. Admin entry now requires Auth + TOTP + the protected RPC. User/role CRUD, operation screens, approval flows, audit trails, and the rest of the 40 module actions are not implemented. | Foundation delivered; modules incomplete |
-| 19 Mobile/PWA | Public layouts include responsive rules. Production service-worker install, offline safety, and the full device matrix have not been verified. | Partial |
+| 19 Mobile/PWA | Public layouts include responsive rules and a production offline learning shell. The service worker caches static learning assets only and excludes authenticated pages and learner records. A full physical-device matrix remains. | Partial |
 | 20 Footer | Public footer contains privacy/help/source links and build revision support. The complete institutional footer and legal document review are incomplete. | Partial |
 
 ## Release checks and remaining gates
 
-- `node --test v1/*.test.mjs`: 27 tests pass locally and in GitHub Actions.
+- `node --test v1/*.test.mjs`: 35 tests pass locally, including consent gates, conflict handling, local restore, payload shape, and RLS migration checks. GitHub Actions validation for the current cloud-progress change is pending.
 - `node --check` passes for `admin.js`, `cloud-auth.js`, `cloud-config.js`, `app.js`, and shared scripts.
 - At release commit `981c415`, GitHub Actions completed `npm ci`, Next.js tests, TypeScript typecheck, and production build successfully. The local host does not have `npm`, so those package commands were verified in CI.
 - GitHub Pages build and deployment completed successfully for `981c415`; the live `build-info.json` reports the same revision, and the live admin/auth pages and client assets return HTTP 200 with the updated controls.

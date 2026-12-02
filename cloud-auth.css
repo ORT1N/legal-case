@@ -16,3 +16,12 @@
 #status, #account-email { color: var(--ink); overflow-wrap: anywhere; }
 #status[data-error="true"] { color: var(--danger); }
 .cloud-card button:disabled { opacity: .6; cursor: wait; }
+.progress-sync { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+.progress-sync h2 { margin-top: 0; }
+.progress-sync > p { color: var(--ink-muted); line-height: 1.5; }
+.progress-sync select { display: block; width: 100%; min-height: 44px; margin-top: 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); }
+.sync-consent { display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; color: var(--ink-muted); line-height: 1.45; }
+.sync-consent input { width: 18px; height: 18px; flex: 0 0 18px; margin-top: 2px; accent-color: var(--gold); }
+.sync-actions { display: grid; gap: 8px; margin-top: 14px; }
+.sync-actions button { width: 100%; padding: 10px 12px; white-space: normal; }
+#syncSummary { padding: 0; margin-bottom: 0; overflow-wrap: anywhere; }
