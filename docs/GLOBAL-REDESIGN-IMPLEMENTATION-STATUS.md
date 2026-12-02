@@ -1,6 +1,6 @@
 # LEGAL CASE Global Redesign — implementation status
 
-Status reviewed against deployed `main` revision `4e82339` on 2026-12-02. This report distinguishes observed code from the intended acceptance criteria in `LEGAL-CASE-GLOBAL-REDESIGN.md`. A feature is not considered complete because a route, card, or database module name exists.
+Status reviewed against deployed `main` revision `1aa9bb3` on 2026-12-02. This report distinguishes observed code from the intended acceptance criteria in `LEGAL-CASE-GLOBAL-REDESIGN.md`. A feature is not considered complete because a route, card, or database module name exists.
 
 ## Delivered in this change set
 
@@ -47,10 +47,10 @@ Status reviewed against deployed `main` revision `4e82339` on 2026-12-02. This r
 
 ## Release checks and remaining gates
 
-- `node --test v1/*.test.mjs`: 44 tests pass on deployed `main`, covering admin access gates, cloud progress safeguards, content languages, the 16-category count, PWA update behavior, mobile navigation, and search.
+- `node --test v1/*.test.mjs`: 44 tests pass on deployed `main`; the current cache-refresh change passes the same suite locally, covering admin access gates, cloud progress safeguards, content languages, the 16-category count, PWA update behavior, mobile navigation, and search.
 - `node --check` passes for `admin.js`, `cloud-auth.js`, `cloud-config.js`, `app.js`, and shared scripts.
 - At release commit `7da2e83`, GitHub Actions completed the Node regression suite, `npm ci`, Next.js tests, TypeScript typecheck, and production build successfully. The local host does not have `npm`, so package commands were verified in CI.
-- GitHub Pages deployment completed successfully for `4e82339`; the live `build-info.json` reports that revision. The homepage and English homepage load; Goals and FAQ pages render translated English content after initialization. The live section search filters results and closes with Escape. The mobile menu opens and closes using Escape at a 390 px viewport. The case catalog contains 16 categories and both homepage counts match.
+- GitHub Pages deployment completed successfully for `1aa9bb3`; the live `build-info.json` reports that revision. The homepage and English homepage load; Goals and FAQ pages render translated English content after initialization. The live section search filters results and closes with Escape. The mobile menu opens and closes using Escape at a 390 px viewport. The case catalog contains 16 categories and both homepage counts match.
 - Browser sign-in and TOTP enrollment with the account holder's authenticator, physical-device checks, screen-reader checks, and measured performance checks remain outstanding.
 - The production Supabase security advisory still reports leaked-password protection disabled and three pre-existing authenticated-callable `SECURITY DEFINER` functions. No new finding resulted from the additive progress table.
 - Admin module access was previously granted to the new account for one year (expires 2027-12-02). The dashboard's real MFA enrollment/sign-in must be completed by the account holder; no password or one-time code is collected by this workflow.
@@ -59,4 +59,4 @@ Status reviewed against deployed `main` revision `4e82339` on 2026-12-02. This r
 
 ## Safe rollout and rollback
 
-Cloud progress shipped in PR #15 at `7447a17`; the English catalog shipped in PR #16 at `7da2e83`; accessible mobile navigation shipped in PR #18 at `b3709a7`; count consistency shipped in PR #19 at `74ba105`; the LEGAL CODE English interface shipped in PR #20 at `8143617`; English public content plus the service-worker refresh fix shipped in PR #21 at `28c3b56`; and multilingual local section search shipped in PR #22 at `4e82339`. The search button width correction is staged separately. The pre-change source remains on `backup/global-redesign-baseline-cd44fd5`, with the prior `backup/global-redesign-baseline-4f7796f` retained. Revert application code to roll back the interface; keep the Supabase table and any future learner rows. No account data, localStorage, case content, or progress was migrated or deleted.
+Cloud progress shipped in PR #15 at `7447a17`; the English catalog shipped in PR #16 at `7da2e83`; accessible mobile navigation shipped in PR #18 at `b3709a7`; count consistency shipped in PR #19 at `74ba105`; the LEGAL CODE English interface shipped in PR #20 at `8143617`; English public content plus the service-worker refresh fix shipped in PR #21 at `28c3b56`; multilingual local section search shipped in PR #22 at `4e82339`; and a search layout adjustment shipped in PR #23 at `1aa9bb3`. This follow-up updates the offline-shell revision so existing clients receive the new CSS instead of the previous cached version. The pre-change source remains on `backup/global-redesign-baseline-cd44fd5`, with the prior `backup/global-redesign-baseline-4f7796f` retained. Revert application code to roll back the interface; keep the Supabase table and any future learner rows. No account data, localStorage, case content, or progress was migrated or deleted.
