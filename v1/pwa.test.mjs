@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import test from 'node:test';
+
+const root = new URL('../', import.meta.url);
+const read = (file) => readFileSync(new URL(file, root), 'utf8');
+
+test('offline learning shell is versioned and excludes authenticated routes', () => {
+  const worker = read('sw.js');
+  assert.match(worker, /legal-case-learning-shell-v1/);
+  assert.match(worker, /admin\|cloud-auth/);
+  assert.match(worker, /request\.method !== 'GET'/);
+  assert.match(worker, /url\.origin !== self\.location\.origin/);
+  assert.match(worker, /caches\.match\(request, \{ ignoreSearch: true \}\)/);
+});
+
+test('service worker cache contains static learning pages and no user records', () => {
+  const worker = read('sw.js');
+  for (const page of ['index.html', 'en.html', 'cases.html', 'academy-preview.html', 'legal-code.html']) {
+    assert.ok(worker.includes(`./${page}`));
+  }
+  assert.doesNotMatch(worker, /localStorage|sessionStorage|service_role|SUPABASE_SERVICE_ROLE/);
+  assert.doesNotMatch(worker, /'\.\/admin\.html'|'\.\/cloud-auth\.html'/);
+  const shell = worker.match(/const SHELL = \[([\s\S]*?)\];/)?.[1] || '';
+  const assets = [...shell.matchAll(/'([^']+)'/g)].map((match) => match[1].split('?')[0]);
+  assert.ok(assets.length > 0);
+  for (const asset of assets) {
+    const path = asset === './' ? 'index.html' : asset.replace(/^\.\//, '');
+    assert.ok(existsSync(new URL(path, root)), `offline asset ${path} must exist`);
+  }
+});
+
+test('public content pages expose the app manifest and register the offline shell', () => {
+  for (const page of ['academy-preview.html', 'cases.html', 'en.html', 'faq.html', 'goals.html', 'index.html', 'legal-code.html', 'legal-ai-en.html', 'legal-ai-kk.html', 'legal-ai-ru.html', 'methodology.html', 'project.html', 'team.html']) {
+    const html = read(page);
+    assert.match(html, /manifest\.webmanifest/, `${page} should expose the manifest`);
+    assert.match(html, /pwa\.js/, `${page} should register the service worker`);
+  }
+  assert.doesNotMatch(read('admin.html'), /manifest\.webmanifest|pwa\.js/);
+  assert.doesNotMatch(read('cloud-auth.html'), /manifest\.webmanifest|pwa\.js/);
+});

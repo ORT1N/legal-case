@@ -390,3 +390,6 @@ body[data-lc-motion="off"] *::after {
 .clean-trainer.catalog-mode .status-pill { min-height: 40px; }
 @media (max-width: 900px) { .case-explorer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .clean-trainer.catalog-mode .subfilter-bar { grid-template-columns: 1fr 1fr; } .clean-trainer.catalog-mode .status-pills { grid-column: 1 / -1; } }
 @media (max-width: 600px) { .case-explorer-grid { grid-template-columns: 1fr; gap: 12px; } .case-explorer-card { padding: 16px; } .clean-trainer.catalog-mode .subfilter-bar { grid-template-columns: 1fr; } .clean-trainer.catalog-mode .status-pills { grid-column: auto; } .case-explorer-pagination { gap: 8px; } .case-explorer-pagination button { padding-inline: 10px; } }
+
+.lc-network-status { position: sticky; z-index: 1000; top: 0; margin: 0; padding: 10px 16px; background: var(--warn-bg); color: var(--ink); border-bottom: 1px solid var(--warn); text-align: center; font-size: .9rem; }
+.lc-network-status[hidden] { display: none; }
