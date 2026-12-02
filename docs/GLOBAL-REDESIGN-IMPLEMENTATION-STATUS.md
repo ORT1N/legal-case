@@ -40,9 +40,11 @@ Snapshot taken during development from `main` baseline `cd44fd5` on 2026-12-02. 
 
 ## Release checks and remaining gates
 
-- `node --test v1/*.test.mjs`: 27 tests pass in this working tree.
+- `node --test v1/*.test.mjs`: 27 tests pass locally and in GitHub Actions.
 - `node --check` passes for `admin.js`, `cloud-auth.js`, `cloud-config.js`, `app.js`, and shared scripts.
-- Local `npm ci`, Next.js typecheck/build, browser E2E, physical-device, performance, and screen-reader checks are not available in this environment; `npm` is not installed on the development host. GitHub Actions is the next build gate.
+- At release commit `981c415`, GitHub Actions completed `npm ci`, Next.js tests, TypeScript typecheck, and production build successfully. The local host does not have `npm`, so those package commands were verified in CI.
+- GitHub Pages build and deployment completed successfully for `981c415`; the live `build-info.json` reports the same revision, and the live admin/auth pages and client assets return HTTP 200 with the updated controls.
+- Browser sign-in and TOTP enrollment with the account holder's authenticator, physical-device checks, screen-reader checks, and measured performance checks remain outstanding.
 - The production Supabase security advisory currently reports leaked-password protection disabled and three authenticated-callable `SECURITY DEFINER` functions. Those findings require a deliberate review; no production setting or schema was changed here.
 - Admin module access was previously granted to the new account for one year (expires 2027-12-02). The dashboard's real MFA enrollment/sign-in must be completed by the account holder; no password or one-time code is collected by this workflow.
 - The TЗ does not define the role-to-module permission matrix, two-person approval rules in executable detail, or legal grounds for processing account/IIN data. These are not invented in this implementation.
