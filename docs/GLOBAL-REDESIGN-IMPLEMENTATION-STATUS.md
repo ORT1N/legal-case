@@ -1,8 +1,8 @@
 # LEGAL CASE Global Redesign — implementation status
 
-Implementation reviewed against `main` on 2026-12-02. Confirmed Pages build `4471f709a080946afdaf264f7e7e4d60fe543096` (run 46944248168) contains the LEGAL AI header work from PR #56. Live build info, all three AI pages, and service worker v19 were checked. This report distinguishes observed code from the intended acceptance criteria in `LEGAL-CASE-GLOBAL-REDESIGN.md`. A feature is not considered complete because a route, card, or database module name exists.
+Implementation reviewed against `main` on 2026-12-03. The live `build-info.json` reports revision `8eb46ec0b56715dc83954ed435cdb7464e5f9182`. The Academy practice history, versioned Academy assets, and offline shell v20 were confirmed on GitHub Pages. This report distinguishes observed code from the intended acceptance criteria in `LEGAL-CASE-GLOBAL-REDESIGN.md`. A feature is not considered complete because a route, card, or database module name exists.
 
-Proposed work on `codex/academy-local-exam-history`: the Academy now presents up to ten locally stored practice-exam results in KZ/RU/EN, filters malformed local entries, and labels them as non-official. The 63-test local regression suite, JavaScript syntax check, and whitespace check pass. This change is not included in the live site until merged and deployed.
+PR #58, merged as `8eb46ec`, presents up to ten locally stored practice-exam results in KZ/RU/EN, filters malformed local entries, and labels them as non-official. The update does not write to Supabase or alter existing progress. All 63 local regression tests, the JavaScript syntax check, and the whitespace check pass. Pages now serves the merged revision and Academy shell v20.
 
 ## Delivered in this change set
 
@@ -60,10 +60,10 @@ Proposed work on `codex/academy-local-exam-history`: the Academy now presents up
 
 ## Release checks and remaining gates
 
-- `node --test v1/*.test.mjs`: 62 tests pass on the LEGAL AI header change; coverage includes all three localized AI headers/settings, allowlisted preference metadata, conflict resolution and fresh-device behavior, mobile navigation, locale persistence, PWA assets, install-prompt gating, skip links, tablet-menu behavior, account-progress isolation, admin access gates, translation draft safeguards, cloud progress safeguards, the 16-category count, and design-token contrast.
+- `node --test v1/*.test.mjs`: 63 tests pass on the latest local regression run; coverage includes Academy practice-history display, all three localized AI headers/settings, allowlisted preference metadata, conflict resolution and fresh-device behavior, mobile navigation, locale persistence, PWA assets, install-prompt gating, skip links, tablet-menu behavior, account-progress isolation, admin access gates, translation draft safeguards, cloud progress safeguards, the 16-category count, and design-token contrast.
 - `node --check` passes for `admin.js`, `cloud-auth.js`, `cloud-config.js`, `app.js`, and shared scripts.
 - At release commit `7da2e83`, GitHub Actions completed the Node regression suite, `npm ci`, Next.js tests, TypeScript typecheck, and production build successfully. The local host does not have `npm`, so package commands were verified in CI.
-- GitHub Pages deployment completed for revision `4471f709a080946afdaf264f7e7e4d60fe543096` (run 46944248168), which contains #56. All three `legal-ai-*.html` pages return HTTP 200 and include the shared settings/header; live `sw.js` contains shell v19.
+- GitHub Pages deployment was confirmed at revision `8eb46ec0b56715dc83954ed435cdb7464e5f9182`: `build-info.json` matches `main`; `academy-preview.html`, its v1.1.3 script and v1.1.5 stylesheet return HTTP 200 and contain the new history UI; live `sw.js` serves shell v20 and caches those versioned assets. The earlier LEGAL AI pages remain verified on the deployed site.
 - PRs #54 and #56 passed the full local regression suite (61 and 62 tests respectively), but GitHub Actions did not publish test workflow runs for those code commits; Pages deployments passed. The account-holder two-device Auth sync check remains outstanding.
 - GitHub Actions reported no PR workflow runs for #30, #32, #33, or #34. PR #34 changes tests/workflow filters only, not the public site. The 48 local regression tests, syntax checks, database checks, and direct Pages/browser checks are recorded separately; no Actions result is claimed.
 - Browser sign-in and TOTP enrollment with the account holder's authenticator, physical-device checks, screen-reader checks, and measured performance checks remain outstanding.
