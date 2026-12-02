@@ -1275,6 +1275,8 @@
     if (prevBtn && currentIndex > 0) {
       prevBtn.onclick = () => {
         state.selectedCaseId = filtered[currentIndex - 1].id;
+        state.explorerPage = Math.floor((currentIndex - 1) / CASE_EXPLORER_PAGE_SIZE) + 1;
+        syncCatalogLocation();
         state.hintShownForCase = null;
         renderCaseList();
         renderWorkspace();
@@ -1285,6 +1287,8 @@
     if (nextBtn && currentIndex < filtered.length - 1) {
       nextBtn.onclick = () => {
         state.selectedCaseId = filtered[currentIndex + 1].id;
+        state.explorerPage = Math.floor((currentIndex + 1) / CASE_EXPLORER_PAGE_SIZE) + 1;
+        syncCatalogLocation();
         state.hintShownForCase = null;
         renderCaseList();
         renderWorkspace();
