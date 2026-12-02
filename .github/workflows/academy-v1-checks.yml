@@ -40,9 +40,13 @@ jobs:
             const asset = raw.split(/[?#]/, 1)[0];
             if (asset && !existsSync(asset)) throw new Error('Missing local Academy asset: ' + asset);
           }
-          for (const required of ['data-lang="kk"', 'data-lang="ru"', 'data-lang="en"', 'id="courseCatalog"', 'id="lessonChoices"', 'id="courseProgress"', 'v1.1.2']) {
+          for (const required of ['data-lang="kk"', 'data-lang="ru"', 'data-lang="en"', 'id="courseCatalog"', 'id="lessonChoices"', 'id="courseProgress"', 'v1.1.3']) {
             if (!html.includes(required)) throw new Error('Missing Academy control: ' + required);
           }
+          const css = readFileSync('academy-preview.css', 'utf8');
+          const visual = readFileSync('visual.js', 'utf8');
+          if (!css.includes('grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr))')) throw new Error('Academy navigation must wrap on tablet and mobile');
+          if (!visual.includes("hasNavPath('academy-preview.html')") || !visual.includes("hasNavPath('legal-code.html')")) throw new Error('Navigation injection must skip routes already present in markup');
           for (const required of ['lc_academy_progress_v1', 'English case texts', 'function finishExam']) {
             if (!js.includes(required)) throw new Error('Missing Academy behavior: ' + required);
           }

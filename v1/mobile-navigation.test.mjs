@@ -20,3 +20,15 @@ test('mobile homepage navigation stays available and supports keyboard and outsi
   assert.match(read('en.html'), /aria-controls="mainNav" aria-expanded="false"/);
   assert.match(read('index.html'), /id="statBranches">16</);
 });
+
+test('academy mobile navigation avoids duplicate routes and wraps the search control', () => {
+  const academy = read('academy-preview.html');
+  const academyStyles = read('academy-preview.css');
+  const visual = read('visual.js');
+  assert.match(visual, /hasNavPath\('academy-preview\.html'\)/);
+  assert.match(visual, /hasNavPath\('legal-code\.html'\)/);
+  assert.match(academyStyles, /\.academy-nav\{[^}]*display:grid[^}]*grid-template-columns:repeat\(auto-fit/);
+  assert.match(academyStyles, /\.academy-page \.academy-nav \.lc-search-trigger\{[^}]*min-width:0[^}]*white-space:normal/);
+  assert.match(academy, /academy-preview\.css\?v=v1\.1\.3/);
+  assert.match(academy, /visual\.js\?v=design-system-2/);
+});
