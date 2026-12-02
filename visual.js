@@ -25,7 +25,46 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){try{if(!sessionStora
   new MutationObserver(updateThemeLabel).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
 
-(()=>{const root=document.documentElement,nav=document.getElementById('mainNav');if(!nav)return;const a=document.createElement('a');a.href='academy-preview.html';a.className='lc-academy-link';const update=()=>{a.textContent=root.lang==='en'?'Legal Academy':root.lang==='kk'?'Академия · сынақ':'Академия · бета'};update();if(root.lang!=='en')nav.append(a);const codeLink=document.createElement('a');codeLink.href='legal-code.html';codeLink.className='lc-code-link';const codeText=()=>{codeLink.textContent=root.lang==='en'?'Legal concepts':root.lang==='kk'?'Құқықтық ұғымдар':'Правовые понятия'};codeText();if(root.lang!=='en')nav.append(codeLink);new MutationObserver(()=>{update();codeText();if(root.lang==='en'){a.remove();codeLink.remove()}else{nav.append(a,codeLink)}}).observe(root,{attributes:true,attributeFilter:['lang']});const footer=document.querySelector('.footer-inner');if(footer&&root.lang!=='en'){const p=document.createElement('a');p.href='academy-preview.html';p.textContent='Legal Academy / Exam Beta';footer.append(p)}})();
+(() => {
+  const root = document.documentElement;
+  const nav = document.getElementById('mainNav');
+  if (!nav) return;
+
+  const academyLink = document.createElement('a');
+  academyLink.href = 'academy-preview.html';
+  academyLink.className = 'lc-academy-link';
+  const codeLink = document.createElement('a');
+  codeLink.href = 'legal-code.html';
+  codeLink.className = 'lc-code-link';
+
+  const hasNavPath = (target) => [...nav.querySelectorAll('a[href]')].some((link) => {
+    try { return new URL(link.href, location.href).pathname.endsWith('/' + target); }
+    catch { return false; }
+  });
+  const updateLinks = () => {
+    const language = root.lang;
+    academyLink.textContent = language === 'en' ? 'Legal Academy' : language === 'kk' ? 'Академия · сынақ' : 'Академия · бета';
+    codeLink.textContent = language === 'en' ? 'Legal concepts' : language === 'kk' ? 'Құқықтық ұғымдар' : 'Правовые понятия';
+    if (language === 'en') {
+      academyLink.remove();
+      codeLink.remove();
+      return;
+    }
+    if (!hasNavPath('academy-preview.html') && !academyLink.isConnected) nav.append(academyLink);
+    if (!hasNavPath('legal-code.html') && !codeLink.isConnected) nav.append(codeLink);
+  };
+
+  updateLinks();
+  new MutationObserver(updateLinks).observe(root, { attributes: true, attributeFilter: ['lang'] });
+
+  const footer = document.querySelector('.footer-inner');
+  if (footer && root.lang !== 'en' && !footer.querySelector('a[href="academy-preview.html"]')) {
+    const academyFooterLink = document.createElement('a');
+    academyFooterLink.href = 'academy-preview.html';
+    academyFooterLink.textContent = 'Legal Academy / Exam Beta';
+    footer.append(academyFooterLink);
+  }
+})();
 
 
 (async function displayBuildRevision() {
