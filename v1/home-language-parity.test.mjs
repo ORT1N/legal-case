@@ -31,6 +31,11 @@ test('KZ/RU and EN home pages share the same core learning dashboard structure',
   assert.match(kazakhRussian, /href="legal-code\.html" data-i18n="nav_legal_code"/);
   const app = read('app.js');
   for (const label of ['Заң академиясы', 'Академия права', 'Legal Academy', 'Құқықтық ұғымдар', 'Правовые понятия', 'Legal concepts']) assert.ok(app.includes(label));
+  assert.match(app, /btn_login: 'Кіру'/);
+  assert.match(app, /btn_login: 'Войти'/);
+  assert.match(app, /btn_login: 'Sign in'/);
+  assert.doesNotMatch(app, /btn_login: 'Админ'/);
+  assert.doesNotMatch(app, /id="openLoginBtn">\$\{state\.activeAdmin \?/);
   assert.match(english, /English case translations are being prepared/);
   assert.match(english, /currently available in Kazakh and Russian/);
 });
