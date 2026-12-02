@@ -7,10 +7,10 @@ const read = (file) => readFileSync(new URL(file, root), 'utf8');
 
 test('offline learning shell is versioned and excludes authenticated routes', () => {
   const worker = read('sw.js');
-  assert.match(worker, /legal-case-learning-shell-v15/);
+  assert.match(worker, /legal-case-learning-shell-v16/);
   assert.ok(worker.includes('./ed-home.css?v=home-brand-4'));
   assert.match(worker, /app\.js\?v=global-redesign-6/);
-  assert.match(worker, /global-design\.css\?v=phase4/);
+  assert.match(worker, /global-design\.css\?v=phase5/);
   assert.match(worker, /admin\|cloud-auth/);
   assert.match(worker, /request\.method !== 'GET'/);
   assert.match(worker, /url\.origin !== self\.location\.origin/);
@@ -24,7 +24,7 @@ test('service worker cache contains static learning pages and no user records', 
   }
   assert.doesNotMatch(worker, /localStorage|sessionStorage|service_role|SUPABASE_SERVICE_ROLE/);
   assert.doesNotMatch(worker, /'\.\/admin\.html'|'\.\/cloud-auth\.html'/);
-  assert.match(worker, /pwa\.js\?v=2/);
+  assert.match(worker, /pwa\.js\?v=3/);
   assert.match(worker, /site-search\.js\?v=2/);
   const shell = worker.match(/const SHELL = \[([\s\S]*?)\];/)?.[1] || '';
   const assets = [...shell.matchAll(/'([^']+)'/g)].map((match) => match[1].split('?')[0]);
@@ -35,11 +35,22 @@ test('service worker cache contains static learning pages and no user records', 
   }
 });
 
+test('install prompt appears only when supported and follows the selected language', () => {
+  const pwa = read('pwa.js');
+  assert.match(pwa, /event\.preventDefault\(\);\s*installPrompt = event;\s*installButton\.hidden = false/);
+  assert.match(pwa, /document\.documentElement\.lang === 'en'[\s\S]*'Install app'/);
+  assert.match(pwa, /'Установить приложение'[\s\S]*'Қолданбаны орнату'/);
+  assert.match(pwa, /await prompt\.prompt\(\)/);
+  assert.match(pwa, /window\.addEventListener\('appinstalled'/);
+  assert.match(pwa, /installButton\.hidden = true/);
+  assert.match(read('global-design.css'), /\.lc-install-button\[hidden\]\s*\{\s*display:\s*none/);
+});
+
 test('public content pages expose the app manifest and register the offline shell', () => {
   for (const page of ['academy-preview.html', 'cases.html', 'en.html', 'faq.html', 'goals.html', 'index.html', 'legal-code.html', 'legal-ai-en.html', 'legal-ai-kk.html', 'legal-ai-ru.html', 'methodology.html', 'project.html', 'team.html']) {
     const html = read(page);
     assert.match(html, /manifest\.webmanifest/, `${page} should expose the manifest`);
-    assert.match(html, /pwa\.js\?v=2/, `${page} should register the latest offline update behavior`);
+    assert.match(html, /pwa\.js\?v=3/, `${page} should register the latest offline update behavior`);
     assert.doesNotMatch(html, /app\.js\?v=global-redesign-3/);
   }
   assert.doesNotMatch(read('admin.html'), /manifest\.webmanifest|pwa\.js/);
