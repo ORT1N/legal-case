@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const root = new URL('../', import.meta.url);
@@ -13,6 +13,17 @@ test('Kazakh/Russian and English homepages share the redesign assets', () => {
   assert.match(english, /global-design\.css\?v=phase1/);
   assert.match(english, /<html lang="en">/i);
   assert.match(english, /href="en\.html" class="active" aria-current="page">Home/);
+});
+
+test('all public pages load the shared global design tokens', () => {
+  const publicPages = [
+    'academy-preview.html', 'admin.html', 'cases.html', 'cloud-auth.html', 'en.html', 'faq.html',
+    'goals.html', 'index.html', 'legal-code.html', 'methodology.html', 'project.html', 'team.html',
+  ];
+
+  for (const page of publicPages) {
+    assert.match(read(page), /global-design\.css\?v=phase1/, `${page} must use the shared design system`);
+  }
 });
 
 test('English home is transparent about the available case languages', () => {
@@ -45,6 +56,19 @@ test('public home menu no longer offers the demo reset action', () => {
 
   assert.notEqual(start, -1);
   assert.doesNotMatch(app.slice(start, end), /v5Demo|Демо без ИИН|ЖСН-сыз демо/);
+  assert.doesNotMatch(app, /function startDemo\(/);
+});
+
+test('event branding and the public jury demo entry are retired', () => {
+  for (const file of ['app.js', 'cases.html', 'project.html', 'v1/index.html', 'v1/home.mjs', 'v1-next/app/home.tsx', 'README.txt']) {
+    assert.doesNotMatch(read(file), /ORTAQ/i, `${file} should not expose the retired event branding`);
+  }
+
+  const admin = read('admin.html');
+  assert.match(admin, /Публичный демонстрационный вход отключён/);
+  assert.doesNotMatch(admin, /<form|password|жюри|гостей/i);
+  assert.equal(existsSync(new URL('admin-demo.js', root)), false);
+  assert.doesNotMatch(read('ortaq2026/index.html'), /ORTAQ|конкурс|competition/i);
 });
 
 test('shared home design supports mobile, visible focus and reduced motion', () => {

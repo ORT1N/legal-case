@@ -94,7 +94,7 @@
       faq_title: 'Жиі қойылатын сұрақтар (FAQ)',
       faq_sub: 'Платформа жұмысы, тіркелу және дербес деректерді қорғау туралы жиі қойылатын сұрақтар.',
       team_title: 'Жоба командасы',
-      team_sub: 'Қазақстан Республикасы • ORTAQ 2026',
+      team_sub: 'Қазақстан Республикасы • LEGAL CASE',
       footer_rights: 'Барлық құқықтар қорғалған. Қазақстан Республикасы.',
       privacy_link: 'Дербес деректерді өңдеу келісімі',
       reg_modal_title: 'Пайдаланушы кабинеті: Тіркелу және Кіру',
@@ -206,7 +206,7 @@
       faq_title: 'Часто задаваемые вопросы (FAQ)',
       faq_sub: 'Ответы о работе платформы, регистрации и защите персональных данных.',
       team_title: 'Команда проекта',
-      team_sub: 'Республика Казахстан • ORTAQ 2026',
+      team_sub: 'Республика Казахстан • LEGAL CASE',
       footer_rights: 'Все права защищены. Республика Казахстан.',
       privacy_link: 'Согласие на сбор и обработку персональных данных',
       reg_modal_title: 'Аккаунт пользователя: Регистрация и Вход',
@@ -669,11 +669,11 @@
                   </div>
                   <div class="form-group">
                     <label>Учебное заведение / Поток</label>
-                    <input type="text" id="certIssueOrg" placeholder="КазУМОиМЯ / ORTAQ 2026" />
+                    <input type="text" id="certIssueOrg" placeholder="Организация" />
                   </div>
                   <div class="form-group">
                     <label>Основание выдачи *</label>
-                    <input type="text" id="certIssueReason" value="Очное тестирование / ORTAQ 2026" required />
+                    <input type="text" id="certIssueReason" value="Учебная программа LEGAL CASE" required />
                   </div>
                   <div class="full-col" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
                     <small class="field-hint" id="certIssueMsg"></small>
@@ -745,7 +745,7 @@
 
               <hr class="divider" />
               <div class="admin-toolbar">
-                <span class="modal-note" style="margin:0;">Сброс к исходному демо-набору перед демонстрацией жюри ORTAQ 2026:</span>
+                <span class="modal-note" style="margin:0;">Восстановить исходный учебный набор:</span>
                 <button type="button" class="btn btn-outline btn-xs" id="resetDemoDataBtn">Сбросить базу до демо-версии</button>
               </div>
             </div>
@@ -1201,7 +1201,7 @@
   function handleAutoCertificateClaim() {
     if (!state.currentUser && sessionStorage.getItem('lc_demo5')) {
       const m=computeProgressMetrics(state.progress);if(!m.eligible)return;
-      openCertificateModal({certId:'DEMO-'+Date.now(),iin:'000000000000',fio:L('Демо-участник','Демо-қатысушы'),org:'ORTAQ 2026',accuracy:m.accuracy,reason:'DEMO',issuedAt:new Date().toISOString(),status:'active'});return;
+      openCertificateModal({certId:'DEMO-'+Date.now(),iin:'000000000000',fio:L('Демо-участник','Демо-қатысушы'),org:'LEGAL CASE',accuracy:m.accuracy,reason:'DEMO',issuedAt:new Date().toISOString(),status:'active'});return;
     }
     if (!state.currentUser) {
       alert('Для оформления именного сертификата по ИИН сначала зарегистрируйтесь или войдите в кабинет.');
@@ -1247,7 +1247,7 @@
     body.innerHTML = `
       ${revokedHtml}
       <div class="cert-sheet" id="certPrintArea">
-        <div class="cert-demo-label">DEMO • ОҚУ ҮЛГІСІ / УЧЕБНЫЙ ОБРАЗЕЦ</div><div class="cert-kicker">РЕСПУБЛИКА КАЗАХСТАН • ORTAQ 2026 • LEGAL CASE</div>
+        <div class="cert-demo-label">DEMO • ОҚУ ҮЛГІСІ / УЧЕБНЫЙ ОБРАЗЕЦ</div><div class="cert-kicker">РЕСПУБЛИКА КАЗАХСТАН • LEGAL CASE</div>
         <h2 class="cert-title">СЕРТИФИКАТ / СЕРТИФИКАТ</h2>
         <p style="font-size:13px;color:var(--ink-muted);margin:0;">Настоящим подтверждается, что участник</p>
         <div class="cert-recipient">${escapeHtml(cert.fio)}</div>
@@ -1839,7 +1839,7 @@
       saveCertificates();
       logAudit('ISSUE_CERT_MANUAL', `${cert.certId} для ИИН ${iin} (${fio})`);
       e.target.reset();
-      document.getElementById('certIssueReason').value = 'Очное тестирование / ORTAQ 2026';
+      document.getElementById('certIssueReason').value = 'Учебная программа LEGAL CASE';
       msg.style.color = '#22c55e';
       msg.textContent = `Сертификат ${cert.certId} успешно выдан для ИИН ${iin}.`;
       renderAdminTables();
@@ -2328,7 +2328,6 @@
 
 
   function L(ru,kk){return state.lang==='kk'?kk:ru;}
-  function startDemo(){state.currentUser=null;localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);sessionStorage.setItem('lc_demo5','1');sessionStorage.setItem('lc_demo_progress5','{}');localStorage.removeItem(STORAGE_KEYS.BOOKMARKS+':demo');location.href='cases.html';}
   function renderAchievements(m){const el=document.getElementById('v5Achievements');if(!el)return;el.textContent=L('Достижения: ','Жетістіктер: ')+[[m.totalSolved>=1,L('Первый кейс','Алғашқы кейс')],[m.totalSolved>=10,L('10 кейсов','10 кейс')],[m.eligible,L('Правовой практикум','Құқықтық практикум')]].map(([ok,t])=>(ok?'✓ ':'○ ')+t).join(' • ');}
   let exam=null, examTimer=null;
   function startExam(){const pool=getPublishedCases().slice();for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}exam={items:pool.slice(0,10),answers:{},end:Date.now()+600000};drawExam();clearInterval(examTimer);examTimer=setInterval(()=>{if(!exam)return;const left=Math.max(0,Math.ceil((exam.end-Date.now())/1000));const t=document.getElementById('examClock');if(t)t.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(!left)finishExam();},250);}
