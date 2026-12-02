@@ -72,12 +72,16 @@ test('browser-side admin authentication and seeded credentials are disabled', ()
 
 test('case catalog filters can be shared in a direct URL', () => {
   const app = read('app.js');
+  const casesPage = read('cases.html');
 
   assert.match(app, /function readCatalogLocation\(\)/);
   assert.match(app, /function syncCatalogLocation\(\)/);
   assert.match(app, /new URLSearchParams\(window\.location\.search\)/);
   assert.match(app, /url\.searchParams\.set\(key, value\)/);
+  assert.match(app, /sort: state\.caseSort/);
   assert.match(app, /window\.addEventListener\('popstate'/);
+  assert.match(casesPage, /id="caseSortSelect"/);
+  assert.match(app, /localeCompare\(b\.title\[locale\], locale\)/);
 });
 
 test('case catalog empty state offers an accessible filter reset', () => {

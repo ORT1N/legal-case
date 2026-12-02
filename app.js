@@ -308,6 +308,7 @@
     cases: [],
     selectedCategory: 'all',
     statusFilter: 'all',
+    caseSort: 'default',
     publicSearch: '',
     selectedCaseId: null,
     hintShownForCase: null,
@@ -994,6 +995,11 @@
         return text.includes(q);
       });
     }
+    if (state.caseSort === 'title-asc' || state.caseSort === 'title-desc') {
+      const direction = state.caseSort === 'title-asc' ? 1 : -1;
+      const locale = state.lang === 'kk' ? 'kk' : 'ru';
+      list.sort((a, b) => direction * a.title[locale].localeCompare(b.title[locale], locale));
+    }
     return list;
   }
 
@@ -1004,6 +1010,8 @@
     const status = params.get('status');
     state.selectedCategory = LEGAL_CATEGORIES.some((item) => item.id === category) ? category : 'all';
     state.statusFilter = ['all', 'unsolved', 'wrong', 'bookmarked'].includes(status) ? status : 'all';
+    const sort = params.get('sort');
+    state.caseSort = ['default', 'title-asc', 'title-desc'].includes(sort) ? sort : 'default';
     state.publicSearch = (params.get('q') || '').slice(0, 120);
     const selectedId = params.get('case');
     if (selectedId && getPublishedCases().some((item) => item.id === selectedId)) {
@@ -1015,6 +1023,8 @@
     }
     const search = document.getElementById('publicCaseSearch');
     if (search) search.value = state.publicSearch;
+    const sortControl = document.getElementById('caseSortSelect');
+    if (sortControl) sortControl.value = state.caseSort;
     document.querySelectorAll('[data-stfilter]').forEach((button) => {
       button.classList.toggle('active', button.dataset.stfilter === state.statusFilter);
     });
@@ -1026,6 +1036,7 @@
     const values = {
       category: state.selectedCategory === 'all' ? '' : state.selectedCategory,
       status: state.statusFilter === 'all' ? '' : state.statusFilter,
+      sort: state.caseSort === 'default' ? '' : state.caseSort,
       q: state.publicSearch.trim().slice(0, 120),
       case: state.selectedCaseId || ''
     };
@@ -1053,9 +1064,12 @@
       list.querySelector('[data-reset-case-filters]').onclick = () => {
         state.selectedCategory = 'all';
         state.statusFilter = 'all';
+        state.caseSort = 'default';
         state.publicSearch = '';
         const search = document.getElementById('publicCaseSearch');
         if (search) search.value = '';
+        const sortControl = document.getElementById('caseSortSelect');
+        if (sortControl) sortControl.value = 'default';
         document.querySelectorAll('[data-stfilter]').forEach((button) => {
           button.classList.toggle('active', button.dataset.stfilter === 'all');
         });
@@ -2403,6 +2417,20 @@
         state.publicSearch = e.target.value;
         const filtered = getFilteredCases();
         if (filtered.length > 0 && !filtered.some((c) => c.id === state.selectedCaseId)) {
+          state.selectedCaseId = filtered[0].id;
+        }
+        syncCatalogLocation();
+        renderCaseList();
+        renderWorkspace();
+      };
+    }
+
+    const sortControl = document.getElementById('caseSortSelect');
+    if (sortControl) {
+      sortControl.onchange = (e) => {
+        state.caseSort = ['default', 'title-asc', 'title-desc'].includes(e.target.value) ? e.target.value : 'default';
+        const filtered = getFilteredCases();
+        if (filtered.length && !filtered.some((item) => item.id === state.selectedCaseId)) {
           state.selectedCaseId = filtered[0].id;
         }
         syncCatalogLocation();
