@@ -1,6 +1,6 @@
 # LEGAL CASE Global Redesign — implementation status
 
-Status reviewed against `main` revision `7447a17` on 2026-12-02 and the current case-catalog English work. This report distinguishes observed code from the intended acceptance criteria in `LEGAL-CASE-GLOBAL-REDESIGN.md`. A feature is not considered complete because a route, card, or database module name exists.
+Status reviewed against deployed `main` revision `7da2e83` on 2026-12-02. This report distinguishes observed code from the intended acceptance criteria in `LEGAL-CASE-GLOBAL-REDESIGN.md`. A feature is not considered complete because a route, card, or database module name exists.
 
 ## Delivered in this change set
 
@@ -43,10 +43,10 @@ Status reviewed against `main` revision `7447a17` on 2026-12-02 and the current 
 
 ## Release checks and remaining gates
 
-- `node --test v1/*.test.mjs`: 36 tests pass locally, including cloud-transfer safeguards and the English case-catalog controls. The catalog English change is not yet merged or deployed.
+- `node --test v1/*.test.mjs`: 36 tests pass locally and in the `main` validation workflow, including cloud-transfer safeguards and English case-catalog controls.
 - `node --check` passes for `admin.js`, `cloud-auth.js`, `cloud-config.js`, `app.js`, and shared scripts.
-- At release commit `7447a17`, GitHub Actions completed the Node regression suite, `npm ci`, Next.js tests, TypeScript typecheck, and production build successfully. The local host does not have `npm`, so package commands were verified in CI.
-- GitHub Pages build and deployment completed successfully for `7447a17`; the live `build-info.json` reports the same revision. The account page and cloud-progress helper return HTTP 200.
+- At release commit `7da2e83`, GitHub Actions completed the Node regression suite, `npm ci`, Next.js tests, TypeScript typecheck, and production build successfully. The local host does not have `npm`, so package commands were verified in CI.
+- GitHub Pages build and deployment completed successfully for `7da2e83`; the live `build-info.json` reports the same revision. The English case page, account page, scripts, and cloud-progress helper return HTTP 200; the deployed catalog contains the EN control and English interface strings.
 - Browser sign-in and TOTP enrollment with the account holder's authenticator, physical-device checks, screen-reader checks, and measured performance checks remain outstanding.
 - The production Supabase security advisory still reports leaked-password protection disabled and three pre-existing authenticated-callable `SECURITY DEFINER` functions. No new finding resulted from the additive progress table.
 - Admin module access was previously granted to the new account for one year (expires 2027-12-02). The dashboard's real MFA enrollment/sign-in must be completed by the account holder; no password or one-time code is collected by this workflow.
@@ -55,4 +55,4 @@ Status reviewed against `main` revision `7447a17` on 2026-12-02 and the current 
 
 ## Safe rollout and rollback
 
-Cloud progress shipped in PR #15 at `7447a17`; the selected English catalog change is isolated on `codex/case-catalog-english` and has not been deployed. The pre-change source remains on `backup/global-redesign-baseline-cd44fd5`, with the prior `backup/global-redesign-baseline-4f7796f` retained. Revert application code to roll back the interface; keep the Supabase table and any future learner rows. No account data, localStorage, case content, or progress was migrated or deleted.
+Cloud progress shipped in PR #15 at `7447a17`; the English catalog shipped in PR #16 at `7da2e83`. The pre-change source remains on `backup/global-redesign-baseline-cd44fd5`, with the prior `backup/global-redesign-baseline-4f7796f` retained. Revert application code to roll back the interface; keep the Supabase table and any future learner rows. No account data, localStorage, case content, or progress was migrated or deleted.
