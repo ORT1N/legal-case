@@ -11,6 +11,7 @@ Status reviewed against deployed `main` revision `b3709a7` on 2026-12-02. This r
 - Centralized the public Supabase client configuration for the account and admin pages. No service-role or secret key is used.
 - Added English to the cloud sign-in screen; KZ/RU/EN controls use the existing language preference.
 - Added an English interface option for the case catalog and trainer controls. Case descriptions, answer options, explanations, and legal citations remain in Kazakh/Russian and are disclosed as such.
+- Added an English interface for LEGAL CODE search, filters, notices, and legal-area labels. Glossary terms and definitions remain in Kazakh/Russian and the page says so explicitly.
 - Restored the mobile menu button on both homepages, with a 44 px touch target, expanded-state announcements, and close-on-selection, outside click, or Escape behavior. Both homepages display the 16 categories present in the case catalog.
 - Added automated checks for the MFA gate, server-side access check, all 40 module names, local page resources, and the three admin languages.
 - The additive `public.v1_case_progress` table is enabled in the selected production and staging Supabase projects with row-ownership policies and no DELETE privilege. It currently contains zero learner rows; no local answers have been transferred. Two pre-existing staging learning-position rows remain untouched.
@@ -33,7 +34,7 @@ Status reviewed against deployed `main` revision `b3709a7` on 2026-12-02. This r
 | 10 Interactions | Forms, focus styles, modals, and some loading states exist. Cross-site consistency and operation-specific confirmations need review. | Partial |
 | 11 Icons | A small inline SVG set replaces emoji in the main legal category chips. A complete reusable licensed icon library is not present. | Partial |
 | 12 Motion | Reduced-motion handling exists. A complete motion system and manual motion preference are not verified. | Partial |
-| 13 Case catalog | Search/filter/catalog behavior, URL state, empty state, and regression checks exist. English controls and area labels are available, with a clear KZ/RU content notice. Filter coverage and scale testing against larger datasets remain. | Partial |
+| 13 Case catalog | Search/filter/catalog behavior, URL state, empty state, and regression checks exist. English controls and area labels are available, with a clear KZ/RU content notice. LEGAL CODE now also has an English interface but retains KZ/RU definitions. Filter coverage and scale testing against larger datasets remain. | Partial |
 | 14 Trainer | Case practice and scoring remain local by default. An account holder can explicitly compare answers, upload cloud-missing answers, replace selected conflicts, or restore missing cloud answers. Other requested exercise formats are incomplete. | Partial |
 | 15 LEGAL AI | Local legal-reference pages have official sources and explain that AI is unavailable. There is no model endpoint or secure server-side AI proxy. | Safe fallback |
 | 16 Education | Academy preview, lessons, and exam controls exist. Course depth, verified exam results, and certificate issuance are incomplete. | Partial |

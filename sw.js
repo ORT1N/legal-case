@@ -1,7 +1,7 @@
 /* Offline shell for the public learning experience. Auth/admin are always network-only. */
 'use strict';
 
-const CACHE_NAME = 'legal-case-learning-shell-v2';
+const CACHE_NAME = 'legal-case-learning-shell-v3';
 const SHELL = [
   './', './index.html', './en.html', './cases.html', './goals.html', './methodology.html',
   './faq.html', './team.html', './project.html', './legal-code.html',
@@ -10,7 +10,7 @@ const SHELL = [
   './ed-home.css?v=final-3', './global-design.css?v=phase2', './app.js?v=global-redesign-3',
   './cases.js?v=5.1.4', './glossary.js?v=5.0', './visual.js?v=design-system-1',
   './design-controls.js?v=1', './ed-home.js?v=global-redesign-2',
-  './academy-preview.css', './academy-preview.js', './legal-code.css', './legal-code.js'
+  './academy-preview.css', './academy-preview.js', './legal-code.css', './legal-code.js?v=v7-legal-code-3'
 ];
 const NETWORK_ONLY = /(?:^|\/)(?:admin|cloud-auth)(?:\.html)?$/i;
 
