@@ -5,6 +5,9 @@ on:
     paths:
       - "style.css"
       - "ed-home.css"
+      - "global-design.css"
+      - "ed-home.js"
+      - "en.html"
       - "visual.js"
       - "academy-preview.html"
       - "cases.html"
@@ -36,7 +39,7 @@ jobs:
           import { existsSync, readFileSync } from 'node:fs';
           const pages = [
             'academy-preview.html', 'cases.html', 'cloud-auth.html', 'faq.html',
-            'goals.html', 'index.html', 'legal-code.html', 'methodology.html',
+            'en.html', 'goals.html', 'index.html', 'legal-code.html', 'methodology.html',
             'project.html', 'team.html'
           ];
           for (const path of pages) {
@@ -50,12 +53,15 @@ jobs:
           }
           const css = readFileSync('style.css', 'utf8');
           const home = readFileSync('ed-home.css', 'utf8');
+          const global = readFileSync('global-design.css', 'utf8');
           const script = readFileSync('visual.js', 'utf8');
           for (const [label, source, required] of [
             ['shared design', css, '--lc-shadow'],
             ['mobile rules', css, '@media (max-width: 600px)'],
             ['home design', home, 'LEGAL CASE redesign v1.0.0'],
+            ['global design tokens', global, '--font-display'],
+            ['global responsive rules', global, '@media (max-width: 700px)'],
             ['footer release number', script, 'v1.1.1']
           ]) if (!source.includes(required)) throw new Error('Missing ' + label + ' marker');
-          console.log('Checked 10 pages, local assets, responsive rules, and v1.0.0 v1.1.0 footer');
+          console.log('Checked 11 pages, local assets, shared design tokens, responsive rules, and footer');
           NODE

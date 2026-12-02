@@ -1,1 +1,125 @@
-(()=>{'use strict';const $=id=>document.getElementById(id),root=document.documentElement,t=(k,r)=>root.lang==='ru'?r:k;const dialog=document.createElement('dialog');dialog.className='ed-account-dialog';const heading=document.createElement('h2');dialog.append(heading);const controls=[['openLoginBtn','Кіру','Войти'],['openRegisterBtn','Тіркелу','Регистрация'],['openProfileBtn','Жеке кабинет','Личный кабинет'],['logoutUserBtn','Шығу','Выйти']].map(([id,k,r])=>{const b=document.createElement('button');b.type='button';b.className='btn btn-outline';b.onclick=()=>{dialog.close();$(id)?.click()};dialog.append(b);return [b,id,k,r]});const cloud=document.createElement('a');cloud.href='cloud-auth.html';cloud.className='btn btn-outline';dialog.append(cloud);const close=document.createElement('button');close.type='button';close.className='btn btn-outline';close.onclick=()=>dialog.close();dialog.append(close);document.body.append(dialog);const account=document.createElement('button');account.type='button';account.className='btn btn-gold ed-account';document.querySelector('.header-actions').prepend(account);function sync(){const profile=!!$('openProfileBtn');account.textContent=profile?t('Кабинет','Кабинет'):t('Кіру','Войти');heading.textContent=t('Аккаунт','Аккаунт');cloud.textContent=t('Бұлттық аккаунт','Облачный аккаунт');close.textContent=t('Жабу','Закрыть');for(const [b,id,k,r] of controls){b.hidden=!$(id);b.style.display=b.hidden?'none':'block';b.textContent=t(k,r)}}function open(){sync();dialog.showModal()}account.onclick=open;$('edProfile').onclick=()=>{if($('openProfileBtn'))$('openProfileBtn').click();else open()};const area=$('userStatusArea');if(area)new MutationObserver(sync).observe(area,{childList:true,subtree:true});const cases=INITIAL_CASES.filter(c=>c.status==='published');const day=cases[Math.floor(Date.now()/86400000)%cases.length];let selected=null;function render(){for(const el of document.querySelectorAll('[data-home-kk]'))el.textContent=t(el.dataset.homeKk,el.dataset.homeRu);sync();if(!day)return;const lang=root.lang==='ru'?'ru':'kk';$('edDailyTitle').textContent=day.title[lang];$('edDailyDesc').textContent=day.desc[lang];$('edDailyOptions').replaceChildren();day.options[lang].forEach((option,i)=>{const b=document.createElement('button');b.type='button';b.textContent=option;b.disabled=selected!==null;if(selected!==null&&(i===selected||i===day.correct))b.dataset.result=i===day.correct?'correct':'wrong';b.onclick=()=>{selected=i;render()};$('edDailyOptions').append(b)});$('edDailyFeedback').textContent=selected===null?'':(selected===day.correct?t('Дұрыс! ','Верно! '):t('Қате. ','Неверно. '))+day.explanation[lang]}new MutationObserver(render).observe(root,{attributes:true,attributeFilter:['lang']});render()})();
+(() => {
+  'use strict';
+
+  const $ = (id) => document.getElementById(id);
+  const root = document.documentElement;
+  const translate = (kk, ru, en) => root.lang === 'en' ? en : root.lang === 'ru' ? ru : kk;
+
+  const dialog = document.createElement('dialog');
+  dialog.className = 'ed-account-dialog';
+  const heading = document.createElement('h2');
+  dialog.append(heading);
+
+  const accountActions = [
+    ['openLoginBtn', 'Кіру', 'Войти', 'Sign in'],
+    ['openRegisterBtn', 'Тіркелу', 'Регистрация', 'Create account'],
+    ['openProfileBtn', 'Жеке кабинет', 'Личный кабинет', 'My account'],
+    ['logoutUserBtn', 'Шығу', 'Выйти', 'Sign out'],
+  ].map(([id, kk, ru, en]) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'btn btn-outline';
+    button.addEventListener('click', () => {
+      dialog.close();
+      $(id)?.click();
+    });
+    dialog.append(button);
+    return { button, id, kk, ru, en };
+  });
+
+  const cloudAccount = document.createElement('a');
+  cloudAccount.href = 'cloud-auth.html';
+  cloudAccount.className = 'btn btn-outline';
+  dialog.append(cloudAccount);
+
+  const closeButton = document.createElement('button');
+  closeButton.type = 'button';
+  closeButton.className = 'btn btn-outline';
+  closeButton.addEventListener('click', () => dialog.close());
+  dialog.append(closeButton);
+  document.body.append(dialog);
+
+  const headerActions = document.querySelector('.header-actions');
+  if (!headerActions) return;
+
+  const accountButton = document.createElement('button');
+  accountButton.type = 'button';
+  accountButton.className = 'btn btn-gold ed-account';
+  headerActions.prepend(accountButton);
+
+  function syncAccountDialog() {
+    const hasProfile = Boolean($('openProfileBtn'));
+    accountButton.textContent = hasProfile
+      ? translate('Кабинет', 'Кабинет', 'Account')
+      : translate('Войти', 'Войти', 'Sign in');
+    heading.textContent = translate('Аккаунт', 'Аккаунт', 'Account');
+    cloudAccount.textContent = translate('Бұлттық аккаунт', 'Облачный аккаунт', 'Cloud account');
+    closeButton.textContent = translate('Жабу', 'Закрыть', 'Close');
+
+    for (const action of accountActions) {
+      const available = Boolean($(action.id));
+      action.button.hidden = !available;
+      action.button.style.display = available ? 'block' : 'none';
+      action.button.textContent = translate(action.kk, action.ru, action.en);
+    }
+  }
+
+  accountButton.addEventListener('click', () => {
+    syncAccountDialog();
+    dialog.showModal();
+  });
+
+  $('edProfile')?.addEventListener('click', () => {
+    if ($('openProfileBtn')) $('openProfileBtn').click();
+    else accountButton.click();
+  });
+
+  const userArea = $('userStatusArea');
+  if (userArea) new MutationObserver(syncAccountDialog).observe(userArea, { childList: true, subtree: true });
+
+  const publishedCases = Array.isArray(window.INITIAL_CASES)
+    ? window.INITIAL_CASES.filter((item) => item.status === 'published')
+    : [];
+  const caseOfTheDay = publishedCases.length
+    ? publishedCases[Math.floor(Date.now() / 86400000) % publishedCases.length]
+    : null;
+  let selectedAnswer = null;
+
+  function renderCaseOfTheDay() {
+    for (const element of document.querySelectorAll('[data-home-kk]')) {
+      element.textContent = translate(element.dataset.homeKk, element.dataset.homeRu, element.dataset.homeEn || element.dataset.homeRu);
+    }
+
+    syncAccountDialog();
+    if (root.lang === 'en' || !caseOfTheDay || !$('edDailyTitle')) return;
+
+    const language = root.lang === 'ru' ? 'ru' : 'kk';
+    $('edDailyTitle').textContent = caseOfTheDay.title[language];
+    $('edDailyDesc').textContent = caseOfTheDay.desc[language];
+    $('edDailyOptions').replaceChildren();
+
+    caseOfTheDay.options[language].forEach((option, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = option;
+      button.disabled = selectedAnswer !== null;
+      if (selectedAnswer !== null && (index === selectedAnswer || index === caseOfTheDay.correct)) {
+        button.dataset.result = index === caseOfTheDay.correct ? 'correct' : 'wrong';
+      }
+      button.addEventListener('click', () => {
+        selectedAnswer = index;
+        renderCaseOfTheDay();
+      });
+      $('edDailyOptions').append(button);
+    });
+
+    $('edDailyFeedback').textContent = selectedAnswer === null
+      ? ''
+      : (selectedAnswer === caseOfTheDay.correct
+        ? translate('Дұрыс! ', 'Верно! ', 'Correct! ')
+        : translate('Қате. ', 'Неверно. ', 'Incorrect. ')) + caseOfTheDay.explanation[language];
+  }
+
+  new MutationObserver(renderCaseOfTheDay).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  renderCaseOfTheDay();
+})();
