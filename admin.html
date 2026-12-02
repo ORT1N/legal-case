@@ -4,24 +4,103 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0B1528">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <title>LEGAL CASE · Администрирование</title>
-  <link rel="stylesheet" href="style.css?v=v1-design-2">
-  <link rel="stylesheet" href="global-design.css?v=phase2">
-  <style>
-    .admin-notice { width: min(100%, 680px); margin: clamp(48px, 12vh, 120px) auto; padding: clamp(24px, 5vw, 48px); border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
-    .admin-notice h1 { margin-top: 0; }
-    .admin-notice p { color: var(--ink-muted); }
-  </style>
+  <title>Администрирование · LEGAL CASE</title>
+  <link rel="stylesheet" href="admin.css?v=owner-console-1">
+  <script defer src="vendor/supabase-js-2.120.0.js"></script>
+  <script defer src="cloud-config.js?v=production-1"></script>
+  <script defer src="admin.js?v=owner-console-1"></script>
 </head>
-<body class="theme-navy">
-  <main class="container">
-    <section class="admin-notice" aria-labelledby="admin-title">
-      <p class="section-kicker">LEGAL CASE</p>
-      <h1 id="admin-title">Администрирование временно недоступно</h1>
-      <p>Публичный демонстрационный вход отключён. Защищённая панель ещё не подключена к серверной авторизации и проверке ролей.</p>
-      <a class="btn btn-gold" href="index.html">Вернуться на главную</a>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="LEGAL CASE — на главную">
+      <img src="logo.png" alt="" width="40" height="40">
+      <span>LEGAL CASE <small data-copy="admin">Администрирование</small></span>
+    </a>
+    <div class="top-actions">
+      <nav class="languages" aria-label="Language" data-copy-label="language">
+        <button type="button" data-lang="kk" aria-pressed="false">KZ</button>
+        <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </nav>
+      <a class="home-link" href="index.html" data-copy="home">На главную</a>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section id="loginView" class="panel auth-panel" hidden aria-labelledby="loginTitle">
+      <p class="eyebrow">LEGAL CASE · SECURE ACCESS</p>
+      <h1 id="loginTitle" data-copy="loginTitle">Вход в административную панель</h1>
+      <p class="intro" data-copy="loginIntro">Используйте подтверждённый аккаунт LEGAL CASE. Для доступа к панели потребуется приложение-аутентификатор.</p>
+      <form id="loginForm" novalidate>
+        <label for="email" data-copy="email">Электронная почта</label>
+        <input id="email" name="email" type="email" autocomplete="username" autocapitalize="none" required>
+        <label for="password" data-copy="password">Пароль</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button id="loginButton" class="button primary" type="submit" data-copy="login">Войти</button>
+      </form>
+      <p class="muted small" data-copy="securityNote">Пароль вводится только в Supabase Auth и не сохраняется этой страницей.</p>
     </section>
+
+    <section id="mfaView" class="panel auth-panel" hidden aria-labelledby="mfaTitle">
+      <p class="eyebrow">LEGAL CASE · MFA</p>
+      <h1 id="mfaTitle" data-copy="mfaTitle">Подтвердите вход</h1>
+      <p id="mfaIntro" class="intro" data-copy="mfaIntro">Введите одноразовый код из приложения-аутентификатора.</p>
+      <div id="enrollBox" hidden>
+        <p class="notice" data-copy="enrollNotice">Для OWNER требуется многофакторная авторизация. Добавьте LEGAL CASE в приложение-аутентификатор, затем подтвердите код.</p>
+        <img id="qrCode" class="qr-code" alt="QR-код настройки приложения-аутентификатора" hidden>
+        <div class="secret-wrap">
+          <span class="field-label" data-copy="manualKey">Ключ для ручной настройки</span>
+          <code id="manualSecret" class="secret"></code>
+          <button id="copySecret" class="button secondary" type="button" data-copy="copyKey">Скопировать ключ</button>
+        </div>
+      </div>
+      <form id="mfaForm" novalidate>
+        <label for="mfaCode" data-copy="otpLabel">Код из приложения</label>
+        <input id="mfaCode" name="mfaCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" required>
+        <button id="mfaButton" class="button primary" type="submit" data-copy="verify">Подтвердить</button>
+      </form>
+      <button id="mfaCancel" class="button quiet" type="button" data-copy="cancel">Выйти</button>
+    </section>
+
+    <section id="deniedView" class="panel auth-panel" hidden aria-labelledby="deniedTitle">
+      <p class="eyebrow">LEGAL CASE · ACCESS</p>
+      <h1 id="deniedTitle" data-copy="deniedTitle">Нет активных прав администратора</h1>
+      <p id="deniedText" class="intro" data-copy="deniedIntro">Аккаунт авторизован, но активный доступ к административным модулям не найден.</p>
+      <div class="actions"><a class="button secondary" href="index.html" data-copy="home">На главную</a><button id="deniedLogout" class="button quiet" type="button" data-copy="logout">Выйти</button></div>
+    </section>
+
+    <section id="loadingView" class="panel auth-panel loading-panel" aria-live="polite">
+      <span class="loader" aria-hidden="true"></span>
+      <p id="loadingText" data-copy="loading">Проверяем защищённую сессию…</p>
+    </section>
+
+    <section id="dashboardView" hidden aria-labelledby="dashboardTitle">
+      <div class="dashboard-heading">
+        <div>
+          <p class="eyebrow">LEGAL CASE · OWNER CONSOLE</p>
+          <h1 id="dashboardTitle" data-copy="dashboardTitle">Центр управления</h1>
+          <p class="intro" data-copy="dashboardIntro">Права панели проверены сервером для текущей многофакторной сессии.</p>
+        </div>
+        <button id="logout" class="button secondary" type="button" data-copy="logout">Выйти</button>
+      </div>
+      <section class="panel account-panel" aria-label="Account status">
+        <div><span class="field-label" data-copy="signedInAs">Вы вошли как</span><strong id="accountEmail" dir="auto"></strong></div>
+        <div><span class="field-label" data-copy="secureSession">Защищённая сессия</span><strong class="secure-status"><span aria-hidden="true">●</span> <span data-copy="mfaVerified">MFA подтверждена</span></strong></div>
+        <div><span class="field-label" data-copy="activeModules">Активные модули</span><strong><span id="moduleCount">0</span> / 40</strong></div>
+      </section>
+      <div class="section-heading">
+        <div><h2 data-copy="modulesTitle">Административные модули</h2><p class="muted" data-copy="modulesIntro">Список получен из Supabase после проверки сессии и полномочий.</p></div>
+        <button id="refreshModules" class="button secondary" type="button" data-copy="refresh">Обновить список</button>
+      </div>
+      <div id="moduleGroups" class="module-groups" aria-live="polite"></div>
+      <p id="moduleNotice" class="notice footer-notice" data-copy="moduleRoadmap">Эта панель показывает действующие права. Рабочие инструменты отдельных модулей подключаются поэтапно; карточка модуля сама по себе не меняет данные.</p>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite" hidden></p>
   </main>
+  <footer class="page-footer"><span>LEGAL CASE</span><span data-copy="privatePanel">Закрытая административная зона</span></footer>
 </body>
 </html>
