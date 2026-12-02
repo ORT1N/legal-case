@@ -3,7 +3,7 @@ import {useState} from 'react';
 import {roles,permits,type AdminRole} from '../../lib/admin-policy';
 export default function Demo(){
 const [mfa,setMfa]=useState(false);
-const [role,setRole]=useState<AdminRole>('editor');
+const [role,setRole]=useState<AdminRole>('content-admin');
 const [draft,setDraft]=useState('Учебный материал — демонстрация');
 const [saved,setSaved]=useState('');
 const [audit,setAudit]=useState<string[]>([]);
