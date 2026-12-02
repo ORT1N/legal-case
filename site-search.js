@@ -3,26 +3,41 @@
 
   const root = document.documentElement;
   const nav = document.getElementById('mainNav');
-  if (!nav) return;
   const language = () => root.lang === 'en' ? 'en' : root.lang === 'kk' ? 'kk' : 'ru';
   const labels = {
-    kk: { search: 'Іздеу', title: 'LEGAL CASE бойынша іздеу', hint: 'Бөлімді, курсты немесе құралды іздеңіз', close: 'Жабу', empty: 'Ештеңе табылмады', results: 'Нәтиже', shortcut: 'іздеу' },
-    ru: { search: 'Поиск', title: 'Поиск по LEGAL CASE', hint: 'Найдите раздел, курс или инструмент', close: 'Закрыть', empty: 'Ничего не найдено', results: 'Результатов', shortcut: 'поиск' },
-    en: { search: 'Search', title: 'Search LEGAL CASE', hint: 'Find a section, course, or tool', close: 'Close', empty: 'No results found', results: 'Results', shortcut: 'search' }
+    kk: { search: 'Іздеу', title: 'LEGAL CASE бойынша іздеу', hint: 'Бөлімді, курсты немесе құралды іздеңіз', close: 'Жабу', empty: 'Ештеңе табылмады', results: 'Нәтиже', recent: 'Соңғы ашылғандар', recentHint: 'Соңғы бөлімдер осы құрылғыда ғана сақталады.', clearRecent: 'Тарихты тазалау', recentCleared: 'Соңғы бөлімдер тазартылды' },
+    ru: { search: 'Поиск', title: 'Поиск по LEGAL CASE', hint: 'Найдите раздел, курс или инструмент', close: 'Закрыть', empty: 'Ничего не найдено', results: 'Результатов', recent: 'Недавно открывали', recentHint: 'Недавние разделы хранятся только на этом устройстве.', clearRecent: 'Очистить историю', recentCleared: 'История недавних разделов очищена' },
+    en: { search: 'Search', title: 'Search LEGAL CASE', hint: 'Find a section, course, or tool', close: 'Close', empty: 'No results found', results: 'Results', recent: 'Recently opened', recentHint: 'Recent sections are stored on this device only.', clearRecent: 'Clear history', recentCleared: 'Recent sections cleared' }
   };
   const pages = [
-    { hrefFor: (lang) => lang === 'en' ? 'en.html' : `index.html?lang=${lang}`, names: ['Басты бет', 'Главная', 'Home'], words: 'платформа үй басты бет learning platform home' },
-    { href: 'cases.html', names: ['Кейстер', 'Кейсы', 'Cases'], words: 'кейстер кейсы тренажёр cases practice trainer' },
-    { href: 'academy-preview.html', names: ['Академия', 'Академия', 'Academy'], words: 'академия сабақтар емтихан academy lessons exams' },
-    { href: 'legal-code.html', names: ['Құқықтық ұғымдар', 'Правовые понятия', 'Legal concepts'], words: 'кодекс заң сөздік құқық legal code glossary law' },
-    { href: 'goals.html', names: ['Мақсаттар', 'Цели', 'Goals'], words: 'мақсат жоба цели проекта project goals' },
-    { href: 'methodology.html', names: ['Әдістеме', 'Методика', 'Methodology'], words: 'әдістеме методика как работает learning method' },
-    { href: 'faq.html', names: ['Жиі қойылатын сұрақтар', 'Частые вопросы', 'FAQ'], words: 'көмек сұрақ жауап помощь вопросы ответы help questions' },
-    { href: 'team.html', names: ['Команда', 'Команда', 'Team'], words: 'команда разработчик team project author' },
-    { href: 'cloud-auth.html', names: ['Аккаунт', 'Аккаунт', 'Account'], words: 'кіру тіркелу войти регистрация account sign in register' },
-    { hrefFor: (lang) => `legal-ai-${lang === 'kk' ? 'kk' : lang}.html`, names: ['LEGAL AI', 'LEGAL AI', 'LEGAL AI'], words: 'жасанды интеллект искусственный интеллект artificial intelligence' },
-    { href: 'project.html', names: ['Жоба паспорты', 'Паспорт проекта', 'Project guide'], words: 'жоба паспорт словарь құжаттар documents glossary' }
+    { paths: ['index.html', 'en.html'], hrefFor: (lang) => lang === 'en' ? 'en.html' : `index.html?lang=${lang}`, names: ['Басты бет', 'Главная', 'Home'], words: 'платформа үй басты бет learning platform home' },
+    { paths: ['cases.html'], href: 'cases.html', names: ['Кейстер', 'Кейсы', 'Cases'], words: 'кейстер кейсы тренажёр cases practice trainer' },
+    { paths: ['academy-preview.html'], href: 'academy-preview.html', names: ['Академия', 'Академия', 'Academy'], words: 'академия сабақтар емтихан academy lessons exams' },
+    { paths: ['legal-code.html'], href: 'legal-code.html', names: ['Құқықтық ұғымдар', 'Правовые понятия', 'Legal concepts'], words: 'кодекс заң сөздік құқық legal code glossary law' },
+    { paths: ['goals.html'], href: 'goals.html', names: ['Мақсаттар', 'Цели', 'Goals'], words: 'мақсат жоба цели проекта project goals' },
+    { paths: ['methodology.html'], href: 'methodology.html', names: ['Әдістеме', 'Методика', 'Methodology'], words: 'әдістеме методика как работает learning method' },
+    { paths: ['faq.html'], href: 'faq.html', names: ['Жиі қойылатын сұрақтар', 'Частые вопросы', 'FAQ'], words: 'көмек сұрақ жауап помощь вопросы ответы help questions' },
+    { paths: ['team.html'], href: 'team.html', names: ['Команда', 'Команда', 'Team'], words: 'команда разработчик team project author' },
+    { paths: ['cloud-auth.html'], href: 'cloud-auth.html', names: ['Аккаунт', 'Аккаунт', 'Account'], words: 'кіру тіркелу войти регистрация account sign in register', track: false },
+    { paths: ['legal-ai-kk.html', 'legal-ai-ru.html', 'legal-ai-en.html'], hrefFor: (lang) => `legal-ai-${lang === 'kk' ? 'kk' : lang}.html`, names: ['LEGAL AI', 'LEGAL AI', 'LEGAL AI'], words: 'жасанды интеллект искусственный интеллект artificial intelligence' },
+    { paths: ['project.html'], href: 'project.html', names: ['Жоба паспорты', 'Паспорт проекта', 'Project guide'], words: 'жоба паспорт словарь құжаттар documents glossary' }
   ];
+  const recentStorageKey = 'lc_site_recent_pages';
+  const knownRecentPaths = new Set(pages.filter((page) => page.track !== false).flatMap((page) => page.paths));
+
+  function readRecent() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(recentStorageKey) || '[]');
+      return Array.isArray(saved) ? saved.filter((path) => typeof path === 'string' && knownRecentPaths.has(path)).slice(0, 5) : [];
+    } catch { return []; }
+  }
+
+  function recordCurrentPage() {
+    const path = location.pathname.split('/').pop();
+    if (!knownRecentPaths.has(path)) return;
+    const recent = [path, ...readRecent().filter((item) => item !== path)].slice(0, 5);
+    try { localStorage.setItem(recentStorageKey, JSON.stringify(recent)); } catch { /* Search remains available when local storage is unavailable. */ }
+  }
 
   const dialog = document.createElement('dialog');
   dialog.className = 'lc-search-dialog';
@@ -41,9 +56,18 @@
   const status = document.createElement('p');
   status.className = 'lc-search-status';
   status.setAttribute('aria-live', 'polite');
+  const recentHeading = document.createElement('h3');
+  recentHeading.className = 'lc-search-recent-heading';
+  const recentHint = document.createElement('p');
+  recentHint.className = 'lc-search-recent-hint';
+  const recentClear = document.createElement('button');
+  recentClear.type = 'button';
+  recentClear.className = 'lc-search-clear-recent';
+  const recentResults = document.createElement('ul');
+  recentResults.className = 'lc-search-results lc-search-recent-results';
   const results = document.createElement('ul');
   results.className = 'lc-search-results';
-  dialog.append(heading, close, input, status, results);
+  dialog.append(heading, close, input, recentHeading, recentHint, recentClear, recentResults, status, results);
   document.body.append(dialog);
 
   function renderLabels() {
@@ -53,6 +77,10 @@
     close.setAttribute('aria-label', text.close);
     input.placeholder = text.hint;
     input.setAttribute('aria-label', text.hint);
+    recentHeading.textContent = text.recent;
+    recentHint.textContent = text.recentHint;
+    recentClear.textContent = text.clearRecent;
+    recentClear.setAttribute('aria-label', text.clearRecent);
     if (nav && !nav.querySelector('.lc-search-trigger')) {
       const trigger = document.createElement('button');
       trigger.type = 'button';
@@ -71,9 +99,26 @@
   function updateResults() {
     const text = labels[language()];
     const query = input.value.trim().toLocaleLowerCase(language());
+    const recentPaths = query ? [] : readRecent();
+    const recentPages = recentPaths.map((path) => pages.find((page) => page.paths.includes(path))).filter(Boolean);
+    const recentSet = new Set(recentPaths);
     const matches = pages.filter((page) => `${page.names.join(' ')} ${page.words}`.toLocaleLowerCase(language()).includes(query));
+    const visibleMatches = query ? matches : matches.filter((page) => !page.paths.some((path) => recentSet.has(path)));
+    recentHeading.hidden = recentPages.length === 0;
+    recentHint.hidden = recentPages.length === 0;
+    recentClear.hidden = recentPages.length === 0;
+    recentResults.hidden = recentPages.length === 0;
+    recentResults.replaceChildren();
+    for (const page of recentPages) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = page.hrefFor ? page.hrefFor(language()) : page.href;
+      link.textContent = page.names[language() === 'en' ? 2 : language() === 'kk' ? 0 : 1];
+      item.append(link);
+      recentResults.append(item);
+    }
     results.replaceChildren();
-    for (const page of matches) {
+    for (const page of visibleMatches) {
       const item = document.createElement('li');
       const link = document.createElement('a');
       link.href = page.hrefFor ? page.hrefFor(language()) : page.href;
@@ -85,6 +130,7 @@
   }
 
   function openSearch() {
+    if (!dialog.isConnected) return;
     if (dialog.open) return;
     renderLabels();
     dialog.showModal();
@@ -92,6 +138,11 @@
   }
 
   input.addEventListener('input', updateResults);
+  recentClear.addEventListener('click', () => {
+    try { localStorage.removeItem(recentStorageKey); } catch { /* Search remains available when local storage is unavailable. */ }
+    updateResults();
+    status.textContent = labels[language()].recentCleared;
+  });
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
   });
@@ -112,5 +163,6 @@
     }
   });
   new MutationObserver(renderLabels).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  recordCurrentPage();
   renderLabels();
 })();
