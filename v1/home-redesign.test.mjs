@@ -135,7 +135,8 @@ test('all homepages display the actual number of legal areas', () => {
   vm.runInContext(read('cases.js'), context);
   const categories = vm.runInContext('LEGAL_CATEGORIES.length - 1', context);
   assert.match(home, new RegExp(`id="statBranches">${categories}<\\/strong>`));
-  assert.match(page, new RegExp(`<strong>${categories}<\\/strong> legal areas`));
+  assert.match(page, new RegExp(`id="statBranches">${categories}<\\/strong>`));
+  assert.ok(page.includes('<span>areas of law</span>'));
 });
 
 test('methodology and FAQ use the current 16-area catalog count', () => {

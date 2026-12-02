@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css?v=v1-design-2" />
 <link rel="stylesheet" href="visual.css?v=global-redesign-2" />
-<link rel="stylesheet" href="ed-home.css?v=final-3" />
+  <link rel="stylesheet" href="ed-home.css?v=home-unified-1" />
   <link rel="stylesheet" href="global-design.css?v=phase3" />
 </head>
 <body class="theme-navy ed-home-page">
@@ -53,26 +53,29 @@
 
   <main class="ed-home container">
   <section class="ed-welcome">
+    <p class="ed-kicker"><span data-home-kk="ҚҰҚЫҚТЫҚ БІЛІМ БЕРУ ПЛАТФОРМАСЫ" data-home-ru="ПРАВОВАЯ ОБРАЗОВАТЕЛЬНАЯ ПЛАТФОРМА">ҚҰҚЫҚТЫҚ БІЛІМ БЕРУ ПЛАТФОРМАСЫ</span></p>
     <h1><span data-home-kk="Құқықты тәжірибеде үйрен" data-home-ru="Изучай право на практике">Құқықты тәжірибеде үйрен</span></h1>
     <p><span data-home-kk="Қазақстанда құқықты түсініп, күнделікті жағдайларда сенімді шешім қабылда." data-home-ru="Разбирайся в праве Казахстана и принимай уверенные решения в повседневных ситуациях.">Қазақстанда құқықты түсініп, күнделікті жағдайларда сенімді шешім қабылда.</span></p>
     <div class="ed-actions">
-      <a href="cases.html" class="btn btn-gold"><span data-home-kk="Оқуды бастау" data-home-ru="Начать обучение">Оқуды бастау</span></a>
+      <a href="cases.html" class="btn btn-gold"><span data-home-kk="Кейстерді ашу" data-home-ru="Открыть каталог кейсов">Кейстерді ашу</span></a>
 
     </div>
-    <div class="ed-stats">
-      <span><strong id="statCasesCount">150</strong> <span data-i18n="stat_cases">Практикалық кейс</span></span>
-      <span><strong id="statBranches">16</strong> <span data-i18n="stat_branches">Құқық саласы</span></span>
-    </div>
+  </section>
+  <section class="ed-stats" aria-label="Платформа туралы">
+    <span><strong id="statCasesCount">150</strong><span data-home-kk="қазақ және орыс тіліндегі практикалық кейс" data-home-ru="практических кейсов на казахском и русском">қазақ және орыс тіліндегі практикалық кейс</span></span>
+    <span><strong id="statBranches">16</strong><span data-home-kk="құқық саласы" data-home-ru="отраслей права">құқық саласы</span></span>
+    <span><strong>3</strong><span data-home-kk="интерфейс тілі" data-home-ru="языка интерфейса">интерфейс тілі</span></span>
   </section>
   <section class="ed-learning" aria-labelledby="ed-learning-title">
-    <h2 id="ed-learning-title"><span data-home-kk="Оқу құралдары" data-home-ru="Учебные инструменты">Оқу құралдары</span></h2>
+    <h2 id="ed-learning-title"><span data-home-kk="Оқуды баста" data-home-ru="Начни обучение">Оқуды баста</span></h2>
     <div class="ed-modules">
-      <a href="academy-preview.html" class="ed-module"><strong data-home-kk="Legal Academy" data-home-ru="Legal Academy">Legal Academy</strong><span data-home-kk="Оқу материалдары" data-home-ru="Учебные материалы">Оқу материалдары</span></a>
-      <a href="academy-preview.html#examTitle" class="ed-module"><strong data-home-kk="Емтихандар" data-home-ru="Экзамены">Емтихандар</strong><span data-home-kk="Біліміңді бекіт" data-home-ru="Закрепи знания">Біліміңді бекіт</span></a>
-      <button type="button" id="edProfile" class="ed-module"><strong data-home-kk="Менің үлгерімім" data-home-ru="Мой прогресс">Менің үлгерімім</strong><span data-home-kk="Нәтижелер мен сертификаттар" data-home-ru="Результаты и сертификаты">Нәтижелер мен сертификаттар</span></button>
+      <a href="cases.html" class="ed-module"><strong data-home-kk="Кейстер каталогы" data-home-ru="Каталог кейсов">Кейстер каталогы</strong><span data-home-kk="Өмірлік құқықтық жағдайларды талда" data-home-ru="Разбирай правовые ситуации из жизни">Өмірлік құқықтық жағдайларды талда</span><span class="ed-module-arrow" aria-hidden="true">→</span></a>
+      <a href="academy-preview.html" class="ed-module"><strong>Legal Academy</strong><span data-home-kk="Құқық негіздері мен сабақтарды оқы" data-home-ru="Изучай основы права и проходи уроки">Құқық негіздері мен сабақтарды оқы</span><span class="ed-module-arrow" aria-hidden="true">→</span></a>
+      <a href="academy-preview.html#examTitle" class="ed-module"><strong data-home-kk="Емтихандар" data-home-ru="Экзамены">Емтихандар</strong><span data-home-kk="Біліміңді тексеріп, бекіт" data-home-ru="Проверь и закрепи знания">Біліміңді тексеріп, бекіт</span><span class="ed-module-arrow" aria-hidden="true">→</span></a>
+      <button type="button" id="edProfile" class="ed-module"><strong data-home-kk="Менің үлгерімім" data-home-ru="Мой прогресс">Менің үлгерімім</strong><span data-home-kk="Нәтижелер мен сертификаттарды қара" data-home-ru="Смотри результаты и сертификаты">Нәтижелер мен сертификаттарды қара</span><span class="ed-module-arrow" aria-hidden="true">→</span></button>
     </div>
   </section>
-  <section class="ed-daily"><p class="ed-kicker"><span data-home-kk="КҮН КЕЙСІ" data-home-ru="КЕЙС ДНЯ">КҮН КЕЙСІ</span></p><h2 id="edDailyTitle"></h2><p id="edDailyDesc"></p><div id="edDailyOptions"></div><p id="edDailyFeedback" role="status" aria-live="polite"></p><a href="cases.html"><span data-home-kk="Тренажерге өту" data-home-ru="Перейти в тренажёр">Тренажерге өту</span></a></section>
+  <section class="ed-daily"><p class="ed-kicker"><span data-home-kk="КҮН КЕЙСІ" data-home-ru="КЕЙС ДНЯ">КҮН КЕЙСІ</span></p><h2 id="edDailyTitle"></h2><p id="edDailyDesc"></p><div id="edDailyOptions"></div><p id="edDailyFeedback" role="status" aria-live="polite"></p><a href="cases.html"><span data-home-kk="Барлық кейстерді ашу" data-home-ru="Открыть все кейсы">Барлық кейстерді ашу</span></a></section>
 </main>
   <div id="sharedModalsRoot"></div>
 
