@@ -12,6 +12,10 @@ test('public learning pages load the client-side site search', () => {
   assert.match(read('global-design.css'), /\.lc-search-trigger/);
 });
 
+test('the academy navigation exposes the shared search trigger', () => {
+  assert.match(read('academy-preview.html'), /<nav class="academy-nav" id="mainNav"/);
+});
+
 test('site search is local, keyboard accessible, translated, and covers public destinations', () => {
   const search = read('site-search.js');
   for (const lang of ['kk', 'ru', 'en']) assert.match(search, new RegExp(`\\b${lang}: \\{`));
