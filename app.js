@@ -1,13 +1,6 @@
 (function () {
   'use strict';
 
-  const OWNER_ACCOUNT = {
-    name: 'DEMO Owner',
-    login: 'demo',
-    pass: 'demo2026',
-    isOwner: true
-  };
-
   const CERT_MIN_SOLVED = 10;
   const CERT_MIN_ACCURACY = 95; // strictly > 95%
 
@@ -113,8 +106,8 @@
       label_new_email: 'Жаңа электрондық пошта',
       label_new_pass: 'Жаңа құпиясөз (өзгертпесеңіз, бос қалдырыңыз)',
       btn_save_profile: 'Сақтау',
-      login_modal_title: 'Әкімші панеліне кіру',
-      login_note: 'Оқу демосы: кіру браузерде тексеріледі, деректер осы құрылғыда сақталады. Бұл қорғалған әкімші панелі емес; тек ойдан шығарылған деректерді енгізіңіз.',
+      login_modal_title: 'Әкімші панелі қолжетімсіз',
+      login_note: 'Қауіпсіз серверлік авторизация қосылғанша әкімшіге кіру жабық.',
       label_login: 'Логин',
       label_pass: 'Құпиясөз',
       btn_admin_enter: 'Кіру',
@@ -225,8 +218,8 @@
       label_new_email: 'Электронная почта (Email)',
       label_new_pass: 'Новый пароль (оставьте пустым, если менять не нужно)',
       btn_save_profile: 'Сохранить изменения',
-      login_modal_title: 'Вход в панель администратора',
-      login_note: 'Учебная демонстрация: вход проверяется в браузере, данные хранятся в этом браузере. Это не защищённая админ-панель; вводите только вымышленные данные.',
+      login_modal_title: 'Администрирование недоступно',
+      login_note: 'Вход для администраторов закрыт до подключения серверной авторизации и проверки ролей.',
       label_login: 'Логин',
       label_pass: 'Пароль',
       btn_admin_enter: 'Войти',
@@ -544,7 +537,7 @@
 
           <div class="admin-kpi-grid" id="adminKpiGrid"></div>
 
-          <p id="v5AdminAnalytics" class="lc-note"></p><p class="lc-note">DEMO • Локальная панель / Жергілікті панель • demo / demo2026</p><div class="admin-tabs">
+          <p id="v5AdminAnalytics" class="lc-note"></p><p class="lc-note">Серверная панель управления пока не подключена.</p><div class="admin-tabs">
             <button type="button" class="admin-tab active" data-tab="tabCases" data-i18n="tab_cases"></button>
             <button type="button" class="admin-tab" data-tab="tabCerts" data-i18n="tab_certs"></button>
             <button type="button" class="admin-tab" data-tab="tabUsers" data-i18n="tab_users"></button>
@@ -779,7 +772,9 @@
     state.certificates = safeParse(localStorage.getItem(STORAGE_KEYS.CERTIFICATES), []);
     state.auditLog = safeParse(localStorage.getItem(STORAGE_KEYS.AUDIT_LOG), []);
     state.admins = safeParse(localStorage.getItem(STORAGE_KEYS.ADMINS), []);
-    state.activeAdmin = safeParse(localStorage.getItem(STORAGE_KEYS.ACTIVE_ADMIN), null);
+    // Never treat a role restored from browser storage as authenticated.
+    // Leave the old value untouched so a later migration can inspect it.
+    state.activeAdmin = null;
 
     if (state.currentUser) {
       state.currentUser = state.users.find(u => u.iin === state.currentUser.iin && !u.blocked) || null;
@@ -877,7 +872,7 @@
     });
 
     const privacyEl = document.getElementById('privacyContent');
-    if (privacyEl) privacyEl.textContent = L('Конкурсный прототип: используйте только вымышленные данные. Хранилище браузера не защищено от владельца устройства. Реальная обработка персональных данных не предусмотрена.','Конкурстық прототип: тек ойдан шығарылған деректерді пайдаланыңыз. Браузер қоймасы құрылғы иесінен қорғалмаған. Нақты дербес деректерді өңдеу көзделмеген.');
+    if (privacyEl) privacyEl.textContent = L('Учебная версия: используйте вымышленные данные. Хранилище браузера доступно владельцу устройства; серверная обработка персональных данных не настроена.','Оқу нұсқасы: тек ойдан шығарылған деректерді пайдаланыңыз. Браузер қоймасына құрылғы иесі қол жеткізе алады; дербес деректерді серверде өңдеу бапталмаған.');
 
     const pubCases = getPublishedCases();
     const statCases = document.getElementById('statCasesCount');
@@ -951,10 +946,7 @@
 
     const loginBtn = document.getElementById('openLoginBtn');
     if (loginBtn) {
-      loginBtn.onclick = () => {
-        if (state.activeAdmin) openAdminPanel();
-        else openModal('loginModal');
-      };
+      loginBtn.onclick = () => { window.location.href = 'cloud-auth.html'; };
     }
   }
 
@@ -1575,28 +1567,8 @@
     if (!loginForm) return;
     loginForm.onsubmit = (e) => {
       e.preventDefault();
-      const login = document.getElementById('adminLoginInput').value.trim();
-      const pass = document.getElementById('adminPassInput').value.trim();
-      document.getElementById('loginError').textContent = '';
-
-      if (login === OWNER_ACCOUNT.login && pass === OWNER_ACCOUNT.pass) {
-        state.activeAdmin = OWNER_ACCOUNT;
-      } else {
-        const sub = state.admins.find((a) => a.login === login && a.pass === pass);
-        if (sub) state.activeAdmin = { ...sub, isOwner: false };
-      }
-
-      if (!state.activeAdmin) {
-        document.getElementById('loginError').textContent = t('err_login');
-        return;
-      }
-
-      localStorage.setItem(STORAGE_KEYS.ACTIVE_ADMIN, JSON.stringify(state.activeAdmin));
-      logAudit('ADMIN_LOGIN', `Вход: ${state.activeAdmin.name}`);
+      document.getElementById('loginError').textContent = t('login_note');
       loginForm.reset();
-      closeModal('loginModal');
-      renderUserStatus();
-      openAdminPanel();
     };
 
     document.getElementById('adminLogoutBtn').onclick = () => {
@@ -2266,12 +2238,12 @@
       <table>
         <thead><tr><th>Имя</th><th>Логин</th><th>Пароль</th><th>Роль</th></tr></thead>
         <tbody>
-          <tr><td>${OWNER_ACCOUNT.name}</td><td>${OWNER_ACCOUNT.login}</td><td>••••••••</td><td>Owner</td></tr>
+          <tr><td colspan="4">Список серверных администраторов появится после подключения защищённой авторизации.</td></tr>
           ${state.admins.map((a, idx) => `
             <tr>
               <td>${escapeHtml(a.name)}</td>
               <td>${escapeHtml(a.login)}</td>
-              <td>${isOwner ? escapeHtml(a.pass) : '••••••••'}</td>
+              <td>Хранится только на сервере</td>
               <td>${isOwner ? `<button type="button" class="btn btn-outline btn-xs" data-del-admin="${idx}">Удалить</button>` : 'Admin'}</td>
             </tr>
           `).join('')}
