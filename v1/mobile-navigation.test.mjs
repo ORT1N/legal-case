@@ -33,3 +33,12 @@ test('academy mobile navigation avoids duplicate routes and wraps the search con
   assert.match(academy, /academy-preview\.css\?v=v1\.1\.4/);
   assert.match(academy, /visual\.js\?v=design-system-2/);
 });
+
+test('home navigation collapses into the keyboard-operable menu on tablet widths', () => {
+  const styles = read('ed-home.css');
+  assert.match(styles, /@media \(min-width: 769px\) and \(max-width: 1000px\)/);
+  assert.match(styles, /\.ed-home-page \.nav\.open \{ display: flex; \}/);
+  assert.match(styles, /\.ed-home-page \.burger \{ display: flex; \}/);
+  assert.match(read('index.html'), /aria-controls="mainNav" aria-expanded="false"/);
+  assert.match(read('app.js'), /event\.key === 'Escape'\) closeMobileNav\(\)/);
+});

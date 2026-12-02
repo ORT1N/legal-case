@@ -16,7 +16,7 @@ test('KZ/RU and EN home pages share the same core learning dashboard structure',
     assert.match(html, /id="edProfile"/);
     assert.match(html, /id="statCasesCount"/);
     assert.match(html, /id="statBranches"/);
-    assert.match(html, /ed-home\.css\?v=home-brand-3/);
+    assert.match(html, /ed-home\.css\?v=home-brand-4/);
     assert.match(html, /id="edPersonalHome" class="ed-personal-home"/);
     for (const page of ['goals.html', 'methodology.html', 'cases.html', 'faq.html', 'team.html']) {
       assert.ok(html.includes(`href="${page}"`), `${page} is reachable from both home headers`);
@@ -26,6 +26,11 @@ test('KZ/RU and EN home pages share the same core learning dashboard structure',
   const english = pages[1];
   assert.ok(english.includes('href="academy-preview.html"'), 'Academy is reachable from the English header');
   assert.ok(english.includes('href="legal-code.html"'), 'Legal concepts are reachable from the English header');
+  const kazakhRussian = pages[0];
+  assert.match(kazakhRussian, /href="academy-preview\.html" data-i18n="nav_academy"/);
+  assert.match(kazakhRussian, /href="legal-code\.html" data-i18n="nav_legal_code"/);
+  const app = read('app.js');
+  for (const label of ['Заң академиясы', 'Академия права', 'Legal Academy', 'Құқықтық ұғымдар', 'Правовые понятия', 'Legal concepts']) assert.ok(app.includes(label));
   assert.match(english, /English case translations are being prepared/);
   assert.match(english, /currently available in Kazakh and Russian/);
 });
