@@ -7,7 +7,7 @@ const read = (file) => readFileSync(new URL(file, root), 'utf8');
 
 test('public learning pages load the client-side site search', () => {
   const pages = ['academy-preview.html', 'cases.html', 'en.html', 'faq.html', 'goals.html', 'index.html', 'legal-code.html', 'methodology.html', 'project.html', 'team.html'];
-  for (const page of pages) assert.match(read(page), /site-search\.js\?v=1/, `${page} must load site search`);
+  for (const page of pages) assert.match(read(page), /site-search\.js\?v=2/, `${page} must load current site search`);
   assert.match(read('global-design.css'), /\.lc-search-dialog/);
   assert.match(read('global-design.css'), /\.lc-search-trigger/);
 });
@@ -24,6 +24,13 @@ test('site search is local, keyboard accessible, translated, and covers public d
   assert.match(search, /event\.key\.toLowerCase\(\) === 'k'/);
   assert.match(search, /event\.key === 'Escape'/);
   assert.match(search, /stopImmediatePropagation\(\)/);
-  assert.match(search, /if \(!nav\) return/);
+  assert.match(search, /recordCurrentPage\(\)/);
+  assert.match(search, /if \(nav && !nav\.querySelector/);
+  assert.match(search, /lc_site_recent_pages/);
+  assert.match(search, /slice\(0, 5\)/);
+  assert.match(search, /track: false/);
+  assert.match(search, /removeItem\(recentStorageKey\)/);
+  assert.match(search, /stored on this device only/);
+  assert.doesNotMatch(search, /localStorage\.setItem\(recentStorageKey,.*query/i);
   assert.doesNotMatch(search, /fetch\(|XMLHttpRequest|\.innerHTML/);
 });
