@@ -1,9 +1,15 @@
 name: LEGAL ADMIN safety checks
 
 on:
+  push:
+    branches: [main]
   pull_request:
     paths:
+      - "admin.html"
+      - "admin.css"
+      - "admin.js"
       - "app.js"
+      - "supabase/migrations/**"
       - ".github/workflows/admin-safety-checks.yml"
 
 jobs:
@@ -16,19 +22,33 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check application JavaScript syntax
-        run: node --check app.js
-      - name: Check browser-side admin access stays disabled
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check admin.js
+      - name: Verify protected admin entry and module coverage
         run: |
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs';
           const app = readFileSync('app.js', 'utf8');
+          const html = readFileSync('admin.html', 'utf8');
+          const admin = readFileSync('admin.js', 'utf8');
+          const migrations = readFileSync('supabase/migrations/20261202140000_admin_module_access.sql', 'utf8');
           for (const text of ['state.activeAdmin = null', "window.location.href = 'cloud-auth.html'"]) {
-            if (!app.includes(text)) throw new Error('Missing secure-access guard: ' + text);
+            if (!app.includes(text)) throw new Error('Missing legacy admin guard: ' + text);
           }
           for (const text of ['OWNER_ACCOUNT', 'DEMO Owner', 'demo2026', 'escapeHtml(a.pass)']) {
-            if (app.includes(text)) throw new Error('Browser admin credential exposed: ' + text);
+            if (app.includes(text) || admin.includes(text)) throw new Error('Browser admin credential exposed: ' + text);
           }
+          for (const text of ["rpc('lc_my_admin_modules')", 'auth.mfa.listFactors()', 'auth.mfa.enroll(', 'auth.mfa.challenge(', 'auth.mfa.verify(', "'aal2'"]) {
+            if (!admin.includes(text)) throw new Error('Missing server-verified admin control: ' + text);
+          }
+          if (/innerHTML|service_role|secret_key/i.test(admin)) throw new Error('Unsafe HTML or privileged key in admin client');
+          if (!html.includes('autocomplete="one-time-code"') || !html.includes('name="mfaCode"')) throw new Error('Missing accessible MFA input');
+          const slugs = [...migrations.matchAll(/\('([a-z][a-z0-9-]+)',\s*'[^']+'\)/g)].map(match => match[1]);
+          if (slugs.length !== 40) throw new Error('Expected 40 registered modules, found ' + slugs.length);
+          for (const slug of slugs) if (!admin.includes("'" + slug + "'")) throw new Error('Admin view does not categorize module: ' + slug);
+          console.log('Checked protected sign-in, MFA APIs, non-privileged client, and all 40 modules.');
           NODE
       - name: Run regression tests
         run: node --test v1/*.test.mjs

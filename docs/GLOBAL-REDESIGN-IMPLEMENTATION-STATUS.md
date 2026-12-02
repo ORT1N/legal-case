@@ -1,0 +1,53 @@
+# LEGAL CASE Global Redesign — implementation status
+
+Snapshot taken during development from `main` baseline `cd44fd5` on 2026-12-02. This report distinguishes observed code from the intended acceptance criteria in `LEGAL-CASE-GLOBAL-REDESIGN.md`. A feature is not considered complete because a route, card, or database module name exists.
+
+## Delivered in this change set
+
+- Replaced the disabled `admin.html` notice with a real sign-in entry for the existing Supabase Auth account.
+- Added TOTP enrollment and challenge flows. The application does not bypass the database requirement for an active MFA (`aal2`) session.
+- Admin module visibility comes from the server-checked `public.lc_my_admin_modules()` RPC. The browser does not assign roles or read the private grants table.
+- Added a responsive access dashboard that categorizes all 40 registered module slugs. It shows permissions only; it does not claim that the underlying module operations have been implemented.
+- Centralized the public Supabase client configuration for the account and admin pages. No service-role or secret key is used.
+- Added English to the cloud sign-in screen; KZ/RU/EN controls use the existing language preference.
+- Added automated checks for the MFA gate, server-side access check, all 40 module names, local page resources, and the three admin languages.
+- No database migration, user-data import, localStorage reset, paid service, AI provider, or CAMPUS intake was added in this change set.
+
+## Design blocks
+
+| Block | Current observed implementation | Status |
+|---|---|---|
+| 01 Concept | Premium Legal styling exists across the public pages. | Partial |
+| 02 Palette | Shared navy/gold tokens and three accent choices exist; full WCAG contrast report is absent. | Partial |
+| 03 Themes | Light/dark toggle exists; persistent system theme and all accessibility preferences are not unified. | Partial |
+| 04 Typography | Current pages load Montserrat, Inter, and Noto Serif in different combinations; glyph and license review is not recorded. | Partial |
+| 05 Identity | Existing logo and favicon are used. The complete adaptive identity/brand asset set is not present. | Partial |
+| 06 Home | Responsive hero, learning cards, daily case, and basic counts exist. The specified 24-block guest/personal dashboard is incomplete. | Partial |
+| 07 Header | Responsive navigation, language controls, account entry, and settings exist. Several specified header tools are absent. | Partial |
+| 08 Navigation | Main routes, mobile menu, browser links, and legal/help routes exist. Global search/Ctrl+K, recent routes, configurable navigation, and breadcrumb behavior are incomplete. | Partial |
+| 09 Cards | Shared cards are used on the home and content pages. All 18 card variants and their loading/error states are not implemented. | Partial |
+| 10 Interactions | Forms, focus styles, modals, and some loading states exist. Cross-site consistency and operation-specific confirmations need review. | Partial |
+| 11 Icons | A small inline SVG set replaces emoji in the main legal category chips. A complete reusable licensed icon library is not present. | Partial |
+| 12 Motion | Reduced-motion handling exists. A complete motion system and manual motion preference are not verified. | Partial |
+| 13 Case catalog | Search/filter/catalog behavior, URL state, empty state, and regression checks exist. Filter coverage and scale testing against larger datasets remain. | Partial |
+| 14 Trainer | Local case practice and scoring exist. Progress is not yet authoritative cloud data and all requested exercise formats are not implemented. | Partial |
+| 15 LEGAL AI | Local legal-reference pages have official sources and explain that AI is unavailable. There is no model endpoint or secure server-side AI proxy. | Safe fallback |
+| 16 Education | Academy preview, lessons, and exam controls exist. Course depth, verified exam results, and certificate issuance are incomplete. | Partial |
+| 17 Personal account | Legacy local profile and separate email-based cloud account exist. Progress/account migration and cross-device synchronization are not completed. | Partial |
+| 18 LEGAL ADMIN | Production has 40 module records and 12 accepted role names. Admin entry now requires Auth + TOTP + the protected RPC. User/role CRUD, operation screens, approval flows, audit trails, and the rest of the 40 module actions are not implemented. | Foundation delivered; modules incomplete |
+| 19 Mobile/PWA | Public layouts include responsive rules. Production service-worker install, offline safety, and the full device matrix have not been verified. | Partial |
+| 20 Footer | Public footer contains privacy/help/source links and build revision support. The complete institutional footer and legal document review are incomplete. | Partial |
+
+## Release checks and remaining gates
+
+- `node --test v1/*.test.mjs`: 27 tests pass in this working tree.
+- `node --check` passes for `admin.js`, `cloud-auth.js`, `cloud-config.js`, `app.js`, and shared scripts.
+- Local `npm ci`, Next.js typecheck/build, browser E2E, physical-device, performance, and screen-reader checks are not available in this environment; `npm` is not installed on the development host. GitHub Actions is the next build gate.
+- The production Supabase security advisory currently reports leaked-password protection disabled and three authenticated-callable `SECURITY DEFINER` functions. Those findings require a deliberate review; no production setting or schema was changed here.
+- Admin module access was previously granted to the new account for one year (expires 2027-12-02). The dashboard's real MFA enrollment/sign-in must be completed by the account holder; no password or one-time code is collected by this workflow.
+- The TЗ does not define the role-to-module permission matrix, two-person approval rules in executable detail, or legal grounds for processing account/IIN data. These are not invented in this implementation.
+- The shared English home and account screens do not mean that the full legal case and learning content has been translated. The English home currently discloses the KZ/RU content limitation.
+
+## Safe rollout and rollback
+
+The implementation is isolated on `codex/global-redesign-secure-admin`. The pre-change source remains on `backup/global-redesign-baseline-cd44fd5`, with the prior `backup/global-redesign-baseline-4f7796f` also retained. The code changes are additive at the app layer; rollback is to revert this change set. No Supabase schema or learner data is altered by this branch.

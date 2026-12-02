@@ -39,6 +39,25 @@
       mailDenied: 'Отправить письмо на этот адрес не удалось. Обратитесь к администратору проекта.',
       failed: 'Запрос не выполнен. Попробуйте ещё раз.', network: 'Не удалось связаться с сервером. Проверьте соединение и повторите попытку.',
       unavailable: 'Не удалось загрузить авторизацию. Обновите страницу.'
+    },
+    en: {
+      brand: 'Legal learning platform', home: '← Home', title: 'Cloud account',
+      intro: 'Sign in with email. Practice results are stored in this browser.',
+      login: 'Sign in', signup: 'Create account', email: 'Email address', password: 'Password',
+      modes: 'Sign in or create an account', resend: 'Resend confirmation email',
+      signedIn: 'You are signed in', trainer: 'Open the case library', logout: 'Sign out',
+      loading: 'Connecting…', working: 'Sending request…',
+      checkMail: 'Check your email and open the confirmation link to finish creating your account.',
+      confirmed: 'Your email is confirmed.', signedOut: 'You have signed out.',
+      validEmail: 'Enter a valid email address.',
+      needPassword: 'Enter your password.', weak: 'Choose a longer, stronger password.',
+      invalid: 'Email or password is incorrect.', unconfirmed: 'Confirm your email first. Request a new email if needed.',
+      expired: 'This link expired or was already used. Sign in with your password or request a new email.',
+      anotherBrowser: 'To finish confirmation, try signing in with your email and password in this browser.',
+      limited: 'Too many requests. Try again shortly.',
+      mailDenied: 'We could not send email to this address. Contact the project administrator.',
+      failed: 'The request failed. Please try again.', network: 'Could not reach the server. Check your connection and try again.',
+      unavailable: 'Could not load authentication. Refresh the page.'
     }
   };
   const el = id => document.getElementById(id);
@@ -53,7 +72,10 @@
   if (hasCallback) history.replaceState(null, '', location.pathname);
 
   let lang = 'kk';
-  try { if (localStorage.getItem('lc_lang') === 'ru') lang = 'ru'; } catch {}
+  try {
+    const savedLanguage = localStorage.getItem('lc_lang');
+    if (savedLanguage === 'ru' || savedLanguage === 'en') lang = savedLanguage;
+  } catch {}
   let mode = 'login';
   let session = null;
   let ready = false;
@@ -193,10 +215,12 @@
   async function init() {
     render();
     try {
+      const config = window.LEGAL_CASE_CLOUD_CONFIG;
+      if (!config) throw new Error('Cloud configuration is unavailable');
       const client = window.supabase.createClient(
-        'https://nqjotxsxnnohkixmhnhc.supabase.co',
-        'sb_publishable_a-_LhZLn_YBAYdiYwfu5NA_LbqZm6kb',
-        { auth: { storageKey: 'legal-case-cloud-production-v1', flowType: 'pkce', detectSessionInUrl: false } }
+        config.projectUrl,
+        config.publishableKey,
+        { auth: { storageKey: config.storageKey, flowType: 'pkce', detectSessionInUrl: false } }
       );
       auth = client.auth;
       const initial = await auth.getSession();

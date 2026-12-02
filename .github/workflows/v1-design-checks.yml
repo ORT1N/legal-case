@@ -39,7 +39,7 @@ jobs:
           node --input-type=module <<'NODE'
           import { existsSync, readFileSync } from 'node:fs';
           const pages = [
-            'academy-preview.html', 'admin.html', 'cases.html', 'cloud-auth.html', 'faq.html',
+            'academy-preview.html', 'cases.html', 'cloud-auth.html', 'faq.html',
             'en.html', 'goals.html', 'index.html', 'legal-code.html', 'methodology.html',
             'project.html', 'team.html'
           ];
@@ -65,5 +65,5 @@ jobs:
             ['global responsive rules', global, '@media (max-width: 700px)'],
             ['footer release number', script, 'build-info.json']
           ]) if (!source.includes(required)) throw new Error('Missing ' + label + ' marker');
-          console.log('Checked 12 pages, local assets, shared design tokens, responsive rules, and footer');
+          console.log('Checked 11 public pages, local assets, shared design tokens, responsive rules, and footer');
           NODE

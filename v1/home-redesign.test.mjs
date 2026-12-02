@@ -15,9 +15,9 @@ test('Kazakh/Russian and English homepages share the redesign assets', () => {
   assert.match(english, /href="en\.html" class="active" aria-current="page">Home/);
 });
 
-test('all public pages load the shared global design tokens', () => {
+test('all public content pages load the shared global design tokens', () => {
   const publicPages = [
-    'academy-preview.html', 'admin.html', 'cases.html', 'cloud-auth.html', 'en.html', 'faq.html',
+    'academy-preview.html', 'cases.html', 'cloud-auth.html', 'en.html', 'faq.html',
     'goals.html', 'index.html', 'legal-code.html', 'methodology.html', 'project.html', 'team.html',
   ];
 
@@ -47,6 +47,16 @@ test('English account and accent controls have English labels', () => {
   assert.match(designScript, /panel\.append\(themeToggle\)/);
   assert.match(designScript, /panel\.append\(tools\)/);
   assert.match(designScript, /settings\.append\(settingsButton,panel\)/);
+});
+
+test('cloud authentication supports the English interface and remembers its language', () => {
+  const page = read('cloud-auth.html');
+  const script = read('cloud-auth.js');
+  assert.match(page, /data-lang="en"/);
+  assert.match(page, /cloud-auth\.js\?v=production-2/);
+  assert.match(script, /en: \{/);
+  assert.match(script, /savedLanguage === 'ru' \|\| savedLanguage === 'en'/);
+  for (const label of ['Email address', 'Create account', 'Confirm your email']) assert.ok(script.includes(label));
 });
 
 test('public home menu no longer offers the demo reset action', () => {
@@ -101,8 +111,10 @@ test('event branding and the public jury demo entry are retired', () => {
   }
 
   const admin = read('admin.html');
-  assert.match(admin, /Публичный демонстрационный вход отключён/);
-  assert.doesNotMatch(admin, /<form|password|жюри|гостей/i);
+  assert.match(admin, /id="loginForm"/);
+  assert.match(admin, /id="mfaForm"/);
+  assert.doesNotMatch(admin, /вход для жюри|вход для гостей|публичная демо-админка/i);
+  assert.doesNotMatch(admin, /ORTAQ|Демо без ИИН/i);
   assert.equal(existsSync(new URL('admin-demo.js', root)), false);
   assert.doesNotMatch(read('ortaq2026/index.html'), /ORTAQ|конкурс|competition/i);
 });
