@@ -1,6 +1,6 @@
 # LEGAL CASE Global Redesign — implementation status
 
-Status reviewed against deployed `main` revision `7da2e83` on 2026-12-02. This report distinguishes observed code from the intended acceptance criteria in `LEGAL-CASE-GLOBAL-REDESIGN.md`. A feature is not considered complete because a route, card, or database module name exists.
+Status reviewed against `main` revision `8d82754` on 2026-12-02 and current homepage work. This report distinguishes observed code from the intended acceptance criteria in `LEGAL-CASE-GLOBAL-REDESIGN.md`. A feature is not considered complete because a route, card, or database module name exists.
 
 ## Delivered in this change set
 
@@ -11,6 +11,7 @@ Status reviewed against deployed `main` revision `7da2e83` on 2026-12-02. This r
 - Centralized the public Supabase client configuration for the account and admin pages. No service-role or secret key is used.
 - Added English to the cloud sign-in screen; KZ/RU/EN controls use the existing language preference.
 - Added an English interface option for the case catalog and trainer controls. Case descriptions, answer options, explanations, and legal citations remain in Kazakh/Russian and are disclosed as such.
+- Restored the mobile menu button on both homepages, with a 44 px touch target, expanded-state announcements, and close-on-selection, outside click, or Escape behavior. Corrected the English homepage's legal-area count from 16 to 8.
 - Added automated checks for the MFA gate, server-side access check, all 40 module names, local page resources, and the three admin languages.
 - The additive `public.v1_case_progress` table is enabled in the selected production and staging Supabase projects with row-ownership policies and no DELETE privilege. It currently contains zero learner rows; no local answers have been transferred. Two pre-existing staging learning-position rows remain untouched.
 - A data-preserving rollback script revokes table access without deleting the table or learner answers.
@@ -25,8 +26,8 @@ Status reviewed against deployed `main` revision `7da2e83` on 2026-12-02. This r
 | 03 Themes | Light/dark toggle exists; persistent system theme and all accessibility preferences are not unified. | Partial |
 | 04 Typography | Current pages load Montserrat, Inter, and Noto Serif in different combinations; glyph and license review is not recorded. | Partial |
 | 05 Identity | Existing logo and favicon are used. The complete adaptive identity/brand asset set is not present. | Partial |
-| 06 Home | Responsive hero, learning cards, daily case, and basic counts exist. The specified 24-block guest/personal dashboard is incomplete. | Partial |
-| 07 Header | Responsive navigation, language controls, account entry, and settings exist. Several specified header tools are absent. | Partial |
+| 06 Home | Responsive hero, learning cards, daily case, and accurate count of 8 legal areas exist. The specified 24-block guest/personal dashboard is incomplete. | Partial |
+| 07 Header | The mobile menu is visible and keyboard dismissible, with 44 px touch target. Language controls and account entry exist; several specified header tools are absent. | Partial |
 | 08 Navigation | Main routes, mobile menu, browser links, and legal/help routes exist. Global search/Ctrl+K, recent routes, configurable navigation, and breadcrumb behavior are incomplete. | Partial |
 | 09 Cards | Shared cards are used on the home and content pages. All 18 card variants and their loading/error states are not implemented. | Partial |
 | 10 Interactions | Forms, focus styles, modals, and some loading states exist. Cross-site consistency and operation-specific confirmations need review. | Partial |
@@ -43,10 +44,10 @@ Status reviewed against deployed `main` revision `7da2e83` on 2026-12-02. This r
 
 ## Release checks and remaining gates
 
-- `node --test v1/*.test.mjs`: 36 tests pass locally and in the `main` validation workflow, including cloud-transfer safeguards and English case-catalog controls.
+- `node --test v1/*.test.mjs`: 38 tests pass locally, including cloud-transfer safeguards, English case-catalog controls, and mobile navigation. The homepage change is not yet merged or deployed.
 - `node --check` passes for `admin.js`, `cloud-auth.js`, `cloud-config.js`, `app.js`, and shared scripts.
 - At release commit `7da2e83`, GitHub Actions completed the Node regression suite, `npm ci`, Next.js tests, TypeScript typecheck, and production build successfully. The local host does not have `npm`, so package commands were verified in CI.
-- GitHub Pages build and deployment completed successfully for `7da2e83`; the live `build-info.json` reports the same revision. The English case page, account page, scripts, and cloud-progress helper return HTTP 200; the deployed catalog contains the EN control and English interface strings.
+- GitHub Pages build and deployment completed successfully for the application changes in `7da2e83`; the last verified live `build-info.json` reported that revision. The English case page, account page, scripts, and cloud-progress helper returned HTTP 200; the deployed catalog contained the EN control and English interface strings.
 - Browser sign-in and TOTP enrollment with the account holder's authenticator, physical-device checks, screen-reader checks, and measured performance checks remain outstanding.
 - The production Supabase security advisory still reports leaked-password protection disabled and three pre-existing authenticated-callable `SECURITY DEFINER` functions. No new finding resulted from the additive progress table.
 - Admin module access was previously granted to the new account for one year (expires 2027-12-02). The dashboard's real MFA enrollment/sign-in must be completed by the account holder; no password or one-time code is collected by this workflow.
@@ -55,4 +56,4 @@ Status reviewed against deployed `main` revision `7da2e83` on 2026-12-02. This r
 
 ## Safe rollout and rollback
 
-Cloud progress shipped in PR #15 at `7447a17`; the English catalog shipped in PR #16 at `7da2e83`. The pre-change source remains on `backup/global-redesign-baseline-cd44fd5`, with the prior `backup/global-redesign-baseline-4f7796f` retained. Revert application code to roll back the interface; keep the Supabase table and any future learner rows. No account data, localStorage, case content, or progress was migrated or deleted.
+Cloud progress shipped in PR #15 at `7447a17`; the English catalog shipped in PR #16 at `7da2e83`. The mobile-navigation fix is isolated on `codex/homepage-focus` and not yet deployed. The pre-change source remains on `backup/global-redesign-baseline-cd44fd5`, with the prior `backup/global-redesign-baseline-4f7796f` retained. Revert application code to roll back the interface; keep the Supabase table and any future learner rows. No account data, localStorage, case content, or progress was migrated or deleted.

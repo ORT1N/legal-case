@@ -9,6 +9,8 @@ on:
       - "ed-home.css"
       - "global-design.css"
       - "ed-home.js"
+      - "ed-home.css"
+      - "v1/mobile-navigation.test.mjs"
       - "cloud-auth.html"
       - "cloud-auth.css"
       - "cloud-auth.js"

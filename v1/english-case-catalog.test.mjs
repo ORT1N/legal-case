@@ -14,6 +14,7 @@ test('case catalog provides an English UI and clearly labels untranslated legal 
   assert.match(page, /data-i18n-placeholder="case_search_placeholder"/);
   assert.match(app, /english_content_notice: 'English interface\./);
   assert.match(app, /englishAvailable = Boolean\(document\.querySelector\('\.lang-btn\[data-lang="en"\]'\)\)/);
+  assert.match(app, /englishDocument = document\.documentElement\.lang === 'en' && !englishAvailable/);
   assert.match(app, /const contentLang = state\.lang === 'en' \? 'ru' : state\.lang/);
   assert.match(cases, /id: 'consumer'.*en: 'Consumer rights'/);
   assert.match(app, /case_search_placeholder: 'Search case text or legal reference/);
