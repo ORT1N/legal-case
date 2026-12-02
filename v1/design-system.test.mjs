@@ -105,6 +105,29 @@ test('all redesigned public pages load the shared preference controls', () => {
   assert.match(read('favicon.svg'), /viewBox="0 0 64 64"/);
 });
 
+test('LEGAL AI fallbacks share the localized navigation and appearance controls', () => {
+  const pages = [
+    ['legal-ai-kk.html', 'kk'],
+    ['legal-ai-ru.html', 'ru'],
+    ['legal-ai-en.html', 'en']
+  ];
+
+  for (const [page, language] of pages) {
+    const html = read(page);
+    const visualIndex = html.indexOf('visual.js?v=design-system-2');
+    const controlsIndex = html.indexOf('design-controls.js?v=2');
+    assert.match(html, new RegExp(`<html lang="${language}">`), `${page} must declare its content language`);
+    assert.match(html, /class="header-actions"/, `${page} must expose global settings controls`);
+    assert.match(html, /class="nav" aria-label=/, `${page} must expose the shared desktop navigation`);
+    assert.ok(visualIndex >= 0 && controlsIndex > visualIndex, `${page} must create the settings panel before initializing controls`);
+    assert.match(html, new RegExp(`href="${page}"[^>]*aria-current="page"`), `${page} must identify its active language`);
+    const homeDestination = language === 'en' ? 'en.html' : 'index.html';
+    for (const destination of [homeDestination, 'cases.html', 'academy-preview.html', 'legal-code.html']) {
+      assert.ok(html.includes(`href="${destination}`), `${page} must link to ${destination}`);
+    }
+  }
+});
+
 test('legal category symbols use the shared SVG icon style instead of emoji', () => {
   const visual = read('visual.js');
   const academy = read('academy-preview.js');
