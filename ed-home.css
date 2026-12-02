@@ -38,6 +38,11 @@
 .ed-personal-metrics > span { display: grid; gap: 2px; min-width: 0; }
 .ed-personal-metrics strong { color: var(--gold); font-size: 1.25rem; }
 .ed-personal-metrics span span { color: var(--ink-muted); font-size: .78rem; }
+@media (min-width: 1001px) {
+  .ed-home-page .brand { flex: 0 0 auto; min-width: 170px; }
+  .ed-home-page .brand-logo { display: block; width: 44px; height: 44px; }
+  .ed-home-page .brand-title { display: block; color: var(--ink); }
+}
 @media (max-width: 620px) {
   .ed-personal-home { grid-template-columns: minmax(0, 1fr); }
   .ed-personal-home > .btn { width: fit-content; }
