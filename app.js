@@ -1049,7 +1049,22 @@
     if (countEl) countEl.textContent = filtered.length;
 
     if (filtered.length === 0) {
-      list.innerHTML = `<div style="padding:16px;font-size:13px;color:var(--ink-muted);">По выбранному фильтру кейсов нет.</div>`;
+      list.innerHTML = `<div class="case-empty-state" role="status"><p>${L('По этим условиям кейсов не найдено. Снимите часть фильтров или очистите поиск.','Бұл шарттар бойынша кейстер табылмады. Кейбір сүзгілерді алып тастаңыз немесе іздеуді тазалаңыз.')}</p><button type="button" class="btn btn-outline btn-xs" data-reset-case-filters>${L('Сбросить фильтры','Сүзгілерді тазарту')}</button></div>`;
+      list.querySelector('[data-reset-case-filters]').onclick = () => {
+        state.selectedCategory = 'all';
+        state.statusFilter = 'all';
+        state.publicSearch = '';
+        const search = document.getElementById('publicCaseSearch');
+        if (search) search.value = '';
+        document.querySelectorAll('[data-stfilter]').forEach((button) => {
+          button.classList.toggle('active', button.dataset.stfilter === 'all');
+        });
+        state.selectedCaseId = getFilteredCases()[0]?.id || null;
+        syncCatalogLocation();
+        renderCategoryFilters();
+        renderCaseList();
+        renderWorkspace();
+      };
       updateScoreDisplay();
       return;
     }

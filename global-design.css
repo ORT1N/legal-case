@@ -102,6 +102,8 @@ h1, h2, h3, h4, .ed-welcome h1 {
 }
 
 button, input, select, textarea { font-family: var(--font-body); }
+.case-empty-state { display: grid; justify-items: start; gap: 12px; padding: 18px; color: var(--ink-muted); }
+.case-empty-state p { margin: 0; line-height: 1.55; }
 :where(button, a, input, select, textarea, summary):focus-visible {
   outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
