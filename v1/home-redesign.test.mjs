@@ -70,6 +70,16 @@ test('browser-side admin authentication and seeded credentials are disabled', ()
   assert.match(app, /loginBtn\.onclick = \(\) => \{ window\.location\.href = 'cloud-auth\.html'; \}/);
 });
 
+test('case catalog filters can be shared in a direct URL', () => {
+  const app = read('app.js');
+
+  assert.match(app, /function readCatalogLocation\(\)/);
+  assert.match(app, /function syncCatalogLocation\(\)/);
+  assert.match(app, /new URLSearchParams\(window\.location\.search\)/);
+  assert.match(app, /url\.searchParams\.set\(key, value\)/);
+  assert.match(app, /window\.addEventListener\('popstate'/);
+});
+
 test('event branding and the public jury demo entry are retired', () => {
   for (const file of ['app.js', 'cases.html', 'project.html', 'v1/index.html', 'v1/home.mjs', 'v1-next/app/home.tsx', 'README.txt']) {
     assert.doesNotMatch(read(file), /ORTAQ/i, `${file} should not expose the retired event branding`);

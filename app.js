@@ -967,6 +967,7 @@
         if (filtered.length > 0 && !filtered.some((c) => c.id === state.selectedCaseId)) {
           state.selectedCaseId = filtered[0].id;
         }
+        syncCatalogLocation();
         renderCategoryFilters();
         renderCaseList();
         renderWorkspace();
@@ -994,6 +995,45 @@
       });
     }
     return list;
+  }
+
+  function readCatalogLocation() {
+    if (!document.getElementById('categoryFilters')) return;
+    const params = new URLSearchParams(window.location.search);
+    const category = params.get('category');
+    const status = params.get('status');
+    state.selectedCategory = LEGAL_CATEGORIES.some((item) => item.id === category) ? category : 'all';
+    state.statusFilter = ['all', 'unsolved', 'wrong', 'bookmarked'].includes(status) ? status : 'all';
+    state.publicSearch = (params.get('q') || '').slice(0, 120);
+    const selectedId = params.get('case');
+    if (selectedId && getPublishedCases().some((item) => item.id === selectedId)) {
+      state.selectedCaseId = selectedId;
+    }
+    const filtered = getFilteredCases();
+    if (!filtered.some((item) => item.id === state.selectedCaseId)) {
+      state.selectedCaseId = filtered[0]?.id || null;
+    }
+    const search = document.getElementById('publicCaseSearch');
+    if (search) search.value = state.publicSearch;
+    document.querySelectorAll('[data-stfilter]').forEach((button) => {
+      button.classList.toggle('active', button.dataset.stfilter === state.statusFilter);
+    });
+  }
+
+  function syncCatalogLocation() {
+    if (!document.getElementById('categoryFilters')) return;
+    const url = new URL(window.location.href);
+    const values = {
+      category: state.selectedCategory === 'all' ? '' : state.selectedCategory,
+      status: state.statusFilter === 'all' ? '' : state.statusFilter,
+      q: state.publicSearch.trim().slice(0, 120),
+      case: state.selectedCaseId || ''
+    };
+    for (const [key, value] of Object.entries(values)) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    window.history.replaceState(null, '', url);
   }
 
   function getCategoryLabel(catId) {
@@ -1035,6 +1075,7 @@
       btn.onclick = () => {
         state.selectedCaseId = btn.dataset.id;
         state.hintShownForCase = null;
+        syncCatalogLocation();
         renderCaseList();
         renderWorkspace();
       };
@@ -2309,6 +2350,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     injectSharedModals();
     loadStorage();
+    readCatalogLocation();
     applyTranslations();
     initRegistrationAndProfile();
     ['regIin','loginUserIin','certIssueIin'].forEach(id => {
@@ -2334,6 +2376,7 @@
         document.querySelectorAll('[data-stfilter]').forEach((b) => b.classList.toggle('active', b === btn));
         const filtered = getFilteredCases();
         if (filtered.length > 0) state.selectedCaseId = filtered[0].id;
+        syncCatalogLocation();
         renderCaseList();
         renderWorkspace();
       };
@@ -2347,10 +2390,18 @@
         if (filtered.length > 0 && !filtered.some((c) => c.id === state.selectedCaseId)) {
           state.selectedCaseId = filtered[0].id;
         }
+        syncCatalogLocation();
         renderCaseList();
         renderWorkspace();
       };
     }
+
+    window.addEventListener('popstate', () => {
+      readCatalogLocation();
+      renderCategoryFilters();
+      renderCaseList();
+      renderWorkspace();
+    });
 
     const printCertBtn = document.getElementById('printCertBtn');
     if (printCertBtn) printCertBtn.onclick = () => window.print();
