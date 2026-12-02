@@ -15,7 +15,7 @@ test('public pages provide a translated keyboard skip link to a focusable main t
     const page = read(pageName);
     const href = page.match(/<a class="skip-link" href="#([^"]+)"/);
     assert.ok(href, `${pageName} has a skip link`);
-    assert.match(page, new RegExp(`id="${href[1]}"[^>]*tabindex="-1"`), `${pageName} skip target can receive focus`);
+    assert.match(page, new RegExp(`<main[^>]*id="${href[1]}"[^>]*tabindex="-1"`), `${pageName} skip target is the focusable main landmark`);
   }
   const app = read('app.js');
   for (const locale of ['kk', 'ru', 'en']) assert.match(app, new RegExp(`${locale}:[\\s\\S]{0,600}skip_main:`));
