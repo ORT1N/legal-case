@@ -18,7 +18,7 @@ test('KZ/RU and EN home pages share the same core learning dashboard structure',
     assert.match(html, /id="edProfile"/);
     assert.match(html, /id="statCasesCount"/);
     assert.match(html, /id="statBranches"/);
-    assert.match(html, /ed-home\.css\?v=home-tablet-1/);
+    assert.match(html, /ed-home\.css\?v=home-tablet-2/);
     assert.match(html, /glossary\.js\?v=6\.0/);
     assert.match(html, /id="edPersonalHome" class="ed-personal-home"/);
     for (const page of ['goals.html', 'methodology.html', 'cases.html', 'faq.html', 'team.html']) {
@@ -53,7 +53,7 @@ test('home learning cards respect the intended responsive columns after the shar
   const pages = [read('index.html'), read('en.html')];
   const css = read('ed-home.css');
   for (const html of pages) {
-    assert.ok(html.indexOf('global-design.css?v=phase9') < html.indexOf('ed-home.css?v=home-tablet-1'));
+    assert.ok(html.indexOf('global-design.css?v=phase9') < html.indexOf('ed-home.css?v=home-tablet-2'));
   }
   assert.match(css, /\.ed-home \.ed-modules \{ display: grid; grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
   assert.match(css, /@media \(max-width: 620px\)[\s\S]*?\.ed-home \.ed-modules \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);

@@ -12,8 +12,8 @@ test('Kazakh/Russian and English homepages share the redesign assets', () => {
 
   assert.match(home, /global-design\.css\?v=phase9/);
   assert.match(english, /global-design\.css\?v=phase9/);
-  assert.match(home, /ed-home\.css\?v=home-tablet-1/);
-  assert.match(english, /ed-home\.css\?v=home-tablet-1/);
+  assert.match(home, /ed-home\.css\?v=home-tablet-2/);
+  assert.match(english, /ed-home\.css\?v=home-tablet-2/);
   assert.match(english, /<html lang="en">/i);
   assert.match(english, /href="en\.html" class="active" aria-current="page">Home/);
 });
@@ -153,11 +153,12 @@ test('English desktop brand keeps its label visible over the dark header', () =>
   assert.match(css, /\.ed-home-page \.brand-title \{ display: block; color: #fff; \}/);
 });
 
-test('320px homepage header wraps into branded and control rows without clipping', () => {
+test('320px and 375px homepage headers wrap into branded and control rows without clipping', () => {
   const css = read('ed-home.css');
-  assert.match(css, /@media\(max-width:360px\)\{\.ed-home-page \.header-inner\{flex-wrap:wrap/);
+  assert.match(css, /@media\(max-width:400px\)\{\.ed-home-page \.header-inner\{flex-wrap:wrap/);
   assert.match(css, /\.ed-home-page \.brand\{flex:1 0 100%/);
   assert.match(css, /\.ed-home-page \.header-actions\{width:100%/);
+  assert.match(css, /@media\(max-width:360px\)\{\.ed-home-page \.brand-logo\{display:none\}\}/);
 });
 
 test('all homepages display the actual number of legal areas', () => {
