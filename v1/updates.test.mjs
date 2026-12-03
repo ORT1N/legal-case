@@ -41,7 +41,7 @@ test('updates route participates in search, breadcrumbs and the offline shell', 
   assert.match(search, /paths: \['updates\.html'\]/);
   assert.match(breadcrumbs, /'updates\.html': 'updates'/);
   for (const label of ['Жаңартулар', 'Обновления', 'Updates']) assert.ok(breadcrumbs.includes(label));
-  assert.match(sw, /legal-case-learning-shell-v81/);
+  assert.match(sw, /legal-case-learning-shell-v82/);
   assert.ok(sw.includes('./updates.html'));
   assert.ok(sw.includes('./updates.css?v=updates-1'));
   assert.ok(sw.includes('./updates.js?v=updates-15'));

@@ -200,3 +200,4 @@ const LC_GLOSSARY = [
     "en": "Representative’s authority"
   }
 ];
+if (typeof window !== 'undefined') window.LEGAL_CASE_GLOSSARY = LC_GLOSSARY;

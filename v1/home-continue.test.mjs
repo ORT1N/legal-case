@@ -16,7 +16,7 @@ test('both homepages expose one customizable, localized continue-learning card',
   }
 
   const layout = read('home-layout-core.mjs');
-  assert.match(layout, /'stats', 'learning', 'continue', 'favorites', 'recommendations', 'daily', 'recent', 'about'/);
+  assert.match(layout, /'stats', 'learning', 'continue', 'favorites', 'recommendations', 'daily', 'question', 'recent', 'about'/);
   const controller = read('home-layout-controls.mjs');
   assert.match(controller, /continue: 'Оқуды жалғастыру'/);
   assert.match(controller, /continue: 'Продолжить обучение'/);
@@ -54,6 +54,6 @@ test('continue card is responsive, keyboard visible, and uses all three language
   assert.match(home, /'Последний открытый кейс'/);
   assert.match(home, /'Соңғы ашылған кейс'/);
   assert.match(home, /'Your recent practice'/);
-  assert.match(read('sw.js'), /legal-case-learning-shell-v81/);
+  assert.match(read('sw.js'), /legal-case-learning-shell-v82/);
   assert.match(read('sw.js'), /home-layout-controls\.mjs\?v=8/);
 });

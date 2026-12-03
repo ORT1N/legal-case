@@ -1,0 +1,13 @@
+.ed-question-of-day{margin-block:22px;padding:clamp(18px,3vw,28px);border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,var(--surface),var(--surface-hover));}
+.ed-question-of-day h2{margin:0 0 10px;color:var(--ink);font-size:clamp(1.25rem,2.3vw,1.7rem);}
+.ed-question-prompt{margin:0 0 16px;color:var(--ink);font-size:1.08rem;font-weight:700;line-height:1.5;}
+.ed-question-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;}
+.ed-question-choices button{min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-hover);color:var(--ink);font:inherit;line-height:1.45;text-align:start;cursor:pointer;}
+.ed-question-choices button:hover:not(:disabled),.ed-question-choices button:focus-visible{border-color:var(--gold);outline:3px solid var(--gold);outline-offset:2px;}
+.ed-question-choices button[data-result="correct"]{border-color:var(--success);}
+.ed-question-choices button[data-result="wrong"]{border-color:var(--danger);}
+.ed-question-choices button:disabled{cursor:default;opacity:1;}
+.ed-question-feedback{margin:14px 0 0;color:var(--ink);line-height:1.6;}
+.ed-question-note{margin:12px 0 0;color:var(--muted);font-size:.9rem;line-height:1.5;}
+.ed-question-link{display:inline-flex;min-height:44px;align-items:center;margin-top:10px;color:var(--gold);font-weight:700;text-underline-offset:3px;}
+@media(prefers-reduced-motion:reduce){.ed-question-of-day *{scroll-behavior:auto;}}

@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="style.css?v=v1-design-2" />
 <link rel="stylesheet" href="visual.css?v=global-redesign-4" />
   <link rel="stylesheet" href="ed-home.css?v=home-icons-1" />
+  <link rel="stylesheet" href="home-question.css?v=1" />
   <link rel="stylesheet" href="global-design.css?v=phase9" />
   <link rel="stylesheet" href="card-system.css?v=card-system-2">
   <link rel="stylesheet" href="site-footer.css?v=1">
@@ -102,6 +103,14 @@
     <a id="homeRecommendationLink" class="ed-recommendation-link" href="cases.html"><strong id="homeRecommendationCase"></strong><span id="homeRecommendationCategory"></span></a>
   </section>
   <section class="ed-daily lc-card" id="homeDaily" data-lc-card-kind="case" data-home-block="daily"><p class="ed-kicker"><span data-home-kk="КҮН КЕЙСІ" data-home-ru="КЕЙС ДНЯ">КҮН КЕЙСІ</span></p><h2 id="edDailyTitle"></h2><p id="edDailyDesc"></p><div id="edDailyOptions"></div><p id="edDailyFeedback" role="status" aria-live="polite"></p><a href="cases.html"><span data-home-kk="Барлық кейстерді ашу" data-home-ru="Открыть все кейсы">Барлық кейстерді ашу</span></a></section>
+  <section id="homeQuestionOfDay" class="ed-question-of-day" data-home-block="question" aria-labelledby="homeQuestionTitle">
+    <h2 id="homeQuestionTitle" data-question-title>Күн сұрағы</h2>
+    <p class="ed-question-prompt" data-question-prompt></p>
+    <div class="ed-question-choices" data-question-choices></div>
+    <p class="ed-question-feedback" data-question-feedback role="status" aria-live="polite"></p>
+    <p class="ed-question-note" data-question-note></p>
+    <a class="ed-question-link" data-question-link href="legal-code.html">Құқықтық ұғымдарды ашу</a>
+  </section>
   <section class="ed-recent" id="homeRecent" data-home-block="recent" aria-labelledby="homeRecentTitle">
     <div class="ed-recent-heading"><div><h2 id="homeRecentTitle"><span data-home-kk="Соңғы ашылғандар" data-home-ru="Недавно открывали">Соңғы ашылғандар</span></h2><p id="homeRecentNote"></p></div><button type="button" id="homeRecentClear" class="btn btn-outline"></button></div>
     <ul id="homeRecentItems" class="ed-recent-items"></ul>
@@ -135,6 +144,7 @@
   <script src="cases.js?v=5.1.8"></script>
   <script src="case-translations.en.js?v=25"></script>
   <script src="glossary.js?v=5.0"></script>
+  <script type="module" src="home-question-of-day.mjs?v=1"></script>
   <script>
     const homeLanguage = new URLSearchParams(location.search).get('lang');
     if (homeLanguage === 'kk' || homeLanguage === 'ru') {
