@@ -1174,7 +1174,104 @@
       desc: "In a Roman law learning scenario, an item is held by a custodian but belongs to someone else. Conflicting documents and a new participant have emerged. How should the analysis be structured?",
       law: "Historical Roman law — educational material, not current Kazakhstan law",
       options: Object.freeze(["Identify the participants, timeline, evidence, and possible remedies","Assess only the latest document","Ignore the new participant","Replace analysis with a personal opinion"]),
-      explanation: "Identify the participants, timeline, evidence, and possible remedies. In this scenario, identify the participants, timeline, evidence, and possible remedies This example concerns historical Roman law, not current Kazakhstan law; it is not advice about a present-day dispute."
+      explanation: "Identify the participants, timeline, evidence, and possible remedies. In this scenario, identify the participants, timeline, evidence, and possible remedies This example concerns historical Roman law, not current Kazakhstan law; it is not advice about a present-day dispute.",
+    }),
+    'v5-13-1': Object.freeze({
+      sourceFingerprint: 'a09d1b14',
+      title: "Child’s best interests — First step",
+      desc: "Parents disagree about contact arrangements for their child after separation. What is the most reasonable action?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Consider the child’s best interests and the lawful process for resolving the dispute","Treat the dispute as automatically resolved","Destroy the documents","Ignore the circumstances"]),
+      explanation: "Consider the child’s best interests and the lawful process for resolving the dispute. In this scenario, consider the child’s best interests and the lawful process for resolving the dispute. The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-13-2': Object.freeze({
+      sourceFingerprint: 'ed37a29f',
+      title: "Child’s best interests — Evidence",
+      desc: "Parents disagree about contact arrangements for their child after separation. Which materials would help establish the facts first?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Anonymous rumors","Information about living conditions and the parents’ agreements","Unrelated promotional materials","Unsupported assumptions"]),
+      explanation: "Information about living conditions and the parents’ agreements. In this scenario, information about living conditions and the parents’ agreements. The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-13-3': Object.freeze({
+      sourceFingerprint: '56657ad4',
+      title: "Child’s best interests — Objection",
+      desc: "Parents disagree about contact arrangements for their child after separation. The other party denies the facts. How should that objection be assessed?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Always believe the first party","Stop checking the evidence","Compare the parties’ positions with the documents: information about living conditions and the parents’ agreements","Treat silence as an admission"]),
+      explanation: "Compare the parties’ positions with the documents: information about living conditions and the parents’ agreements. In this scenario, compare the parties’ positions with the documents: information about living conditions and the parents’ agreements The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-13-4': Object.freeze({
+      sourceFingerprint: 'd4e0a4c6',
+      title: "Child’s best interests — Legal classification",
+      desc: "Parents disagree about contact arrangements for their child after separation. How should a legal assessment be prepared when facts are incomplete?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Apply any familiar statute","Choose a rule by its title without reading it","Guarantee the outcome in advance","Clarify the facts, applicable rules, and exceptions"]),
+      explanation: "Clarify the facts, applicable rules, and exceptions. In this scenario, clarify the facts, applicable rules, and exceptions The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-13-5': Object.freeze({
+      sourceFingerprint: '60909606',
+      title: "Child’s best interests — Procedure",
+      desc: "Parents disagree about contact arrangements for their child after separation. What should be checked before seeking protection?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["The authority’s competence, deadlines, and required documents","Only how well-known the authority is","Only what acquaintances think","Nothing; deadlines are always the same"]),
+      explanation: "The authority’s competence, deadlines, and required documents. In this scenario, check the authority’s competence, deadlines, and required documents The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-13-6': Object.freeze({
+      sourceFingerprint: 'f8433ae1',
+      title: "Child’s best interests — Comprehensive analysis",
+      desc: "Parents disagree about contact arrangements for their child after separation. Conflicting documents and a new participant have emerged. How should the analysis be structured?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Assess only the latest document","Identify the participants, timeline, evidence, and possible remedies","Ignore the new participant","Replace analysis with a personal opinion"]),
+      explanation: "Identify the participants, timeline, evidence, and possible remedies. In this scenario, identify the participants, timeline, evidence, and possible remedies The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-14-1': Object.freeze({
+      sourceFingerprint: '02102eaa',
+      title: "Land boundaries — First step",
+      desc: "Neighbors disagree about the location of a fence. What is the most reasonable action?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Treat the dispute as automatically resolved","Compare the documents with official information about the boundary","Destroy the documents","Ignore the circumstances"]),
+      explanation: "Compare the documents with official information about the boundary. In this scenario, compare the documents with official information about the boundary. The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-14-2': Object.freeze({
+      sourceFingerprint: 'eb51cf81',
+      title: "Land boundaries — Evidence",
+      desc: "Neighbors disagree about the location of a fence. Which materials would help establish the facts first?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Anonymous rumors","Unrelated promotional materials","Cadastral records and survey results","Unsupported assumptions"]),
+      explanation: "Cadastral records and survey results. In this scenario, cadastral records and survey results. The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-14-3': Object.freeze({
+      sourceFingerprint: 'e9f30868',
+      title: "Land boundaries — Objection",
+      desc: "Neighbors disagree about the location of a fence. The other party denies the facts. How should that objection be assessed?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Always believe the first party","Stop checking the evidence","Treat silence as an admission","Compare the parties’ positions with the documents: cadastral records and survey results"]),
+      explanation: "Compare the parties’ positions with the documents: cadastral records and survey results. In this scenario, compare the parties’ positions with the documents: cadastral records and survey results The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-14-4': Object.freeze({
+      sourceFingerprint: '3d58cc36',
+      title: "Land boundaries — Legal classification",
+      desc: "Neighbors disagree about the location of a fence. How should a legal assessment be prepared when facts are incomplete?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Clarify the facts, applicable rules, and exceptions","Apply any familiar statute","Choose a rule by its title without reading it","Guarantee the outcome in advance"]),
+      explanation: "Clarify the facts, applicable rules, and exceptions. In this scenario, clarify the facts, applicable rules, and exceptions The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-14-5': Object.freeze({
+      sourceFingerprint: '98f3853c',
+      title: "Land boundaries — Procedure",
+      desc: "Neighbors disagree about the location of a fence. What should be checked before seeking protection?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Only how well-known the authority is","The authority’s competence, deadlines, and required documents","Only what acquaintances think","Nothing; deadlines are always the same"]),
+      explanation: "The authority’s competence, deadlines, and required documents. In this scenario, check the authority’s competence, deadlines, and required documents The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-14-6': Object.freeze({
+      sourceFingerprint: '3c01275b',
+      title: "Land boundaries — Comprehensive analysis",
+      desc: "Neighbors disagree about the location of a fence. Conflicting documents and a new participant have emerged. How should the analysis be structured?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Assess only the latest document","Ignore the new participant","Identify the participants, timeline, evidence, and possible remedies","Replace analysis with a personal opinion"]),
+      explanation: "Identify the participants, timeline, evidence, and possible remedies. In this scenario, identify the participants, timeline, evidence, and possible remedies The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+
     })
   });
 
