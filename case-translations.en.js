@@ -127,6 +127,20 @@
         'Take the officer’s identification card.'
       ]),
       explanation: 'Articles 744 and 803 provide rights that include reviewing case materials, giving explanations and remarks, using a defence counsel, and receiving a copy of the protocol. A person who disagrees may write objections in the protocol and sign to confirm they reviewed it; signing does not mean admitting guilt. Refusing to sign does not automatically close the case. The person may state the reasons for refusing. This is a learning scenario, not individual legal advice.'
+    }),
+    'lc-11': Object.freeze({
+      sourceFingerprint: '63accbf7',
+      title: 'Age of criminal responsibility in Kazakhstan',
+      desc: 'As a general rule, from what age does criminal liability begin in Kazakhstan, and what is the exception for certain serious offences?',
+      law: 'Criminal Code of the Republic of Kazakhstan, Article 15',
+      sourceUrl: 'https://adilet.zan.kz/eng/docs/K1400000226',
+      options: Object.freeze([
+        'The general rule is age 16; liability from age 14 applies only to the offences expressly listed in the law.',
+        'All offences carry criminal liability only from age 21.',
+        'Criminal liability for every offence begins at age 12.',
+        'Criminal liability applies only after the person turns 18.'
+      ]),
+      explanation: 'Article 15 sets the general minimum age at 16 when the criminal offence is committed. A person aged 14 is liable only for the offences expressly listed in that Article; for some offences, only specified parts apply (for example, theft under Parts 2–4 of Article 188). The general age-16 rule applies to other offences and parts. This is a learning scenario, not individual legal advice.'
     })
   });
 
