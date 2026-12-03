@@ -246,6 +246,9 @@ body.theme-navy {
   margin-bottom: 16px;
 }
 .lang-pills { display: inline-flex; gap: 6px; margin-bottom: 12px; }
+.auth-migration-notice { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--line, #34465f); border-radius: 14px; background: var(--surface-raised, rgba(255,255,255,.03)); }
+.auth-migration-notice p { margin: 0; color: var(--ink-muted); line-height: 1.6; }
+.lang-pill-btn { text-decoration: none; text-align: center; }
 .lang-pill-btn {
   padding: 5px 12px;
   border-radius: 6px;

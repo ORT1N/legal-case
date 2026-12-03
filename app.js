@@ -39,7 +39,7 @@
       nav_legal_code: 'Құқықтық ұғымдар',
       nav_menu: 'Мәзірді ашу',
       skip_main: 'Мазмұнға өту',
-      btn_register: 'Тіркелу / Кіру',
+      btn_register: 'Бұлттық аккаунт',
       btn_profile: 'Жеке кабинет',
       btn_logout_user: 'Шығу',
       btn_login: 'Кіру',
@@ -85,7 +85,7 @@
       step_6_d: 'Дұрыс және бұрыс әрекеттердің құқықтық салдары туралы түсіндірме алыңыз.',
       cases_title: 'Интерактивті кейс-тренажер',
       cases_sub: 'Құқық саласын таңдап, практикалық есептерді шешіңіз.',
-      guest_notice: 'Қонақ режимі: нәтижелер мен сертификатты сақтау үшін тіркеліңіз.',
+      guest_notice: 'Қонақ режимінде прогресс осы браузерде сақталады. Синхрондау үшін бұлттық аккаунтты пайдаланыңыз.',
       score_label: 'Дұрыс жауаптар:',
       btn_reset: 'Қайта бастау',
       btn_claim_cert: 'Сертификат алу (>95%)',
@@ -106,6 +106,8 @@
       footer_rights: 'Барлық құқықтар қорғалған. Қазақстан Республикасы.',
       privacy_link: 'Дербес деректерді өңдеу келісімі',
       reg_modal_title: 'Пайдаланушы кабинеті: Тіркелу және Кіру',
+      auth_cloud_notice: 'Жаңа аккаунт үшін қорғалған бұлттық тіркеуді пайдаланыңыз. Бұл жергілікті демо жеке деректерді жинамайды.',
+      auth_cloud_link: 'Бұлттық аккаунт ашу', auth_guest_continue: 'Қонақ ретінде жалғастыру', auth_legacy_login: 'Ескі жергілікті аккаунтқа кіру',
       label_iin: 'ЖСН / ИИН (12 сан) *',
       label_fio: 'Тегі, Аты, Әкесінің аты (ТАӘ) *',
       label_org: 'Оқу орны / Ұйым / Поток *',
@@ -160,7 +162,7 @@
       nav_legal_code: 'Правовые понятия',
       nav_menu: 'Открыть меню',
       skip_main: 'Перейти к содержимому',
-      btn_register: 'Регистрация / Вход',
+      btn_register: 'Облачный аккаунт',
       btn_profile: 'Личный кабинет',
       btn_logout_user: 'Выйти',
       btn_login: 'Войти',
@@ -206,7 +208,7 @@
       step_6_d: 'Получите развёрнутое обоснование правильного ответа и последствий ошибочных действий.',
       cases_title: 'Интерактивный кейс-тренажёр',
       cases_sub: 'Выберите отрасль права и приступайте к решению практических ситуаций.',
-      guest_notice: 'Гостевой режим: зарегистрируйтесь или войдите по ИИН, чтобы сохранить прогресс и получить сертификат.',
+      guest_notice: 'В гостевом режиме прогресс сохраняется в этом браузере. Для синхронизации используйте облачный аккаунт.',
       score_label: 'Правильных ответов:',
       btn_reset: 'Сбросить',
       btn_claim_cert: 'Получить сертификат (>95%)',
@@ -227,6 +229,8 @@
       footer_rights: 'Все права защищены. Республика Казахстан.',
       privacy_link: 'Согласие на сбор и обработку персональных данных',
       reg_modal_title: 'Аккаунт пользователя: Регистрация и Вход',
+      auth_cloud_notice: 'Для нового аккаунта используйте защищённую облачную регистрацию. Эта локальная демо-форма больше не собирает персональные данные.',
+      auth_cloud_link: 'Создать облачный аккаунт', auth_guest_continue: 'Продолжить как гость', auth_legacy_login: 'Вход в старый локальный аккаунт',
       label_iin: 'ИИН (12 цифр) *',
       label_fio: 'Фамилия, Имя, Отчество (ФИО) *',
       label_org: 'Учебное заведение / Организация / Поток *',
@@ -272,6 +276,7 @@
     en: {
       brand_sub: 'Legal learning platform', nav_home: 'Home', nav_goals: 'Goals', nav_method: 'Method',
       nav_cases: 'Cases', nav_faq: 'FAQ', nav_team: 'Team', nav_academy: 'Legal Academy', nav_legal_code: 'Legal concepts', nav_menu: 'Open navigation', skip_main: 'Skip to main content', btn_register: 'Cloud account',
+      auth_cloud_notice: 'Use protected cloud registration for a new account. This local demo no longer collects personal data.', auth_cloud_link: 'Create a cloud account', auth_guest_continue: 'Continue as guest', auth_legacy_login: 'Sign in to an old local account',
       btn_profile: 'Local profile', btn_logout_user: 'Sign out', btn_login: 'Sign in',
       cases_title: 'Interactive case trainer', cases_sub: 'Choose an area of law and work through practice cases.',
       guest_notice: 'Guest progress is saved in this browser. Create a cloud account to keep a separate online copy.',
@@ -510,52 +515,15 @@
             <button type="button" class="modal-close" data-close="registerModal">&times;</button>
           </div>
           <div class="lang-pills" style="margin-bottom:12px;">
-            <button type="button" class="lang-pill-btn active" data-authmode="register">Регистрация / Тіркелу</button>
-            <button type="button" class="lang-pill-btn" data-authmode="login">Вход по ИИН / Кіру</button>
+            <a class="lang-pill-btn active" href="cloud-auth.html" data-i18n="auth_cloud_link"></a>
+            <button type="button" class="lang-pill-btn" data-authmode="login" data-i18n="auth_legacy_login"></button>
           </div>
           <div class="modal-body-scroll">
-            <form id="registerForm" novalidate><p class="lc-note">DEMO ONLY • Тек жасанды деректер / Только вымышленные данные</p>
-              <div class="form-group">
-                <label for="regIin" data-i18n="label_iin"></label>
-                <input type="text" id="regIin" maxlength="12" inputmode="numeric" placeholder="070221500000" required />
-                <small class="field-hint" id="iinError"></small>
-              </div>
-              <div class="form-group">
-                <label for="regFullName" data-i18n="label_fio"></label>
-                <input type="text" id="regFullName" placeholder="Оспанов Әділет Мұратұлы" required />
-                <small class="field-hint" id="fioError"></small>
-              </div>
-              <div class="form-group">
-                <label for="regOrg" data-i18n="label_org"></label>
-                <input type="text" id="regOrg" placeholder="КазУМОиМЯ им. Абылай хана, 2 курс" required />
-                <small class="field-hint" id="orgError"></small>
-              </div>
-              <div class="form-group">
-                <label for="regPhone" data-i18n="label_phone"></label>
-                <input type="tel" id="regPhone" placeholder="+7 (700) 000-00-00" required />
-                <small class="field-hint" id="phoneError"></small>
-              </div>
-              <div class="form-group">
-                <label for="regEmail" data-i18n="label_email"></label>
-                <input type="email" id="regEmail" placeholder="name@example.com" required />
-                <small class="field-hint" id="emailError"></small>
-              </div>
-              <div class="form-group">
-                <label for="regPass" data-i18n="label_pass_reg"></label>
-                <input type="password" id="regPass" placeholder="••••••••" required />
-                <small class="field-hint" id="passRegError"></small>
-              </div>
-              <div class="form-check">
-                <input type="checkbox" id="regConsent" required />
-                <label for="regConsent">
-                  <span data-i18n="consent_prefix"></span>
-                  <button type="button" class="link-btn" id="openConsentFromReg" data-i18n="consent_link"></button>
-                  <span data-i18n="consent_suffix"></span>
-                </label>
-              </div>
-              <small class="field-hint" id="consentError"></small>
-              <button type="submit" class="btn btn-gold btn-full" data-i18n="btn_submit_reg"></button>
-            </form>
+            <section id="localRegistrationNotice" class="auth-migration-notice">
+              <p data-i18n="auth_cloud_notice"></p>
+              <a class="btn btn-gold btn-full" href="cloud-auth.html" data-i18n="auth_cloud_link"></a>
+              <button type="button" class="btn btn-outline btn-full" data-close="registerModal" data-i18n="auth_guest_continue"></button>
+            </section>
 
             <form id="userLoginForm" style="display:none;" novalidate>
               <div class="form-group">
@@ -1983,7 +1951,7 @@
       btn.onclick = () => {
         const mode = btn.dataset.authmode;
         document.querySelectorAll('[data-authmode]').forEach((b) => b.classList.toggle('active', b === btn));
-        document.getElementById('registerForm').style.display = mode === 'register' ? 'block' : 'none';
+        document.getElementById('localRegistrationNotice').style.display = mode === 'register' ? 'grid' : 'none';
         document.getElementById('userLoginForm').style.display = mode === 'login' ? 'block' : 'none';
       };
     });
@@ -1999,7 +1967,7 @@
 
         const found = state.users.find((u) => u.iin === iin && u.pass === pass && !u.blocked);
         if (!found) {
-          errEl.textContent = 'Пользователь с таким ИИН не найден или пароль неверный.';
+          errEl.textContent = L('Пользователь с таким ИИН не найден или пароль неверный.', 'Мұндай ЖСН бар пайдаланушы табылмады немесе құпиясөз қате.', 'No local profile matched that IIN and password.');
           return;
         }
         sessionStorage.removeItem('lc_demo5'); state.currentUser = found;
@@ -2013,95 +1981,6 @@
         renderUserStatus();
         renderCaseList();
         renderWorkspace();
-      };
-    }
-
-    const form = document.getElementById('registerForm');
-    if (form) {
-      form.onsubmit = (e) => {
-        e.preventDefault();
-        const iin = document.getElementById('regIin').value.trim();
-        const fio = document.getElementById('regFullName').value.trim();
-        const org = document.getElementById('regOrg').value.trim();
-        const phone = document.getElementById('regPhone').value.trim();
-        const email = document.getElementById('regEmail').value.trim();
-        const pass = document.getElementById('regPass').value;
-        const consent = document.getElementById('regConsent').checked;
-
-        document.getElementById('iinError').textContent = '';
-        document.getElementById('fioError').textContent = '';
-        document.getElementById('orgError').textContent = '';
-        document.getElementById('phoneError').textContent = '';
-        document.getElementById('emailError').textContent = '';
-        document.getElementById('passRegError').textContent = '';
-        document.getElementById('consentError').textContent = '';
-
-        let valid = true;
-        if (!/^\d{12}$/.test(iin)) {
-          document.getElementById('iinError').textContent = !/^\d{12}$/.test(iin) ? (state.lang === 'kk' ? '12 цифр енгізіңіз.' : 'Введите ровно 12 цифр.') : (state.lang === 'kk' ? '12 цифр енгізіңіз.' : 'Введите ровно 12 цифр.');
-          valid = false;
-        }
-        if (fio.split(/\s+/).length < 2) {
-          document.getElementById('fioError').textContent = t('err_fio');
-          valid = false;
-        }
-        if (org.length < 2) {
-          document.getElementById('orgError').textContent = t('err_org');
-          valid = false;
-        }
-        if (!/^\+?\d[\d\s\-()]{9,16}$/.test(phone)) {
-          document.getElementById('phoneError').textContent = t('err_phone');
-          valid = false;
-        }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          document.getElementById('emailError').textContent = t('err_email');
-          valid = false;
-        }
-        if (pass.length < 6) {
-          document.getElementById('passRegError').textContent = t('err_pass');
-          valid = false;
-        }
-        if (!consent) {
-          document.getElementById('consentError').textContent = t('err_consent');
-          valid = false;
-        }
-
-        if (!valid) return;
-
-        const existing = state.users.find((u) => u.iin === iin);
-        if (existing) { document.getElementById('iinError').textContent = state.lang === 'kk' ? 'Бұл ЖСН тіркелген. Аккаунтқа кіріңіз.' : 'Этот ИИН уже зарегистрирован. Войдите в аккаунт.'; return; }
-        const userRecord = {
-          iin,
-          fio,
-          org,
-          phone,
-          email,
-          pass,
-          consentDate: existing ? existing.consentDate : new Date().toISOString()
-        };
-
-        state.users.push(userRecord);
-
-        sessionStorage.removeItem('lc_demo5'); state.currentUser = userRecord;
-        saveUsers();
-        localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(userRecord));
-
-        // New accounts never inherit guest or other account results.
-        state.userProgressMap[iin] = {};
-        state.progress = {};
-        state.bookmarks = [];
-        state.hintShownForCase = null;
-        saveBookmarks();
-        form.reset();
-        saveProgress();
-
-        closeModal('registerModal');
-        renderUserStatus();
-        renderCaseList();
-        renderWorkspace();
-        if (!window.location.pathname.endsWith('cases.html')) {
-          window.location.href = 'cases.html';
-        }
       };
     }
 
