@@ -32,6 +32,6 @@ test('academy uses verified English case translations when a published case has 
   assert.match(script, /caseField\(current\.desc,current,'desc'\)/);
   assert.match(script, /caseField\(current\.options,current,'options'\)/);
   assert.match(script, /caseField\(c\.options,c,'options'\)/);
-  assert.match(script, /All 150 published case lessons have English translations/);
+  assert.match(script, /English case texts are available for all 150 published lessons/);
   assert.doesNotMatch(script, /English case texts are being added after legal review/);
 });
