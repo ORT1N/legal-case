@@ -1465,6 +1465,7 @@
 
     const explanationHtml = hasAnswered
       ? `<div class="explanation-box">
+          <p id="caseAnswerFeedback" class="case-answer-feedback" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"><strong>${chosen === current.correct ? L('Верно.', 'Дұрыс.', 'Correct.') : L('Неверно.', 'Қате.', 'Incorrect.')}</strong></p>
           <strong>${t('ws_basis')} ${escapeHtml(current.law)}</strong>
           <div>${escapeHtml(current.explanation[contentLang] || current.explanation.ru || '')}</div>
         </div>`
@@ -1556,6 +1557,7 @@
 
         renderCaseList();
         renderWorkspace();
+        document.getElementById('caseAnswerFeedback')?.focus();
       };
     });
 
