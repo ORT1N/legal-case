@@ -29,6 +29,8 @@ test('browser history restores case catalog state and coalesces search typing', 
   assert.match(app, /syncCatalogLocation\('search'\)/);
   assert.match(app, /state\.selectedCaseId = validSelectedId \? selectedId : null/);
   assert.match(app, /window\.addEventListener\('popstate', \(event\) => \{/);
+  assert.match(app, /window\.addEventListener\('scroll',[\s\S]*lcCatalogScrollY: window\.scrollY[\s\S]*\{ passive: true \}/);
+  assert.match(app, /window\.clearTimeout\(catalogScrollSaveTimer\)/);
   assert.match(app, /readCatalogLocation\(\);\s*state\.hintShownForCase = null/);
   assert.match(app, /event\.state\?\.lcCatalogScrollY|restoredState\.lcCatalogScrollY/);
   assert.match(app, /rememberCatalogEntry\(\);/);
@@ -67,7 +69,7 @@ test('trainer drafts recover per local profile without leaving the browser', () 
   assert.match(app, /Сохраняется только в этом браузере\. Не вводите ИИН и конфиденциальные данные\./);
   assert.match(app, /caseDraftStorageKey\(caseId, true\)/);
   assert.doesNotMatch(app.slice(app.indexOf('function readCaseDraft(caseId)'), app.indexOf('function bookmarkKey()')), /fetch\(|supabase|cloud|email|iin/i);
-  assert.match(page, /app\.js\?v=global-redesign-15/);
-  assert.match(worker, /legal-case-learning-shell-v41/);
-  assert.match(worker, /app\.js\?v=global-redesign-15/);
+  assert.match(page, /app\.js\?v=global-redesign-16/);
+  assert.match(worker, /legal-case-learning-shell-v42/);
+  assert.match(worker, /app\.js\?v=global-redesign-16/);
 });
