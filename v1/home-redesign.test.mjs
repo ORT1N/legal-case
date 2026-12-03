@@ -54,7 +54,7 @@ test('cloud authentication supports the English interface and remembers its lang
   const page = read('cloud-auth.html');
   const script = read('cloud-auth.js');
   assert.match(page, /data-lang="en"/);
-  assert.match(page, /cloud-auth\.js\?v=production-4/);
+  assert.match(page, /cloud-auth\.js\?v=production-5/);
   assert.match(script, /en: \{/);
   assert.match(script, /savedLanguage === 'ru' \|\| savedLanguage === 'en'/);
   for (const label of ['Email address', 'Create account', 'Confirm your email']) assert.ok(script.includes(label));
