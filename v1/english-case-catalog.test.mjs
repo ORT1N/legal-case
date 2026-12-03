@@ -14,7 +14,7 @@ test('case catalog provides an English UI and reports translation coverage accur
   assert.match(page, /data-lang="en">EN/);
   assert.match(page, /id="caseLanguageNotice"/);
   assert.match(page, /data-i18n-placeholder="case_search_placeholder"/);
-  assert.match(page, /case-translations\.en\.js\?v=11/);
+  assert.match(page, /case-translations\.en\.js\?v=12/);
   assert.match(app, /english_content_notice: 'English interface\.[^']*\{translated\} of \{total\}/);
   assert.match(app, /hasCompleteLegalCaseEnglishTranslation/);
   assert.match(app, /englishAvailable = Boolean\(document\.querySelector\('\.lang-btn\[data-lang="en"\]'\)\)/);
@@ -35,7 +35,7 @@ test('English case text is complete, official-source-linked, and only applies to
   const published = sandbox.cases.filter((item) => item.status === 'published');
   const translated = published.filter((item) => sandbox.window.hasCompleteLegalCaseEnglishTranslation(item));
   assert.equal(published.length, 150);
-  assert.equal(translated.length, 11);
+  assert.equal(translated.length, 13);
   const source = published.find((item) => item.id === 'lc-1');
   const translation = sandbox.window.getLegalCaseEnglishTranslation(source);
   assert.equal(translation.options.length, source.options.ru.length);
@@ -96,6 +96,20 @@ test('English case text is complete, official-source-linked, and only applies to
   assert.ok(defenceTranslation);
   assert.equal(defenceTranslation.sourceUrl, 'https://adilet.zan.kz/eng/docs/K1400000226');
   assert.match(defenceTranslation.explanation, /armed or life-threatening attack/);
+  const detentionCase = published.find((item) => item.id === 'lc-13');
+  const detentionTranslation = sandbox.window.getLegalCaseEnglishTranslation(detentionCase);
+  assert.ok(detentionTranslation);
+  assert.match(detentionCase.law, /18-бап.*131-бап/);
+  assert.match(detentionCase.explanation.ru, /общий предел — 48 часов.*до 72 часов/);
+  assert.match(detentionTranslation.explanation, /general limit is 48 hours, or 24 hours for a minor/);
+  assert.equal(detentionTranslation.sourceUrl, 'https://adilet.zan.kz/rus/docs/K1400000231');
+  const presumptionCase = published.find((item) => item.id === 'lc-14');
+  const presumptionTranslation = sandbox.window.getLegalCaseEnglishTranslation(presumptionCase);
+  assert.ok(presumptionTranslation);
+  assert.match(presumptionCase.law, /19-бап/);
+  assert.match(presumptionCase.explanation.ru, /статье 19 Конституции РК 2026 года/);
+  assert.equal(presumptionTranslation.sourceUrl, 'https://adilet.zan.kz/rus/docs/K2600000000');
+  assert.doesNotMatch(published.map((item) => item.law).join('\n'), /Конституция РК, ст\. (?:16|77)/);
   const editedSource = { ...source, desc: { ...source.desc, ru: `${source.desc.ru} edited` } };
   assert.equal(sandbox.window.getLegalCaseEnglishTranslation(editedSource), null);
   assert.equal(sandbox.window.localizeLegalCaseField(editedSource, 'title', 'en'), source.title.ru);

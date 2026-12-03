@@ -155,6 +155,34 @@
         'The defender is always imprisoned.'
       ]),
       explanation: 'Article 32 provides that harm caused to an assailant in necessary defence is not a criminal offence when the limits of defence are not exceeded. Exceeding those limits means a clear mismatch between the defence and the nature and danger of the attack. The Article also identifies situations such as an attack on life, an armed or life-threatening attack, and violent entry into a dwelling where exceeding the limits is not recognized. The outcome depends on the facts and applicable statutory conditions. This is a learning scenario, not individual legal advice.'
+    }),
+    'lc-13': Object.freeze({
+      sourceFingerprint: 'ed5f0d60',
+      title: 'Detention without a court decision',
+      desc: 'How does Kazakhstan’s 2026 Constitution define the limit on detention without a court decision, and what general periods does the Criminal Procedure Code provide?',
+      law: 'Constitution of the Republic of Kazakhstan, Article 18; Criminal Procedure Code, Article 131',
+      sourceUrl: 'https://adilet.zan.kz/rus/docs/K1400000231',
+      options: Object.freeze([
+        'The Constitution refers to periods set by law; the general limit is 48 hours, 24 hours for minors, and up to 72 hours in statutory exceptions.',
+        'Up to seven days in every case.',
+        'Up to 30 days without a court decision.',
+        'There is no time limit.'
+      ]),
+      explanation: 'Article 18 of the 2026 Constitution refers detention without a court decision to periods set by law; detention in custody requires a court decision and may be appealed. Under Article 131 of the Criminal Procedure Code, the general limit is 48 hours, or 24 hours for a minor; up to 72 hours is allowed only in the listed statutory exceptions. The Constitution does not set a universal, standalone 72-hour period. The English text is an informational translation; the authoritative Kazakh and Russian texts control. This is a learning scenario, not individual legal advice.'
+    }),
+    'lc-14': Object.freeze({
+      sourceFingerprint: '8e39c990',
+      title: 'Presumption of innocence',
+      desc: 'At what point may a person be considered guilty of a criminal offence under Kazakhstan’s Constitution?',
+      law: 'Constitution of the Republic of Kazakhstan, Article 19',
+      sourceUrl: 'https://adilet.zan.kz/rus/docs/K2600000000',
+      options: Object.freeze([
+        'As soon as the police detain the person.',
+        'Only after a court conviction enters into legal force.',
+        'After the media report an accusation.',
+        'As soon as an investigator brings a charge.'
+      ]),
+      explanation: 'Article 19 of the Constitution adopted in 2026 provides that a person is presumed innocent of a criminal offence until guilt is established by a court conviction that has entered into legal force. The English text is an informational translation; the authoritative Kazakh and Russian texts control. This is a learning scenario, not individual legal advice.'
     })
   });
 
