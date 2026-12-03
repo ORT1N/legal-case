@@ -419,6 +419,162 @@
         'Article 36 permits delays because of financial difficulties.'
       ]),
       explanation: 'The supplied answer points to Article 113 on wage payment and late-payment liability. Verify the current statutory calculation and payment dates. This learning case needs expert review and is not individual legal advice.'
+    }),
+    'v5-1-1': Object.freeze({
+      sourceFingerprint: '42da092e',
+      title: 'Overtime pay — First step',
+      desc: 'An employee regularly stays after a shift at a manager’s request. What is the most appropriate action?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Clarify the basis and record of overtime, and request a calculation.',
+        'Assume the dispute is automatically resolved.',
+        'Destroy the documents.',
+        'Ignore the circumstances.'
+      ]),
+      explanation: 'Clarify the basis and record of overtime, and request a calculation. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-1-2': Object.freeze({
+      sourceFingerprint: '898ae9ab',
+      title: 'Overtime pay — Evidence',
+      desc: 'An employee regularly stays after a shift at a manager’s request. Which materials would primarily help establish the facts?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Anonymous rumours.',
+        'Time sheets and messages about shifts.',
+        'Unrelated advertising materials.',
+        'Unsupported assumptions.'
+      ]),
+      explanation: 'Time sheets and messages about shifts. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-1-3': Object.freeze({
+      sourceFingerprint: '752af7b0',
+      title: 'Overtime pay — Objection',
+      desc: 'An employee regularly stays after a shift at a manager’s request. The other party disputes the facts. How should the objection be assessed?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Always believe the first party.',
+        'Refuse to check the facts.',
+        'Compare both parties’ positions with the records: time sheets and messages about shifts.',
+        'Treat silence as an admission.'
+      ]),
+      explanation: 'Compare both parties’ positions with the records: time sheets and messages about shifts. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-1-4': Object.freeze({
+      sourceFingerprint: '3601fa30',
+      title: 'Overtime pay — Legal assessment',
+      desc: 'An employee regularly stays after a shift at a manager’s request. How should a legal assessment be prepared when the facts are incomplete?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Apply any familiar article.',
+        'Choose a rule by its title without reading it.',
+        'Guarantee the outcome in advance.',
+        'Clarify the facts, applicable rules, and exceptions.'
+      ]),
+      explanation: 'Clarify the facts, applicable rules, and exceptions. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-1-5': Object.freeze({
+      sourceFingerprint: 'b3a35a6c',
+      title: 'Overtime pay — Procedure',
+      desc: 'An employee regularly stays after a shift at a manager’s request. What should be checked before seeking a remedy?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'The authority’s jurisdiction, time limits, and required documents.',
+        'Only the authority’s popularity.',
+        'Only the opinions of acquaintances.',
+        'Nothing; time limits are always the same.'
+      ]),
+      explanation: 'Check the authority’s jurisdiction, time limits, and required documents. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-1-6': Object.freeze({
+      sourceFingerprint: 'a207fc31',
+      title: 'Overtime pay — Comprehensive analysis',
+      desc: 'An employee regularly stays after a shift at a manager’s request. Conflicting documents and a new participant have emerged. How should the analysis be structured?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Assess only the latest document.',
+        'Identify the participants, timeline, evidence, and possible remedies.',
+        'Ignore the new participant.',
+        'Replace analysis with a personal opinion.'
+      ]),
+      explanation: 'Identify the participants, timeline, evidence, and possible remedies. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-2-1': Object.freeze({
+      sourceFingerprint: '4dd019fc',
+      title: 'Workplace safety — First step',
+      desc: 'Faulty equipment is found at a workplace. What is the most appropriate action?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Assume the dispute is automatically resolved.',
+        'Report the hazard and find out how to work safely.',
+        'Destroy the documents.',
+        'Ignore the circumstances.'
+      ]),
+      explanation: 'Report the hazard and find out how to work safely. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-2-2': Object.freeze({
+      sourceFingerprint: '98f128f3',
+      title: 'Workplace safety — Evidence',
+      desc: 'Faulty equipment is found at a workplace. Which materials would primarily help establish the facts?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Anonymous rumours.',
+        'Unrelated advertising materials.',
+        'An inspection report and messages to the manager.',
+        'Unsupported assumptions.'
+      ]),
+      explanation: 'An inspection report and messages to the manager. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-2-3': Object.freeze({
+      sourceFingerprint: 'b3617afc',
+      title: 'Workplace safety — Objection',
+      desc: 'Faulty equipment is found at a workplace. The other party disputes the facts. How should the objection be assessed?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Always believe the first party.',
+        'Refuse to check the facts.',
+        'Treat silence as an admission.',
+        'Compare both parties’ positions with the records: the inspection report and messages to the manager.'
+      ]),
+      explanation: 'Compare both parties’ positions with the records: the inspection report and messages to the manager. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-2-4': Object.freeze({
+      sourceFingerprint: '44dc424e',
+      title: 'Workplace safety — Legal assessment',
+      desc: 'Faulty equipment is found at a workplace. How should a legal assessment be prepared when the facts are incomplete?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Clarify the facts, applicable rules, and exceptions.',
+        'Apply any familiar article.',
+        'Choose a rule by its title without reading it.',
+        'Guarantee the outcome in advance.'
+      ]),
+      explanation: 'Clarify the facts, applicable rules, and exceptions. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-2-5': Object.freeze({
+      sourceFingerprint: 'f498f2c2',
+      title: 'Workplace safety — Procedure',
+      desc: 'Faulty equipment is found at a workplace. What should be checked before seeking a remedy?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Only the authority’s popularity.',
+        'The authority’s jurisdiction, time limits, and required documents.',
+        'Only the opinions of acquaintances.',
+        'Nothing; time limits are always the same.'
+      ]),
+      explanation: 'Check the authority’s jurisdiction, time limits, and required documents. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-2-6': Object.freeze({
+      sourceFingerprint: '0f678d15',
+      title: 'Workplace safety — Comprehensive analysis',
+      desc: 'Faulty equipment is found at a workplace. Conflicting documents and a new participant have emerged. How should the analysis be structured?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Assess only the latest document.',
+        'Ignore the new participant.',
+        'Identify the participants, timeline, evidence, and possible remedies.',
+        'Replace analysis with a personal opinion.'
+      ]),
+      explanation: 'Identify the participants, timeline, evidence, and possible remedies. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
     })
   });
 

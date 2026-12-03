@@ -14,7 +14,7 @@ test('case catalog provides an English UI and reports translation coverage accur
   assert.match(page, /data-lang="en">EN/);
   assert.match(page, /id="caseLanguageNotice"/);
   assert.match(page, /data-i18n-placeholder="case_search_placeholder"/);
-  assert.match(page, /case-translations\.en\.js\?v=15/);
+  assert.match(page, /case-translations\.en\.js\?v=16/);
   assert.match(app, /english_content_notice: 'English interface\.[^']*\{translated\} of \{total\}/);
   assert.match(app, /hasCompleteLegalCaseEnglishTranslation/);
   assert.match(app, /englishAvailable = Boolean\(document\.querySelector\('\.lang-btn\[data-lang="en"\]'\)\)/);
@@ -37,7 +37,7 @@ test('English case text is complete, official-source-linked, and only applies to
   const published = sandbox.cases.filter((item) => item.status === 'published');
   const translated = published.filter((item) => sandbox.window.hasCompleteLegalCaseEnglishTranslation(item));
   assert.equal(published.length, 150);
-  assert.equal(translated.length, 30);
+  assert.equal(translated.length, 42);
   const translatedUserCases = published.filter((item) => /^v51-user-(?:[1-9]|1[0-4])$/.test(item.id));
   assert.equal(translatedUserCases.length, 14);
   for (const item of translatedUserCases) {
@@ -45,6 +45,17 @@ test('English case text is complete, official-source-linked, and only applies to
     assert.ok(sandbox.window.hasCompleteLegalCaseEnglishTranslation(item), `${item.id} has complete English content`);
     assert.match(translation.explanation, /expert review/i);
     if (item.category !== 'roman') assert.match(translation.sourceUrl, /^https:\/\/adilet\.zan\.kz\/eng\/docs\//);
+  }
+  const generalPracticeIds = Array.from({ length: 6 }, (_, index) => `v5-1-${index + 1}`).concat(
+    Array.from({ length: 6 }, (_, index) => `v5-2-${index + 1}`)
+  );
+  for (const id of generalPracticeIds) {
+    const source = published.find((item) => item.id === id);
+    const translation = sandbox.window.getLegalCaseEnglishTranslation(source);
+    assert.ok(sandbox.window.hasCompleteLegalCaseEnglishTranslation(source), `${id} has complete English content`);
+    assert.equal(translation.sourceUrl, undefined, `${id} does not invent a specific legal citation`);
+    assert.match(translation.law, /verify current law/i);
+    assert.match(translation.explanation, /does not identify a specific statutory article/i);
   }
   const source = published.find((item) => item.id === 'lc-1');
   const translation = sandbox.window.getLegalCaseEnglishTranslation(source);
