@@ -95,6 +95,16 @@ input::placeholder { color: #9BA9BB; }
 .translation-history-list li { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: rgba(11,21,40,.55); }
 .translation-history-list strong { color: var(--gold); font-size: .85rem; }
 .translation-history-list p { margin: 8px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+.audit-panel { margin-top: 24px; padding: clamp(18px, 3vw, 30px); }
+.audit-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+.audit-toolbar p { margin: 0; }
+.audit-toolbar > div { display: flex; flex-wrap: wrap; justify-content: end; gap: 8px; }
+.audit-table-scroll { max-width: 100%; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+.audit-table { width: 100%; min-width: 700px; border-collapse: collapse; text-align: start; }
+.audit-table th, .audit-table td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+.audit-table th { color: var(--muted); font-size: .82rem; font-weight: 650; }
+.audit-table td { overflow-wrap: anywhere; }
+.audit-table tbody tr:last-child td { border-bottom: 0; }
 .status { width: min(100%, 560px); margin: 20px auto 0; padding: 12px 14px; border-radius: 10px; background: rgba(255,146,146,.12); color: var(--red); line-height: 1.5; }
 .status[data-error="false"] { background: rgba(87,201,154,.12); color: var(--green); }
 .page-footer { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px max(20px, calc((100vw - 1160px) / 2)); border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
@@ -117,6 +127,8 @@ input::placeholder { color: #9BA9BB; }
   .translation-heading, .translation-save-row { align-items: stretch; flex-direction: column; }
   .translation-heading .button, .translation-load-form > .button, .translation-save-row .button { width: 100%; }
   .translation-fields { grid-template-columns: 1fr; }
+  .audit-toolbar { align-items: stretch; flex-direction: column; }
+  .audit-toolbar > div, .audit-toolbar .button { width: 100%; }
   .page-footer { align-items: start; flex-direction: column; padding: 12px 16px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }

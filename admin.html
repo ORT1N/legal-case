@@ -8,10 +8,10 @@
   <meta name="theme-color" content="#0B1528">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>Администрирование · LEGAL CASE</title>
-  <link rel="stylesheet" href="admin.css?v=translation-center-2">
+  <link rel="stylesheet" href="admin.css?v=admin-audit-1">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
-  <script defer src="admin.js?v=translation-center-1"></script>
+  <script defer src="admin.js?v=admin-audit-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -113,6 +113,19 @@
           <div class="translation-save-row"><span class="muted small" data-copy="translationLimit">До 4 000 символов</span><button id="saveTranslation" class="button primary" type="submit" data-copy="translationSave">Сохранить новую версию</button></div>
         </form>
         <div class="translation-history"><h3 data-copy="translationHistory">История версий</h3><ol id="translationHistoryList" class="translation-history-list"></ol></div>
+      </section>
+      <section id="auditPanel" class="panel audit-panel" hidden aria-labelledby="auditTitle">
+        <div class="translation-heading">
+          <div><h2 id="auditTitle" data-copy="auditTitle">Журнал действий администраторов</h2><p id="auditIntro" class="muted" data-copy="auditIntro">Доступен только аккаунтам с защищённой MFA-сессией и правом Audit Center. Журнал фиксирует сохранение версии черновика перевода, но не хранит его текст.</p></div>
+          <button id="closeAudit" class="button secondary" type="button" data-copy="auditClose">К модулям</button>
+        </div>
+        <div class="audit-toolbar"><p id="auditStatus" class="muted" role="status" aria-live="polite"></p><div><button id="auditRefresh" class="button secondary" type="button" data-copy="auditRefresh">Обновить</button><button id="auditOlder" class="button secondary" type="button" data-copy="auditOlder" hidden>Более старые записи</button></div></div>
+        <div class="audit-table-scroll" tabindex="0" role="region" aria-label="Audit log">
+          <table class="audit-table">
+            <thead><tr><th scope="col" data-copy="auditTime">Время</th><th scope="col" data-copy="auditActor">ID аккаунта</th><th scope="col" data-copy="auditAction">Действие</th><th scope="col" data-copy="auditResource">Ресурс</th><th scope="col" data-copy="auditRevision">Версия</th></tr></thead>
+            <tbody id="auditRows"></tbody>
+          </table>
+        </div>
       </section>
     </section>
 

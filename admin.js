@@ -15,6 +15,9 @@
   Object.assign(copy.kk, { moduleRoadmap:'Көптеген карточкалар тек құқықтарды көрсетеді. Translation Center нұсқалары черновик болып қалады; жариялау әлі қосылмаған.', translationTitle:'Аударма орталығы', translationDraftOnly:'Сақталған нұсқалар черновик болып қалады және жарияланған сайтты өзгертпейді.', translationClose:'Модульдерге оралу', translationKey:'Ресурс кілті', translationLocale:'Тіл', translationLoad:'Нұсқалар тарихын жүктеу', translationBody:'Черновик мәтіні', translationLimit:'4 000 таңбаға дейін', translationSave:'Жаңа нұсқаны сақтау', translationHistory:'Нұсқалар тарихы', translationEmpty:'Бұл кілт пен тіл үшін черновик жоқ.', translationLoaded:'Черновик тарихы жүктелді.', translationSaved:'Жаңа черновик нұсқасы сақталды.', translationConflict:'Нұсқаны басқа біреу өзгерткен. Қайта жүктеп, жаңартыңыз.', translationError:'Черновикті жүктеу не сақтау мүмкін болмады.', translationReloadConfirm:'Қайта жүктеу сақталмаған мәтінді алмастырады. Жалғастыру керек пе?', translationOpen:'Аудармаларды өңдеу' });
   Object.assign(copy.ru, { moduleRoadmap:'Большинство карточек только показывают права. Версии в центре переводов остаются черновиками; публикация пока не подключена.', translationTitle:'Центр переводов', translationDraftOnly:'Сохранённые версии остаются черновиками и не меняют опубликованный сайт.', translationClose:'К модулям', translationKey:'Ключ ресурса', translationLocale:'Язык', translationLoad:'Загрузить историю', translationBody:'Текст черновика', translationLimit:'До 4 000 символов', translationSave:'Сохранить новую версию', translationHistory:'История версий', translationEmpty:'Для этого ключа и языка черновиков пока нет.', translationLoaded:'История черновиков загружена.', translationSaved:'Новая версия черновика сохранена.', translationConflict:'Версия уже изменилась. Загрузите историю и повторите правку.', translationError:'Не удалось загрузить или сохранить черновик.', translationReloadConfirm:'Загрузка истории заменит несохранённый текст. Продолжить?', translationOpen:'Открыть переводы' });
   Object.assign(copy.en, { moduleRoadmap:'Most cards only show permissions. Translation Center revisions remain drafts; publishing is not connected yet.', translationTitle:'Translation center', translationDraftOnly:'Saved revisions stay as drafts and do not change the published site.', translationClose:'Back to modules', translationKey:'Resource key', translationLocale:'Language', translationLoad:'Load revision history', translationBody:'Draft text', translationLimit:'Up to 4,000 characters', translationSave:'Save new revision', translationHistory:'Revision history', translationEmpty:'No draft exists for this key and language yet.', translationLoaded:'Draft history loaded.', translationSaved:'New draft revision saved.', translationConflict:'This draft changed elsewhere. Reload the history before saving.', translationError:'Could not load or save the draft.', translationReloadConfirm:'Reloading history will replace unsaved text. Continue?', translationOpen:'Open translations' });
+  Object.assign(copy.kk, { auditTitle:'Әкімшілік әрекеттер журналы', auditIntro:'Тек қорғалған MFA сессиясы және Audit Center құқығы бар аккаунттар көре алады. Журнал аударма черновигінің нұсқасын тіркейді, мәтінін сақтамайды.', auditOpen:'Журналды ашу', auditClose:'Модульдерге оралу', auditRefresh:'Жаңарту', auditOlder:'Ескі жазбалар', auditLoading:'Журнал жүктелуде…', auditError:'Журналды жүктеу мүмкін болмады.', auditEmpty:'Әзірге журнал жазбалары жоқ.', auditTime:'Уақыты', auditActor:'Аккаунт ID', auditAction:'Әрекет', auditResource:'Ресурс', auditRevision:'Нұсқа', auditDraftSaved:'Аударма черновигінің нұсқасы сақталды' });
+  Object.assign(copy.ru, { auditTitle:'Журнал действий администраторов', auditIntro:'Доступен только аккаунтам с защищённой MFA-сессией и правом Audit Center. Журнал фиксирует сохранение версии черновика перевода, но не хранит его текст.', auditOpen:'Открыть журнал', auditClose:'К модулям', auditRefresh:'Обновить', auditOlder:'Более старые записи', auditLoading:'Загружаем журнал…', auditError:'Не удалось загрузить журнал.', auditEmpty:'Записей пока нет.', auditTime:'Время', auditActor:'ID аккаунта', auditAction:'Действие', auditResource:'Ресурс', auditRevision:'Версия', auditDraftSaved:'Сохранена версия черновика перевода' });
+  Object.assign(copy.en, { auditTitle:'Admin activity log', auditIntro:'Only accounts with a verified MFA session and Audit Center permission can view this log. It records translation draft revisions, not their text.', auditOpen:'Open audit log', auditClose:'Back to modules', auditRefresh:'Refresh', auditOlder:'Older entries', auditLoading:'Loading audit log…', auditError:'Could not load the audit log.', auditEmpty:'There are no audit entries yet.', auditTime:'Time', auditActor:'Account ID', auditAction:'Action', auditResource:'Resource', auditRevision:'Revision', auditDraftSaved:'Translation draft revision saved' });
   const groups = [
     ['groupOverview',['admin-dashboard']],
     ['groupUsers',['user-management','role-management','access-center']],
@@ -41,6 +44,10 @@
   let activeStatus = '';
   let activeStatusError = true;
   let translationExpectedRevision = null;
+  let auditBusy = false;
+  let auditCursor = null;
+  let auditBackFocus = null;
+  let auditRows = [];
   let translationLoadedFor = '';
   let translationOriginalBody = '';
   let translationBackFocus = null;
@@ -180,6 +187,15 @@
       action.addEventListener('click', () => openTranslationCenter(action));
       card.append(action);
     }
+    if (module.slug === 'audit-center') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.textContent = t('auditOpen');
+      action.dataset.moduleAction = 'audit-center';
+      action.addEventListener('click', () => openAuditCenter(action));
+      card.append(action);
+    }
     return card;
   }
 
@@ -212,6 +228,73 @@
     byId('moduleGroups').hidden = false;
     byId('moduleNotice').hidden = false;
     translationBackFocus?.focus();
+  }
+  function openAuditCenter(button) {
+    auditBackFocus = button;
+    byId('moduleGroups').hidden = true;
+    byId('moduleNotice').hidden = true;
+    byId('translationPanel').hidden = true;
+    byId('auditPanel').hidden = false;
+    byId('auditRefresh').focus();
+    loadAuditHistory({ reset: true });
+  }
+  function closeAuditCenter() {
+    byId('auditPanel').hidden = true;
+    byId('moduleGroups').hidden = false;
+    byId('moduleNotice').hidden = false;
+    auditBackFocus?.focus();
+  }
+  function renderAuditRows(rows, { append = false } = {}) {
+    const body = byId('auditRows');
+    if (!append) body.replaceChildren();
+    for (const row of rows) {
+      const tr = document.createElement('tr');
+      const date = new Date(row.occurred_at);
+      const locale = lang === 'kk' ? 'kk-KZ' : lang === 'en' ? 'en-US' : 'ru-RU';
+      const action = row.action === 'translation.draft_saved' ? t('auditDraftSaved') : String(row.action || '');
+      const values = [
+        Number.isFinite(date.getTime()) ? new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(date) : '',
+        `${String(row.actor_id || '').slice(0, 8)}…`,
+        action,
+        String(row.resource_key || ''),
+        String(row.revision ?? '')
+      ];
+      for (const value of values) {
+        const cell = document.createElement('td');
+        cell.textContent = value;
+        tr.append(cell);
+      }
+      body.append(tr);
+    }
+  }
+  async function loadAuditHistory({ reset = false } = {}) {
+    if (auditBusy || !client) return;
+    if (reset) { auditCursor = null; auditRows = []; byId('auditRows').replaceChildren(); }
+    auditBusy = true;
+    byId('auditRefresh').disabled = true;
+    byId('auditOlder').disabled = true;
+    byId('auditStatus').textContent = t('auditLoading');
+    try {
+      const { data, error } = await client.rpc('lc_admin_audit_history', {
+        p_limit: 50,
+        p_before_id: auditCursor
+      });
+      if (error) throw error;
+      const rows = Array.isArray(data) ? data : [];
+      if (rows.length) {
+        auditCursor = String(rows[rows.length - 1].id);
+        auditRows = reset ? rows : auditRows.concat(rows);
+        renderAuditRows(rows, { append: !reset });
+      }
+      byId('auditOlder').hidden = rows.length < 50;
+      byId('auditStatus').textContent = auditRows.length ? '' : t('auditEmpty');
+    } catch {
+      byId('auditStatus').textContent = t('auditError');
+    } finally {
+      auditBusy = false;
+      byId('auditRefresh').disabled = false;
+      byId('auditOlder').disabled = false;
+    }
   }
   function renderTranslationHistory(rows) {
     const list = byId('translationHistoryList');
@@ -376,6 +459,11 @@
       if (!dashboard.hidden) {
         byId('moduleNotice').textContent = t('moduleRoadmap');
         renderModules(activeModules);
+        if (!byId('auditPanel').hidden) {
+          auditBackFocus = document.querySelector('[data-module-action="audit-center"]');
+          renderAuditRows(auditRows);
+        }
+        if (!auditBusy && !auditRows.length) byId('auditStatus').textContent = t('auditEmpty');
       }
     }));
     byId('loginForm').addEventListener('submit', async event => {
@@ -403,6 +491,9 @@
     byId('translationLoadForm').addEventListener('submit', event => { event.preventDefault(); loadTranslationHistory(); });
     byId('translationEditForm').addEventListener('submit', saveTranslationDraft);
     byId('closeTranslation').addEventListener('click', closeTranslationCenter);
+    byId('closeAudit').addEventListener('click', closeAuditCenter);
+    byId('auditRefresh').addEventListener('click', () => loadAuditHistory({ reset: true }));
+    byId('auditOlder').addEventListener('click', () => loadAuditHistory());
     byId('translationKey').addEventListener('input', updateTranslationSaveState);
     byId('translationLocale').addEventListener('change', updateTranslationSaveState);
     byId('copySecret').addEventListener('click', async () => {
