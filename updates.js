@@ -9,6 +9,7 @@
       eyebrow: 'LEGAL CASE · САЙТ ЖАҢАРТУЛАРЫ', title: 'Сайт жаңартулары', intro: 'Сайтқа енгізілген соңғы өзгерістер. Бұл бөлім заңнама жаңалықтарын жарияламайды.',
       list: 'Жаңартулар тізімі', homeLink: 'Басты бетке оралу', region: 'Қазақстан Республикасы', project: 'Жоба туралы', help: 'Көмек', description: 'LEGAL CASE сайтындағы соңғы өзгерістер. Заңнама жаңалықтары емес.', brandLabel: 'LEGAL CASE — басты бет',
       entries: [
+        ['Ағылшын тіліндегі 14 жаңа кейс', 'Ағылшын тіліндегі толық мәтіні бар кейстер саны 16-дан 30-ға өсті. Заңға қатысты кейстерде Әділет сілтемелері мен сараптамалық тексеру туралы ескертпелер бар.'],
         ['Бұрын сақталған кейстерді жаңарту', 'Сақталған кіріктірілген кейстер енді мәтіні ресми алдыңғы нұсқамен дәл сәйкес келсе ғана түзетілген нұсқаға көшеді. Қолданушының жеке мәтіні мен оқу прогресі сақталады.'],
         ['1414 кодына қатысты кейс', 'lc-6 кейсінде SMS-кодты сұраудың өзі автоматты түрде қылмыс болып саналмайтыны нақтыланды. Қауіпсіз әрекет пен нақты ниет пен әрекеттерге тәуелді құқықтық баға бөлек көрсетілді; ағылшынша толық нұсқа қосылды.'],
         ['Жоба туралы', 'Басты бетке жоба сипаттамасы, ТЗ-да көрсетілген сайт әзірлеушісі және жоба бетіне сілтеме қосылды.'],
@@ -24,6 +25,7 @@
       eyebrow: 'LEGAL CASE · ОБНОВЛЕНИЯ САЙТА', title: 'История обновлений', intro: 'Последние изменения сайта. Этот раздел не публикует новости об изменениях законодательства.',
       list: 'Список обновлений', homeLink: 'Вернуться на главную', region: 'Республика Казахстан', project: 'О проекте', help: 'Помощь', description: 'Последние изменения сайта LEGAL CASE. Не новости законодательства.', brandLabel: 'LEGAL CASE — главная',
       entries: [
+        ['Ещё 14 кейсов на английском', 'Число кейсов с полным английским текстом выросло с 16 до 30. Для кейсов о законодательстве приведены ссылки на «Әділет» и оговорки о необходимости экспертной сверки.'],
         ['Обновление сохранённых кейсов', 'Сохранённые встроенные кейсы обновляются только при точном совпадении со старой официальной редакцией. Пользовательский текст и учебный прогресс сохраняются.'],
         ['Кейс о коде 1414', 'В кейсе lc-6 уточнено, что сама просьба назвать SMS-код автоматически не означает состав преступления. Безопасные действия отделены от квалификации, зависящей от умысла и конкретных действий; добавлен полный английский перевод.'],
         ['О проекте', 'На главной появились описание проекта, указанное в ТЗ имя разработчика сайта и ссылка на страницу проекта.'],
@@ -39,6 +41,7 @@
       eyebrow: 'LEGAL CASE · SITE UPDATES', title: 'Update history', intro: 'Recent changes to the website. This page does not report legal changes.',
       list: 'Update list', homeLink: 'Back to home', region: 'Republic of Kazakhstan', project: 'About the project', help: 'Help', description: 'Recent LEGAL CASE website updates. Not legal news.', brandLabel: 'LEGAL CASE home',
       entries: [
+        ['14 more cases in English', 'The number of cases with complete English text has increased from 16 to 30. Statutory cases link to Adilet and retain a note that expert review is needed.'],
         ['Refresh for saved case copies', 'Saved built-in cases now pick up verified corrections when their text exactly matches an earlier official version. Custom case text and learner progress remain unchanged.'],
         ['The 1414 code case', 'Case lc-6 now distinguishes a suspicious request for an SMS code from a legal finding of attempted fraud: classification depends on intent and specific conduct. It gives safe response steps and links to the law and official guidance. A complete English translation is available.'],
         ['About the project', 'The homepage now includes a project summary, the developer credit specified in the brief, and a link to the project page.'],

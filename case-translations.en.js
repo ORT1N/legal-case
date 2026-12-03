@@ -227,6 +227,198 @@
         'There is no distinction between the two.'
       ]),
       explanation: 'In Digest 1.1.1.2, Ulpian describes public law as relating to the status of the Roman state and private law as relating to the benefit of individuals. This is a historical Roman definition; it should not automatically be treated as the test for classifying branches of law in modern legal systems. The English text is an informational translation. This is a learning scenario, not individual legal advice.'
+    }),
+    'v51-user-1': Object.freeze({
+      sourceFingerprint: 'cb54907a',
+      title: 'Transfer of a horse owned by someone else',
+      desc: 'Mark sold Lucius a horse, received payment, and delivered it, but Mark was only a temporary holder. Did Lucius become the owner?',
+      law: 'Roman law: nemo plus iuris',
+      options: Object.freeze([
+        'No. Horses could not be privately owned.',
+        'Yes. A contract automatically transfers ownership.',
+        'Yes. The item was received and paid for.',
+        'No. Mark could not transfer more rights than he had.'
+      ]),
+      explanation: 'The case illustrates the Roman-law principle commonly expressed as nemo plus iuris: a transferor could not convey more rights than they held. This is a historical teaching summary and requires expert review of the source and context.'
+    }),
+    'v51-user-2': Object.freeze({
+      sourceFingerprint: 'a0ed30f1',
+      title: 'Loss of a ring',
+      desc: 'Titius lent Gaius a gold ring for temporary use. Gaius lost it through carelessness. Must he compensate for the loss?',
+      law: 'Roman law: commodatum',
+      options: Object.freeze([
+        'No. The owner always bears the risk.',
+        'No. The agreement was gratuitous.',
+        'Yes. The borrower is liable when at fault.',
+        'Yes, but only if intent is proved.'
+      ]),
+      explanation: 'The case concerns commodatum, a gratuitous loan for use. The supplied answer treats the borrower as liable for negligent loss. This is a historical teaching summary, not a statement of current law; expert review is needed.'
+    }),
+    'v51-user-3': Object.freeze({
+      sourceFingerprint: 'be53d344',
+      title: 'An oral loan',
+      desc: 'Publius received 100 denarii from Sextius and refuses to return them, saying there was no written agreement. How should the situation be assessed?',
+      law: 'Roman law: mutuum',
+      options: Object.freeze([
+        'Repayment is required only if there is a written agreement.',
+        'The agreement is invalid without a written form.',
+        'The loan is formed when the money is transferred.',
+        'The agreement is valid only if there are witnesses.'
+      ]),
+      explanation: 'The case concerns mutuum, a Roman real contract involving transfer of money or other fungible things and an obligation to return an equivalent. The supplied answer focuses on delivery. This is a historical teaching summary; expert review is needed.'
+    }),
+    'v51-user-4': Object.freeze({
+      sourceFingerprint: 'c05368ca',
+      title: 'The buyer’s action',
+      desc: 'Two Roman citizens entered into a contract for the sale of an enslaved person. The seller received the money but refused to deliver. Which action applies?',
+      law: 'Roman law: actio empti',
+      options: Object.freeze([
+        'Actio empti — the buyer’s action.',
+        'Actio furti — an action for theft.',
+        'Actio negatoria — an action denying a servitude.',
+        'Actio iniuriarum — an action for insult or injury.'
+      ]),
+      explanation: 'The supplied answer identifies actio empti, the buyer’s action arising from a sale. The scenario reflects historical Roman law and its treatment of slavery; it is not current law and requires expert review.'
+    }),
+    'v51-user-5': Object.freeze({
+      sourceFingerprint: '467a239c',
+      title: 'Noise disturbance',
+      desc: 'At 11:30 p.m. in an apartment building, Asanov B. plays loud music and refuses to turn it down after being asked. Neighbours contact the police. How should the situation be handled?',
+      law: 'Code of the Republic of Kazakhstan on Administrative Offences, Article 437',
+      sourceUrl: 'https://adilet.zan.kz/eng/docs/K1400000235',
+      options: Object.freeze([
+        'Establish the circumstances, document the incident, and prepare the required records if there are legal grounds under Article 437.',
+        'Apply Criminal Code Article 434.',
+        'There is no violation under Civil Code Article 188.',
+        'Action is possible only if every resident files a complaint under Article 10.'
+      ]),
+      explanation: 'This translation follows the supplied answer, which points to Article 437 of the Code on Administrative Offences. The authority must establish the facts and apply the current law and procedure. This learning scenario needs expert review and is not individual legal advice.'
+    }),
+    'v51-user-6': Object.freeze({
+      sourceFingerprint: '7b8d7a1f',
+      title: 'Petty hooliganism',
+      desc: 'In a park, Bekenov R. uses obscene language, offensively bothers passers-by, and ignores warnings. The police establish his identity. How should the conduct be classified?',
+      law: 'Code of the Republic of Kazakhstan on Administrative Offences, Article 434',
+      sourceUrl: 'https://adilet.zan.kz/eng/docs/K1400000235',
+      options: Object.freeze([
+        'Article 434 of the Code on Administrative Offences — petty hooliganism.',
+        'Always criminal hooliganism under Criminal Code Article 293.',
+        'Administrative Code Article 188 — violation of property rights.',
+        'Freedom of opinion excludes liability.'
+      ]),
+      explanation: 'The supplied answer points to Article 434 of the Code on Administrative Offences. Classification depends on the established facts and the current statutory wording; expert review is needed. This is not individual legal advice.'
+    }),
+    'v51-user-7': Object.freeze({
+      sourceFingerprint: '483b880c',
+      title: 'Rights of a person taken to the police',
+      desc: 'Dautov B. is taken to a police station on suspicion of an administrative offence. He is not told the reasons and is denied a defender until the proceedings end. Is this lawful?',
+      law: 'Code of the Republic of Kazakhstan on Administrative Offences, Article 744',
+      sourceUrl: 'https://adilet.zan.kz/eng/docs/K1400000235',
+      options: Object.freeze([
+        'Yes. Article 785 allows the reasons not to be explained.',
+        'No. Article 10 lets an officer set the detention period at their discretion.',
+        'No. Article 744 provides procedural rights, including knowing the accusation, giving explanations, having a defender, and filing motions.',
+        'Yes. Article 786 excludes the right to a defender.'
+      ]),
+      explanation: 'The supplied answer refers to procedural rights under Article 744. The exact rights and any limits depend on the person’s procedural status and current law. This learning case needs expert review and is not individual legal advice.'
+    }),
+    'v51-user-8': Object.freeze({
+      sourceFingerprint: '12007288',
+      title: 'Appealing a decision',
+      desc: 'Yermekova A. receives a fine. The authority does not examine her evidence or explanations, and an officer says the decision is final. Can she appeal the decision?',
+      law: 'Code of the Republic of Kazakhstan on Administrative Offences, Article 826-1',
+      sourceUrl: 'https://adilet.zan.kz/eng/docs/K1400000235',
+      options: Object.freeze([
+        'Yes, under Article 826-1, following the applicable procedure and time limits.',
+        'Yes, but only with the written consent of an official under Article 785.',
+        'No. Decisions are final under Article 829-1.',
+        'No. Under Article 744, only a defender may appeal.'
+      ]),
+      explanation: 'The supplied answer identifies an appeal under Article 826-1. Check the current version of the Code for who may appeal, the procedure, and the time limit. This learning case needs expert review and is not individual legal advice.'
+    }),
+    'v51-user-9': Object.freeze({
+      sourceFingerprint: '41921342',
+      title: 'Failure to perform a sale contract',
+      desc: 'Aliyev A. sold Bekenov B. a phone for 250,000 tenge. After receiving payment, Aliyev refused to deliver it because the market price had changed. Is this lawful?',
+      law: 'Civil Code of the Republic of Kazakhstan (Special Part), Article 406',
+      sourceUrl: 'https://adilet.zan.kz/eng/docs/K990000409_',
+      options: Object.freeze([
+        'The buyer cannot demand the goods under Article 7 of the Civil Code.',
+        'The seller must transfer the goods under Article 406 of the Civil Code.',
+        'The seller may withhold the goods under Article 188 of the Civil Code.',
+        'The seller may unilaterally change the terms under Article 380 of the Civil Code.'
+      ]),
+      explanation: 'Article 406 defines the seller’s undertaking to transfer the goods and the buyer’s undertaking to accept and pay for them. The available remedies depend on the contract and facts; check the current Code. This learning case needs expert review and is not individual legal advice.'
+    }),
+    'v51-user-10': Object.freeze({
+      sourceFingerprint: '8f4ff0f9',
+      title: 'Protection of ownership',
+      desc: 'Kasenov A. owns an apartment. While he is away, a neighbour enters without permission, puts belongings inside, and refuses to leave. How may the owner protect his rights?',
+      law: 'Civil Code of the Republic of Kazakhstan (General Part), Articles 188 and 264',
+      sourceUrl: 'https://adilet.zan.kz/eng/docs/K940001000_',
+      options: Object.freeze([
+        'Under Article 188, an owner may possess, use, and dispose of property and seek removal of violations.',
+        'Under Article 380, the neighbour decides how the apartment may be used.',
+        'Under Article 2, anyone may restrict another person’s ownership.',
+        'Under Article 235, anyone may use another person’s property.'
+      ]),
+      explanation: 'The case refers to the owner’s rights under Article 188 and a claim to remove violations under Article 264. The available remedy depends on the facts and applicable procedure. This learning case needs expert review and is not individual legal advice.'
+    }),
+    'v51-user-11': Object.freeze({
+      sourceFingerprint: 'c321e5c8',
+      title: 'Compensation for harm after a road crash',
+      desc: 'Serikov K. violates traffic rules and collides with Dalabayev A.’s car. The damage is assessed at 800,000 tenge. Serikov refuses to pay. May a duty to compensate arise?',
+      law: 'Civil Code of the Republic of Kazakhstan (Special Part), Article 917',
+      sourceUrl: 'https://adilet.zan.kz/eng/docs/K990000409_',
+      options: Object.freeze([
+        'No. A written contract under Article 380 is required.',
+        'No. The owner must pay for repairs under Article 188.',
+        'Yes, but only 10% under Article 406.',
+        'Yes. Article 917 provides for full compensation for harm, subject to the statutory grounds for liability.'
+      ]),
+      explanation: 'Article 917 sets a general rule on compensation for harm, subject to the statutory grounds and exceptions. Liability and amount depend on the facts and applicable provisions. This learning case needs expert review and is not individual legal advice.'
+    }),
+    'v51-user-12': Object.freeze({
+      sourceFingerprint: '1076a9de',
+      title: 'Probation period',
+      desc: 'Amigo LLP hires Serikov A. as an HR specialist and sets a five-month probation period. Is this term lawful?',
+      law: 'Labour Code of the Republic of Kazakhstan, Article 36',
+      sourceUrl: 'https://adilet.zan.kz/eng/docs/K1500000414',
+      options: Object.freeze([
+        'Yes. Article 36 allows six months for everyone.',
+        'No. Article 36(2) sets a three-month maximum, with exceptions for certain senior positions.',
+        'Yes. The parties are unrestricted under Article 28.',
+        'Yes. The employer sets the terms under Article 33.'
+      ]),
+      explanation: 'The supplied answer applies the general three-month limit in Article 36(2), subject to listed exceptions. Check the current Code and the role involved. This learning case needs expert review and is not individual legal advice.'
+    }),
+    'v51-user-13': Object.freeze({
+      sourceFingerprint: '31b58d17',
+      title: 'Annual paid leave',
+      desc: 'After 12 months at Bolashak LLP, Aliyeva A. requests 24 calendar days of paid leave. The employer refuses because there are not enough staff. What rights does the employee have?',
+      law: 'Labour Code of the Republic of Kazakhstan, Articles 88 and 92',
+      sourceUrl: 'https://adilet.zan.kz/eng/docs/K1500000414',
+      options: Object.freeze([
+        'Article 88 provides for annual paid leave of at least 24 calendar days.',
+        'Under Article 23, the employer may refuse leave entirely.',
+        'Article 24 of the Constitution grants rest only to civil servants.',
+        'Under Article 92, leave is entirely at the employer’s discretion.'
+      ]),
+      explanation: 'The supplied answer refers to the minimum duration in Article 88 and the leave schedule rules in Article 92. The timing and procedure depend on the current Code and the agreed schedule. This learning case needs expert review and is not individual legal advice.'
+    }),
+    'v51-user-14': Object.freeze({
+      sourceFingerprint: 'de291890',
+      title: 'Delayed wages',
+      desc: 'Shcherbinin M. works at Zhana LLP. Wages are 15 calendar days late because the employer says it has no money. The employee demands the outstanding wages and compensation. Which rule applies?',
+      law: 'Labour Code of the Republic of Kazakhstan, Article 113',
+      sourceUrl: 'https://adilet.zan.kz/eng/docs/K1500000414',
+      options: Object.freeze([
+        'Under Article 28, the employer may change payment dates unilaterally.',
+        'Article 113 requires wages to be paid at least monthly and provides for the debt and a late-payment penalty.',
+        'Article 24 of the Constitution excuses payment when the employer has no money.',
+        'Article 36 permits delays because of financial difficulties.'
+      ]),
+      explanation: 'The supplied answer points to Article 113 on wage payment and late-payment liability. Verify the current statutory calculation and payment dates. This learning case needs expert review and is not individual legal advice.'
     })
   });
 
