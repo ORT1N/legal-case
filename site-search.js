@@ -20,7 +20,8 @@
     { paths: ['team.html'], href: 'team.html', names: ['Команда', 'Команда', 'Team'], words: 'команда разработчик team project author' },
     { paths: ['cloud-auth.html'], href: 'cloud-auth.html', names: ['Аккаунт', 'Аккаунт', 'Account'], words: 'кіру тіркелу войти регистрация account sign in register', track: false },
     { paths: ['legal-ai-kk.html', 'legal-ai-ru.html', 'legal-ai-en.html'], hrefFor: (lang) => `legal-ai-${lang === 'kk' ? 'kk' : lang}.html`, names: ['LEGAL AI', 'LEGAL AI', 'LEGAL AI'], words: 'жасанды интеллект искусственный интеллект artificial intelligence' },
-    { paths: ['project.html'], href: 'project.html', names: ['Жоба паспорты', 'Паспорт проекта', 'Project guide'], words: 'жоба паспорт словарь құжаттар documents glossary' }
+    { paths: ['project.html'], href: 'project.html', names: ['Жоба паспорты', 'Паспорт проекта', 'Project guide'], words: 'жоба паспорт словарь құжаттар documents glossary' },
+    { paths: ['updates.html'], hrefFor: (lang) => `updates.html?lang=${lang}`, names: ['Сайт жаңартулары', 'Обновления сайта', 'Site updates'], words: 'жаңарту жаңалықтар обновления новости website updates release notes' }
   ];
   const recentStorageKey = 'lc_site_recent_pages';
   const knownRecentPaths = new Set(pages.filter((page) => page.track !== false).flatMap((page) => page.paths));

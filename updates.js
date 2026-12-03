@@ -1,0 +1,114 @@
+(() => {
+  'use strict';
+
+  const copy = {
+    kk: {
+      skip: 'Мазмұнға өту', brand: 'Құқықтық тренажер', language: 'Тіл', navLabel: 'Негізгі навигация',
+      home: 'Басты бет', cases: 'Кейстер', academy: 'Академия', legal: 'Құқықтық ұғымдар', updates: 'Жаңартулар',
+      signIn: 'Кіру', notice: 'Бұл — сайт интерфейсінің жаңартулары. Заңнама өзгерістері туралы хабарлама емес.',
+      eyebrow: 'LEGAL CASE · САЙТ ЖАҢАРТУЛАРЫ', title: 'Сайт жаңартулары', intro: 'Сайтқа енгізілген соңғы өзгерістер. Бұл бөлім заңнама жаңалықтарын жарияламайды.',
+      list: 'Жаңартулар тізімі', homeLink: 'Басты бетке оралу', region: 'Қазақстан Республикасы', project: 'Жоба туралы', help: 'Көмек', description: 'LEGAL CASE сайтындағы соңғы өзгерістер. Заңнама жаңалықтары емес.', brandLabel: 'LEGAL CASE — басты бет',
+      entries: [
+        ['Жоба туралы', 'Басты бетке жоба сипаттамасы, ТЗ-да көрсетілген сайт әзірлеушісі және жоба бетіне сілтеме қосылды.'],
+        ['Таңдаулы кейстер', 'Басты бет енді осы браузерде сақталған жарияланған кейстердің үшеуіне дейін көрсетеді.'],
+        ['Оқуды жалғастыру', 'Басты беттегі карточка осы қойындыда соңғы ашылған жарияланған кейске қайтарады.'],
+        ['Навигациялық жол', 'Кейстер каталогы, академия, құқықтық ұғымдар және басқа мазмұн беттеріне тілге сай навигация қосылды.']
+      ]
+    },
+    ru: {
+      skip: 'Перейти к содержимому', brand: 'Правовой тренажёр', language: 'Язык', navLabel: 'Основная навигация',
+      home: 'Главная', cases: 'Кейсы', academy: 'Академия права', legal: 'Правовые понятия', updates: 'Обновления',
+      signIn: 'Войти', notice: 'Здесь перечислены обновления сайта. Это не уведомления об изменениях законодательства.',
+      eyebrow: 'LEGAL CASE · ОБНОВЛЕНИЯ САЙТА', title: 'История обновлений', intro: 'Последние изменения сайта. Этот раздел не публикует новости об изменениях законодательства.',
+      list: 'Список обновлений', homeLink: 'Вернуться на главную', region: 'Республика Казахстан', project: 'О проекте', help: 'Помощь', description: 'Последние изменения сайта LEGAL CASE. Не новости законодательства.', brandLabel: 'LEGAL CASE — главная',
+      entries: [
+        ['О проекте', 'На главной появились описание проекта, указанное в ТЗ имя разработчика сайта и ссылка на страницу проекта.'],
+        ['Избранные кейсы', 'Главная показывает до трёх опубликованных кейсов, сохранённых в закладках этого браузера.'],
+        ['Продолжить обучение', 'Карточка на главной возвращает к последнему открытому опубликованному кейсу в текущей вкладке.'],
+        ['Навигационная цепочка', 'На каталоге кейсов, в академии, правовых понятиях и других страницах появилась навигация на выбранном языке.']
+      ]
+    },
+    en: {
+      skip: 'Skip to main content', brand: 'Learn law through practice', language: 'Language', navLabel: 'Main navigation',
+      home: 'Home', cases: 'Cases', academy: 'Legal Academy', legal: 'Legal concepts', updates: 'Updates',
+      signIn: 'Sign in', notice: 'These are website interface updates. They are not notices about changes to the law.',
+      eyebrow: 'LEGAL CASE · SITE UPDATES', title: 'Update history', intro: 'Recent changes to the website. This page does not report legal changes.',
+      list: 'Update list', homeLink: 'Back to home', region: 'Republic of Kazakhstan', project: 'About the project', help: 'Help', description: 'Recent LEGAL CASE website updates. Not legal news.', brandLabel: 'LEGAL CASE home',
+      entries: [
+        ['About the project', 'The homepage now includes a project summary, the developer credit specified in the brief, and a link to the project page.'],
+        ['Saved cases', 'The homepage now shows up to three published cases saved in this browser.'],
+        ['Continue learning', 'The homepage card returns to the last published case opened in the current tab.'],
+        ['Breadcrumb navigation', 'Localized navigation trails are now available on the case catalog, Academy, legal concepts, and other content pages.']
+      ]
+    }
+  };
+
+  const queryLanguage = new URLSearchParams(location.search).get('lang');
+  let language = ['kk', 'ru', 'en'].includes(queryLanguage) ? queryLanguage : 'kk';
+  if (!queryLanguage) {
+    try {
+      const saved = localStorage.getItem('lc_lang');
+      if (['kk', 'ru', 'en'].includes(saved)) language = saved;
+    } catch { /* The page remains available with its default language. */ }
+  }
+  try { localStorage.setItem('lc_lang', language); } catch { /* Language still works for this page. */ }
+
+  const $ = (id) => document.getElementById(id);
+  const root = document.documentElement;
+  const updates = $('updatesList');
+
+  function render() {
+    const text = copy[language];
+    root.lang = language;
+    document.title = `LEGAL CASE · ${text.title}`;
+    document.querySelector('meta[name="description"]').content = text.description;
+    $('skipLink').textContent = text.skip;
+    document.querySelector('.brand').href = language === 'en' ? 'en.html' : `index.html?lang=${language}`;
+    document.querySelector('.brand').setAttribute('aria-label', text.brandLabel);
+    $('brandSubtitle').textContent = text.brand;
+    $('mainNav').setAttribute('aria-label', text.navLabel);
+    $('updatesNotice').textContent = text.notice;
+    $('updatesEyebrow').textContent = text.eyebrow;
+    $('updatesTitle').textContent = text.title;
+    $('updatesIntro').textContent = text.intro;
+    updates.setAttribute('aria-label', text.list);
+    $('updatesHomeLink').textContent = text.homeLink;
+    $('updatesHomeLink').href = language === 'en' ? 'en.html' : `index.html?lang=${language}`;
+    $('footerRegion').textContent = text.region;
+    $('footerProject').textContent = text.project;
+    $('footerHelp').textContent = text.help;
+    $('mainNav').querySelector('[data-copy="navHome"]').textContent = text.home;
+    $('mainNav').querySelector('[data-copy="navHome"]').href = language === 'en' ? 'en.html' : `index.html?lang=${language}`;
+    $('mainNav').querySelector('[data-copy="navCases"]').textContent = text.cases;
+    $('mainNav').querySelector('[data-copy="navAcademy"]').textContent = text.academy;
+    $('mainNav').querySelector('[data-copy="navLegal"]').textContent = text.legal;
+    $('mainNav').querySelector('[data-copy="navUpdates"]').textContent = text.updates;
+    $('mainNav').querySelector('[data-copy="navUpdates"]').href = `updates.html?lang=${language}`;
+    document.querySelector('.lang-switch').setAttribute('aria-label', text.language);
+    $('burgerBtn').setAttribute('aria-label', text.navLabel);
+    document.querySelector('.updates-signin').textContent = text.signIn;
+    for (const link of document.querySelectorAll('.lang-switch a')) {
+      const selected = link.lang === language;
+      link.classList.toggle('active', selected);
+      if (selected) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+
+    updates.replaceChildren(...text.entries.map(([title, description]) => {
+      const item = document.createElement('li');
+      item.className = 'lc-update-card lc-card';
+      item.dataset.lcCardKind = 'update';
+      const time = document.createElement('time');
+      time.dateTime = '2026-12-03';
+      time.textContent = language === 'en' ? 'December 3, 2026' : language === 'ru' ? '3 декабря 2026' : '2026 жылғы 3 желтоқсан';
+      const heading = document.createElement('h2');
+      heading.textContent = title;
+      const summary = document.createElement('p');
+      summary.textContent = description;
+      item.append(time, heading, summary);
+      return item;
+    }));
+  }
+
+  render();
+})();
