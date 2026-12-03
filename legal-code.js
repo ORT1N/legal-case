@@ -32,8 +32,8 @@
   ];
   const copy = {
     kk: {
-      notice: 'Оқу материалы · ресми құқықтық кеңес емес', kicker: 'LEGAL CODE · KZ / RU',
-      title: 'Құқықтық ұғымдар индексі', lead: 'Құқықтық терминдерді қазақ және орыс тілдерінде іздеңіз.',
+      notice: 'Оқу материалы · ресми құқықтық кеңес емес', kicker: 'LEGAL CODE · KZ / RU / EN',
+      title: 'Құқықтық ұғымдар индексі', lead: 'Құқықтық терминдерді қазақ, орыс және ағылшын тілдерінде іздеңіз.',
       searchLabel: 'Іздеу', placeholder: 'Терминді немесе анықтаманы жазыңыз', clear: 'Тазарту',
       categoryLabel: 'Құқық саласы', all: 'Барлық салалар', privacy: 'Іздеу сөзі тек осы бетте өңделеді және серверге жіберілмейді.',
       count: n => `${n} ұғым көрсетілді`, empty: 'Бұл сұрауға сәйкес ұғым табылмады.',
@@ -42,8 +42,8 @@
       pageTitle: 'Құқықтық ұғымдар индексі — LEGAL CASE', toolsLabel: 'Іздеу және сүзгі'
     },
     ru: {
-      notice: 'Учебный материал · не является юридической консультацией', kicker: 'LEGAL CODE · KZ / RU',
-      title: 'Индекс правовых понятий', lead: 'Ищите правовые термины на казахском и русском языках.',
+      notice: 'Учебный материал · не является юридической консультацией', kicker: 'LEGAL CODE · KZ / RU / EN',
+      title: 'Индекс правовых понятий', lead: 'Ищите правовые термины на казахском, русском и английском языках.',
       searchLabel: 'Поиск', placeholder: 'Введите термин или определение', clear: 'Очистить',
       categoryLabel: 'Отрасль права', all: 'Все отрасли', privacy: 'Поисковый запрос обрабатывается только на этой странице и не отправляется на сервер.',
       count: n => `Показано понятий: ${n}`, empty: 'По этому запросу ничего не найдено.',
@@ -52,10 +52,10 @@
       pageTitle: 'Индекс правовых понятий — LEGAL CASE', toolsLabel: 'Поиск и фильтр'
     },
     en: {
-      notice: 'English interface · legal terms and definitions below are currently in Kazakh and Russian',
-      kicker: 'LEGAL CODE · KZ / RU', title: 'Legal Terms Index',
-      lead: 'Browse legal terms in Kazakh and Russian. English translations are not yet available.',
-      searchLabel: 'Search', placeholder: 'Enter a Kazakh or Russian term or definition', clear: 'Clear',
+      notice: 'Educational English translations · wording may not match exact statutory terms',
+      kicker: 'LEGAL CODE · KZ / RU / EN', title: 'Legal Terms Index',
+      lead: 'Browse legal terms in Kazakh, Russian, and English. English wording is for learning and may not match exact statutory terms.',
+      searchLabel: 'Search', placeholder: 'Enter a term or definition in any language', clear: 'Clear',
       categoryLabel: 'Legal area', all: 'All areas',
       privacy: 'Your search is processed on this page only and is not sent to a server.',
       count: n => `Terms shown: ${n}`, empty: 'No matching terms were found.',
@@ -104,7 +104,7 @@
     const visible = glossary.filter((entry, index) => {
       const category = categoryByTerm[index] || 'civil';
       if (chosenCategory !== 'all' && chosenCategory !== category) return false;
-      const haystack = normalize([entry.ru, entry.kk, entry.desc?.ru, entry.desc?.kk].join(' '));
+      const haystack = normalize([entry.ru, entry.kk, entry.en, entry.desc?.ru, entry.desc?.kk, entry.desc?.en].join(' '));
       return !term || haystack.includes(term);
     });
 
