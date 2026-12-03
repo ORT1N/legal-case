@@ -55,7 +55,7 @@ test('home question is a configurable, localized, privacy-preserving home block'
 
 test('question assets are cached with the current offline shell and main tests stay versioned', () => {
   const sw = read('sw.js');
-  assert.match(sw, /legal-case-learning-shell-v85/);
+  assert.match(sw, /legal-case-learning-shell-v86/);
   for (const asset of ['home-question.css?v=1', 'home-question-core.mjs', 'home-question-of-day.mjs?v=1']) {
     assert.ok(sw.includes(asset), `offline shell is missing ${asset}`);
   }

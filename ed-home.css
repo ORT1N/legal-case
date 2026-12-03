@@ -10,7 +10,7 @@
 .ed-stats { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--ink-muted); font-size: .875rem; }
 .ed-stats strong { color: var(--ink); }
 .ed-learning h2, .ed-daily h2 { font-size: clamp(18px, 2.4vw, 24px); }
-.ed-modules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.ed-home .ed-modules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
 .ed-module { display: grid; gap: 4px; min-width: 0; text-align: start; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; font: inherit; color: var(--ink); background: var(--surface); cursor: pointer; }
 .ed-module span, .ed-daily p { color: var(--ink-muted); font-size: .875rem; }
 .ed-module span.ed-module-icon { display: grid; width: 42px; height: 42px; place-items: center; margin-bottom: 6px; border-radius: 12px; color: var(--gold); background: color-mix(in srgb, var(--gold) 14%, var(--surface)); }
@@ -82,14 +82,14 @@
   .ed-personal-home { grid-template-columns: minmax(0, 1fr); }
   .ed-personal-home > .btn { width: fit-content; }
   .ed-home .ed-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); }
-  .ed-modules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ed-home .ed-modules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ed-home-page .header-actions { gap: 3px; }
   .ed-home-page .brand-logo { width: 34px; height: 34px; }
   .ed-home-page .brand-title { font-size: 11px; }
   .ed-account { padding-inline: 8px !important; }
 }
 @media (max-width: 420px) {
-  .ed-modules { grid-template-columns: minmax(0, 1fr); }
+  .ed-home .ed-modules { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 360px) {
   .ed-home-page .brand-logo { display: none; }
