@@ -6,7 +6,9 @@
       brand: 'Құқықтық тренажер', home: '← Басты бет', title: 'Бұлттық аккаунт',
       intro: 'Электрондық пошта арқылы кіріңіз. Жауаптар осы браузерде сақталады және оларды аккаунтқа тек өзіңіз көшіресіз.',
       login: 'Кіру', signup: 'Тіркелу', email: 'Электрондық пошта', password: 'Құпиясөз',
-      modes: 'Аккаунтқа кіру немесе тіркелу', resend: 'Растау хатын қайта жіберу',
+      modes: 'Аккаунтқа кіру немесе тіркелу', resend: 'Растау хатын қайта жіберу', forgotPassword: 'Құпиясөзді ұмыттыңыз ба?',
+      recoveryTitle: 'Жаңа құпиясөз', recoveryIntro: 'Жаңа құпиясөзді екі рет енгізіңіз.', newPassword: 'Жаңа құпиясөз', confirmPassword: 'Жаңа құпиясөзді қайталаңыз', savePassword: 'Құпиясөзді сақтау',
+      recoveryRequested: 'Егер бұл мекенжай аккаунтқа тіркелген болса, құпиясөзді қалпына келтіру сілтемесі жіберіледі. Поштаңызды тексеріңіз.', recoveryReady: 'Құпиясөзді өзгерту үшін жаңа құпиясөзді енгізіңіз.', passwordMismatch: 'Енгізілген құпиясөздер сәйкес келмейді.', passwordUpdated: 'Құпиясөз жаңартылды.',
       signedIn: 'Аккаунтқа кірдіңіз', trainer: 'Тренажерге өту', logout: 'Шығу', adminPanel: 'Әкімші панеліне кіру',
       loading: 'Байланыс орнатылуда…', working: 'Сұрау жіберілуде…',
       checkMail: 'Тіркелуді аяқтау үшін поштаңызды тексеріп, хаттағы растау сілтемесін ашыңыз.',
@@ -64,7 +66,9 @@
       brand: 'Правовой тренажёр', home: '← На главную', title: 'Облачный аккаунт',
       intro: 'Войдите по электронной почте. Ответы хранятся в этом браузере и попадут в облако только по вашему выбору.',
       login: 'Войти', signup: 'Зарегистрироваться', email: 'Электронная почта', password: 'Пароль',
-      modes: 'Вход или регистрация', resend: 'Отправить письмо подтверждения ещё раз',
+      modes: 'Вход или регистрация', resend: 'Отправить письмо подтверждения ещё раз', forgotPassword: 'Забыли пароль?',
+      recoveryTitle: 'Новый пароль', recoveryIntro: 'Введите новый пароль дважды.', newPassword: 'Новый пароль', confirmPassword: 'Повторите новый пароль', savePassword: 'Сохранить пароль',
+      recoveryRequested: 'Если аккаунт с таким адресом существует, мы отправим ссылку для восстановления пароля. Проверьте почту.', recoveryReady: 'Введите новый пароль, чтобы завершить восстановление.', passwordMismatch: 'Пароли не совпадают.', passwordUpdated: 'Пароль обновлён.',
       signedIn: 'Вы вошли в аккаунт', trainer: 'Перейти в тренажёр', logout: 'Выйти', adminPanel: 'Вход в панель администратора',
       loading: 'Подключение…', working: 'Отправляем запрос…',
       checkMail: 'Для завершения регистрации проверьте почту и откройте ссылку подтверждения в письме.',
@@ -122,7 +126,9 @@
       brand: 'Legal learning platform', home: '← Home', title: 'Cloud account',
       intro: 'Sign in with email. Answers stay in this browser until you explicitly sync them to your cloud account.',
       login: 'Sign in', signup: 'Create account', email: 'Email address', password: 'Password',
-      modes: 'Sign in or create an account', resend: 'Resend confirmation email',
+      modes: 'Sign in or create an account', resend: 'Resend confirmation email', forgotPassword: 'Forgot your password?',
+      recoveryTitle: 'New password', recoveryIntro: 'Enter your new password twice.', newPassword: 'New password', confirmPassword: 'Confirm new password', savePassword: 'Save password',
+      recoveryRequested: 'If an account exists for this address, we will send a password recovery link. Check your email.', recoveryReady: 'Enter a new password to finish recovery.', passwordMismatch: 'The passwords do not match.', passwordUpdated: 'Your password has been updated.',
       signedIn: 'You are signed in', trainer: 'Open the case library', logout: 'Sign out', adminPanel: 'Admin panel sign-in',
       loading: 'Connecting…', working: 'Sending request…',
       checkMail: 'Check your email and open the confirmation link to finish creating your account.',
@@ -198,6 +204,7 @@
   let ready = false;
   let busy = true;
   let canResend = false;
+  let recoveryMode = false;
   let notice = 'loading';
   let isError = false;
   let auth;
@@ -229,8 +236,9 @@
       button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
       button.disabled = busy;
     });
-    el('guest').hidden = !ready || !!session;
-    el('account').hidden = !ready || !session;
+    el('guest').hidden = !ready || !!session || recoveryMode;
+    el('account').hidden = !ready || !session || recoveryMode;
+    el('passwordRecovery').hidden = !ready || !recoveryMode;
     el('account-email').textContent = session?.user?.email || '';
     const canSyncDesign = !!session?.user?.email_confirmed_at && session.user.is_anonymous !== true;
     el('designSync').hidden = !ready || !canSyncDesign;
@@ -242,7 +250,8 @@
     el('password').autocomplete = mode === 'login' ? 'current-password' : 'new-password';
     el('submit').textContent = t[mode];
     el('resend').hidden = !canResend;
-    for (const id of ['email', 'password', 'submit', 'resend', 'logout']) el(id).disabled = busy;
+    el('forgotPassword').hidden = mode !== 'login';
+    for (const id of ['email', 'password', 'submit', 'resend', 'forgotPassword', 'logout', 'newPassword', 'confirmPassword', 'saveNewPassword']) el(id).disabled = busy;
     el('status').textContent = t[notice] || '';
     el('status').dataset.error = String(isError);
     renderSync(t);
@@ -644,11 +653,45 @@
       message('checkMail');
     });
   };
+  el('forgotPassword').onclick = () => {
+    if (mode !== 'login') return;
+    const email = emailValue();
+    if (!email) return;
+    perform(async () => {
+      const { error } = await auth.resetPasswordForEmail(email, { redirectTo });
+      if (error) throw error;
+      message('recoveryRequested');
+    });
+  };
+  el('passwordRecoveryForm').onsubmit = event => {
+    event.preventDefault();
+    if (!ready || !recoveryMode || !session) return;
+    const password = el('newPassword').value;
+    const confirmation = el('confirmPassword').value;
+    if (!password || !confirmation) {
+      message('needPassword', true);
+      (!password ? el('newPassword') : el('confirmPassword')).focus();
+      return;
+    }
+    if (password !== confirmation) {
+      message('passwordMismatch', true);
+      el('confirmPassword').focus();
+      return;
+    }
+    perform(async () => {
+      const { error } = await auth.updateUser({ password });
+      if (error) throw error;
+      el('passwordRecoveryForm').reset();
+      recoveryMode = false;
+      message('passwordUpdated');
+    });
+  };
   el('logout').onclick = () => perform(async () => {
     const { error } = await auth.signOut({ scope: 'local' });
     if (error) throw error;
     session = null;
     el('credentials').reset();
+    recoveryMode = false;
     canResend = false;
     mode = 'login';
     message('signedOut');
@@ -732,30 +775,38 @@
           el('syncConsent').checked = false;
         }
         session = nextSession;
+        if (event === 'PASSWORD_RECOVERY') {
+          recoveryMode = true;
+          notice = 'recoveryReady';
+          isError = false;
+        }
         if (event === 'SIGNED_OUT') {
           el('credentials').reset();
           canResend = false;
           mode = 'login';
+          recoveryMode = false;
           notice = 'signedOut';
           isError = false;
         }
         render();
         if (event === 'SIGNED_IN' || event === 'INITIAL_SESSION') void syncDesignPreferencesAfterSignIn();
       });
-      if (linkError || (hasCallback && !code && !(hash && type === 'signup'))) {
-        canResend = true;
+      const callbackType = type === 'recovery' ? 'recovery' : type === 'signup' ? 'signup' : null;
+      if (linkError || (hasCallback && !code && !(hash && callbackType))) {
+        canResend = callbackType !== 'recovery';
         message('expired', true);
       } else if (code || hash) {
         const result = code
           ? await auth.exchangeCodeForSession(code)
-          : await auth.verifyOtp({ token_hash: hash, type: 'signup' });
+          : await auth.verifyOtp({ token_hash: hash, type: callbackType });
         if (result.error) {
           const key = errorKey(result.error);
-          canResend = true;
+          canResend = callbackType !== 'recovery';
           message(key === 'failed' ? 'anotherBrowser' : key, true);
         } else {
           session = result.data.session;
-          message('confirmed');
+          recoveryMode = recoveryMode || callbackType === 'recovery';
+          message(recoveryMode ? 'recoveryReady' : 'confirmed');
         }
       }
     } catch {
