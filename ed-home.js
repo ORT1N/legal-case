@@ -49,11 +49,16 @@
 
   function syncAccountDialog() {
     const hasProfile = Boolean($('openProfileBtn'));
+    const cloudAuthenticated = window.LEGAL_CASE_HOME_AUTHENTICATED === true;
     accountButton.textContent = hasProfile
       ? translate('Кабинет', 'Кабинет', 'Account')
-      : translate('Войти', 'Войти', 'Sign in');
+      : cloudAuthenticated
+        ? translate('Аккаунт', 'Аккаунт', 'Account')
+        : translate('Войти', 'Войти', 'Sign in');
     heading.textContent = translate('Аккаунт', 'Аккаунт', 'Account');
-    cloudAccount.textContent = translate('Бұлттық аккаунт', 'Облачный аккаунт', 'Cloud account');
+    cloudAccount.textContent = cloudAuthenticated
+      ? translate('Бұлттық аккаунтты басқару', 'Управление облачным аккаунтом', 'Manage cloud account')
+      : translate('Бұлттық аккаунт', 'Облачный аккаунт', 'Cloud account');
     closeButton.textContent = translate('Жабу', 'Закрыть', 'Close');
 
     for (const action of accountActions) {
@@ -76,6 +81,7 @@
 
   const userArea = $('userStatusArea');
   if (userArea) new MutationObserver(syncAccountDialog).observe(userArea, { childList: true, subtree: true });
+  document.addEventListener('legal-case-home-auth-state', syncAccountDialog);
 
   const publishedCases = Array.isArray(window.INITIAL_CASES)
     ? window.INITIAL_CASES.filter((item) => item.status === 'published')
