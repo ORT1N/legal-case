@@ -36,13 +36,7 @@ function renderLabels(){
  setText('academyCloudTitle',t('cloudTitle'));setText('academyCloudIntro',t('cloudIntro'));setText('academyCloudSignIn',t('cloudSignIn'));setText('academyCloudSave',t('cloudSave'));setText('academyCloudRestore',t('cloudRestore'));notifyAcademyPage('academy-language-changed');
  renderCatalog();renderCategorySelect();renderCourse();renderSearch();renderDaily();renderExam();renderExamHistory();
 }
-function createCategoryIcon(id){
- const paths={all:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',labor:'M3 7h18v14H3z M8 7V3h8v4 M3 12h18',civil:'M12 3v18 M5 21h14 M3 7h18 M6 7l-4 8h8z M18 7l-4 8h8z',consumer:'M3 3h2l3 12h11l2-9H6 M9 20h1 M18 20h1',digital:'M3 4h18v13H3z M8 21h8 M12 17v4',admin:'M2 8l10-5 10 5 M4 10h16 M6 10v9 M12 10v9 M18 10v9 M3 21h18',criminal:'M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6z',constitutional:'M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h6',roman:'M3 7l9-4 9 4 M5 10h14 M7 10v8 M17 10v8 M3 21h18'};
- Object.assign(paths,{family:'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M2 20v-2a5 5 0 0 1 10 0v2 M12 18a5 5 0 0 1 10 0v2',land:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z M9 3v16 M15 5v16',environment:'M20 4C10 4 4 7 4 14a6 6 0 0 0 6 6c7 0 10-6 10-16Z M3 21c3-5 7-8 13-11',tax:'M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5',procedure:'M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7 M9 16h5',international:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20 M2 12h20 M12 2a15 15 0 0 1 0 20 M12 2a15 15 0 0 0 0 20',ip:'M12 3a6 6 0 0 0-3 11v3h6v-3a6 6 0 0 0-3-11Z M9 21h6 M10 17h4',business:'M3 8h18v13H3z M8 8V4h8v4 M3 13h18 M10 13v2h4v-2'});
- const wrap=document.createElement('span');wrap.className='academy-course-icon';wrap.setAttribute('aria-hidden','true');
- const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.7');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');
- const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',paths[id]||paths.civil);svg.append(path);wrap.append(svg);return wrap;
-}
+function createCategoryIcon(id){const wrap=document.createElement('span');wrap.className='academy-course-icon';wrap.append(window.LEGAL_CASE_ICONS.createIcon(id,{size:24}));return wrap}
 function renderCatalog(){
  const box=$('courseCatalog');box.replaceChildren();
  const cats=[{id:'all',kk:t('all'),ru:t('all')},...LEGAL_CATEGORIES.filter(c=>c.id!=='all')];
