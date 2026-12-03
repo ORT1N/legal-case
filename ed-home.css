@@ -82,11 +82,14 @@
   .ed-personal-home { grid-template-columns: minmax(0, 1fr); }
   .ed-personal-home > .btn { width: fit-content; }
   .ed-home .ed-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); }
-  .ed-modules { grid-template-columns: minmax(0, 1fr); }
+  .ed-modules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ed-home-page .header-actions { gap: 3px; }
   .ed-home-page .brand-logo { width: 34px; height: 34px; }
   .ed-home-page .brand-title { font-size: 11px; }
   .ed-account { padding-inline: 8px !important; }
+}
+@media (max-width: 420px) {
+  .ed-modules { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 360px) {
   .ed-home-page .brand-logo { display: none; }
