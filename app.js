@@ -1443,6 +1443,9 @@
     }
 
     state.selectedCaseId = current.id;
+    if (current.status === 'published' && /^[a-zA-Z0-9_-]{1,80}$/.test(current.id)) {
+      try { sessionStorage.setItem('lc_last_opened_case_v1', current.id); } catch (_) {}
+    }
     const chosen = state.progress[current.id];
     const hasAnswered = chosen !== undefined;
     const isBookmarked = state.bookmarks.includes(current.id);

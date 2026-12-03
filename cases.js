@@ -989,3 +989,10 @@ INITIAL_CASES.push(...[
     }
   }
 ]);
+
+if (typeof window !== 'undefined') {
+  Object.defineProperty(window, 'INITIAL_CASES', {
+    value: INITIAL_CASES,
+    enumerable: false
+  });
+}

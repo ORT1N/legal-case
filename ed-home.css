@@ -14,6 +14,12 @@
 .ed-module { display: grid; gap: 4px; min-width: 0; text-align: start; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; font: inherit; color: var(--ink); background: var(--surface); cursor: pointer; }
 .ed-module span, .ed-daily p { color: var(--ink-muted); font-size: .875rem; }
 .ed-module:hover, .ed-module:focus-visible { border-color: var(--gold); background: var(--surface-hover); }
+.ed-continue { display: grid; gap: 8px; padding: clamp(18px, 3vw, 28px); border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(135deg, var(--surface), color-mix(in srgb, var(--gold) 8%, var(--surface))); text-decoration: none; color: var(--ink); }
+.ed-continue:hover, .ed-continue:focus-visible { border-color: var(--gold); }
+.ed-continue:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+.ed-continue .ed-kicker { font-size: .78rem; letter-spacing: .06em; }
+.ed-continue h2 { font-size: clamp(1.1rem, 2.5vw, 1.5rem); }
+.ed-continue p:not(.ed-kicker) { color: var(--ink-muted); line-height: 1.5; overflow-wrap: anywhere; }
 .ed-daily { display: grid; gap: 12px; }
 .ed-home-page .burger { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
 .ed-daily a { color: var(--gold); }
