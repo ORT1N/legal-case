@@ -5,9 +5,9 @@
   const nav = document.getElementById('mainNav');
   const language = () => root.lang === 'en' ? 'en' : root.lang === 'kk' ? 'kk' : 'ru';
   const labels = {
-    kk: { search: 'Іздеу', title: 'LEGAL CASE бойынша іздеу', hint: 'Бөлімді, курсты немесе құралды іздеңіз', close: 'Жабу', empty: 'Ештеңе табылмады', results: 'Нәтиже', recent: 'Соңғы ашылғандар', recentHint: 'Соңғы бөлімдер осы құрылғыда ғана сақталады.', clearRecent: 'Тарихты тазалау', recentCleared: 'Соңғы бөлімдер тазартылды' },
-    ru: { search: 'Поиск', title: 'Поиск по LEGAL CASE', hint: 'Найдите раздел, курс или инструмент', close: 'Закрыть', empty: 'Ничего не найдено', results: 'Результатов', recent: 'Недавно открывали', recentHint: 'Недавние разделы хранятся только на этом устройстве.', clearRecent: 'Очистить историю', recentCleared: 'История недавних разделов очищена' },
-    en: { search: 'Search', title: 'Search LEGAL CASE', hint: 'Find a section, course, or tool', close: 'Close', empty: 'No results found', results: 'Results', recent: 'Recently opened', recentHint: 'Recent sections are stored on this device only.', clearRecent: 'Clear history', recentCleared: 'Recent sections cleared' }
+    kk: { search: 'Іздеу', title: 'LEGAL CASE бойынша іздеу', hint: 'Бөлімді, курсты немесе құралды іздеңіз', close: 'Жабу', empty: 'Ештеңе табылмады', results: 'Нәтиже', recent: 'Соңғы ашылғандар', recentHint: 'Соңғы бөлімдер осы құрылғыда ғана сақталады.', clearRecent: 'Тарихты тазалау', recentCleared: 'Соңғы бөлімдер тазартылды', commands: 'Жылдам пәрмендер', toggleTheme: 'Тақырыпты ауыстыру', openAppearance: 'Көрініс баптауларын ашу', themeChanged: 'Тақырып ауыстырылды' },
+    ru: { search: 'Поиск', title: 'Поиск по LEGAL CASE', hint: 'Найдите раздел, курс или инструмент', close: 'Закрыть', empty: 'Ничего не найдено', results: 'Результатов', recent: 'Недавно открывали', recentHint: 'Недавние разделы хранятся только на этом устройстве.', clearRecent: 'Очистить историю', recentCleared: 'История недавних разделов очищена', commands: 'Быстрые команды', toggleTheme: 'Переключить тему', openAppearance: 'Открыть настройки оформления', themeChanged: 'Тема переключена' },
+    en: { search: 'Search', title: 'Search LEGAL CASE', hint: 'Find a section, course, or tool', close: 'Close', empty: 'No results found', results: 'Results', recent: 'Recently opened', recentHint: 'Recent sections are stored on this device only.', clearRecent: 'Clear history', recentCleared: 'Recent sections cleared', commands: 'Quick commands', toggleTheme: 'Switch theme', openAppearance: 'Open appearance settings', themeChanged: 'Theme switched' }
   };
   const pages = [
     { paths: ['index.html', 'en.html'], hrefFor: (lang) => lang === 'en' ? 'en.html' : `index.html?lang=${lang}`, names: ['Басты бет', 'Главная', 'Home'], words: 'платформа үй басты бет learning platform home' },
@@ -19,12 +19,26 @@
     { paths: ['faq.html'], href: 'faq.html', names: ['Жиі қойылатын сұрақтар', 'Частые вопросы', 'FAQ'], words: 'көмек сұрақ жауап помощь вопросы ответы help questions' },
     { paths: ['team.html'], href: 'team.html', names: ['Команда', 'Команда', 'Team'], words: 'команда разработчик team project author' },
     { paths: ['cloud-auth.html'], href: 'cloud-auth.html', names: ['Аккаунт', 'Аккаунт', 'Account'], words: 'кіру тіркелу войти регистрация account sign in register', track: false },
-    { paths: ['legal-ai-kk.html', 'legal-ai-ru.html', 'legal-ai-en.html'], hrefFor: (lang) => `legal-ai-${lang === 'kk' ? 'kk' : lang}.html`, names: ['LEGAL AI', 'LEGAL AI', 'LEGAL AI'], words: 'жасанды интеллект искусственный интеллект artificial intelligence' },
+    { paths: ['legal-ai-kk.html', 'legal-ai-ru.html', 'legal-ai-en.html'], hrefFor: (lang) => `legal-ai-${lang}.html`, names: ['LEGAL AI', 'LEGAL AI', 'LEGAL AI'], words: 'жасанды интеллект искусственный интеллект artificial intelligence' },
     { paths: ['project.html'], href: 'project.html', names: ['Жоба паспорты', 'Паспорт проекта', 'Project guide'], words: 'жоба паспорт словарь құжаттар documents glossary' },
     { paths: ['updates.html'], hrefFor: (lang) => `updates.html?lang=${lang}`, names: ['Сайт жаңартулары', 'Обновления сайта', 'Site updates'], words: 'жаңарту жаңалықтар обновления новости website updates release notes' }
   ];
   const recentStorageKey = 'lc_site_recent_pages';
   const knownRecentPaths = new Set(pages.filter((page) => page.track !== false).flatMap((page) => page.paths));
+  let returnFocusTarget = null;
+
+  const quickCommands = [
+    { key: 'toggleTheme', words: { kk: 'тақырып түс жарық қараңғы', ru: 'тема цвет светлая тёмная темная', en: 'theme color light dark' }, run: () => document.querySelector('.site-theme-toggle')?.click() },
+    { key: 'openAppearance', words: { kk: 'көрініс баптау дизайн', ru: 'оформление настройки дизайн', en: 'appearance settings design' }, run: () => {
+      const settings = document.querySelector('.lc-settings');
+      const summary = settings?.querySelector('summary');
+      if (!settings || !summary) return false;
+      settings.open = true;
+      returnFocusTarget = summary;
+      dialog.close();
+      return true;
+    } }
+  ];
 
   function readRecent() {
     try {
@@ -67,11 +81,15 @@
   const recentClear = document.createElement('button');
   recentClear.type = 'button';
   recentClear.className = 'lc-search-clear-recent';
+  const commandsHeading = document.createElement('h3');
+  commandsHeading.className = 'lc-search-commands-heading';
+  const commandResults = document.createElement('ul');
+  commandResults.className = 'lc-search-results lc-search-command-results';
   const recentResults = document.createElement('ul');
   recentResults.className = 'lc-search-results lc-search-recent-results';
   const results = document.createElement('ul');
   results.className = 'lc-search-results';
-  dialog.append(heading, close, input, recentHeading, recentHint, recentClear, recentResults, status, results);
+  dialog.append(heading, close, input, commandsHeading, commandResults, recentHeading, recentHint, recentClear, recentResults, status, results);
   document.body.append(dialog);
 
   function renderLabels() {
@@ -85,6 +103,7 @@
     recentHint.textContent = text.recentHint;
     recentClear.textContent = text.clearRecent;
     recentClear.setAttribute('aria-label', text.clearRecent);
+    commandsHeading.textContent = text.commands;
     if (nav && !nav.querySelector('.lc-search-trigger')) {
       const trigger = document.createElement('button');
       trigger.type = 'button';
@@ -103,6 +122,10 @@
   function updateResults() {
     const text = labels[language()];
     const query = input.value.trim().toLocaleLowerCase(language());
+    const visibleCommands = quickCommands.filter((command) => {
+      const searchable = `${text[command.key]} ${command.words[language()]}`.toLocaleLowerCase(language());
+      return !query || searchable.includes(query);
+    });
     const recentPaths = query ? [] : readRecent();
     const recentPages = recentPaths.map((path) => pages.find((page) => page.paths.includes(path))).filter(Boolean);
     const recentSet = new Set(recentPaths);
@@ -121,6 +144,22 @@
       item.append(link);
       recentResults.append(item);
     }
+    commandsHeading.hidden = visibleCommands.length === 0;
+    commandResults.hidden = visibleCommands.length === 0;
+    commandResults.replaceChildren();
+    for (const command of visibleCommands) {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'lc-search-command';
+      button.textContent = text[command.key];
+      button.addEventListener('click', () => {
+        if (command.run() === false) return;
+        if (command.key === 'toggleTheme') status.textContent = text.themeChanged;
+      });
+      item.append(button);
+      commandResults.append(item);
+    }
     results.replaceChildren();
     for (const page of visibleMatches) {
       const item = document.createElement('li');
@@ -130,7 +169,8 @@
       item.append(link);
       results.append(item);
     }
-    status.textContent = matches.length ? `${matches.length} ${text.results.toLocaleLowerCase(language())}` : text.empty;
+    const total = matches.length + visibleCommands.length;
+    status.textContent = total ? `${total} ${text.results.toLocaleLowerCase(language())}` : text.empty;
   }
 
   function openSearch() {
@@ -155,7 +195,8 @@
   });
   dialog.addEventListener('close', () => {
     const trigger = nav && nav.querySelector('.lc-search-trigger');
-    if (trigger) trigger.focus();
+    (returnFocusTarget || trigger)?.focus();
+    returnFocusTarget = null;
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && dialog.open) {
