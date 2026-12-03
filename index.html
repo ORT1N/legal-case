@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="visual.css?v=global-redesign-3" />
   <link rel="stylesheet" href="ed-home.css?v=home-brand-7" />
   <link rel="stylesheet" href="global-design.css?v=phase6" />
+  <link rel="stylesheet" href="card-system.css?v=card-system-1">
 </head>
 <body class="theme-navy ed-home-page">
   <a class="skip-link" href="#mainContent" data-i18n="skip_main">Мазмұнға өту</a>
@@ -70,20 +71,20 @@
     <a class="btn btn-gold" href="cases.html" data-home-kk="Оқуды жалғастыру" data-home-ru="Продолжить обучение">Оқуды жалғастыру</a>
   </section>
   <section class="ed-stats" id="homeStats" data-home-block="stats" aria-label="Платформа туралы">
-    <span><strong id="statCasesCount">150</strong><span data-home-kk="қазақ және орыс тіліндегі практикалық кейс" data-home-ru="практических кейсов на казахском и русском">қазақ және орыс тіліндегі практикалық кейс</span></span>
-    <span><strong id="statBranches">16</strong><span data-home-kk="құқық саласы" data-home-ru="отраслей права">құқық саласы</span></span>
-    <span><strong>3</strong><span data-home-kk="интерфейс тілі" data-home-ru="языка интерфейса">интерфейс тілі</span></span>
+    <span class="lc-card" data-lc-card-kind="statistic"><strong id="statCasesCount">150</strong><span data-home-kk="қазақ және орыс тіліндегі практикалық кейс" data-home-ru="практических кейсов на казахском и русском">қазақ және орыс тіліндегі практикалық кейс</span></span>
+    <span class="lc-card" data-lc-card-kind="statistic"><strong id="statBranches">16</strong><span data-home-kk="құқық саласы" data-home-ru="отраслей права">құқық саласы</span></span>
+    <span class="lc-card" data-lc-card-kind="statistic"><strong>3</strong><span data-home-kk="интерфейс тілі" data-home-ru="языка интерфейса">интерфейс тілі</span></span>
   </section>
   <section class="ed-learning" id="homeLearning" data-home-block="learning" aria-labelledby="ed-learning-title">
     <h2 id="ed-learning-title"><span data-home-kk="Оқуды баста" data-home-ru="Начни обучение">Оқуды баста</span></h2>
     <div class="ed-modules">
-      <a href="cases.html" class="ed-module"><strong data-home-kk="Кейстер каталогы" data-home-ru="Каталог кейсов">Кейстер каталогы</strong><span data-home-kk="Өмірлік құқықтық жағдайларды талда" data-home-ru="Разбирай правовые ситуации из жизни">Өмірлік құқықтық жағдайларды талда</span><span class="ed-module-arrow" aria-hidden="true">→</span></a>
-      <a href="academy-preview.html" class="ed-module"><strong>Legal Academy</strong><span data-home-kk="Құқық негіздері мен сабақтарды оқы" data-home-ru="Изучай основы права и проходи уроки">Құқық негіздері мен сабақтарды оқы</span><span class="ed-module-arrow" aria-hidden="true">→</span></a>
-      <a href="academy-preview.html#examTitle" class="ed-module"><strong data-home-kk="Емтихандар" data-home-ru="Экзамены">Емтихандар</strong><span data-home-kk="Біліміңді тексеріп, бекіт" data-home-ru="Проверь и закрепи знания">Біліміңді тексеріп, бекіт</span><span class="ed-module-arrow" aria-hidden="true">→</span></a>
-      <button type="button" id="edProfile" class="ed-module"><strong data-home-kk="Менің үлгерімім" data-home-ru="Мой прогресс">Менің үлгерімім</strong><span data-home-kk="Нәтижелер мен сертификаттарды қара" data-home-ru="Смотри результаты и сертификаты">Нәтижелер мен сертификаттарды қара</span><span class="ed-module-arrow" aria-hidden="true">→</span></button>
+      <a href="cases.html" class="ed-module lc-card" data-lc-card-kind="module"><strong data-home-kk="Кейстер каталогы" data-home-ru="Каталог кейсов">Кейстер каталогы</strong><span data-home-kk="Өмірлік құқықтық жағдайларды талда" data-home-ru="Разбирай правовые ситуации из жизни">Өмірлік құқықтық жағдайларды талда</span><span class="ed-module-arrow" aria-hidden="true">→</span></a>
+      <a href="academy-preview.html" class="ed-module lc-card" data-lc-card-kind="module"><strong>Legal Academy</strong><span data-home-kk="Құқық негіздері мен сабақтарды оқы" data-home-ru="Изучай основы права и проходи уроки">Құқық негіздері мен сабақтарды оқы</span><span class="ed-module-arrow" aria-hidden="true">→</span></a>
+      <a href="academy-preview.html#examTitle" class="ed-module lc-card" data-lc-card-kind="exam"><strong data-home-kk="Емтихандар" data-home-ru="Экзамены">Емтихандар</strong><span data-home-kk="Біліміңді тексеріп, бекіт" data-home-ru="Проверь и закрепи знания">Біліміңді тексеріп, бекіт</span><span class="ed-module-arrow" aria-hidden="true">→</span></a>
+      <button type="button" id="edProfile" class="ed-module lc-card" data-lc-card-kind="action"><strong data-home-kk="Менің үлгерімім" data-home-ru="Мой прогресс">Менің үлгерімім</strong><span data-home-kk="Нәтижелер мен сертификаттарды қара" data-home-ru="Смотри результаты и сертификаты">Нәтижелер мен сертификаттарды қара</span><span class="ed-module-arrow" aria-hidden="true">→</span></button>
     </div>
   </section>
-  <section class="ed-daily" id="homeDaily" data-home-block="daily"><p class="ed-kicker"><span data-home-kk="КҮН КЕЙСІ" data-home-ru="КЕЙС ДНЯ">КҮН КЕЙСІ</span></p><h2 id="edDailyTitle"></h2><p id="edDailyDesc"></p><div id="edDailyOptions"></div><p id="edDailyFeedback" role="status" aria-live="polite"></p><a href="cases.html"><span data-home-kk="Барлық кейстерді ашу" data-home-ru="Открыть все кейсы">Барлық кейстерді ашу</span></a></section>
+  <section class="ed-daily lc-card" id="homeDaily" data-lc-card-kind="case" data-home-block="daily"><p class="ed-kicker"><span data-home-kk="КҮН КЕЙСІ" data-home-ru="КЕЙС ДНЯ">КҮН КЕЙСІ</span></p><h2 id="edDailyTitle"></h2><p id="edDailyDesc"></p><div id="edDailyOptions"></div><p id="edDailyFeedback" role="status" aria-live="polite"></p><a href="cases.html"><span data-home-kk="Барлық кейстерді ашу" data-home-ru="Открыть все кейсы">Барлық кейстерді ашу</span></a></section>
   <section class="ed-recent" id="homeRecent" data-home-block="recent" aria-labelledby="homeRecentTitle">
     <div class="ed-recent-heading"><div><h2 id="homeRecentTitle"><span data-home-kk="Соңғы ашылғандар" data-home-ru="Недавно открывали">Соңғы ашылғандар</span></h2><p id="homeRecentNote"></p></div><button type="button" id="homeRecentClear" class="btn btn-outline"></button></div>
     <ul id="homeRecentItems" class="ed-recent-items"></ul>
