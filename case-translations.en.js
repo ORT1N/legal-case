@@ -1464,6 +1464,102 @@
       law: 'Educational material — verify current law and procedure',
       options: Object.freeze(["Assess only the latest document","Ignore the new participant","Identify the participants, timeline, evidence, and possible remedies","Replace analysis with a personal opinion"]),
       explanation: "Identify the participants, timeline, evidence, and possible remedies. In this scenario, identify the participants, timeline, evidence, and possible remedies The source case does not identify a specific statutory article. Cross-border disputes can depend on the governing law, forum, and treaty or contract terms. Verify the applicable rules with a qualified source. This general learning scenario is not individual legal advice."
+    }),
+    'v5-19-1': Object.freeze({
+      sourceFingerprint: '9d85324e',
+      title: "Copyright — First step",
+      desc: "A learning resource has been published by a third party without naming its author. What is the most reasonable action?",
+      law: 'Educational material — verify current law and procedures',
+      options: Object.freeze(["Treat the dispute as automatically resolved","Destroy the documents","Check authorship, permission, and the applicable terms of use","Ignore the circumstances"]),
+      explanation: "Check authorship, permission, and the applicable terms of use. In this scenario, check authorship, permission, and the applicable terms of use. The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. Attribution alone does not establish whether a use is authorized; verify ownership, any licence, exceptions, and the relevant procedure. This general learning scenario is not individual legal advice."
+    }),
+    'v5-19-2': Object.freeze({
+      sourceFingerprint: 'd012d22b',
+      title: "Copyright — Evidence",
+      desc: "A learning resource has been published by a third party without naming its author. Which materials would help establish the facts first?",
+      law: 'Educational material — verify current law and procedures',
+      options: Object.freeze(["Anonymous rumors","Unrelated promotional materials","Unsupported assumptions","The original file and publication details"]),
+      explanation: "The original file and publication details. In this scenario, the original file and publication details. The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. Attribution alone does not establish whether a use is authorized; verify ownership, any licence, exceptions, and the relevant procedure. This general learning scenario is not individual legal advice."
+    }),
+    'v5-19-3': Object.freeze({
+      sourceFingerprint: '449f2176',
+      title: "Copyright — Objection",
+      desc: "A learning resource has been published by a third party without naming its author. The other party denies the facts. How should that objection be assessed?",
+      law: 'Educational material — verify current law and procedures',
+      options: Object.freeze(["Compare the parties’ positions with the documents: the original file and publication details","Always believe the first party","Stop checking the evidence","Treat silence as an admission"]),
+      explanation: "Compare the parties’ positions with the documents: the original file and publication details. In this scenario, compare the parties’ positions with the documents: the original file and publication details The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. Attribution alone does not establish whether a use is authorized; verify ownership, any licence, exceptions, and the relevant procedure. This general learning scenario is not individual legal advice."
+    }),
+    'v5-19-4': Object.freeze({
+      sourceFingerprint: '43554c54',
+      title: "Copyright — Legal classification",
+      desc: "A learning resource has been published by a third party without naming its author. How should a legal assessment be prepared when facts are incomplete?",
+      law: 'Educational material — verify current law and procedures',
+      options: Object.freeze(["Apply any familiar statute","Clarify the facts, applicable rules, and exceptions","Choose a rule by its title without reading it","Guarantee the outcome in advance"]),
+      explanation: "Clarify the facts, applicable rules, and exceptions. In this scenario, clarify the facts, applicable rules, and exceptions The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. Attribution alone does not establish whether a use is authorized; verify ownership, any licence, exceptions, and the relevant procedure. This general learning scenario is not individual legal advice."
+    }),
+    'v5-19-5': Object.freeze({
+      sourceFingerprint: '488bddcc',
+      title: "Copyright — Procedure",
+      desc: "A learning resource has been published by a third party without naming its author. What should be checked before seeking protection?",
+      law: 'Educational material — verify current law and procedures',
+      options: Object.freeze(["Only how well-known the authority is","Only what acquaintances think","The authority’s competence, deadlines, and required documents","Nothing; deadlines are always the same"]),
+      explanation: "The authority’s competence, deadlines, and required documents. In this scenario, check the authority’s competence, deadlines, and required documents The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. Attribution alone does not establish whether a use is authorized; verify ownership, any licence, exceptions, and the relevant procedure. This general learning scenario is not individual legal advice."
+    }),
+    'v5-19-6': Object.freeze({
+      sourceFingerprint: '2946dc0d',
+      title: "Copyright — Comprehensive analysis",
+      desc: "A learning resource has been published by a third party without naming its author. Conflicting documents and a new participant have emerged. How should the analysis be structured?",
+      law: 'Educational material — verify current law and procedures',
+      options: Object.freeze(["Assess only the latest document","Ignore the new participant","Replace analysis with a personal opinion","Identify the participants, timeline, evidence, and possible remedies"]),
+      explanation: "Identify the participants, timeline, evidence, and possible remedies. In this scenario, identify the participants, timeline, evidence, and possible remedies The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. Attribution alone does not establish whether a use is authorized; verify ownership, any licence, exceptions, and the relevant procedure. This general learning scenario is not individual legal advice."
+    }),
+    'v5-20-1': Object.freeze({
+      sourceFingerprint: 'e549662f',
+      title: "Representative authority — First step",
+      desc: "An employee signs a contract on behalf of a company, and their authority is disputed. What is the most reasonable action?",
+      law: 'Educational material — verify current law and procedures',
+      options: Object.freeze(["Treat the dispute as automatically resolved","Destroy the documents","Ignore the circumstances","Check the representative’s authority and the circumstances in which the contract was made"]),
+      explanation: "Check the representative’s authority and the circumstances in which the contract was made. In this scenario, check the representative’s authority and the circumstances in which the contract was made. The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. A job title alone does not establish authority to bind an organization; check the relevant documents and applicable rules. This general learning scenario is not individual legal advice."
+    }),
+    'v5-20-2': Object.freeze({
+      sourceFingerprint: 'ca676660',
+      title: "Representative authority — Evidence",
+      desc: "An employee signs a contract on behalf of a company, and their authority is disputed. Which materials would help establish the facts first?",
+      law: 'Educational material — verify current law and procedures',
+      options: Object.freeze(["The power of attorney and the contract","Anonymous rumors","Unrelated promotional materials","Unsupported assumptions"]),
+      explanation: "The power of attorney and the contract. In this scenario, the power of attorney and the contract. The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. A job title alone does not establish authority to bind an organization; check the relevant documents and applicable rules. This general learning scenario is not individual legal advice."
+    }),
+    'v5-20-3': Object.freeze({
+      sourceFingerprint: 'e1bceaad',
+      title: "Representative authority — Objection",
+      desc: "An employee signs a contract on behalf of a company, and their authority is disputed. The other party denies the facts. How should that objection be assessed?",
+      law: 'Educational material — verify current law and procedures',
+      options: Object.freeze(["Always believe the first party","Compare the parties’ positions with the documents: the power of attorney and the contract","Stop checking the evidence","Treat silence as an admission"]),
+      explanation: "Compare the parties’ positions with the documents: the power of attorney and the contract. In this scenario, compare the parties’ positions with the documents: the power of attorney and the contract The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. A job title alone does not establish authority to bind an organization; check the relevant documents and applicable rules. This general learning scenario is not individual legal advice."
+    }),
+    'v5-20-4': Object.freeze({
+      sourceFingerprint: 'dfe884e3',
+      title: "Representative authority — Legal classification",
+      desc: "An employee signs a contract on behalf of a company, and their authority is disputed. How should a legal assessment be prepared when facts are incomplete?",
+      law: 'Educational material — verify current law and procedures',
+      options: Object.freeze(["Apply any familiar statute","Choose a rule by its title without reading it","Clarify the facts, applicable rules, and exceptions","Guarantee the outcome in advance"]),
+      explanation: "Clarify the facts, applicable rules, and exceptions. In this scenario, clarify the facts, applicable rules, and exceptions The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. A job title alone does not establish authority to bind an organization; check the relevant documents and applicable rules. This general learning scenario is not individual legal advice."
+    }),
+    'v5-20-5': Object.freeze({
+      sourceFingerprint: '39b705fb',
+      title: "Representative authority — Procedure",
+      desc: "An employee signs a contract on behalf of a company, and their authority is disputed. What should be checked before seeking protection?",
+      law: 'Educational material — verify current law and procedures',
+      options: Object.freeze(["Only how well-known the authority is","Only what acquaintances think","Nothing; deadlines are always the same","Check the authority’s competence, deadlines, and required documents"]),
+      explanation: "Check the authority’s competence, deadlines, and required documents. In this scenario, check the authority’s competence, deadlines, and required documents The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. A job title alone does not establish authority to bind an organization; check the relevant documents and applicable rules. This general learning scenario is not individual legal advice."
+    }),
+    'v5-20-6': Object.freeze({
+      sourceFingerprint: 'd70f6d32',
+      title: "Representative authority — Comprehensive analysis",
+      desc: "An employee signs a contract on behalf of a company, and their authority is disputed. Conflicting documents and a new participant have emerged. How should the analysis be structured?",
+      law: 'Educational material — verify current law and procedures',
+      options: Object.freeze(["Identify the participants, timeline, evidence, and possible remedies","Assess only the latest document","Ignore the new participant","Replace analysis with a personal opinion"]),
+      explanation: "Identify the participants, timeline, evidence, and possible remedies. In this scenario, identify the participants, timeline, evidence, and possible remedies The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. A job title alone does not establish authority to bind an organization; check the relevant documents and applicable rules. This general learning scenario is not individual legal advice."
     })
   });
 
