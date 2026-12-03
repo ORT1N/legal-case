@@ -43,6 +43,20 @@
         'The shop must return only 50% of the price.'
       ]),
       explanation: 'Article 14 provides a right to exchange a non-food item of proper quality within 14 days after it is transferred to the buyer. Article 30 requires the item to be unused, with its marketable condition, consumer properties, seals and labels preserved; where the seller lacks the required goods for exchange, the buyer may return the item and receive the amount paid. Statutory exceptions apply. This is a learning scenario, not individual legal advice.'
+    }),
+    'lc-4': Object.freeze({
+      sourceFingerprint: '03b0f240',
+      title: 'Shelf price differs from the checkout price',
+      desc: 'A supermarket shelf shows a price of 2,500 tenge for coffee, but the checkout charges 3,200 tenge. The cashier says the price label has not yet been changed. What may the buyer request?',
+      law: 'Law of the Republic of Kazakhstan On Protection of Consumer Rights, Article 24(12)',
+      sourceUrl: 'https://adilet.zan.kz/eng/docs/Z100000274_',
+      options: Object.freeze([
+        'The buyer must pay the 3,200 tenge shown at checkout.',
+        'The buyer may request the item be sold at the 2,500 tenge price shown on the shelf.',
+        'The buyer may issue a fine to the store administration.',
+        'The buyer may take the item without paying.'
+      ]),
+      explanation: 'Paragraph 12 of Article 24 requires a seller to indicate the price on the price label and to sell the item at that displayed price. The buyer may request the 2,500 tenge shelf price. This is a learning scenario, not individual legal advice.'
     })
   });
 
