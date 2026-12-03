@@ -1079,6 +1079,102 @@
       law: 'Educational material — verify current law',
       options: Object.freeze(["Assess only the latest document","Ignore the new participant","Identify the participants, timeline, evidence, and possible remedies","Replace analysis with a personal opinion"]),
       explanation: "Identify the participants, timeline, evidence, and possible remedies. In this scenario, identify the participants, timeline, evidence, and possible remedies The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-11-1': Object.freeze({
+      sourceFingerprint: '13074fad',
+      title: "Equality — First step",
+      desc: "An organization sets different access conditions without explaining the criteria. What is the most reasonable action?",
+      law: "Educational material — verify current law",
+      options: Object.freeze(["Treat the dispute as automatically resolved","Destroy the documents","Check whether the criteria are objective and whether the distinction has a legal basis","Ignore the circumstances"]),
+      explanation: "Check whether the criteria are objective and whether the distinction has a legal basis. In this scenario, check whether the criteria are objective and whether the distinction has a legal basis. The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-11-2': Object.freeze({
+      sourceFingerprint: '16d85fe8',
+      title: "Equality — Evidence",
+      desc: "An organization sets different access conditions without explaining the criteria. Which materials would help establish the facts first?",
+      law: "Educational material — verify current law",
+      options: Object.freeze(["Anonymous rumors","Unrelated promotional materials","Unsupported assumptions","The access rules and written refusal"]),
+      explanation: "The access rules and written refusal. In this scenario, the access rules and written refusal. The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-11-3': Object.freeze({
+      sourceFingerprint: 'd95a0581',
+      title: "Equality — Objection",
+      desc: "An organization sets different access conditions without explaining the criteria. The other party denies the facts. How should that objection be assessed?",
+      law: "Educational material — verify current law",
+      options: Object.freeze(["Compare the parties’ positions with the documents: the access rules and written refusal","Always believe the first party","Stop checking the evidence","Treat silence as an admission"]),
+      explanation: "Compare the parties’ positions with the documents: the access rules and written refusal. In this scenario, compare the parties’ positions with the documents: the access rules and written refusal The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-11-4': Object.freeze({
+      sourceFingerprint: '2b5864c9',
+      title: "Equality — Legal classification",
+      desc: "An organization sets different access conditions without explaining the criteria. How should a legal assessment be prepared when facts are incomplete?",
+      law: "Educational material — verify current law",
+      options: Object.freeze(["Apply any familiar statute","Clarify the facts, applicable rules, and exceptions","Choose a rule by its title without reading it","Guarantee the outcome in advance"]),
+      explanation: "Clarify the facts, applicable rules, and exceptions. In this scenario, clarify the facts, applicable rules, and exceptions The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-11-5': Object.freeze({
+      sourceFingerprint: 'ac27575f',
+      title: "Equality — Procedure",
+      desc: "An organization sets different access conditions without explaining the criteria. What should be checked before seeking protection?",
+      law: "Educational material — verify current law",
+      options: Object.freeze(["Only how well-known the authority is","Only what acquaintances think","The authority’s competence, deadlines, and required documents","Nothing; deadlines are always the same"]),
+      explanation: "The authority’s competence, deadlines, and required documents. In this scenario, check the authority’s competence, deadlines, and required documents The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-11-6': Object.freeze({
+      sourceFingerprint: '052db77c',
+      title: "Equality — Comprehensive analysis",
+      desc: "An organization sets different access conditions without explaining the criteria. Conflicting documents and a new participant have emerged. How should the analysis be structured?",
+      law: "Educational material — verify current law",
+      options: Object.freeze(["Assess only the latest document","Ignore the new participant","Replace analysis with a personal opinion","Identify the participants, timeline, evidence, and possible remedies"]),
+      explanation: "Identify the participants, timeline, evidence, and possible remedies. In this scenario, identify the participants, timeline, evidence, and possible remedies The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-12-1': Object.freeze({
+      sourceFingerprint: 'c3121c72',
+      title: "Possession and ownership — First step",
+      desc: "In a Roman law learning scenario, an item is held by a custodian but belongs to someone else. What is the most reasonable action?",
+      law: "Historical Roman law — educational material, not current Kazakhstan law",
+      options: Object.freeze(["Treat the dispute as automatically resolved","Destroy the documents","Ignore the circumstances","Distinguish factual possession from the right of ownership"]),
+      explanation: "Distinguish factual possession from the right of ownership. In this scenario, distinguish factual possession from the right of ownership. This example concerns historical Roman law, not current Kazakhstan law; it is not advice about a present-day dispute."
+    }),
+    'v5-12-2': Object.freeze({
+      sourceFingerprint: 'ae92276b',
+      title: "Possession and ownership — Evidence",
+      desc: "In a Roman law learning scenario, an item is held by a custodian but belongs to someone else. Which materials would help establish the facts first?",
+      law: "Historical Roman law — educational material, not current Kazakhstan law",
+      options: Object.freeze(["The terms under which the item was transferred in the learning scenario","Anonymous rumors","Unrelated promotional materials","Unsupported assumptions"]),
+      explanation: "The terms under which the item was transferred in the learning scenario. In this scenario, the terms under which the item was transferred in the learning scenario. This example concerns historical Roman law, not current Kazakhstan law; it is not advice about a present-day dispute."
+    }),
+    'v5-12-3': Object.freeze({
+      sourceFingerprint: '303eaf96',
+      title: "Possession and ownership — Objection",
+      desc: "In a Roman law learning scenario, an item is held by a custodian but belongs to someone else. The other party denies the facts. How should that objection be assessed?",
+      law: "Historical Roman law — educational material, not current Kazakhstan law",
+      options: Object.freeze(["Always believe the first party","Compare the parties’ positions with the documents: the terms of transfer in the learning scenario","Stop checking the evidence","Treat silence as an admission"]),
+      explanation: "Compare the parties’ positions with the documents: the terms of transfer in the learning scenario. In this scenario, compare the parties’ positions with the documents: the terms of transfer in the learning scenario This example concerns historical Roman law, not current Kazakhstan law; it is not advice about a present-day dispute."
+    }),
+    'v5-12-4': Object.freeze({
+      sourceFingerprint: 'ddc11994',
+      title: "Possession and ownership — Legal classification",
+      desc: "In a Roman law learning scenario, an item is held by a custodian but belongs to someone else. How should a legal assessment be prepared when facts are incomplete?",
+      law: "Historical Roman law — educational material, not current Kazakhstan law",
+      options: Object.freeze(["Apply any familiar statute","Choose a rule by its title without reading it","Clarify the facts, applicable rules, and exceptions","Guarantee the outcome in advance"]),
+      explanation: "Clarify the facts, applicable rules, and exceptions. In this scenario, clarify the facts, applicable rules, and exceptions This example concerns historical Roman law, not current Kazakhstan law; it is not advice about a present-day dispute."
+    }),
+    'v5-12-5': Object.freeze({
+      sourceFingerprint: 'c932dec2',
+      title: "Possession and ownership — Procedure",
+      desc: "In a Roman law learning scenario, an item is held by a custodian but belongs to someone else. What should be checked before seeking protection?",
+      law: "Historical Roman law — educational material, not current Kazakhstan law",
+      options: Object.freeze(["Only how well-known the authority is","Only what acquaintances think","Nothing; deadlines are always the same","Check the authority’s competence, deadlines, and required documents"]),
+      explanation: "Check the authority’s competence, deadlines, and required documents. In this scenario, check the authority’s competence, deadlines, and required documents This example concerns historical Roman law, not current Kazakhstan law; it is not advice about a present-day dispute."
+    }),
+    'v5-12-6': Object.freeze({
+      sourceFingerprint: '985bdaaf',
+      title: "Possession and ownership — Comprehensive analysis",
+      desc: "In a Roman law learning scenario, an item is held by a custodian but belongs to someone else. Conflicting documents and a new participant have emerged. How should the analysis be structured?",
+      law: "Historical Roman law — educational material, not current Kazakhstan law",
+      options: Object.freeze(["Identify the participants, timeline, evidence, and possible remedies","Assess only the latest document","Ignore the new participant","Replace analysis with a personal opinion"]),
+      explanation: "Identify the participants, timeline, evidence, and possible remedies. In this scenario, identify the participants, timeline, evidence, and possible remedies This example concerns historical Roman law, not current Kazakhstan law; it is not advice about a present-day dispute."
     })
   });
 
