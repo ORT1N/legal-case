@@ -22,10 +22,10 @@ test('the update page presents only dated, verified website changes in KZ/RU/EN'
   const js = read('updates.js');
   assert.match(html, /id="updatesList"/);
   assert.match(html, /updates\.css\?v=updates-1/);
-  assert.match(html, /updates\.js\?v=updates-3/);
+  assert.match(html, /updates\.js\?v=updates-4/);
   assert.match(js, /2026-12-03/);
   for (const locale of ['kk', 'ru', 'en']) assert.match(js, new RegExp(`^\\s*${locale}: \\{`, 'm'));
-  for (const feature of ['Избранные кейсы', 'Продолжить обучение', 'О проекте', 'Обновления', 'Saved cases', 'Continue learning', 'About the project', 'Кейс о коде 1414', 'The 1414 code case', '1414 кодына қатысты кейс', 'Обновление сохранённых кейсов', 'Refresh for saved case copies', 'Бұрын сақталған кейстерді жаңарту']) assert.ok(js.includes(feature));
+  for (const feature of ['Ещё 14 кейсов на английском', '14 more cases in English', 'Ағылшын тіліндегі 14 жаңа кейс', 'Избранные кейсы', 'Продолжить обучение', 'О проекте', 'Обновления', 'Saved cases', 'Continue learning', 'About the project', 'Кейс о коде 1414', 'The 1414 code case', '1414 кодына қатысты кейс', 'Обновление сохранённых кейсов', 'Refresh for saved case copies', 'Бұрын сақталған кейстерді жаңарту']) assert.ok(js.includes(feature));
   assert.match(js, /Заңнама өзгерістері туралы хабарлама емес/);
   assert.match(js, /не публикует новости об изменениях законодательства/);
   assert.match(js, /does not report legal changes/);
@@ -41,8 +41,8 @@ test('updates route participates in search, breadcrumbs and the offline shell', 
   assert.match(search, /paths: \['updates\.html'\]/);
   assert.match(breadcrumbs, /'updates\.html': 'updates'/);
   for (const label of ['Жаңартулар', 'Обновления', 'Updates']) assert.ok(breadcrumbs.includes(label));
-  assert.match(sw, /legal-case-learning-shell-v63/);
+  assert.match(sw, /legal-case-learning-shell-v64/);
   assert.ok(sw.includes('./updates.html'));
   assert.ok(sw.includes('./updates.css?v=updates-1'));
-  assert.ok(sw.includes('./updates.js?v=updates-3'));
+  assert.ok(sw.includes('./updates.js?v=updates-4'));
 });
