@@ -205,6 +205,15 @@ input::placeholder { color: var(--placeholder); }
 .legal-code-entry { padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--inset-bg); }
 .legal-code-entry h3 { margin: 0; color: var(--ink); font-size: 1rem; }
 .legal-code-entry p { margin: 7px 0 0; color: var(--muted); line-height: 1.55; overflow-wrap: anywhere; }
+.academy-review-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px 12px; margin: 18px 0 14px; }
+.academy-review-toolbar label { grid-column: 1 / -1; }
+.academy-review-toolbar input { width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--input-bg); color: var(--ink); font: inherit; }
+.academy-review-tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; max-height: min(60vh, 680px); overflow: auto; margin: 14px 0 0; padding: 0; list-style: none; }
+.academy-review-track { min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--inset-bg); }
+.academy-review-track h3 { margin: 0; color: var(--ink); font-size: 1rem; overflow-wrap: anywhere; }
+.academy-review-track p { margin: 8px 0 12px; color: var(--muted); }
+.academy-review-locales { display: flex; flex-wrap: wrap; gap: 6px; }
+.academy-review-locales span { padding: 5px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: .78rem; }
 .release-panel { margin-top: 24px; padding: clamp(18px, 3vw, 30px); }
 .release-current { display: grid; gap: 10px; padding: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--inset-bg); }
 .release-current a { width: fit-content; color: var(--gold); font-weight: 750; overflow-wrap: anywhere; }
@@ -223,6 +232,9 @@ input::placeholder { color: var(--placeholder); }
 .page-footer span:first-child { color: var(--ink); font-weight: 750; letter-spacing: .05em; }
 @media (max-width: 680px) {
   .legal-code-toolbar { grid-template-columns: minmax(0, 1fr); }
+  .academy-review-toolbar { grid-template-columns: minmax(0, 1fr); }
+  .academy-review-toolbar label { grid-column: auto; }
+  .academy-review-toolbar .button { width: 100%; }
   .topbar { min-height: 62px; flex-wrap: wrap; padding: 8px 14px; }
   .brand img { width: 34px; height: 34px; }
   .brand { font-size: .92rem; }
