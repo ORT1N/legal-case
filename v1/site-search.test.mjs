@@ -6,10 +6,11 @@ const root = new URL('../', import.meta.url);
 const read = (file) => readFileSync(new URL(file, root), 'utf8');
 
 test('public learning pages load the client-side site search', () => {
-  const pages = ['academy-preview.html', 'cases.html', 'en.html', 'faq.html', 'goals.html', 'index.html', 'legal-code.html', 'methodology.html', 'project.html', 'team.html', 'updates.html'];
-  for (const page of pages) assert.match(read(page), /site-search\.js\?v=3/, `${page} must load current site search`);
+  const pages = ['academy-preview.html', 'cases.html', 'en.html', 'faq.html', 'goals.html', 'index.html', 'legal-ai-en.html', 'legal-ai-kk.html', 'legal-ai-ru.html', 'legal-code.html', 'methodology.html', 'project.html', 'team.html', 'updates.html'];
+  for (const page of pages) assert.match(read(page), /site-search\.js\?v=4/, `${page} must load current site search`);
   assert.match(read('global-design.css'), /\.lc-search-dialog/);
   assert.match(read('global-design.css'), /\.lc-search-trigger/);
+  assert.match(read('global-design.css'), /\.lc-search-command\s*\{[^}]*min-height:\s*44px/s);
 });
 
 test('the academy navigation exposes the shared search trigger', () => {
@@ -19,7 +20,7 @@ test('the academy navigation exposes the shared search trigger', () => {
 test('site search is local, keyboard accessible, translated, and covers public destinations', () => {
   const search = read('site-search.js');
   for (const lang of ['kk', 'ru', 'en']) assert.match(search, new RegExp(`\\b${lang}: \\{`));
-  for (const path of ['cases.html', 'academy-preview.html', 'legal-code.html', 'goals.html', 'methodology.html', 'faq.html', 'team.html', 'updates.html', 'cloud-auth.html']) {
+  for (const path of ['cases.html', 'academy-preview.html', 'legal-code.html', 'legal-ai-kk.html', 'legal-ai-ru.html', 'legal-ai-en.html', 'goals.html', 'methodology.html', 'faq.html', 'team.html', 'updates.html', 'cloud-auth.html']) {
     assert.ok(search.includes(path), `${path} must be discoverable`);
   }
   assert.match(search, /Control\+K Meta\+K/);
@@ -29,6 +30,10 @@ test('site search is local, keyboard accessible, translated, and covers public d
   assert.match(search, /event\.key === 'Escape'/);
   assert.match(search, /stopImmediatePropagation\(\)/);
   assert.match(search, /recordCurrentPage\(\)/);
+  for (const command of ['Жылдам пәрмендер', 'Быстрые команды', 'Quick commands', 'Тақырыпты ауыстыру', 'Переключить тему', 'Switch theme', 'Көрініс баптауларын ашу', 'Открыть настройки оформления', 'Open appearance settings']) assert.ok(search.includes(command));
+  assert.match(search, /\.site-theme-toggle/);
+  assert.match(search, /\.lc-settings/);
+  assert.match(search, /returnFocusTarget/);
   assert.match(search, /if \(nav && !nav\.querySelector/);
   assert.match(search, /lc_site_recent_pages/);
   assert.match(search, /slice\(0, 5\)/);

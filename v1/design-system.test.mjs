@@ -126,7 +126,7 @@ test('LEGAL AI fallbacks share the localized navigation and appearance controls'
     const controlsIndex = html.indexOf('design-controls.js?v=2');
     assert.match(html, new RegExp(`<html lang="${language}">`), `${page} must declare its content language`);
     assert.match(html, /class="header-actions"/, `${page} must expose global settings controls`);
-    assert.match(html, /class="nav" aria-label=/, `${page} must expose the shared desktop navigation`);
+    assert.match(html, /class="nav"[^>]*aria-label=/, `${page} must expose the shared desktop navigation`);
     assert.ok(visualIndex >= 0 && controlsIndex > visualIndex, `${page} must create the settings panel before initializing controls`);
     assert.match(html, new RegExp(`href="${page}"[^>]*aria-current="page"`), `${page} must identify its active language`);
     const homeDestination = language === 'en' ? 'en.html' : 'index.html';
