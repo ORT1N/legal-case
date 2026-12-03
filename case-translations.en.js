@@ -57,6 +57,20 @@
         'The buyer may take the item without paying.'
       ]),
       explanation: 'Paragraph 12 of Article 24 requires a seller to indicate the price on the price label and to sell the item at that displayed price. The buyer may request the 2,500 tenge shelf price. This is a learning scenario, not individual legal advice.'
+    }),
+    'lc-5': Object.freeze({
+      sourceFingerprint: '751318a4',
+      title: 'Identity document held as collateral and personal-data requests',
+      desc: 'For a one-time guest visit to a fitness club, an administrator asks to keep the original identity document as collateral or photograph it. What should the visitor do?',
+      law: 'Code of the Republic of Kazakhstan on Administrative Offences, Article 494; Law on Personal Data and Its Protection, Article 7',
+      sourceUrl: 'https://adilet.zan.kz/eng/docs/Z1300000094',
+      options: Object.freeze([
+        'Agree: any private organization may keep an identity document as collateral and copy all its data.',
+        'Do not leave the original as collateral. Ask for the legal basis and specific purpose for collecting data, and provide only what is necessary; paper-copy collection is subject to statutory restrictions and exceptions.',
+        'A gym must always scan every visitor’s identity document, even without a stated purpose.',
+        'The visitor may take the document from the administrator by force.'
+      ]),
+      explanation: 'Article 494 of the Code on Administrative Offences addresses unlawful seizure of identity documents and accepting them as collateral. Article 7 of the Personal Data Law requires a lawful basis and specific, predetermined purposes, prohibits excessive collection, and restricts collection of paper copies of identity documents subject to statutory exceptions. A request to photograph a document should be assessed separately: ask the organization to explain its legal basis, purpose, and retention period. This is a learning scenario, not individual legal advice.'
     })
   });
 

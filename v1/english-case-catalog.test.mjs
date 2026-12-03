@@ -14,7 +14,7 @@ test('case catalog provides an English UI and reports translation coverage accur
   assert.match(page, /data-lang="en">EN/);
   assert.match(page, /id="caseLanguageNotice"/);
   assert.match(page, /data-i18n-placeholder="case_search_placeholder"/);
-  assert.match(page, /case-translations\.en\.js\?v=4/);
+  assert.match(page, /case-translations\.en\.js\?v=5/);
   assert.match(app, /english_content_notice: 'English interface\.[^']*\{translated\} of \{total\}/);
   assert.match(app, /hasCompleteLegalCaseEnglishTranslation/);
   assert.match(app, /englishAvailable = Boolean\(document\.querySelector\('\.lang-btn\[data-lang="en"\]'\)\)/);
@@ -35,7 +35,7 @@ test('English case text is complete, official-source-linked, and only applies to
   const published = sandbox.cases.filter((item) => item.status === 'published');
   const translated = published.filter((item) => sandbox.window.hasCompleteLegalCaseEnglishTranslation(item));
   assert.equal(published.length, 150);
-  assert.equal(translated.length, 4);
+  assert.equal(translated.length, 5);
   const source = published.find((item) => item.id === 'lc-1');
   const translation = sandbox.window.getLegalCaseEnglishTranslation(source);
   assert.equal(translation.options.length, source.options.ru.length);
@@ -60,6 +60,12 @@ test('English case text is complete, official-source-linked, and only applies to
   assert.ok(priceTranslation);
   assert.equal(priceTranslation.sourceUrl, 'https://adilet.zan.kz/eng/docs/Z100000274_');
   assert.match(priceTranslation.explanation, /sell the item at that displayed price/);
+  const identityCase = published.find((item) => item.id === 'lc-5');
+  const identityTranslation = sandbox.window.getLegalCaseEnglishTranslation(identityCase);
+  assert.ok(identityTranslation);
+  assert.equal(identityTranslation.sourceUrl, 'https://adilet.zan.kz/eng/docs/Z1300000094');
+  assert.match(identityTranslation.explanation, /Article 494/);
+  assert.match(identityTranslation.explanation, /paper copies of identity documents/);
   const editedSource = { ...source, desc: { ...source.desc, ru: `${source.desc.ru} edited` } };
   assert.equal(sandbox.window.getLegalCaseEnglishTranslation(editedSource), null);
   assert.equal(sandbox.window.localizeLegalCaseField(editedSource, 'title', 'en'), source.title.ru);
