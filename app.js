@@ -1219,7 +1219,7 @@
         state.explorerPage = 1;
         const filtered = getFilteredCases();
         if (filtered.length > 0 && !filtered.some((c) => c.id === state.selectedCaseId)) state.selectedCaseId = filtered[0].id;
-        syncCatalogLocation();
+        syncCatalogLocation('push');
         renderCategoryFilters();
         renderCaseList();
       };
@@ -1271,10 +1271,8 @@
     const selectedId = params.get('case');
     const validSelectedId = selectedId && getPublishedCases().some((item) => item.id === selectedId);
     state.catalogView = params.get('view') === 'trainer' && validSelectedId ? 'trainer' : 'catalog';
+    state.selectedCaseId = validSelectedId ? selectedId : null;
     document.body.classList.toggle('catalog-mode', state.catalogView === 'catalog');
-    if (validSelectedId) {
-      state.selectedCaseId = selectedId;
-    }
     const filtered = getFilteredCases();
     if (!filtered.some((item) => item.id === state.selectedCaseId)) {
       state.selectedCaseId = filtered[0]?.id || null;
@@ -1288,7 +1286,7 @@
     });
   }
 
-  function syncCatalogLocation() {
+  function syncCatalogLocation(historyMode = 'replace') {
     if (!document.getElementById('categoryFilters')) return;
     const url = new URL(window.location.href);
     const values = {
@@ -1304,7 +1302,36 @@
       if (value) url.searchParams.set(key, value);
       else url.searchParams.delete(key);
     }
-    window.history.replaceState(null, '', url);
+    const currentState = window.history.state && typeof window.history.state === 'object' && !Array.isArray(window.history.state)
+      ? window.history.state
+      : {};
+    const push = historyMode === 'push' || (historyMode === 'search' && currentState.lcCatalogSearchDraft !== true);
+    window.history.replaceState({
+      ...currentState,
+      lcCatalog: true,
+      lcCatalogScrollY: window.scrollY,
+      lcCatalogSearchDraft: currentState.lcCatalogSearchDraft === true
+    }, '', window.location.href);
+    const nextState = {
+      lcCatalog: true,
+      lcCatalogScrollY: window.scrollY,
+      lcCatalogSearchDraft: historyMode === 'search'
+    };
+    if (push) window.history.pushState(nextState, '', url);
+    else window.history.replaceState(nextState, '', url);
+  }
+
+  function rememberCatalogEntry() {
+    if (!document.getElementById('categoryFilters')) return;
+    const currentState = window.history.state && typeof window.history.state === 'object' && !Array.isArray(window.history.state)
+      ? window.history.state
+      : {};
+    window.history.replaceState({
+      ...currentState,
+      lcCatalog: true,
+      lcCatalogScrollY: window.scrollY,
+      lcCatalogSearchDraft: false
+    }, '', window.location.href);
   }
 
   function loadCatalogDisplay() {
@@ -1372,7 +1399,7 @@
           button.classList.toggle('active', button.dataset.stfilter === 'all');
         });
         state.selectedCaseId = getFilteredCases()[0]?.id || null;
-        syncCatalogLocation();
+        syncCatalogLocation('push');
         renderCategoryFilters();
         renderCaseList();
         renderWorkspace();
@@ -1402,7 +1429,7 @@
       btn.onclick = () => {
         state.selectedCaseId = btn.dataset.id;
         state.hintShownForCase = null;
-        syncCatalogLocation();
+        syncCatalogLocation('push');
         renderCaseList();
         renderWorkspace();
       };
@@ -1436,7 +1463,7 @@
         const search = document.getElementById('publicCaseSearch'); if (search) search.value = '';
         const sort = document.getElementById('caseSortSelect'); if (sort) sort.value = 'default';
         document.querySelectorAll('[data-stfilter]').forEach((button) => button.classList.toggle('active', button.dataset.stfilter === 'all'));
-        syncCatalogLocation(); renderCategoryFilters(); renderCaseList();
+        syncCatalogLocation('push'); renderCategoryFilters(); renderCaseList();
       };
       pagination.innerHTML = '';
       return;
@@ -1495,14 +1522,14 @@
         state.catalogView = 'trainer';
         state.hintShownForCase = null;
         document.body.classList.remove('catalog-mode');
-        syncCatalogLocation(); renderCategoryFilters(); renderCaseList(); renderWorkspace();
+        syncCatalogLocation('push'); renderCategoryFilters(); renderCaseList(); renderWorkspace();
       };
     });
 
     if (pageCount <= 1) { pagination.innerHTML = ''; return; }
     pagination.innerHTML = `<button type="button" class="btn btn-outline" data-page="${state.explorerPage - 1}" ${state.explorerPage === 1 ? 'disabled' : ''} aria-label="${L('Предыдущая страница', 'Алдыңғы бет', 'Previous page')}">← ${L('Назад', 'Артқа', 'Back')}</button><span aria-live="polite">${L('Страница', 'Бет', 'Page')} ${state.explorerPage} ${L('из', '/', 'of')} ${pageCount}</span><button type="button" class="btn btn-outline" data-page="${state.explorerPage + 1}" ${state.explorerPage === pageCount ? 'disabled' : ''} aria-label="${L('Следующая страница', 'Келесі бет', 'Next page')}">${L('Далее', 'Келесі', 'Next')} →</button>`;
     pagination.querySelectorAll('[data-page]').forEach((button) => {
-      button.onclick = () => { state.explorerPage = Number(button.dataset.page); syncCatalogLocation(); renderCaseExplorer(filtered); document.getElementById('caseExplorer')?.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
+      button.onclick = () => { state.explorerPage = Number(button.dataset.page); syncCatalogLocation('push'); renderCaseExplorer(filtered); document.getElementById('caseExplorer')?.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
     });
   }
 
@@ -1645,7 +1672,7 @@
       prevBtn.onclick = () => {
         state.selectedCaseId = filtered[currentIndex - 1].id;
         state.explorerPage = Math.floor((currentIndex - 1) / CASE_EXPLORER_PAGE_SIZE) + 1;
-        syncCatalogLocation();
+        syncCatalogLocation('push');
         state.hintShownForCase = null;
         renderCaseList();
         renderWorkspace();
@@ -1657,7 +1684,7 @@
       nextBtn.onclick = () => {
         state.selectedCaseId = filtered[currentIndex + 1].id;
         state.explorerPage = Math.floor((currentIndex + 1) / CASE_EXPLORER_PAGE_SIZE) + 1;
-        syncCatalogLocation();
+        syncCatalogLocation('push');
         state.hintShownForCase = null;
         renderCaseList();
         renderWorkspace();
@@ -2982,6 +3009,7 @@
     loadStorage();
     restoreActiveExam();
     readCatalogLocation();
+    rememberCatalogEntry();
     applyTranslations();
     if (exam) startExamTimer();
     initRegistrationAndProfile();
@@ -3009,7 +3037,7 @@
         document.querySelectorAll('[data-stfilter]').forEach((b) => b.classList.toggle('active', b === btn));
         const filtered = getFilteredCases();
         if (filtered.length > 0) state.selectedCaseId = filtered[0].id;
-        syncCatalogLocation();
+        syncCatalogLocation('push');
         renderCaseList();
         renderWorkspace();
       };
@@ -3024,7 +3052,7 @@
         if (filtered.length > 0 && !filtered.some((c) => c.id === state.selectedCaseId)) {
           state.selectedCaseId = filtered[0].id;
         }
-        syncCatalogLocation();
+        syncCatalogLocation('search');
         renderCaseList();
         renderWorkspace();
       };
@@ -3039,7 +3067,7 @@
         if (filtered.length && !filtered.some((item) => item.id === state.selectedCaseId)) {
           state.selectedCaseId = filtered[0].id;
         }
-        syncCatalogLocation();
+        syncCatalogLocation('push');
         renderCaseList();
         renderWorkspace();
       };
@@ -3063,18 +3091,27 @@
       };
     }
 
-    window.addEventListener('popstate', () => {
+    window.addEventListener('popstate', (event) => {
+      const restoredState = event.state && typeof event.state === 'object' && !Array.isArray(event.state)
+        ? event.state
+        : {};
       readCatalogLocation();
+      state.hintShownForCase = null;
       renderCategoryFilters();
       renderCaseList();
       renderWorkspace();
+      const scrollY = Number(restoredState.lcCatalogScrollY);
+      if (restoredState.lcCatalogSearchDraft === true) {
+        window.history.replaceState({ ...restoredState, lcCatalogSearchDraft: false }, '', window.location.href);
+      }
+      if (Number.isFinite(scrollY)) requestAnimationFrame(() => window.scrollTo(0, Math.max(0, scrollY)));
     });
 
     const cleanBack = document.getElementById('cleanBack');
     if (cleanBack) cleanBack.onclick = () => {
       state.catalogView = 'catalog';
       document.body.classList.add('catalog-mode');
-      syncCatalogLocation();
+      syncCatalogLocation('push');
       renderCategoryFilters();
       renderCaseList();
       window.scrollTo({ top: 0, behavior: 'smooth' });

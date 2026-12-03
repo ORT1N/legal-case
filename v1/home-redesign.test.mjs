@@ -86,7 +86,7 @@ test('case catalog filters can be shared in a direct URL', () => {
   const casesPage = read('cases.html');
 
   assert.match(app, /function readCatalogLocation\(\)/);
-  assert.match(app, /function syncCatalogLocation\(\)/);
+  assert.match(app, /function syncCatalogLocation\(historyMode = 'replace'\)/);
   assert.match(app, /new URLSearchParams\(window\.location\.search\)/);
   assert.match(app, /url\.searchParams\.set\(key, value\)/);
   assert.match(app, /sort: state\.caseSort/);
