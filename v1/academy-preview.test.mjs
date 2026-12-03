@@ -26,10 +26,12 @@ test('academy presents recent local practice results in all supported languages'
 test('academy uses verified English case translations when a published case has them', () => {
   const html = read('academy-preview.html');
   const script = read('academy-preview.js');
-  assert.ok(html.indexOf('case-translations.en.js?v=25') < html.indexOf('academy-preview.js?v=v1.1.7'));
+  assert.ok(html.indexOf('case-translations.en.js?v=25') < html.indexOf('academy-preview.js?v=v1.1.8'));
   assert.match(script, /function caseField\(obj,item=null,field=''/);
   assert.match(script, /caseField\(current\.title,current,'title'\)/);
   assert.match(script, /caseField\(current\.desc,current,'desc'\)/);
   assert.match(script, /caseField\(current\.options,current,'options'\)/);
   assert.match(script, /caseField\(c\.options,c,'options'\)/);
+  assert.match(script, /English case texts are available for all 150 published lessons/);
+  assert.doesNotMatch(script, /English case texts are being added after legal review/);
 });
