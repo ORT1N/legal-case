@@ -198,6 +198,13 @@ input::placeholder { color: var(--placeholder); }
 .health-toolbar p { margin: 0; }
 .health-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .report-metric { grid-template-columns: minmax(0, 1fr) auto; }
+.legal-code-toolbar { display: grid; grid-template-columns: minmax(160px, .7fr) minmax(220px, 1.4fr) auto; align-items: end; gap: 12px; margin-bottom: 14px; }
+.legal-code-toolbar > div { display: grid; gap: 6px; min-width: 0; }
+.legal-code-toolbar input, .legal-code-toolbar select { width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--input-bg); color: var(--ink); font: inherit; }
+.legal-code-entries { display: grid; gap: 10px; max-height: min(60vh, 680px); overflow: auto; margin: 0; padding-inline-start: 28px; }
+.legal-code-entry { padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--inset-bg); }
+.legal-code-entry h3 { margin: 0; color: var(--ink); font-size: 1rem; }
+.legal-code-entry p { margin: 7px 0 0; color: var(--muted); line-height: 1.55; overflow-wrap: anywhere; }
 .release-panel { margin-top: 24px; padding: clamp(18px, 3vw, 30px); }
 .release-current { display: grid; gap: 10px; padding: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--inset-bg); }
 .release-current a { width: fit-content; color: var(--gold); font-weight: 750; overflow-wrap: anywhere; }
@@ -215,6 +222,7 @@ input::placeholder { color: var(--placeholder); }
 .page-footer { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px max(20px, calc((100vw - 1160px) / 2)); border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
 .page-footer span:first-child { color: var(--ink); font-weight: 750; letter-spacing: .05em; }
 @media (max-width: 680px) {
+  .legal-code-toolbar { grid-template-columns: minmax(0, 1fr); }
   .topbar { min-height: 62px; flex-wrap: wrap; padding: 8px 14px; }
   .brand img { width: 34px; height: 34px; }
   .brand { font-size: .92rem; }
