@@ -27,12 +27,13 @@ test('all public content pages load the shared global design tokens', () => {
   }
 });
 
-test('English home is transparent about the available case languages', () => {
+test('English home exposes the full English case catalog', () => {
   const english = read('en.html');
+  const homeScript = read('ed-home.js');
 
-  assert.match(english, /English case translations are being prepared/);
-  assert.match(english, /currently available in Kazakh and Russian/);
-  assert.match(english, /practice cases in Kazakh and Russian/);
+  assert.match(homeScript, /English translations are available for all 150 published cases/);
+  assert.match(english, /practice cases in Kazakh, Russian, and English/);
+  assert.doesNotMatch(english, /English case translations are being prepared|currently available in Kazakh and Russian/);
   assert.doesNotMatch(english, /ORTAQ|December 4|December 10|December 11/i);
 });
 
@@ -41,7 +42,7 @@ test('English account and accent controls have English labels', () => {
   const designScript = read('visual.js');
 
   assert.match(homeScript, /translate\('Войти', 'Войти', 'Sign in'\)/);
-  assert.match(homeScript, /root\.lang === 'en' \|\| !caseOfTheDay/);
+  assert.match(homeScript, /root\.lang === 'en' \? 'en'/);
   assert.match(designScript, /language==='en'\?'Accent color'/);
   assert.match(designScript, /'Gold'\],\['emerald'.*'Emerald'\],\['blue'.*'Blue'/);
   assert.match(designScript, /language === 'en' \? 'Toggle theme'/);

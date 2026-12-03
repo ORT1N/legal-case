@@ -104,7 +104,7 @@
       : translate('Кейстерді зерттеңіз', 'Выберите практический кейс', 'Explore practice cases');
     description.textContent = lastCase
       ? (locale === 'en'
-        ? 'Open the last case you viewed. Case content is currently available in Kazakh and Russian.'
+        ? 'Open the last case you viewed. English translations are available for all 150 published cases.'
         : (lastCase.title[locale] || lastCase.title.ru || lastCase.title.kk))
       : translate('Өмірлік құқықтық жағдайларды талдауды бастаңыз.', 'Начните разбирать практические правовые ситуации.', 'Start with a practical legal scenario.');
     link.setAttribute('aria-label', `${title.textContent}. ${description.textContent}`);
@@ -117,14 +117,27 @@
 
     syncAccountDialog();
     renderContinueLearning();
-    if (root.lang === 'en' || !caseOfTheDay || !$('edDailyTitle')) return;
+    if (!caseOfTheDay || !$('edDailyTitle')) return;
 
-    const language = root.lang === 'ru' ? 'ru' : 'kk';
-    $('edDailyTitle').textContent = caseOfTheDay.title[language];
-    $('edDailyDesc').textContent = caseOfTheDay.desc[language];
+    const language = root.lang === 'en' ? 'en' : root.lang === 'ru' ? 'ru' : 'kk';
+    const englishTranslation = language === 'en'
+      ? window.getLegalCaseEnglishTranslation?.(caseOfTheDay)
+      : null;
+    const content = language === 'en' ? englishTranslation : caseOfTheDay;
+    if (!content || (language === 'en' && !window.hasCompleteLegalCaseEnglishTranslation?.(caseOfTheDay))) {
+      $('edDailyTitle').textContent = 'English version unavailable';
+      $('edDailyDesc').textContent = 'Open the case library to browse available English translations.';
+      $('edDailyOptions').replaceChildren();
+      $('edDailyFeedback').textContent = '';
+      return;
+    }
+    const localized = (field) => language === 'en' ? content[field] : content[field][language];
+    const options = language === 'en' ? content.options : content.options[language];
+    $('edDailyTitle').textContent = localized('title');
+    $('edDailyDesc').textContent = localized('desc');
     $('edDailyOptions').replaceChildren();
 
-    caseOfTheDay.options[language].forEach((option, index) => {
+    options.forEach((option, index) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = option;
@@ -143,7 +156,7 @@
       ? ''
       : (selectedAnswer === caseOfTheDay.correct
         ? translate('Дұрыс! ', 'Верно! ', 'Correct! ')
-        : translate('Қате. ', 'Неверно. ', 'Incorrect. ')) + caseOfTheDay.explanation[language];
+        : translate('Қате. ', 'Неверно. ', 'Incorrect. ')) + localized('explanation');
   }
 
   new MutationObserver(renderCaseOfTheDay).observe(root, { attributes: true, attributeFilter: ['lang'] });

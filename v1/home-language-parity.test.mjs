@@ -36,6 +36,12 @@ test('KZ/RU and EN home pages share the same core learning dashboard structure',
   assert.match(app, /btn_login: 'Sign in'/);
   assert.doesNotMatch(app, /btn_login: 'Админ'/);
   assert.doesNotMatch(app, /id="openLoginBtn">\$\{state\.activeAdmin \?/);
-  assert.match(english, /English case translations are being prepared/);
-  assert.match(english, /currently available in Kazakh and Russian/);
+  assert.match(english, /practice cases in Kazakh, Russian, and English/);
+  assert.match(english, /id="edDailyTitle"/);
+  assert.match(english, /data-home-en="CASE OF THE DAY"/);
+  assert.doesNotMatch(english, /English case translations are being prepared|currently available in Kazakh and Russian/);
+  const homeScript = read('ed-home.js');
+  assert.ok(english.indexOf('case-translations.en.js?v=25') < english.indexOf('ed-home.js?v=global-redesign-3'));
+  assert.match(homeScript, /window\.getLegalCaseEnglishTranslation\?\.\(caseOfTheDay\)/);
+  assert.match(homeScript, /English translations are available for all 150 published cases/);
 });

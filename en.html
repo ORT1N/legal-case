@@ -54,7 +54,7 @@
       <div class="ed-personal-metrics" aria-live="polite"><span><strong id="edSolvedCount">0</strong><span>cases solved</span></span><span><strong id="edCorrectCount">0</strong><span>correct answers</span></span><span><strong id="edBookmarkCount">0</strong><span>saved cases</span></span></div>
     </section>
     <section class="ed-stats" id="homeStats" data-home-block="stats" aria-label="Platform overview">
-      <span class="lc-card" data-lc-card-kind="statistic"><strong id="statCasesCount">150</strong><span>practice cases in Kazakh and Russian</span></span>
+      <span class="lc-card" data-lc-card-kind="statistic"><strong id="statCasesCount">150</strong><span>practice cases in Kazakh, Russian, and English</span></span>
       <span class="lc-card" data-lc-card-kind="statistic"><strong id="statBranches">16</strong><span>areas of law</span></span>
       <span class="lc-card" data-lc-card-kind="statistic"><strong>3</strong><span>interface languages</span></span>
     </section>
@@ -85,11 +85,13 @@
       <p id="homeRecommendationNote" class="ed-recommendation-note"></p>
       <a id="homeRecommendationLink" class="ed-recommendation-link" href="cases.html"><strong id="homeRecommendationCase"></strong><span id="homeRecommendationCategory"></span></a>
     </section>
-    <section class="ed-daily ed-language-note lc-card" id="homeDaily" data-lc-card-kind="case" data-home-block="daily" aria-labelledby="english-content-title">
-      <p class="ed-kicker">ENGLISH CONTENT</p>
-      <h2 id="english-content-title">English case translations are being prepared</h2>
-      <p>Case practice is currently available in Kazakh and Russian. You can use the English interface and switch languages to open the case library.</p>
-      <div class="ed-actions"><a class="btn btn-outline" href="index.html?lang=kk" lang="kk">Қазақша</a><a class="btn btn-outline" href="index.html?lang=ru" lang="ru">Русский</a></div>
+    <section class="ed-daily lc-card" id="homeDaily" data-lc-card-kind="case" data-home-block="daily" aria-labelledby="edDailyTitle">
+      <p class="ed-kicker"><span data-home-kk="КҮН КЕЙСІ" data-home-ru="КЕЙС ДНЯ" data-home-en="CASE OF THE DAY">CASE OF THE DAY</span></p>
+      <h2 id="edDailyTitle"></h2>
+      <p id="edDailyDesc"></p>
+      <div id="edDailyOptions"></div>
+      <p id="edDailyFeedback" role="status" aria-live="polite"></p>
+      <a href="cases.html">Open all cases</a>
     </section>
     <section class="ed-recent" id="homeRecent" data-home-block="recent" aria-labelledby="homeRecentTitle">
       <div class="ed-recent-heading"><div><h2 id="homeRecentTitle">Recently opened</h2><p id="homeRecentNote"></p></div><button type="button" id="homeRecentClear" class="btn btn-outline"></button></div>
@@ -106,7 +108,7 @@
     <section class="ed-updates lc-card" id="homeUpdates" data-lc-card-kind="update" data-home-block="updates" aria-labelledby="homeUpdatesTitle">
       <p class="ed-kicker">SITE UPDATES</p>
       <h2 id="homeUpdatesTitle">Latest updates</h2>
-      <p>December 3, 2026: saved cases, continue learning, and About the project were added to the homepage.</p>
+      <p>December 3, 2026: all 150 cases gained English translations, and the Legal Code glossary added 20 English terms.</p>
       <a class="ed-updates-link" href="updates.html">View the site update history</a>
     </section>
   </main>
@@ -117,7 +119,7 @@
   </div></footer>
   <script src="cases.js?v=5.1.8"></script>
   <script src="case-translations.en.js?v=25"></script>
-  <script src="glossary.js?v=5.0"></script>
+  <script src="glossary.js?v=6.0"></script>
   <script src="home-recommendation-core.js?v=1"></script>
   <script src="app.js?v=global-redesign-20"></script>
   <script src="legal-icons.js?v=icons-1"></script>
