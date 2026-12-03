@@ -85,6 +85,20 @@
         'The lender must report a theft to the police.'
       ]),
       explanation: 'Article 152 requires written form for transactions exceeding 100 monthly calculation indices; Article 716 allows a borrower’s receipt or another document confirming transfer to evidence the loan and its written form. Article 153 restricts witness testimony when the required written form was not observed, while allowing written and other evidence. A bank transfer may show that money was sent but may not, by itself, prove that it was a loan. The court assesses the evidence as a whole and the legal basis of the claim. This is a learning scenario, not individual legal advice.'
+    }),
+    'lc-8': Object.freeze({
+      sourceFingerprint: '566db8ce',
+      title: 'Early termination of a fixed-term apartment lease',
+      desc: 'Students signed a one-year lease. Three months later, the landlord tells them to leave the next day because a relative is arriving. The lease contains no such term. May the landlord end the tenancy this way?',
+      law: 'Law of the Republic of Kazakhstan On Housing Relations, Article 24; Civil Code (Special Part), Article 556',
+      sourceUrl: 'https://adilet.zan.kz/eng/docs/Z970000094_',
+      options: Object.freeze([
+        'Yes. The owner can make tenants leave within one day at any time.',
+        'A relative’s visit alone is not a ground to end a fixed-term lease early; the landlord must follow the grounds and procedure provided by law or the contract.',
+        'The landlord may call the police to remove the tenants’ belongings immediately.',
+        'The students must pay a fine and leave.'
+      ]),
+      explanation: 'Article 24 of the Law On Housing Relations provides that a fixed-term dwelling lease ends when its term expires or a stated contractual event occurs; early termination at the landlord’s request is allowed on statutory or contractual grounds and under the applicable procedure. Article 556 of the Civil Code provides for early termination by a court at a party’s request in cases established by law, other legal acts, or the contract. A relative’s visit alone is not such a ground. If tenants do not leave, eviction is pursued through court. This is a learning scenario, not individual legal advice.'
     })
   });
 
