@@ -18,6 +18,9 @@
   Object.assign(copy.kk, { auditTitle:'Әкімшілік әрекеттер журналы', auditIntro:'Тек қорғалған MFA сессиясы және Audit Center құқығы бар аккаунттар көре алады. Журнал аударма черновигінің нұсқасын тіркейді, мәтінін сақтамайды.', auditOpen:'Журналды ашу', auditClose:'Модульдерге оралу', auditRefresh:'Жаңарту', auditOlder:'Ескі жазбалар', auditLoading:'Журнал жүктелуде…', auditError:'Журналды жүктеу мүмкін болмады.', auditEmpty:'Әзірге журнал жазбалары жоқ.', auditTime:'Уақыты', auditActor:'Аккаунт ID', auditAction:'Әрекет', auditResource:'Ресурс', auditRevision:'Нұсқа', auditDraftSaved:'Аударма черновигінің нұсқасы сақталды' });
   Object.assign(copy.ru, { auditTitle:'Журнал действий администраторов', auditIntro:'Доступен только аккаунтам с защищённой MFA-сессией и правом Audit Center. Журнал фиксирует сохранение версии черновика перевода, но не хранит его текст.', auditOpen:'Открыть журнал', auditClose:'К модулям', auditRefresh:'Обновить', auditOlder:'Более старые записи', auditLoading:'Загружаем журнал…', auditError:'Не удалось загрузить журнал.', auditEmpty:'Записей пока нет.', auditTime:'Время', auditActor:'ID аккаунта', auditAction:'Действие', auditResource:'Ресурс', auditRevision:'Версия', auditDraftSaved:'Сохранена версия черновика перевода' });
   Object.assign(copy.en, { auditTitle:'Admin activity log', auditIntro:'Only accounts with a verified MFA session and Audit Center permission can view this log. It records translation draft revisions, not their text.', auditOpen:'Open audit log', auditClose:'Back to modules', auditRefresh:'Refresh', auditOlder:'Older entries', auditLoading:'Loading audit log…', auditError:'Could not load the audit log.', auditEmpty:'There are no audit entries yet.', auditTime:'Time', auditActor:'Account ID', auditAction:'Action', auditResource:'Resource', auditRevision:'Revision', auditDraftSaved:'Translation draft revision saved' });
+  Object.assign(copy.kk, { healthTitle:'Жүйе күйі', healthIntro:'Тек сайттың ашық қолжетімділігі мен қорғалған сессияңыз тексеріледі. Пайдаланушы деректері оқылмайды.', healthClose:'Модульдерге оралу', healthRefresh:'Қайта тексеру', healthLoading:'Жүйе күйі тексерілуде…', healthChecked:'Соңғы тексеру', healthChecks:'Жүйе күйін тексеру', healthSite:'Жарияланған сайт', healthBuild:'Жарияланған нұсқа', healthPwa:'Офлайн қабық', healthAccess:'Әкімші сессиясы', healthReady:'Қолжетімді', healthUnavailable:'Қолжетімсіз', healthRevision:'Нұсқа', healthNoSite:'Жарияланған сайтқа қол жеткізу мүмкін болмады.', healthNoRevision:'Жарияланым нұсқасын растау мүмкін болмады.', healthNoShell:'Офлайн қабық нұсқасын растау мүмкін болмады.', healthNoAccess:'Қорғалған сессияны растау мүмкін болмады.', healthOpen:'Тексеру' });
+  Object.assign(copy.ru, { healthTitle:'Состояние системы', healthIntro:'Проверяются только публичная доступность сайта и ваша защищённая сессия. Данные пользователей не читаются.', healthClose:'К модулям', healthRefresh:'Проверить снова', healthLoading:'Проверяем состояние системы…', healthChecked:'Последняя проверка', healthChecks:'Проверки состояния системы', healthSite:'Опубликованный сайт', healthBuild:'Опубликованная версия', healthPwa:'Офлайн-оболочка', healthAccess:'Сессия администратора', healthReady:'Доступно', healthUnavailable:'Недоступно', healthRevision:'Ревизия', healthNoSite:'Не удалось открыть опубликованный сайт.', healthNoRevision:'Не удалось подтвердить ревизию публикации.', healthNoShell:'Не удалось подтвердить версию офлайн-оболочки.', healthNoAccess:'Не удалось подтвердить защищённую сессию.', healthOpen:'Проверить' });
+  Object.assign(copy.en, { healthTitle:'System health', healthIntro:'Checks only public site availability and your protected session. No learner records are read.', healthClose:'Back to modules', healthRefresh:'Check again', healthLoading:'Checking system health…', healthChecked:'Last checked', healthChecks:'System health checks', healthSite:'Published site', healthBuild:'Published revision', healthPwa:'Offline shell', healthAccess:'Admin session', healthReady:'Available', healthUnavailable:'Unavailable', healthRevision:'Revision', healthNoSite:'Could not open the published site.', healthNoRevision:'Could not confirm the published revision.', healthNoShell:'Could not confirm the offline shell version.', healthNoAccess:'Could not confirm the protected session.', healthOpen:'Check' });
   const groups = [
     ['groupOverview',['admin-dashboard']],
     ['groupUsers',['user-management','role-management','access-center']],
@@ -48,6 +51,10 @@
   let auditCursor = null;
   let auditBackFocus = null;
   let auditRows = [];
+  let healthBusy = false;
+  let healthBackFocus = null;
+  let healthRows = [];
+  let healthCheckedAt = null;
   let translationLoadedFor = '';
   let translationOriginalBody = '';
   let translationBackFocus = null;
@@ -196,7 +203,117 @@
       action.addEventListener('click', () => openAuditCenter(action));
       card.append(action);
     }
+    if (module.slug === 'system-health') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.textContent = t('healthOpen');
+      action.dataset.moduleAction = 'system-health';
+      action.addEventListener('click', () => openSystemHealth(action));
+      card.append(action);
+    }
     return card;
+  }
+
+  function openSystemHealth(button) {
+    if (!activeModules.some(module => module.slug === 'system-health')) return;
+    healthBackFocus = button;
+    byId('moduleGroups').hidden = true;
+    byId('moduleNotice').hidden = true;
+    byId('translationPanel').hidden = true;
+    byId('auditPanel').hidden = true;
+    byId('systemHealthPanel').hidden = false;
+    byId('healthRefresh').focus();
+    checkSystemHealth();
+  }
+
+  function closeSystemHealth() {
+    byId('systemHealthPanel').hidden = true;
+    byId('moduleGroups').hidden = false;
+    byId('moduleNotice').hidden = false;
+    (healthBackFocus?.isConnected ? healthBackFocus : byId('refreshModules')).focus();
+  }
+
+  function renderHealthRows(rows) {
+    const list = byId('healthRows');
+    list.replaceChildren();
+    for (const row of rows) {
+      const item = document.createElement('li');
+      item.className = `health-item ${row.ok ? 'is-healthy' : 'is-unavailable'}`;
+      const heading = document.createElement('strong');
+      heading.textContent = t(row.label);
+      const detail = document.createElement('span');
+      detail.textContent = row.detailKey ? `${t(row.detailKey)}${row.detailValue ? ` ${row.detailValue}` : ''}` : row.detail;
+      const state = document.createElement('span');
+      state.className = 'health-state';
+      state.textContent = t(row.ok ? 'healthReady' : 'healthUnavailable');
+      item.append(heading, detail, state);
+      list.append(item);
+    }
+  }
+
+  function renderHealthStatus() {
+    if (!healthCheckedAt) return;
+    const locale = lang === 'kk' ? 'kk-KZ' : lang === 'en' ? 'en-US' : 'ru-RU';
+    byId('healthStatus').textContent = `${t('healthChecked')}: ${new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(healthCheckedAt)}`;
+  }
+
+  async function fetchPublicHealthAsset(path) {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 6000);
+    try {
+      return await fetch(new URL(path, window.location.href), {
+        cache: 'no-store',
+        credentials: 'omit',
+        redirect: 'error',
+        signal: controller.signal
+      });
+    } finally {
+      window.clearTimeout(timer);
+    }
+  }
+
+  async function checkSystemHealth() {
+    if (healthBusy || !client || !activeModules.some(module => module.slug === 'system-health')) return;
+    healthBusy = true;
+    byId('healthRefresh').disabled = true;
+    byId('healthStatus').textContent = t('healthLoading');
+    const [siteResult, buildResult, shellResult, accessResult] = await Promise.allSettled([
+      fetchPublicHealthAsset('index.html').then(response => {
+        if (!response.ok) throw new Error('site');
+        return { label: 'healthSite', detail: `HTTP ${response.status}`, ok: true };
+      }),
+      fetchPublicHealthAsset('build-info.json').then(async response => {
+        if (!response.ok) throw new Error('build');
+        const build = await response.json();
+        const revision = typeof build.revision === 'string' && /^[a-f0-9]{7,64}$/i.test(build.revision) ? build.revision.slice(0, 12) : '';
+        if (!revision) throw new Error('revision');
+        return { label: 'healthBuild', detailKey: 'healthRevision', detailValue: revision, ok: true };
+      }),
+      fetchPublicHealthAsset('sw.js').then(async response => {
+        if (!response.ok) throw new Error('service worker');
+        const source = await response.text();
+        const version = source.match(/CACHE_NAME\s*=\s*['"]legal-case-learning-shell-(\d+)['"]/);
+        if (!version) throw new Error('shell version');
+        return { label: 'healthPwa', detailKey: 'healthRevision', detailValue: `v${version[1]}`, ok: true };
+      }),
+      client.rpc('lc_my_admin_modules').then(({ data, error }) => {
+        if (error) throw error;
+        const allowed = Array.isArray(data) && data.some(module => module.slug === 'system-health');
+        if (!allowed) throw new Error('permission');
+        return { label: 'healthAccess', detailKey: 'mfaVerified', ok: true };
+      })
+    ]);
+    const errorDetails = ['healthNoSite', 'healthNoRevision', 'healthNoShell', 'healthNoAccess'];
+    const results = [siteResult, buildResult, shellResult, accessResult].map((result, index) => result.status === 'fulfilled'
+      ? result.value
+      : { label: ['healthSite', 'healthBuild', 'healthPwa', 'healthAccess'][index], detailKey: errorDetails[index], ok: false });
+    healthRows = results;
+    healthCheckedAt = new Date();
+    renderHealthRows(healthRows);
+    renderHealthStatus();
+    healthBusy = false;
+    byId('healthRefresh').disabled = false;
   }
 
   function translationToken() {
@@ -464,6 +581,12 @@
           renderAuditRows(auditRows);
         }
         if (!auditBusy && !auditRows.length) byId('auditStatus').textContent = t('auditEmpty');
+        if (!byId('systemHealthPanel').hidden) {
+          healthBackFocus = document.querySelector('[data-module-action="system-health"]');
+          renderHealthRows(healthRows);
+          if (healthCheckedAt) renderHealthStatus();
+          else if (healthBusy) byId('healthStatus').textContent = t('healthLoading');
+        }
       }
     }));
     byId('loginForm').addEventListener('submit', async event => {
@@ -494,6 +617,8 @@
     byId('closeAudit').addEventListener('click', closeAuditCenter);
     byId('auditRefresh').addEventListener('click', () => loadAuditHistory({ reset: true }));
     byId('auditOlder').addEventListener('click', () => loadAuditHistory());
+    byId('closeHealth').addEventListener('click', closeSystemHealth);
+    byId('healthRefresh').addEventListener('click', checkSystemHealth);
     byId('translationKey').addEventListener('input', updateTranslationSaveState);
     byId('translationLocale').addEventListener('change', updateTranslationSaveState);
     byId('copySecret').addEventListener('click', async () => {
