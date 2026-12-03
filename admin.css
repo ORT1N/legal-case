@@ -148,10 +148,12 @@ input::placeholder { color: var(--placeholder); }
 .section-heading p { margin: 7px 0 0; line-height: 1.5; }
 .module-groups { display: grid; gap: 20px; }
 .module-group { min-width: 0; }
-.module-group h3 { margin: 0 0 10px; color: var(--gold); font-size: .91rem; letter-spacing: .06em; text-transform: uppercase; }
+.module-group h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; color: var(--gold); font-size: .91rem; letter-spacing: .06em; text-transform: uppercase; }
+.module-group h3 svg { flex: 0 0 auto; }
 .module-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 10px; }
 .module-card { min-height: 76px; display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card-bg); }
 .module-mark { width: 34px; height: 34px; flex: 0 0 34px; display: grid; place-items: center; border-radius: 9px; background: var(--gold-soft-bg); color: var(--gold); font-weight: 800; }
+.module-mark svg { display: block; }
 .module-card strong { font-size: .88rem; line-height: 1.4; }
 .module-action { min-height: 38px; margin-inline-start: auto; font-size: .82rem; }
 .footer-notice { margin-top: 24px; }
