@@ -1,16 +1,16 @@
 /* Offline shell for the public learning experience. Auth/admin are always network-only. */
 'use strict';
 
-const CACHE_NAME = 'legal-case-learning-shell-v30';
+const CACHE_NAME = 'legal-case-learning-shell-v31';
 const SHELL = [
   './', './index.html', './en.html', './cases.html', './goals.html', './methodology.html',
   './faq.html', './team.html', './project.html', './legal-code.html',
   './legal-ai-kk.html', './legal-ai-ru.html', './legal-ai-en.html', './academy-preview.html',
   './favicon.svg', './logo.png', './style.css?v=v1-design-2', './visual.css?v=global-redesign-3', './mobile-navigation.js?v=1',
-  './ed-home.css?v=home-brand-7', './global-design.css?v=phase6', './card-system.css?v=card-system-1', './app.js?v=global-redesign-11',
+  './ed-home.css?v=home-brand-7', './global-design.css?v=phase6', './card-system.css?v=card-system-1', './breadcrumbs.css?v=breadcrumbs-1', './app.js?v=global-redesign-11',
   './cases.js?v=5.1.4', './glossary.js?v=5.0', './visual.js?v=design-system-2',
   './design-controls.js?v=2', './site-search.js?v=3', './ed-home.js?v=global-redesign-2',
-  './home-layout-controls.mjs?v=3', './home-layout-core.mjs',
+  './home-layout-controls.mjs?v=3', './home-layout-core.mjs', './breadcrumbs.js?v=breadcrumbs-1',
   './academy-preview.css?v=v1.1.6', './academy-preview.js?v=v1.1.4', './vendor/supabase-js-2.120.0.js',
   './cloud-config.js?v=production-1', './academy-cloud-progress-core.mjs', './academy-cloud-progress.mjs?v=v1.0.0',
   './legal-code.css', './legal-code.js?v=v7-legal-code-3', './pwa.js?v=3'
