@@ -1,5 +1,5 @@
 export const HOME_LAYOUT_KEY = 'lc_home_layout_v1';
-export const HOME_BLOCK_IDS = Object.freeze(['stats', 'learning', 'daily', 'recent']);
+export const HOME_BLOCK_IDS = Object.freeze(['stats', 'learning', 'continue', 'daily', 'recent']);
 
 export function normalizeHomeLayout(value) {
   let parsed = value;

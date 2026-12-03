@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css?v=v1-design-2" />
 <link rel="stylesheet" href="visual.css?v=global-redesign-3" />
-  <link rel="stylesheet" href="ed-home.css?v=home-brand-7" />
+  <link rel="stylesheet" href="ed-home.css?v=home-brand-8" />
   <link rel="stylesheet" href="global-design.css?v=phase6" />
   <link rel="stylesheet" href="card-system.css?v=card-system-1">
 </head>
@@ -68,7 +68,6 @@
   <section id="edPersonalHome" class="ed-personal-home" aria-labelledby="edPersonalTitle" hidden>
     <div><p class="ed-kicker" data-home-kk="ЖЕКЕ КАБИНЕТ" data-home-ru="ЛИЧНЫЙ КАБИНЕТ">ЖЕКЕ КАБИНЕТ</p><h2 id="edPersonalTitle"></h2></div>
     <div class="ed-personal-metrics" aria-live="polite"><span><strong id="edSolvedCount">0</strong><span data-home-kk="шешілген кейс" data-home-ru="решено кейсов">шешілген кейс</span></span><span><strong id="edCorrectCount">0</strong><span data-home-kk="дұрыс жауап" data-home-ru="верных ответов">дұрыс жауап</span></span><span><strong id="edBookmarkCount">0</strong><span data-home-kk="таңдаулы кейс" data-home-ru="кейсов в избранном">таңдаулы кейс</span></span></div>
-    <a class="btn btn-gold" href="cases.html" data-home-kk="Оқуды жалғастыру" data-home-ru="Продолжить обучение">Оқуды жалғастыру</a>
   </section>
   <section class="ed-stats" id="homeStats" data-home-block="stats" aria-label="Платформа туралы">
     <span class="lc-card" data-lc-card-kind="statistic"><strong id="statCasesCount">150</strong><span data-home-kk="қазақ және орыс тіліндегі практикалық кейс" data-home-ru="практических кейсов на казахском и русском">қазақ және орыс тіліндегі практикалық кейс</span></span>
@@ -84,6 +83,11 @@
       <button type="button" id="edProfile" class="ed-module lc-card" data-lc-card-kind="action"><strong data-home-kk="Менің үлгерімім" data-home-ru="Мой прогресс">Менің үлгерімім</strong><span data-home-kk="Нәтижелер мен сертификаттарды қара" data-home-ru="Смотри результаты и сертификаты">Нәтижелер мен сертификаттарды қара</span><span class="ed-module-arrow" aria-hidden="true">→</span></button>
     </div>
   </section>
+  <a class="ed-continue lc-card" href="cases.html" id="homeContinueLink" data-lc-card-kind="action" data-home-block="continue" aria-labelledby="homeContinueTitle" aria-describedby="homeContinueDescription">
+    <p class="ed-kicker"><span data-home-kk="ОҚУДЫ ЖАЛҒАСТЫРУ" data-home-ru="ПРОДОЛЖИТЬ ОБУЧЕНИЕ">ОҚУДЫ ЖАЛҒАСТЫРУ</span></p>
+    <h2 id="homeContinueTitle"><span data-home-kk="Кейстерді зерттеңіз" data-home-ru="Выберите практический кейс">Кейстерді зерттеңіз</span></h2>
+    <p id="homeContinueDescription"></p>
+  </a>
   <section class="ed-daily lc-card" id="homeDaily" data-lc-card-kind="case" data-home-block="daily"><p class="ed-kicker"><span data-home-kk="КҮН КЕЙСІ" data-home-ru="КЕЙС ДНЯ">КҮН КЕЙСІ</span></p><h2 id="edDailyTitle"></h2><p id="edDailyDesc"></p><div id="edDailyOptions"></div><p id="edDailyFeedback" role="status" aria-live="polite"></p><a href="cases.html"><span data-home-kk="Барлық кейстерді ашу" data-home-ru="Открыть все кейсы">Барлық кейстерді ашу</span></a></section>
   <section class="ed-recent" id="homeRecent" data-home-block="recent" aria-labelledby="homeRecentTitle">
     <div class="ed-recent-heading"><div><h2 id="homeRecentTitle"><span data-home-kk="Соңғы ашылғандар" data-home-ru="Недавно открывали">Соңғы ашылғандар</span></h2><p id="homeRecentNote"></p></div><button type="button" id="homeRecentClear" class="btn btn-outline"></button></div>
@@ -103,7 +107,7 @@
     </div>
   </footer>
 
-  <script src="cases.js?v=5.1.4"></script>
+  <script src="cases.js?v=5.1.5"></script>
   <script src="glossary.js?v=5.0"></script>
   <script>
     const homeLanguage = new URLSearchParams(location.search).get('lang');
@@ -111,11 +115,11 @@
       try { localStorage.setItem('lc_lang', homeLanguage); } catch {}
     }
   </script>
-  <script src="app.js?v=global-redesign-8"></script>
+  <script src="app.js?v=global-redesign-12"></script>
 <script src="visual.js?v=design-system-2"></script>
   <script defer src="design-controls.js?v=2"></script>
-<script src="ed-home.js?v=global-redesign-2"></script>
-  <script type="module" src="home-layout-controls.mjs?v=3"></script>
+<script src="ed-home.js?v=global-redesign-3"></script>
+  <script type="module" src="home-layout-controls.mjs?v=4"></script>
   <script defer src="pwa.js?v=3"></script>
   <script defer src="site-search.js?v=3"></script>
   <script defer src="mobile-navigation.js?v=1"></script>

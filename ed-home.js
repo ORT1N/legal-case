@@ -85,12 +85,38 @@
     : null;
   let selectedAnswer = null;
 
+  function renderContinueLearning() {
+    const link = $('homeContinueLink');
+    const title = $('homeContinueTitle');
+    const description = $('homeContinueDescription');
+    if (!link || !title || !description) return;
+
+    let lastCaseId = '';
+    try { lastCaseId = sessionStorage.getItem('lc_last_opened_case_v1') || ''; } catch (_) {}
+    const lastCase = /^[a-zA-Z0-9_-]{1,80}$/.test(lastCaseId)
+      ? publishedCases.find((item) => item.id === lastCaseId)
+      : null;
+    const locale = root.lang === 'en' ? 'en' : root.lang === 'ru' ? 'ru' : 'kk';
+
+    link.href = lastCase ? `cases.html?view=trainer&case=${encodeURIComponent(lastCase.id)}` : 'cases.html';
+    title.textContent = lastCase
+      ? translate('Соңғы ашылған кейс', 'Последний открытый кейс', 'Your recent practice')
+      : translate('Кейстерді зерттеңіз', 'Выберите практический кейс', 'Explore practice cases');
+    description.textContent = lastCase
+      ? (locale === 'en'
+        ? 'Open the last case you viewed. Case content is currently available in Kazakh and Russian.'
+        : (lastCase.title[locale] || lastCase.title.ru || lastCase.title.kk))
+      : translate('Өмірлік құқықтық жағдайларды талдауды бастаңыз.', 'Начните разбирать практические правовые ситуации.', 'Start with a practical legal scenario.');
+    link.setAttribute('aria-label', `${title.textContent}. ${description.textContent}`);
+  }
+
   function renderCaseOfTheDay() {
     for (const element of document.querySelectorAll('[data-home-kk]')) {
       element.textContent = translate(element.dataset.homeKk, element.dataset.homeRu, element.dataset.homeEn || element.dataset.homeRu);
     }
 
     syncAccountDialog();
+    renderContinueLearning();
     if (root.lang === 'en' || !caseOfTheDay || !$('edDailyTitle')) return;
 
     const language = root.lang === 'ru' ? 'ru' : 'kk';
