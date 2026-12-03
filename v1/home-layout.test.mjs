@@ -13,7 +13,7 @@ test('home layout normalization keeps only known blocks and fills missing defaul
     hidden: ['stats', 'private', 'stats']
   }), {
     version: 1,
-    order: ['daily', 'learning', 'stats', 'continue', 'recent'],
+    order: ['daily', 'learning', 'stats', 'continue', 'favorites', 'recent'],
     hidden: ['stats']
   });
   assert.deepEqual(normalizeHomeLayout('{broken'), { version: 1, order: [...HOME_BLOCK_IDS], hidden: [] });
@@ -21,7 +21,7 @@ test('home layout normalization keeps only known blocks and fills missing defaul
 });
 
 test('home layout serialization round-trips a supported local preference only', () => {
-  const value = { version: 1, order: ['daily', 'stats', 'learning', 'continue', 'recent'], hidden: ['learning'] };
+  const value = { version: 1, order: ['daily', 'stats', 'learning', 'continue', 'favorites', 'recent'], hidden: ['learning'] };
   assert.deepEqual(normalizeHomeLayout(serializeHomeLayout(value)), value);
   assert.equal(HOME_LAYOUT_KEY, 'lc_home_layout_v1');
 });
@@ -30,7 +30,7 @@ test('both home languages expose the same local layout controls and sections', (
   for (const file of ['index.html', 'en.html']) {
     const html = read(file);
     assert.match(html, /id="homeCustomizeButton"/);
-    assert.match(html, /home-layout-controls\.mjs\?v=4/);
+    assert.match(html, /home-layout-controls\.mjs\?v=5/);
     for (const id of HOME_BLOCK_IDS) assert.match(html, new RegExp(`data-home-block="${id}"`));
     assert.match(html, /id="homeRecentItems"/);
   }
@@ -39,6 +39,8 @@ test('both home languages expose the same local layout controls and sections', (
   assert.match(controls, /These settings are stored on this device only/);
   assert.match(controls, /continue: 'Продолжить обучение'/);
   assert.match(controls, /continue: 'Continue learning'/);
+  assert.match(controls, /favorites: 'Избранные кейсы'/);
+  assert.match(controls, /favorites: 'Saved cases'/);
   assert.match(controls, /localStorage\.setItem\(HOME_LAYOUT_KEY/);
   assert.match(controls, /lc_site_recent_pages/);
   assert.match(controls, /lc:recent-pages-changed/);

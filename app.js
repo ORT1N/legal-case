@@ -1109,6 +1109,7 @@
   }
 
   function renderPersonalHome() {
+    renderHomeFavorites();
     const panel = document.getElementById('edPersonalHome');
     if (!panel) return;
     panel.hidden = !state.currentUser;
@@ -1125,6 +1126,41 @@
     if (solved) solved.textContent = String(metrics.totalSolved);
     if (correct) correct.textContent = String(metrics.correctCount);
     if (bookmarks) bookmarks.textContent = String(savedCount);
+  }
+
+  function renderHomeFavorites() {
+    const list = document.getElementById('homeFavoriteItems');
+    if (!list) return;
+    const note = document.getElementById('homeFavoritesNote');
+    const empty = document.getElementById('homeFavoritesEmpty');
+    const published = new Map(state.cases
+      .filter((item) => item.status === 'published' && /^[a-zA-Z0-9_-]{1,80}$/.test(item.id))
+      .map((item) => [item.id, item]));
+    const favorites = state.bookmarks
+      .filter((id, index, all) => typeof id === 'string' && all.indexOf(id) === index && published.has(id))
+      .map((id) => published.get(id))
+      .slice(-3)
+      .reverse();
+
+    if (note) note.textContent = L(
+      'Избранное хранится в этом браузере.',
+      'Таңдаулы кейстер осы браузерде сақталады.',
+      'Favorites are stored in this browser. Case content is currently in Kazakh and Russian.'
+    );
+    if (empty) {
+      empty.hidden = favorites.length > 0;
+      empty.textContent = L('Пока нет избранных кейсов. Отметьте кейс звёздочкой.', 'Әзірге таңдаулы кейстер жоқ. Кейсті жұлдызшамен белгілеңіз.', 'No saved cases yet. Select the star on a case to save it.');
+    }
+
+    list.replaceChildren();
+    for (const item of favorites) {
+      const row = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = `cases.html?view=trainer&case=${encodeURIComponent(item.id)}`;
+      link.textContent = item.title?.[state.lang] || item.title?.ru || item.title?.kk || L('Кейс', 'Кейс', 'Case');
+      row.append(link);
+      list.append(row);
+    }
   }
 
   function renderCategoryFilters() {

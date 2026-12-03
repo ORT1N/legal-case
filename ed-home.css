@@ -20,6 +20,15 @@
 .ed-continue .ed-kicker { font-size: .78rem; letter-spacing: .06em; }
 .ed-continue h2 { font-size: clamp(1.1rem, 2.5vw, 1.5rem); }
 .ed-continue p:not(.ed-kicker) { color: var(--ink-muted); line-height: 1.5; overflow-wrap: anywhere; }
+.ed-favorites { display: grid; gap: 10px; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.ed-favorites h2 { font-size: clamp(1.05rem, 2vw, 1.3rem); }
+.ed-favorites-note, .ed-favorites-empty { color: var(--ink-muted); font-size: .9rem; line-height: 1.5; }
+.ed-favorite-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 8px; list-style: none; padding: 0; margin: 0; }
+.ed-favorite-items a { display: flex; align-items: center; min-height: 48px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.ed-favorite-items a:hover, .ed-favorite-items a:focus-visible { border-color: var(--gold); background: var(--surface-hover); }
+.ed-favorite-items a:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.ed-favorites-all { justify-self: start; min-height: 44px; display: inline-flex; align-items: center; color: var(--gold); text-underline-offset: .2em; }
+.ed-favorites-all:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-radius: 4px; }
 .ed-daily { display: grid; gap: 12px; }
 .ed-home-page .burger { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
 .ed-daily a { color: var(--gold); }
