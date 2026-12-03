@@ -10,7 +10,8 @@ test('cloud export reads only the authenticated owner’s progress and Academy p
   const queries = [];
   const data = {
     v1_case_progress: [{ case_id: 'lc-1', selected_option: 2, updated_at: '2026-12-01T00:00:00Z' }],
-    v1_learning_position: [{ module: 'academy', item: 'labor', position: 3, updated_at: '2026-12-02T00:00:00Z' }]
+    v1_learning_position: [{ module: 'academy', item: 'labor', position: 3, updated_at: '2026-12-02T00:00:00Z' }],
+    v1_academy_exam_result: [{ attempt_id:'a0000000-0000-4000-8000-000000000001',category:'labor',score:80,completed_at:'2026-12-03T00:00:00Z' }]
   };
   const client = { from(table) {
     const query = { table, filters: [], select(columns) { this.columns = columns; return this; },
@@ -23,9 +24,11 @@ test('cloud export reads only the authenticated owner’s progress and Academy p
   const result = await readCloudLearningData(client, user.id);
   assert.equal(result.caseProgress.length, 1);
   assert.equal(result.academyPositions.length, 1);
+  assert.equal(result.academyExamResults.length, 1);
   assert.deepEqual(queries.map(({ table, columns, filters }) => ({ table, columns, filters })), [
     { table: 'v1_case_progress', columns: 'case_id,selected_option,updated_at', filters: [['user_id', user.id]] },
-    { table: 'v1_learning_position', columns: 'module,item,position,updated_at', filters: [['user_id', user.id], ['module', 'academy']] }
+    { table: 'v1_learning_position', columns: 'module,item,position,updated_at', filters: [['user_id', user.id], ['module', 'academy']] },
+    { table: 'v1_academy_exam_result', columns: 'attempt_id,category,score,completed_at', filters: [['user_id', user.id]] }
   ]);
 });
 
@@ -51,6 +54,7 @@ test('account export minimizes fields and excludes IIN, auth IDs, browser-only d
     user: { ...user, user_metadata: { IIN: '123456789012', full_name: 'Private Name' } },
     caseProgress: [{ user_id: user.id, case_id: 'lc-1', selected_option: 2, updated_at: '2026-12-01T00:00:00Z' }],
     academyPositions: [{ user_id: user.id, module: 'academy', item: 'labor', position: 3, updated_at: '2026-12-02T00:00:00Z' }],
+    academyExamResults: [{ user_id:user.id,attempt_id:'a0000000-0000-4000-8000-000000000001',category:'labor',score:80,completed_at:'2026-12-03T00:00:00Z',iin:'123456789012',answers:[1,2] }],
     appearancePreferences: { version: 1, theme: 'dark', accent: 'gold', unknown: 'secret', updatedAt: 10 },
     exportedAt: '2026-12-03T00:00:00Z'
   });
@@ -58,8 +62,10 @@ test('account export minimizes fields and excludes IIN, auth IDs, browser-only d
   assert.equal(result.account.email, user.email);
   assert.equal(result.learning.caseProgress[0].caseId, 'lc-1');
   assert.equal(result.learning.academyPositions[0].course, 'labor');
+  assert.deepEqual(result.learning.academyExamResults[0], { attemptId:'a0000000-0000-4000-8000-000000000001',category:'labor',score:80,completedAt:'2026-12-03T00:00:00Z' });
   assert.deepEqual(result.appearancePreferences, { version: 1, theme: 'dark', accent: 'gold', updatedAt: 10 });
   assert.match(serialized, /IIN and name fields/);
+  assert.match(serialized, /cloud Academy practice exam results/);
   assert.doesNotMatch(serialized, /123456789012|Private Name|user_id|user-1|guest-progress/);
 });
 
@@ -77,7 +83,7 @@ test('account UI explains export scope in three languages and verifies sessions 
   const worker = read('sw.js');
   assert.match(html, /id="accountDataExport"[^>]*hidden/);
   assert.match(html, /id="exportAccountData"/);
-  assert.match(html, /cloud-auth\.js\?v=production-7/);
+  assert.match(html, /cloud-auth\.js\?v=production-8/);
   for (const text of ['exportTitle', 'exportIntro', 'exportButton', 'exportWorking', 'exportSuccess', 'exportFailed']) assert.match(script, new RegExp(`${text}:`));
   assert.match(script, /await verifiedSyncUser\(\)/);
   assert.match(script, /latestUser\.id !== user\.id/);
@@ -85,4 +91,5 @@ test('account UI explains export scope in three languages and verifies sessions 
   assert.match(style, /\.account-data-export/);
   assert.doesNotMatch(script, /service_role|secret_key/i);
   assert.match(worker, /case-language-filter\.js\?v=1/);
+  assert.match(script, /practice exam results/);
 });
