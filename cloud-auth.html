@@ -7,13 +7,13 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>Бұлттық аккаунт · LEGAL CASE</title>
   <link rel="stylesheet" href="style.css?v=v1-design-2">
-  <link rel="stylesheet" href="cloud-auth.css?v=5.3.3">
+  <link rel="stylesheet" href="cloud-auth.css?v=5.3.4">
   <link rel="stylesheet" href="visual.css?v=global-redesign-3">
   <link rel="stylesheet" href="global-design.css?v=phase8">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="case-progress-sync.js?v=1"></script>
-  <script defer src="cloud-auth.js?v=production-5"></script>
+  <script defer src="cloud-auth.js?v=production-6"></script>
   <script defer src="visual.js?v=design-system-3"></script>
   <script defer src="design-controls.js?v=2"></script>
 </head>
@@ -65,6 +65,12 @@
           <a href="cases.html" class="btn btn-gold" data-text="trainer">Тренажерге өту</a>
           <button id="logout" type="button" class="btn btn-outline" data-text="logout">Шығу</button>
         </div>
+        <section id="accountDataExport" class="account-data-export" aria-labelledby="accountDataExportTitle" hidden>
+          <h2 id="accountDataExportTitle" data-text="exportTitle">Скачать данные аккаунта</h2>
+          <p data-text="exportIntro">В файл войдут данные аккаунта, сохранённые в облаке. Локальные данные браузера не включаются. Файл скачивается на это устройство; храните его конфиденциально.</p>
+          <button id="exportAccountData" type="button" class="btn btn-outline" data-text="exportButton">Скачать облачные данные</button>
+          <p id="exportStatus" role="status" aria-live="polite"></p>
+        </section>
         <section id="designSync" class="design-sync" aria-labelledby="designSyncTitle" hidden>
           <h2 id="designSyncTitle" data-text="designSyncTitle">Дизайн баптауларын синхрондау</h2>
           <p data-text="designSyncIntro">Аккаунтқа тек осы құрылғының көрініс баптаулары сақталады. Жауаптар мен жеке деректер қосылмайды.</p>

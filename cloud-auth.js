@@ -54,7 +54,11 @@
       designSaved: 'Осы құрылғының дизайн баптаулары аккаунтқа сақталды.',
       designRestored: 'Аккаунттың дизайн баптаулары осы құрылғыда қолданылды.',
       designMissing: 'Аккаунтта әлі сақталған дизайн баптаулары жоқ.',
-      designSyncFailed: 'Баптауларды синхрондау мүмкін болмады. Байланысты тексеріп, қайта кіріңіз.'
+      designSyncFailed: 'Баптауларды синхрондау мүмкін болмады. Байланысты тексеріп, қайта кіріңіз.',
+      exportTitle: 'Аккаунт деректерін жүктеу',
+      exportIntro: 'Файлға расталған электрондық пошта, бұлттағы кейс жауаптары, Академиядағы оқу орны және рұқсат етілген көрініс баптаулары кіреді. ЖСН мен аты-жөні, браузердегі жергілікті жазбалар, таңдаулылар мен черновиктер кірмейді. Файл осы құрылғыға жүктеледі; оны құпия сақтаңыз.',
+      exportButton: 'Бұлттағы деректерді жүктеу', exportWorking: 'Аккаунт деректері оқылып жатыр…',
+      exportSuccess: 'Экспорт файлы жүктелді.', exportFailed: 'Экспорт орындалмады. Есептік жазбаға кіріп, байланысты тексеріңіз.'
     },
     ru: {
       brand: 'Правовой тренажёр', home: '← На главную', title: 'Облачный аккаунт',
@@ -108,7 +112,11 @@
       designSaved: 'Настройки оформления этого устройства сохранены в аккаунте.',
       designRestored: 'Настройки оформления аккаунта применены на этом устройстве.',
       designMissing: 'В аккаунте пока нет сохранённых настроек оформления.',
-      designSyncFailed: 'Не удалось синхронизировать настройки. Проверьте подключение и войдите снова.'
+      designSyncFailed: 'Не удалось синхронизировать настройки. Проверьте подключение и войдите снова.',
+      exportTitle: 'Скачать данные аккаунта',
+      exportIntro: 'В файл войдут подтверждённая электронная почта, облачные ответы на кейсы, учебная позиция в Академии и разрешённые настройки оформления. ИИН и ФИО, локальные записи браузера, избранное и черновики не включаются. Файл скачивается на это устройство; храните его конфиденциально.',
+      exportButton: 'Скачать облачные данные', exportWorking: 'Читаем данные аккаунта…',
+      exportSuccess: 'Файл экспорта скачан.', exportFailed: 'Не удалось выполнить экспорт. Войдите в аккаунт и проверьте соединение.'
     },
     en: {
       brand: 'Legal learning platform', home: '← Home', title: 'Cloud account',
@@ -162,7 +170,11 @@
       designSaved: 'This device’s appearance settings were saved to the account.',
       designRestored: 'The account’s appearance settings were applied on this device.',
       designMissing: 'No appearance settings have been saved to this account yet.',
-      designSyncFailed: 'Could not sync settings. Check your connection and sign in again.'
+      designSyncFailed: 'Could not sync settings. Check your connection and sign in again.',
+      exportTitle: 'Download account data',
+      exportIntro: 'The file includes your confirmed email, cloud case answers, Academy course positions, and allowlisted appearance preferences. It excludes IIN and names, browser-only records, bookmarks, and drafts. The file downloads to this device; keep it private.',
+      exportButton: 'Download cloud data', exportWorking: 'Reading account data…',
+      exportSuccess: 'The export file was downloaded.', exportFailed: 'Could not export data. Sign in and check your connection.'
     }
   };
   const el = id => document.getElementById(id);
@@ -199,6 +211,8 @@
   let designSyncBusy = false;
   let designSyncNotice = '';
   let syncedDesignUserId = null;
+  let exportBusy = false;
+  let exportNotice = '';
 
   function render() {
     const t = copy[lang];
@@ -222,6 +236,9 @@
     el('designSync').hidden = !ready || !canSyncDesign;
     for (const id of ['designSave', 'designRestore']) el(id).disabled = designSyncBusy || busy || !canSyncDesign;
     el('designSyncStatus').textContent = copy[lang][designSyncNotice] || '';
+    el('accountDataExport').hidden = !ready || !canSyncDesign;
+    el('exportAccountData').disabled = exportBusy || busy || !canSyncDesign;
+    el('exportStatus').textContent = t[exportNotice] || '';
     el('password').autocomplete = mode === 'login' ? 'current-password' : 'new-password';
     el('submit').textContent = t[mode];
     el('resend').hidden = !canResend;
@@ -651,6 +668,42 @@
   el('designSave').onclick = () => syncDesignPreferences('save');
   el('designRestore').onclick = () => syncDesignPreferences('restore');
 
+  async function exportAccountData() {
+    if (exportBusy) return;
+    exportBusy = true;
+    exportNotice = 'exportWorking';
+    render();
+    try {
+      const user = await verifiedSyncUser();
+      const exporter = await import('./account-data-export.mjs');
+      const learning = await exporter.readCloudLearningData(client, user.id);
+      const latestUser = await verifiedSyncUser();
+      if (latestUser.id !== user.id) throw new Error('Account changed during export');
+      if (!designPreferencesApi) designPreferencesApi = await import('./design-preferences.mjs');
+      const appearancePreferences = designPreferencesApi.sanitizeDesignPreferences(
+        latestUser.user_metadata?.lc_design_preferences
+      );
+      const file = exporter.buildCloudAccountExport({ user: latestUser, ...learning, appearancePreferences });
+      const blob = new Blob([JSON.stringify(file, null, 2)], { type: 'application/json;charset=utf-8' });
+      const objectUrl = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = objectUrl;
+      anchor.download = `legal-case-account-export-${new Date().toISOString().slice(0, 10)}.json`;
+      anchor.hidden = true;
+      document.body.append(anchor);
+      anchor.click();
+      anchor.remove();
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+      exportNotice = 'exportSuccess';
+    } catch {
+      exportNotice = 'exportFailed';
+    } finally {
+      exportBusy = false;
+      render();
+    }
+  }
+  el('exportAccountData').onclick = exportAccountData;
+
   async function init() {
     render();
     try {
@@ -670,6 +723,7 @@
       auth.onAuthStateChange((event, nextSession) => {
         if (session?.user?.id !== nextSession?.user?.id) {
           syncedDesignUserId = null;
+          exportNotice = '';
           designSyncNotice = '';
           syncPlan = null;
           syncMeta = null;

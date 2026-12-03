@@ -15,6 +15,11 @@
 .cloud-card button, .cloud-actions a { min-height: 44px; }
 .cloud-card [hidden] { display: none; }
 .cloud-actions { margin-top: 16px; }
+.account-data-export { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.account-data-export h2 { margin-top: 0; }
+.account-data-export p { color: var(--ink-muted); line-height: 1.5; }
+.account-data-export button { width: 100%; padding: 10px 12px; white-space: normal; }
+#exportStatus { min-height: 1.5em; margin-bottom: 0; overflow-wrap: anywhere; }
 #resend, #status:not(:empty) { margin-top: 16px; }
 #status, #account-email { color: var(--ink); overflow-wrap: anywhere; }
 #status[data-error="true"] { color: var(--danger); }
