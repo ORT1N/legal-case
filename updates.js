@@ -9,8 +9,8 @@
       eyebrow: 'LEGAL CASE · САЙТ ЖАҢАРТУЛАРЫ', title: 'Сайт жаңартулары', intro: 'Сайтқа енгізілген соңғы өзгерістер. Бұл бөлім заңнама жаңалықтарын жарияламайды.',
       list: 'Жаңартулар тізімі', homeLink: 'Басты бетке оралу', region: 'Қазақстан Республикасы', project: 'Жоба туралы', help: 'Көмек', description: 'LEGAL CASE сайтындағы соңғы өзгерістер. Заңнама жаңалықтары емес.', brandLabel: 'LEGAL CASE — басты бет',
       entries: [
-        ['Ағылшын тіліндегі кейстер: тауар ақауы және қызмет', 'Толық ағылшын мәтіні бар кейстер 54-тен 66-ға дейін көбейді. Жалпы оқу сценарийлерінде нақты бап көрсетілмеген; қолданылатын заң мен ерекшеліктерді бөлек тексеру керек.'],
-        ['Ағылшын тіліндегі тағы 12 кейс', 'Толық ағылшын мәтіні бар кейстер 42-ден 54-ке дейін көбейді. Жалпы оқу сценарийлеріне нақты бап немесе Әділет сілтемесі қосылған жоқ; қолданылатын заң нормалары мен ерекшеліктерін бөлек тексеру қажет.'],
+        ['Ағылшын тіліндегі кейстер: дербес деректер және онлайн мәмілелер', 'Толық ағылшын мәтіні бар кейстер 66-дан 78-ге дейін көбейді. Жалпы оқу сценарийлерінде нақты бап көрсетілмеген; қолданылатын заң мен ерекшеліктерді бөлек тексеру керек.'],
+        ['Ағылшын тіліндегі кейстер: тауар және қызмет', 'Толық ағылшын мәтіні бар кейстер 54-тен 66-ға дейін көбейді. Жалпы оқу сценарийлеріне нақты бап немесе Әділет сілтемесі қосылған жоқ; қолданылатын заң нормалары мен ерекшеліктерін бөлек тексеру қажет.'],
         ['Ағылшын тіліндегі тағы 12 оқу кейсі', 'Толық ағылшын мәтіні бар оқу кейстері 30-дан 42-ге дейін көбейді. Бұл жалпы оқу сценарийлері нақты бапқа сілтеме жасамайды; қолданыстағы заң мен ерекшеліктерді тексеру қажет.'],
         ['Ағылшын тіліндегі 14 жаңа кейс', 'Ағылшын тіліндегі толық мәтіні бар кейстер саны 16-дан 30-ға өсті. Заңға қатысты кейстерде Әділет сілтемелері мен сараптамалық тексеру туралы ескертпелер бар.'],
         ['Бұрын сақталған кейстерді жаңарту', 'Сақталған кіріктірілген кейстер енді мәтіні ресми алдыңғы нұсқамен дәл сәйкес келсе ғана түзетілген нұсқаға көшеді. Қолданушының жеке мәтіні мен оқу прогресі сақталады.'],
@@ -28,8 +28,8 @@
       eyebrow: 'LEGAL CASE · ОБНОВЛЕНИЯ САЙТА', title: 'История обновлений', intro: 'Последние изменения сайта. Этот раздел не публикует новости об изменениях законодательства.',
       list: 'Список обновлений', homeLink: 'Вернуться на главную', region: 'Республика Казахстан', project: 'О проекте', help: 'Помощь', description: 'Последние изменения сайта LEGAL CASE. Не новости законодательства.', brandLabel: 'LEGAL CASE — главная',
       entries: [
-        ['Кейсы на английском: дефект товара и оплаченная услуга', 'Число кейсов с полным английским текстом выросло с 54 до 66. Общие учебные сценарии не содержат конкретной статьи закона; применимые нормы и исключения нужно проверять отдельно.'],
-        ['Ещё 12 кейсов на английском', 'Число кейсов с полным английским текстом выросло с 42 до 54. Общие учебные сценарии не привязаны к конкретной статье или ссылке «Әділет»; применимое право и исключения нужно проверять отдельно.'],
+        ['Кейсы на английском: персональные данные и электронные сделки', 'Число кейсов с полным английским текстом выросло с 66 до 78. Общие учебные сценарии не содержат конкретной статьи закона; применимые нормы и исключения нужно проверять отдельно.'],
+        ['Ещё 12 кейсов на английском: товары и услуги', 'Число кейсов с полным английским текстом выросло с 54 до 66. Общие учебные сценарии не привязаны к конкретной статье или ссылке «Әділет»; применимое право и исключения нужно проверять отдельно.'],
         ['Ещё 12 учебных кейсов на английском', 'Полный английский текст появился ещё у 12 учебных кейсов; теперь таких кейсов 42 из 150. Это общие сценарии без ссылки на конкретную статью — применимое право и исключения нужно уточнять.'],
         ['Ещё 14 кейсов на английском', 'Число кейсов с полным английским текстом выросло с 16 до 30. Для кейсов о законодательстве приведены ссылки на «Әділет» и оговорки о необходимости экспертной сверки.'],
         ['Обновление сохранённых кейсов', 'Сохранённые встроенные кейсы обновляются только при точном совпадении со старой официальной редакцией. Пользовательский текст и учебный прогресс сохраняются.'],
@@ -47,8 +47,8 @@
       eyebrow: 'LEGAL CASE · SITE UPDATES', title: 'Update history', intro: 'Recent changes to the website. This page does not report legal changes.',
       list: 'Update list', homeLink: 'Back to home', region: 'Republic of Kazakhstan', project: 'About the project', help: 'Help', description: 'Recent LEGAL CASE website updates. Not legal news.', brandLabel: 'LEGAL CASE home',
       entries: [
-        ['English cases: product defects and paid services', 'The English catalog now provides complete text for 66 cases, up from 54. These general learning scenarios do not identify a specific statutory article; verify applicable law and exceptions separately.'],
-        ['12 more cases in English', 'Complete English text is now available for 12 more cases, bringing the total from 42 to 54. These general practice scenarios do not cite a specific article or Adilet provision; check applicable law and exceptions separately.'],
+        ['English cases: personal data and online transactions', 'The English catalog now provides complete text for 78 cases, up from 66. These general learning scenarios do not identify a specific statutory article; verify applicable law and exceptions separately.'],
+        ['12 more cases in English: products and services', 'Complete English text is now available for 12 more cases, bringing the total from 54 to 66. These general practice scenarios do not cite a specific article or Adilet provision; check applicable law and exceptions separately.'],
         ['12 more practice cases in English', 'Complete English text is now available for 12 additional practice cases, bringing the total to 42 of 150. These general scenarios do not cite a specific statutory article; verify the applicable law and exceptions.'],
         ['14 more cases in English', 'The number of cases with complete English text has increased from 16 to 30. Statutory cases link to Adilet and retain a note that expert review is needed.'],
         ['Refresh for saved case copies', 'Saved built-in cases now pick up verified corrections when their text exactly matches an earlier official version. Custom case text and learner progress remain unchanged.'],

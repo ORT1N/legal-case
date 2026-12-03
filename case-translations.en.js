@@ -887,6 +887,102 @@
         'Replace analysis with a personal opinion.'
       ]),
       explanation: 'Identify the participants, timeline, evidence, and possible remedies. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-7-1': Object.freeze({
+      sourceFingerprint: '86174b13',
+      title: "Personal data — First step",
+      desc: "A service publishes a participant’s contact details without a clear basis. What is the most reasonable action?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Treat the dispute as automatically resolved","Destroy the documents","Request the processing basis and ask for unlawful disclosure to stop","Ignore the circumstances"]),
+      explanation: "Request the processing basis and ask for unlawful disclosure to stop. In this scenario, request the processing basis and ask for unlawful disclosure to stop. The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-7-2': Object.freeze({
+      sourceFingerprint: '54fd762e',
+      title: "Personal data — Evidence",
+      desc: "A service publishes a participant’s contact details without a clear basis. Which materials would help establish the facts first?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Anonymous rumors","Unrelated promotional materials","Unsupported assumptions","A screenshot of the publication and the consent terms"]),
+      explanation: "A screenshot of the publication and the consent terms. In this scenario, a screenshot of the publication and the consent terms. The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-7-3': Object.freeze({
+      sourceFingerprint: 'c68fc2d9',
+      title: "Personal data — Objection",
+      desc: "A service publishes a participant’s contact details without a clear basis. The other party denies the facts. How should that objection be assessed?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Compare the parties’ positions with the documents: the publication screenshot and consent terms","Always believe the first party","Stop checking the evidence","Treat silence as an admission"]),
+      explanation: "Compare the parties’ positions with the documents: the publication screenshot and consent terms. In this scenario, compare the parties’ positions with the documents: the publication screenshot and consent terms The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-7-4': Object.freeze({
+      sourceFingerprint: 'fda40e5b',
+      title: "Personal data — Legal classification",
+      desc: "A service publishes a participant’s contact details without a clear basis. How should a legal assessment be prepared when facts are incomplete?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Apply any familiar statute","Clarify the facts, applicable rules, and exceptions","Choose a rule by its title without reading it","Guarantee the outcome in advance"]),
+      explanation: "Clarify the facts, applicable rules, and exceptions. In this scenario, clarify the facts, applicable rules, and exceptions The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-7-5': Object.freeze({
+      sourceFingerprint: 'f3daf4bf',
+      title: "Personal data — Procedure",
+      desc: "A service publishes a participant’s contact details without a clear basis. What should be checked before seeking protection?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Only how well-known the authority is","Only what acquaintances think","The authority’s competence, deadlines, and required documents","Nothing; deadlines are always the same"]),
+      explanation: "The authority’s competence, deadlines, and required documents. In this scenario, check the authority’s competence, deadlines, and required documents The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-7-6': Object.freeze({
+      sourceFingerprint: 'f4f4f5b0',
+      title: "Personal data — Comprehensive analysis",
+      desc: "A service publishes a participant’s contact details without a clear basis. Conflicting documents and a new participant have emerged. How should the analysis be structured?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Assess only the latest document","Ignore the new participant","Replace analysis with a personal opinion","Identify the participants, timeline, evidence, and possible remedies"]),
+      explanation: "Identify the participants, timeline, evidence, and possible remedies. In this scenario, identify the participants, timeline, evidence, and possible remedies The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-8-1': Object.freeze({
+      sourceFingerprint: '6737c730',
+      title: "Electronic transaction — First step",
+      desc: "A buyer disputes an order placed through their account. What is the most reasonable action?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Treat the dispute as automatically resolved","Destroy the documents","Ignore the circumstances","Check the order confirmation and the circumstances of account access"]),
+      explanation: "Check the order confirmation and the circumstances of account access. In this scenario, check the order confirmation and the circumstances of account access. The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-8-2': Object.freeze({
+      sourceFingerprint: 'd80a03f3',
+      title: "Electronic transaction — Evidence",
+      desc: "A buyer disputes an order placed through their account. Which materials would help establish the facts first?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Notifications, order history, and payment history","Anonymous rumors","Unrelated promotional materials","Unsupported assumptions"]),
+      explanation: "Notifications, order history, and payment history. In this scenario, notifications, order history, and payment history. The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-8-3': Object.freeze({
+      sourceFingerprint: '4c8c27ba',
+      title: "Electronic transaction — Objection",
+      desc: "A buyer disputes an order placed through their account. The other party denies the facts. How should that objection be assessed?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Always believe the first party","Compare the parties’ positions with the documents: notifications, order history, and payment history","Stop checking the evidence","Treat silence as an admission"]),
+      explanation: "Compare the parties’ positions with the documents: notifications, order history, and payment history. In this scenario, compare the parties’ positions with the documents: notifications, order history, and payment history The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-8-4': Object.freeze({
+      sourceFingerprint: 'a9f0d75c',
+      title: "Electronic transaction — Legal classification",
+      desc: "A buyer disputes an order placed through their account. How should a legal assessment be prepared when facts are incomplete?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Apply any familiar statute","Choose a rule by its title without reading it","Clarify the facts, applicable rules, and exceptions","Guarantee the outcome in advance"]),
+      explanation: "Clarify the facts, applicable rules, and exceptions. In this scenario, clarify the facts, applicable rules, and exceptions The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-8-5': Object.freeze({
+      sourceFingerprint: 'f49cff5e',
+      title: "Electronic transaction — Procedure",
+      desc: "A buyer disputes an order placed through their account. What should be checked before seeking protection?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Only how well-known the authority is","Only what acquaintances think","Nothing; deadlines are always the same","The authority’s competence, deadlines, and required documents"]),
+      explanation: "The authority’s competence, deadlines, and required documents. In this scenario, check the authority’s competence, deadlines, and required documents The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-8-6': Object.freeze({
+      sourceFingerprint: '23e4046d',
+      title: "Electronic transaction — Comprehensive analysis",
+      desc: "A buyer disputes an order placed through their account. Conflicting documents and a new participant have emerged. How should the analysis be structured?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Identify the participants, timeline, evidence, and possible remedies","Assess only the latest document","Ignore the new participant","Replace analysis with a personal opinion"]),
+      explanation: "Identify the participants, timeline, evidence, and possible remedies. In this scenario, identify the participants, timeline, evidence, and possible remedies The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
     })
   });
 
