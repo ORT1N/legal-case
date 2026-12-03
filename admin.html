@@ -16,10 +16,10 @@
       } catch { document.documentElement.dataset.theme = 'system'; }
     })();
   </script>
-  <link rel="stylesheet" href="admin.css?v=admin-security-1">
+  <link rel="stylesheet" href="admin.css?v=admin-security-2">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
-  <script defer src="admin.js?v=admin-security-1"></script>
+  <script defer src="admin.js?v=admin-security-2"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -148,6 +148,19 @@
         </div>
         <div class="health-toolbar"><p id="healthStatus" class="muted" role="status" aria-live="polite"></p><button id="healthRefresh" class="button secondary" type="button" data-copy="healthRefresh">Проверить снова</button></div>
         <ul id="healthRows" class="health-list" data-copy-label="healthChecks"></ul>
+      </section>
+      <section id="releasePanel" class="panel release-panel" hidden aria-labelledby="releaseTitle">
+        <div class="translation-heading">
+          <div><h2 id="releaseTitle" data-copy="releaseTitle">Центр релизов</h2><p class="muted" data-copy="releaseIntro">Показывается только публичная ревизия опубликованного сайта. Данные аккаунтов не читаются.</p></div>
+          <button id="closeRelease" class="button secondary" type="button" data-copy="releaseClose">К модулям</button>
+        </div>
+        <div class="release-current">
+          <strong id="releaseCurrent" data-copy="releaseCurrent">Текущая опубликованная ревизия</strong>
+          <a id="releaseRevision" hidden target="_blank" rel="noopener noreferrer" data-copy-label="releaseCommitLabel"></a>
+        </div>
+        <p id="releaseStatus" class="muted" role="status" aria-live="polite"></p>
+        <p><a href="updates.html" data-copy="releaseHistory">История обновлений сайта</a></p>
+        <button id="releaseRefresh" class="button secondary" type="button" data-copy="releaseRefresh">Проверить снова</button>
       </section>
     </section>
 

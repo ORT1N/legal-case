@@ -21,6 +21,9 @@
   Object.assign(copy.kk, { healthTitle:'Жүйе күйі', healthIntro:'Тек сайттың ашық қолжетімділігі мен қорғалған сессияңыз тексеріледі. Пайдаланушы деректері оқылмайды.', healthClose:'Модульдерге оралу', healthRefresh:'Қайта тексеру', healthLoading:'Жүйе күйі тексерілуде…', healthChecked:'Соңғы тексеру', healthChecks:'Жүйе күйін тексеру', healthSite:'Жарияланған сайт', healthBuild:'Жарияланған нұсқа', healthPwa:'Офлайн қабық', healthAccess:'Әкімші сессиясы', healthReady:'Қолжетімді', healthUnavailable:'Қолжетімсіз', healthRevision:'Нұсқа', healthNoSite:'Жарияланған сайтқа қол жеткізу мүмкін болмады.', healthNoRevision:'Жарияланым нұсқасын растау мүмкін болмады.', healthNoShell:'Офлайн қабық нұсқасын растау мүмкін болмады.', healthNoAccess:'Қорғалған сессияны растау мүмкін болмады.', healthOpen:'Тексеру', theme:'Әкімші панелінің тақырыбы', themeSystem:'Жүйелік', themeLight:'Жарық', themeDark:'Қараңғы' });
   Object.assign(copy.ru, { healthTitle:'Состояние системы', healthIntro:'Проверяются только публичная доступность сайта и ваша защищённая сессия. Данные пользователей не читаются.', healthClose:'К модулям', healthRefresh:'Проверить снова', healthLoading:'Проверяем состояние системы…', healthChecked:'Последняя проверка', healthChecks:'Проверки состояния системы', healthSite:'Опубликованный сайт', healthBuild:'Опубликованная версия', healthPwa:'Офлайн-оболочка', healthAccess:'Сессия администратора', healthReady:'Доступно', healthUnavailable:'Недоступно', healthRevision:'Ревизия', healthNoSite:'Не удалось открыть опубликованный сайт.', healthNoRevision:'Не удалось подтвердить ревизию публикации.', healthNoShell:'Не удалось подтвердить версию офлайн-оболочки.', healthNoAccess:'Не удалось подтвердить защищённую сессию.', healthOpen:'Проверить', theme:'Тема административной панели', themeSystem:'Системная', themeLight:'Светлая', themeDark:'Тёмная' });
   Object.assign(copy.en, { healthTitle:'System health', healthIntro:'Checks only public site availability and your protected session. No learner records are read.', healthClose:'Back to modules', healthRefresh:'Check again', healthLoading:'Checking system health…', healthChecked:'Last checked', healthChecks:'System health checks', healthSite:'Published site', healthBuild:'Published revision', healthPwa:'Offline shell', healthAccess:'Admin session', healthReady:'Available', healthUnavailable:'Unavailable', healthRevision:'Revision', healthNoSite:'Could not open the published site.', healthNoRevision:'Could not confirm the published revision.', healthNoShell:'Could not confirm the offline shell version.', healthNoAccess:'Could not confirm the protected session.', healthOpen:'Check', theme:'Admin panel theme', themeSystem:'System', themeLight:'Light', themeDark:'Dark' });
+  Object.assign(copy.kk, { releaseTitle:'Релиздер орталығы', releaseIntro:'Жарияланған сайттың ашық ревизиясы көрсетіледі. Аккаунт деректері оқылмайды.', releaseClose:'Модульдерге оралу', releaseRefresh:'Қайта тексеру', releaseCurrent:'Сайттың қазіргі жарияланған ревизиясы', releaseChecked:'Тексерілген уақыт', releaseLoading:'Жарияланған ревизия тексерілуде…', releaseUnavailable:'Жарияланған ревизияны немесе осы модульге қолжетімділікті растау мүмкін болмады.', releaseCommitLabel:'Жарияланған код ревизиясын ашу', releaseHistory:'Сайт жаңартуларының тарихы', releaseOpen:'Релизді көру' });
+  Object.assign(copy.ru, { releaseTitle:'Центр релизов', releaseIntro:'Показывается публичная ревизия опубликованного сайта. Данные аккаунтов не читаются.', releaseClose:'К модулям', releaseRefresh:'Проверить снова', releaseCurrent:'Текущая опубликованная ревизия сайта', releaseChecked:'Время проверки', releaseLoading:'Проверяем опубликованную ревизию…', releaseUnavailable:'Не удалось подтвердить опубликованную ревизию или доступ к модулю.', releaseCommitLabel:'Открыть ревизию опубликованного кода', releaseHistory:'История обновлений сайта', releaseOpen:'Открыть релиз' });
+  Object.assign(copy.en, { releaseTitle:'Release center', releaseIntro:'Shows the public revision of the deployed site. Account data is not read.', releaseClose:'Back to modules', releaseRefresh:'Check again', releaseCurrent:'Current deployed site revision', releaseChecked:'Checked at', releaseLoading:'Checking the deployed revision…', releaseUnavailable:'Could not verify the deployed revision or access to this module.', releaseCommitLabel:'Open the deployed code revision', releaseHistory:'Website update history', releaseOpen:'View release' });
   Object.assign(copy.kk, { setupMfa:'Аутентификаторды баптау' });
   Object.assign(copy.ru, { setupMfa:'Настроить приложение-аутентификатор' });
   Object.assign(copy.en, { setupMfa:'Set up authenticator app' });
@@ -59,6 +62,10 @@
   let healthBackFocus = null;
   let healthRows = [];
   let healthCheckedAt = null;
+  let releaseBusy = false;
+  let releaseBackFocus = null;
+  let releaseCheckedAt = null;
+  let releaseUnavailable = false;
   let translationLoadedFor = '';
   let translationOriginalBody = '';
   let translationBackFocus = null;
@@ -239,6 +246,15 @@
       action.addEventListener('click', () => openSystemHealth(action));
       card.append(action);
     }
+    if (module.slug === 'release-center') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.textContent = t('releaseOpen');
+      action.dataset.moduleAction = 'release-center';
+      action.addEventListener('click', () => openReleaseCenter(action));
+      card.append(action);
+    }
     return card;
   }
 
@@ -341,6 +357,79 @@
     renderHealthStatus();
     healthBusy = false;
     byId('healthRefresh').disabled = false;
+  }
+
+  function openReleaseCenter(button) {
+    if (!activeModules.some(module => module.slug === 'release-center')) return;
+    releaseBackFocus = button;
+    byId('moduleGroups').hidden = true;
+    byId('moduleNotice').hidden = true;
+    byId('translationPanel').hidden = true;
+    byId('auditPanel').hidden = true;
+    byId('systemHealthPanel').hidden = true;
+    byId('releasePanel').hidden = false;
+    byId('releaseRefresh').focus();
+    loadReleaseRevision();
+  }
+
+  function closeReleaseCenter() {
+    byId('releasePanel').hidden = true;
+    byId('moduleGroups').hidden = false;
+    byId('moduleNotice').hidden = false;
+    (releaseBackFocus?.isConnected ? releaseBackFocus : byId('refreshModules')).focus();
+  }
+
+  function renderReleaseStatus() {
+    const statusNode = byId('releaseStatus');
+    if (releaseBusy) {
+      statusNode.textContent = t('releaseLoading');
+      return;
+    }
+    if (releaseUnavailable) {
+      statusNode.textContent = t('releaseUnavailable');
+      return;
+    }
+    if (!releaseCheckedAt) {
+      statusNode.textContent = '';
+      return;
+    }
+    const locale = lang === 'kk' ? 'kk-KZ' : lang === 'en' ? 'en-US' : 'ru-RU';
+    statusNode.textContent = `${t('releaseChecked')}: ${new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(releaseCheckedAt)}`;
+  }
+
+  async function loadReleaseRevision() {
+    if (releaseBusy || !client || !activeModules.some(module => module.slug === 'release-center')) return;
+    releaseBusy = true;
+    releaseUnavailable = false;
+    const link = byId('releaseRevision');
+    link.hidden = true;
+    link.removeAttribute('href');
+    byId('releaseRefresh').disabled = true;
+    renderReleaseStatus();
+    try {
+      const [access, response] = await Promise.all([
+        client.rpc('lc_my_admin_modules'),
+        fetchPublicHealthAsset('build-info.json')
+      ]);
+      if (access.error || !Array.isArray(access.data) || !access.data.some(module => module.slug === 'release-center')) throw new Error('permission');
+      if (!response.ok) throw new Error('build');
+      const build = await response.json();
+      const revision = typeof build.revision === 'string' && /^[a-f0-9]{40}$/i.test(build.revision) ? build.revision.toLowerCase() : '';
+      if (!revision) throw new Error('revision');
+      link.href = `https://github.com/ORT1N/legal-case/commit/${revision}`;
+      link.textContent = revision.slice(0, 12);
+      link.setAttribute('aria-label', `${t('releaseCommitLabel')}: ${revision}`);
+      link.title = revision;
+      link.hidden = false;
+      releaseCheckedAt = new Date();
+    } catch {
+      releaseUnavailable = true;
+      releaseCheckedAt = null;
+    } finally {
+      releaseBusy = false;
+      byId('releaseRefresh').disabled = false;
+      renderReleaseStatus();
+    }
   }
 
   function translationToken() {
@@ -634,6 +723,10 @@
           if (healthCheckedAt) renderHealthStatus();
           else if (healthBusy) byId('healthStatus').textContent = t('healthLoading');
         }
+        if (!byId('releasePanel').hidden) {
+          releaseBackFocus = document.querySelector('[data-module-action="release-center"]');
+          renderReleaseStatus();
+        }
       }
     }));
     byId('adminThemeSelect').addEventListener('change', event => applyAdminTheme(event.currentTarget.value, { persist: true }));
@@ -671,6 +764,8 @@
     byId('auditOlder').addEventListener('click', () => loadAuditHistory());
     byId('closeHealth').addEventListener('click', closeSystemHealth);
     byId('healthRefresh').addEventListener('click', checkSystemHealth);
+    byId('closeRelease').addEventListener('click', closeReleaseCenter);
+    byId('releaseRefresh').addEventListener('click', loadReleaseRevision);
     byId('translationKey').addEventListener('input', updateTranslationSaveState);
     byId('translationLocale').addEventListener('change', updateTranslationSaveState);
     byId('copySecret').addEventListener('click', async () => {
