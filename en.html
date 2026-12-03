@@ -10,7 +10,7 @@
   <title>LEGAL CASE · Learn law through practice</title>
   <link rel="stylesheet" href="style.css?v=v1-design-2">
   <link rel="stylesheet" href="visual.css?v=global-redesign-3">
-  <link rel="stylesheet" href="ed-home.css?v=home-brand-5">
+  <link rel="stylesheet" href="ed-home.css?v=home-brand-7">
   <link rel="stylesheet" href="global-design.css?v=phase5">
 </head>
 <body class="theme-navy ed-home-page">
@@ -73,6 +73,12 @@
       <p>Case practice is currently available in Kazakh and Russian. You can use the English interface and switch languages to open the case library.</p>
       <div class="ed-actions"><a class="btn btn-outline" href="index.html?lang=kk" lang="kk">Қазақша</a><a class="btn btn-outline" href="index.html?lang=ru" lang="ru">Русский</a></div>
     </section>
+    <section class="ed-recent" id="homeRecent" data-home-block="recent" aria-labelledby="homeRecentTitle">
+      <div class="ed-recent-heading"><div><h2 id="homeRecentTitle">Recently opened</h2><p id="homeRecentNote"></p></div><button type="button" id="homeRecentClear" class="btn btn-outline"></button></div>
+      <ul id="homeRecentItems" class="ed-recent-items"></ul>
+      <p id="homeRecentEmpty" class="ed-recent-empty" hidden></p>
+      <p id="homeRecentStatus" class="ed-recent-status" role="status" aria-live="polite"></p>
+    </section>
   </main>
   <div id="sharedModalsRoot"></div>
   <footer class="footer"><div class="container footer-inner">
@@ -85,9 +91,9 @@
   <script src="visual.js?v=design-system-2"></script>
   <script defer src="design-controls.js?v=2"></script>
   <script src="ed-home.js?v=global-redesign-2"></script>
-  <script type="module" src="home-layout-controls.mjs?v=1"></script>
+  <script type="module" src="home-layout-controls.mjs?v=3"></script>
   <script defer src="pwa.js?v=3"></script>
-  <script defer src="site-search.js?v=2"></script>
+  <script defer src="site-search.js?v=3"></script>
   <script defer src="mobile-navigation.js?v=1"></script>
 </body>
 </html>
