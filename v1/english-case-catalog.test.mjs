@@ -14,7 +14,7 @@ test('case catalog provides an English UI and reports translation coverage accur
   assert.match(page, /data-lang="en">EN/);
   assert.match(page, /id="caseLanguageNotice"/);
   assert.match(page, /data-i18n-placeholder="case_search_placeholder"/);
-  assert.match(page, /case-translations\.en\.js\?v=13/);
+  assert.match(page, /case-translations\.en\.js\?v=14/);
   assert.match(app, /english_content_notice: 'English interface\.[^']*\{translated\} of \{total\}/);
   assert.match(app, /hasCompleteLegalCaseEnglishTranslation/);
   assert.match(app, /englishAvailable = Boolean\(document\.querySelector\('\.lang-btn\[data-lang="en"\]'\)\)/);
@@ -26,6 +26,7 @@ test('case catalog provides an English UI and reports translation coverage accur
   assert.match(translationScript, /sourceFingerprint:/);
   assert.match(translationScript, /sourceUrl: 'https:\/\/adilet\.zan\.kz\/eng\/docs\/K1500000414'/);
   assert.match(app, /url\.hostname === 'adilet\.zan\.kz'/);
+  assert.match(app, /url\.hostname === 'www\.gov\.kz'/);
   assert.match(app, /\['la\.wikisource\.org', 'www\.fd\.unl\.pt'\]\.includes\(url\.hostname\)/);
 });
 
@@ -36,7 +37,7 @@ test('English case text is complete, official-source-linked, and only applies to
   const published = sandbox.cases.filter((item) => item.status === 'published');
   const translated = published.filter((item) => sandbox.window.hasCompleteLegalCaseEnglishTranslation(item));
   assert.equal(published.length, 150);
-  assert.equal(translated.length, 15);
+  assert.equal(translated.length, 16);
   const source = published.find((item) => item.id === 'lc-1');
   const translation = sandbox.window.getLegalCaseEnglishTranslation(source);
   assert.equal(translation.options.length, source.options.ru.length);
@@ -126,6 +127,14 @@ test('English case text is complete, official-source-linked, and only applies to
   assert.match(ulpianTranslation.explanation, /Digest 1\.1\.1\.2/);
   assert.match(ulpianTranslation.explanation, /historical Roman definition/);
   assert.equal(ulpianTranslation.historicalSourceUrl, 'https://la.wikisource.org/wiki/Digesta/Liber_I');
+  const otpCase = published.find((item) => item.id === 'lc-6');
+  const otpTranslation = sandbox.window.getLegalCaseEnglishTranslation(otpCase);
+  assert.ok(otpTranslation);
+  assert.equal(otpTranslation.sourceUrl, 'https://adilet.zan.kz/eng/docs/K1400000226');
+  assert.equal(otpTranslation.guidanceSourceUrl, 'https://www.gov.kz/org/prokuror/press/news/details/1146237?lang=ru');
+  assert.match(otpTranslation.explanation, /does not automatically establish criminal liability/);
+  assert.match(otpCase.law, /24-баптың 3-бөлігі/);
+  assert.match(otpCase.explanation.ru, /не означает автоматически наличие состава преступления/);
   assert.doesNotMatch(published.map((item) => item.law).join('\n'), /Конституция РК, ст\. (?:16|77)/);
   const editedSource = { ...source, desc: { ...source.desc, ru: `${source.desc.ru} edited` } };
   assert.equal(sandbox.window.getLegalCaseEnglishTranslation(editedSource), null);
