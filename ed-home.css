@@ -29,6 +29,13 @@
 .ed-favorite-items a:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 .ed-favorites-all { justify-self: start; min-height: 44px; display: inline-flex; align-items: center; color: var(--gold); text-underline-offset: .2em; }
 .ed-favorites-all:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-radius: 4px; }
+.ed-recommendation { display: grid; gap: 10px; padding: clamp(18px, 3vw, 26px); border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(135deg, var(--surface), color-mix(in srgb, var(--gold) 7%, var(--surface))); }
+.ed-recommendation h2 { font-size: clamp(1.05rem, 2vw, 1.3rem); }
+.ed-recommendation-note { color: var(--ink-muted); font-size: .9rem; line-height: 1.5; }
+.ed-recommendation-link { display: grid; gap: 4px; min-height: 48px; align-content: center; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.ed-recommendation-link span { color: var(--ink-muted); font-size: .88rem; }
+.ed-recommendation-link:hover, .ed-recommendation-link:focus-visible { border-color: var(--gold); background: var(--surface-hover); }
+.ed-recommendation-link:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 .ed-about { display: grid; gap: 10px; padding: clamp(18px, 3vw, 26px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .ed-about h2 { font-size: clamp(1.05rem, 2vw, 1.3rem); }
 .ed-about > p { max-width: 68ch; color: var(--ink-muted); line-height: 1.55; }

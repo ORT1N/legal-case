@@ -3,25 +3,25 @@ import { HOME_BLOCK_IDS, HOME_LAYOUT_KEY, normalizeHomeLayout, serializeHomeLayo
 const copy = {
   kk: {
     open: 'Басты бетті баптау', title: 'Басты бетті баптау', intro: 'Бөлімдердің ретін өзгертіңіз немесе қажет емес бөлімдерді жасырыңыз. Таңдау осы құрылғыда ғана сақталады.',
-    stats: 'Платформа статистикасы', learning: 'Оқу бөлімдері', continue: 'Оқуды жалғастыру', favorites: 'Таңдаулы кейстер', daily: 'Күн кейсі', recent: 'Соңғы ашылғандар', about: 'Жоба туралы', updates: 'Сайт жаңартулары', up: 'Жоғары жылжыту', down: 'Төмен жылжыту', hide: 'Жасыру', show: 'Көрсету',
+    stats: 'Платформа статистикасы', learning: 'Оқу бөлімдері', continue: 'Оқуды жалғастыру', favorites: 'Таңдаулы кейстер', recommendations: 'Сізге ұсынылады', daily: 'Күн кейсі', recent: 'Соңғы ашылғандар', about: 'Жоба туралы', updates: 'Сайт жаңартулары', up: 'Жоғары жылжыту', down: 'Төмен жылжыту', hide: 'Жасыру', show: 'Көрсету',
     reset: 'Әдепкі күйге қайтару', close: 'Жабу', saved: 'Басты бет баптаулары осы құрылғыда сақталды.', restored: 'Әдепкі баптаулар қалпына келтірілді.', moved: 'Бөлімдердің реті жаңартылды.', storageError: 'Баптауларды осы құрылғыда сақтау мүмкін болмады.', recentStorageError: 'Соңғы бөлімдер тарихын тазалау мүмкін болмады.',
     recentNote: 'Қоғамдық бөлімдерге соңғы өту осы құрылғыда ғана сақталады.', recentClear: 'Тарихты тазалау', recentEmpty: 'Әзірге басқа бөлім ашылған жоқ.', recentCleared: 'Соңғы бөлімдер тазартылды.'
   },
   ru: {
     open: 'Настроить главную', title: 'Настроить главную', intro: 'Меняйте порядок разделов и скрывайте те, которые не нужны. Настройки сохраняются только на этом устройстве.',
-    stats: 'Статистика платформы', learning: 'Разделы обучения', continue: 'Продолжить обучение', favorites: 'Избранные кейсы', daily: 'Кейс дня', recent: 'Недавно открывали', about: 'О проекте', updates: 'Обновления сайта', up: 'Переместить вверх', down: 'Переместить вниз', hide: 'Скрыть', show: 'Показать',
+    stats: 'Статистика платформы', learning: 'Разделы обучения', continue: 'Продолжить обучение', favorites: 'Избранные кейсы', recommendations: 'Рекомендация для вас', daily: 'Кейс дня', recent: 'Недавно открывали', about: 'О проекте', updates: 'Обновления сайта', up: 'Переместить вверх', down: 'Переместить вниз', hide: 'Скрыть', show: 'Показать',
     reset: 'Вернуть по умолчанию', close: 'Закрыть', saved: 'Настройки главной сохранены на этом устройстве.', restored: 'Настройки по умолчанию восстановлены.', moved: 'Порядок разделов изменён.', storageError: 'Не удалось сохранить настройки на этом устройстве.', recentStorageError: 'Не удалось очистить историю недавних разделов.',
     recentNote: 'Недавние переходы по открытым разделам хранятся только на этом устройстве.', recentClear: 'Очистить историю', recentEmpty: 'Вы ещё не открывали другие разделы.', recentCleared: 'История недавних разделов очищена.'
   },
   en: {
     open: 'Customize home', title: 'Customize home', intro: 'Reorder sections or hide the ones you do not need. These settings are stored on this device only.',
-    stats: 'Platform statistics', learning: 'Learning sections', continue: 'Continue learning', favorites: 'Saved cases', daily: 'Case of the day', recent: 'Recently opened', about: 'About the project', updates: 'Site updates', up: 'Move up', down: 'Move down', hide: 'Hide', show: 'Show',
+    stats: 'Platform statistics', learning: 'Learning sections', continue: 'Continue learning', favorites: 'Saved cases', recommendations: 'Recommended for you', daily: 'Case of the day', recent: 'Recently opened', about: 'About the project', updates: 'Site updates', up: 'Move up', down: 'Move down', hide: 'Hide', show: 'Show',
     reset: 'Restore defaults', close: 'Close', saved: 'Home settings saved on this device.', restored: 'Default settings restored.', moved: 'Section order updated.', storageError: 'Could not save settings on this device.', recentStorageError: 'Could not clear recent section history.',
     recentNote: 'Recent visits to public sections are stored on this device only.', recentClear: 'Clear history', recentEmpty: 'You have not opened other sections yet.', recentCleared: 'Recent section history cleared.'
   }
 };
 
-const names = { stats: 'stats', learning: 'learning', continue: 'continue', favorites: 'favorites', daily: 'daily', recent: 'recent', about: 'about', updates: 'updates' };
+const names = { stats: 'stats', learning: 'learning', continue: 'continue', favorites: 'favorites', recommendations: 'recommendations', daily: 'daily', recent: 'recent', about: 'about', updates: 'updates' };
 const labels = (id, locale) => copy[locale][names[id]];
 const RECENT_KEY = 'lc_site_recent_pages';
 const RECENT_PAGES = {

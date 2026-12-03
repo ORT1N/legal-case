@@ -1110,6 +1110,7 @@
 
   function renderPersonalHome() {
     renderHomeFavorites();
+    renderHomeRecommendation();
     const panel = document.getElementById('edPersonalHome');
     if (!panel) return;
     panel.hidden = !state.currentUser;
@@ -1126,6 +1127,45 @@
     if (solved) solved.textContent = String(metrics.totalSolved);
     if (correct) correct.textContent = String(metrics.correctCount);
     if (bookmarks) bookmarks.textContent = String(savedCount);
+  }
+
+  function renderHomeRecommendation() {
+    const section = document.getElementById('homeRecommendations');
+    const note = document.getElementById('homeRecommendationNote');
+    const link = document.getElementById('homeRecommendationLink');
+    const title = document.getElementById('homeRecommendationCase');
+    const category = document.getElementById('homeRecommendationCategory');
+    const select = window.LEGAL_CASE_HOME_RECOMMENDATION?.select;
+    if (!section || !note || !link || !title || !category || typeof select !== 'function') return;
+
+    const recommendation = select(state.cases, state.progress);
+    const item = recommendation.item;
+    if (item) {
+      const itemTitle = item.title?.[state.lang] || item.title?.ru || item.title?.kk || L('Кейс', 'Кейс', 'Case');
+      const categoryTitle = item.category ? getCategoryLabel(item.category) : '';
+      title.textContent = itemTitle;
+      category.textContent = categoryTitle;
+      category.hidden = !categoryTitle;
+      link.href = `cases.html?view=trainer&case=${encodeURIComponent(item.id)}`;
+      link.setAttribute('aria-label', `${itemTitle}${categoryTitle ? ` — ${categoryTitle}` : ''}`);
+      note.textContent = recommendation.kind === 'focus'
+        ? L('Кейс из отрасли, где раньше возникали ошибки.', 'Бұрын қате жіберілген сала бойынша кейс.', 'A new case from an area where earlier answers were incorrect. Case content is in Kazakh and Russian.')
+        : recommendation.kind === 'review'
+          ? L('Неразобранных кейсов не осталось — повторите кейс с ошибкой.', 'Жаңа кейстер қалмады — қате кеткен кейсті қайталаңыз.', 'No new cases remain. Review a case you answered incorrectly. Case content is in Kazakh and Russian.')
+          : L('Подбор использует ответы, сохранённые в этом браузере.', 'Ұсыныс осы браузерде сақталған жауаптарды пайдаланады.', 'This suggestion uses answers saved in this browser. Case content is in Kazakh and Russian.');
+      return;
+    }
+
+    category.hidden = true;
+    title.textContent = recommendation.kind === 'empty'
+      ? L('Опубликованные кейсы пока недоступны.', 'Жарияланған кейстер әзірге жоқ.', 'No published cases are available yet.')
+      : L('Все опубликованные кейсы пройдены.', 'Барлық жарияланған кейстер аяқталды.', 'You have completed all published cases.');
+    category.textContent = '';
+    note.textContent = recommendation.kind === 'empty'
+      ? L('Откройте каталог позже.', 'Кейінірек каталогты ашыңыз.', 'Check the case library again later.')
+      : L('Можно открыть каталог и повторить любой кейс.', 'Каталогтан кез келген кейсті қайта ашуға болады.', 'Open the case library to practise any case again.');
+    link.href = 'cases.html';
+    link.setAttribute('aria-label', title.textContent);
   }
 
   function renderHomeFavorites() {
