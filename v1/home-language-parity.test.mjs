@@ -18,7 +18,8 @@ test('KZ/RU and EN home pages share the same core learning dashboard structure',
     assert.match(html, /id="edProfile"/);
     assert.match(html, /id="statCasesCount"/);
     assert.match(html, /id="statBranches"/);
-    assert.match(html, /ed-home\.css\?v=home-icons-2/);
+    assert.match(html, /ed-home\.css\?v=home-icons-3/);
+    assert.match(html, /glossary\.js\?v=6\.0/);
     assert.match(html, /id="edPersonalHome" class="ed-personal-home"/);
     for (const page of ['goals.html', 'methodology.html', 'cases.html', 'faq.html', 'team.html']) {
       assert.ok(html.includes(`href="${page}"`), `${page} is reachable from both home headers`);
@@ -46,4 +47,15 @@ test('KZ/RU and EN home pages share the same core learning dashboard structure',
   assert.ok(english.indexOf('case-translations.en.js?v=25') < english.indexOf('ed-home.js?v=global-redesign-3'));
   assert.match(homeScript, /window\.getLegalCaseEnglishTranslation\?\.\(caseOfTheDay\)/);
   assert.match(homeScript, /English translations are available for all 150 published cases/);
+});
+
+test('home learning cards respect the intended responsive columns after the shared design cascade', () => {
+  const pages = [read('index.html'), read('en.html')];
+  const css = read('ed-home.css');
+  for (const html of pages) {
+    assert.ok(html.indexOf('global-design.css?v=phase9') < html.indexOf('ed-home.css?v=home-icons-3'));
+  }
+  assert.match(css, /\.ed-home \.ed-modules \{ display: grid; grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
+  assert.match(css, /@media \(max-width: 620px\)[\s\S]*?\.ed-home \.ed-modules \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(css, /@media \(max-width: 420px\) \{\s*\.ed-home \.ed-modules \{ grid-template-columns: minmax\(0, 1fr\)/);
 });
