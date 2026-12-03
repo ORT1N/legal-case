@@ -62,9 +62,9 @@ import {
   details.append(summary, description, list, reset);
   panel.append(details);
 
-  function linksByRoute() {
+  function linksByRoute(targetNav = nav) {
     const found = new Map();
-    for (const link of nav.querySelectorAll('a[href]')) {
+    for (const link of targetNav.querySelectorAll('a[href]')) {
       const key = routeOf(link);
       if (key && !found.has(key)) found.set(key, link);
     }
@@ -72,11 +72,13 @@ import {
   }
 
   function applyOrder() {
-    const entries = [...linksByRoute()];
-    entries.sort(([a], [b]) => preferences.order.indexOf(a) - preferences.order.indexOf(b));
-    for (const [key, link] of entries) {
-      link.hidden = preferences.hidden.includes(key) && key !== 'home' && key !== 'cases';
-      nav.append(link);
+    for (const targetNav of [nav, document.querySelector('.lc-mobile-nav')].filter(Boolean)) {
+      const entries = [...linksByRoute(targetNav)];
+      entries.sort(([a], [b]) => preferences.order.indexOf(a) - preferences.order.indexOf(b));
+      for (const [key, link] of entries) {
+        link.hidden = preferences.hidden.includes(key) && key !== 'home' && key !== 'cases';
+        targetNav.append(link);
+      }
     }
   }
 

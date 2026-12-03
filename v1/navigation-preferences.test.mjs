@@ -44,14 +44,17 @@ test('public navigation settings are localized, keyboard-operable, local-only an
     'methodology.html', 'project.html', 'team.html', 'updates.html'
   ];
 
-  for (const page of pages) assert.match(read(page), /navigation-preferences\.js\?v=1/);
+  for (const page of pages) assert.match(read(page), /navigation-preferences\.js\?v=2/);
   for (const label of ['Басты бет', 'Главная', 'Home', 'Әдепкіге қайтару', 'Reset order']) assert.ok(script.includes(label));
   assert.match(script, /setAttribute\('aria-label'/);
   assert.match(script, /checkbox\.disabled = key === 'home' \|\| key === 'cases'/);
+  assert.match(script, /document\.querySelector\('\.lc-mobile-nav'\)/);
+  assert.match(read('global-design.css'), /\.lc-mobile-nav a\[hidden\]/);
+  assert.match(script, /targetNav\.append\(link\)/);
   assert.match(script, /localStorage\.setItem\(NAV_PREFERENCES_KEY/);
   assert.doesNotMatch(script, /fetch\(|supabase|cloud-auth|admin\.html/);
   assert.match(read('global-design.css'), /\.nav a\[hidden\], \.academy-nav a\[hidden\]/);
-  assert.match(worker, /legal-case-learning-shell-v39/);
-  assert.match(worker, /navigation-preferences\.js\?v=1/);
+  assert.match(worker, /legal-case-learning-shell-v40/);
+  assert.match(worker, /navigation-preferences\.js\?v=2/);
   assert.match(worker, /navigation-preferences-core\.mjs/);
 });

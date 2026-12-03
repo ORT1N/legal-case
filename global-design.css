@@ -364,7 +364,7 @@ body.theme-navy.site-light .preview-list li { color: var(--ink-muted); }
 .lc-nav-preferences-actions { display: flex; align-items: center; gap: 4px; }
 .lc-nav-preferences-actions button { min-width: 40px; min-height: 40px; padding: 4px 8px; }
 .lc-nav-preferences-actions button:disabled { opacity: .45; cursor: default; }
-.nav a[hidden], .academy-nav a[hidden] { display: none !important; }
+.nav a[hidden], .academy-nav a[hidden], .lc-mobile-nav a[hidden] { display: none !important; }
 .lc-nav-preferences-toggle { display: grid; min-width: 40px; min-height: 40px; place-items: center; cursor: pointer; }
 .lc-nav-preferences-toggle input { width: 20px; height: 20px; accent-color: var(--gold); }
 .lc-nav-preferences-reset { width: 100%; min-height: 44px; margin-top: 10px; white-space: normal; }
