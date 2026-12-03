@@ -10,7 +10,7 @@
   <title>LEGAL CASE · Learn law through practice</title>
   <link rel="stylesheet" href="style.css?v=v1-design-2">
   <link rel="stylesheet" href="visual.css?v=global-redesign-3">
-  <link rel="stylesheet" href="ed-home.css?v=home-brand-4">
+  <link rel="stylesheet" href="ed-home.css?v=home-brand-5">
   <link rel="stylesheet" href="global-design.css?v=phase5">
 </head>
 <body class="theme-navy ed-home-page">
@@ -46,19 +46,19 @@
       <p class="ed-kicker">LEGAL LEARNING PLATFORM</p>
       <h1 id="home-title">Learn law through practice</h1>
       <p>Understand the law in Kazakhstan and make confident decisions in everyday situations.</p>
-      <div class="ed-actions"><a href="cases.html" class="btn btn-gold">Explore the case library</a></div>
+      <div class="ed-actions"><a href="cases.html" class="btn btn-gold">Explore the case library</a><button type="button" id="homeCustomizeButton" class="btn btn-outline">Customize home</button></div>
     </section>
     <section id="edPersonalHome" class="ed-personal-home" aria-labelledby="edPersonalTitle" hidden>
       <div><p class="ed-kicker">MY LEARNING</p><h2 id="edPersonalTitle"></h2></div>
       <div class="ed-personal-metrics" aria-live="polite"><span><strong id="edSolvedCount">0</strong><span>cases solved</span></span><span><strong id="edCorrectCount">0</strong><span>correct answers</span></span><span><strong id="edBookmarkCount">0</strong><span>saved cases</span></span></div>
       <a class="btn btn-gold" href="cases.html">Continue learning</a>
     </section>
-    <section class="ed-stats" aria-label="Platform overview">
+    <section class="ed-stats" id="homeStats" data-home-block="stats" aria-label="Platform overview">
       <span><strong id="statCasesCount">150</strong><span>practice cases in Kazakh and Russian</span></span>
       <span><strong id="statBranches">16</strong><span>areas of law</span></span>
       <span><strong>3</strong><span>interface languages</span></span>
     </section>
-    <section class="ed-learning" aria-labelledby="ed-learning-title">
+    <section class="ed-learning" id="homeLearning" data-home-block="learning" aria-labelledby="ed-learning-title">
       <h2 id="ed-learning-title">Start learning</h2>
       <div class="ed-modules">
         <a href="cases.html" class="ed-module"><strong>Case library</strong><span>Practice with real-life legal situations</span><span class="ed-module-arrow" aria-hidden="true">→</span></a>
@@ -67,7 +67,7 @@
         <button type="button" id="edProfile" class="ed-module"><strong>My progress</strong><span>View your results and certificates</span><span class="ed-module-arrow" aria-hidden="true">→</span></button>
       </div>
     </section>
-    <section class="ed-daily ed-language-note" aria-labelledby="english-content-title">
+    <section class="ed-daily ed-language-note" id="homeDaily" data-home-block="daily" aria-labelledby="english-content-title">
       <p class="ed-kicker">ENGLISH CONTENT</p>
       <h2 id="english-content-title">English case translations are being prepared</h2>
       <p>Case practice is currently available in Kazakh and Russian. You can use the English interface and switch languages to open the case library.</p>
@@ -85,6 +85,7 @@
   <script src="visual.js?v=design-system-2"></script>
   <script defer src="design-controls.js?v=2"></script>
   <script src="ed-home.js?v=global-redesign-2"></script>
+  <script type="module" src="home-layout-controls.mjs?v=1"></script>
   <script defer src="pwa.js?v=3"></script>
   <script defer src="site-search.js?v=2"></script>
   <script defer src="mobile-navigation.js?v=1"></script>

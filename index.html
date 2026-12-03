@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css?v=v1-design-2" />
 <link rel="stylesheet" href="visual.css?v=global-redesign-3" />
-  <link rel="stylesheet" href="ed-home.css?v=home-brand-4" />
+  <link rel="stylesheet" href="ed-home.css?v=home-brand-5" />
   <link rel="stylesheet" href="global-design.css?v=phase5" />
 </head>
 <body class="theme-navy ed-home-page">
@@ -61,7 +61,7 @@
     <p><span data-home-kk="Қазақстанда құқықты түсініп, күнделікті жағдайларда сенімді шешім қабылда." data-home-ru="Разбирайся в праве Казахстана и принимай уверенные решения в повседневных ситуациях.">Қазақстанда құқықты түсініп, күнделікті жағдайларда сенімді шешім қабылда.</span></p>
     <div class="ed-actions">
       <a href="cases.html" class="btn btn-gold"><span data-home-kk="Кейстерді ашу" data-home-ru="Открыть каталог кейсов">Кейстерді ашу</span></a>
-
+      <button type="button" id="homeCustomizeButton" class="btn btn-outline"><span data-home-kk="Басты бетті баптау" data-home-ru="Настроить главную">Басты бетті баптау</span></button>
     </div>
   </section>
   <section id="edPersonalHome" class="ed-personal-home" aria-labelledby="edPersonalTitle" hidden>
@@ -69,12 +69,12 @@
     <div class="ed-personal-metrics" aria-live="polite"><span><strong id="edSolvedCount">0</strong><span data-home-kk="шешілген кейс" data-home-ru="решено кейсов">шешілген кейс</span></span><span><strong id="edCorrectCount">0</strong><span data-home-kk="дұрыс жауап" data-home-ru="верных ответов">дұрыс жауап</span></span><span><strong id="edBookmarkCount">0</strong><span data-home-kk="таңдаулы кейс" data-home-ru="кейсов в избранном">таңдаулы кейс</span></span></div>
     <a class="btn btn-gold" href="cases.html" data-home-kk="Оқуды жалғастыру" data-home-ru="Продолжить обучение">Оқуды жалғастыру</a>
   </section>
-  <section class="ed-stats" aria-label="Платформа туралы">
+  <section class="ed-stats" id="homeStats" data-home-block="stats" aria-label="Платформа туралы">
     <span><strong id="statCasesCount">150</strong><span data-home-kk="қазақ және орыс тіліндегі практикалық кейс" data-home-ru="практических кейсов на казахском и русском">қазақ және орыс тіліндегі практикалық кейс</span></span>
     <span><strong id="statBranches">16</strong><span data-home-kk="құқық саласы" data-home-ru="отраслей права">құқық саласы</span></span>
     <span><strong>3</strong><span data-home-kk="интерфейс тілі" data-home-ru="языка интерфейса">интерфейс тілі</span></span>
   </section>
-  <section class="ed-learning" aria-labelledby="ed-learning-title">
+  <section class="ed-learning" id="homeLearning" data-home-block="learning" aria-labelledby="ed-learning-title">
     <h2 id="ed-learning-title"><span data-home-kk="Оқуды баста" data-home-ru="Начни обучение">Оқуды баста</span></h2>
     <div class="ed-modules">
       <a href="cases.html" class="ed-module"><strong data-home-kk="Кейстер каталогы" data-home-ru="Каталог кейсов">Кейстер каталогы</strong><span data-home-kk="Өмірлік құқықтық жағдайларды талда" data-home-ru="Разбирай правовые ситуации из жизни">Өмірлік құқықтық жағдайларды талда</span><span class="ed-module-arrow" aria-hidden="true">→</span></a>
@@ -83,7 +83,7 @@
       <button type="button" id="edProfile" class="ed-module"><strong data-home-kk="Менің үлгерімім" data-home-ru="Мой прогресс">Менің үлгерімім</strong><span data-home-kk="Нәтижелер мен сертификаттарды қара" data-home-ru="Смотри результаты и сертификаты">Нәтижелер мен сертификаттарды қара</span><span class="ed-module-arrow" aria-hidden="true">→</span></button>
     </div>
   </section>
-  <section class="ed-daily"><p class="ed-kicker"><span data-home-kk="КҮН КЕЙСІ" data-home-ru="КЕЙС ДНЯ">КҮН КЕЙСІ</span></p><h2 id="edDailyTitle"></h2><p id="edDailyDesc"></p><div id="edDailyOptions"></div><p id="edDailyFeedback" role="status" aria-live="polite"></p><a href="cases.html"><span data-home-kk="Барлық кейстерді ашу" data-home-ru="Открыть все кейсы">Барлық кейстерді ашу</span></a></section>
+  <section class="ed-daily" id="homeDaily" data-home-block="daily"><p class="ed-kicker"><span data-home-kk="КҮН КЕЙСІ" data-home-ru="КЕЙС ДНЯ">КҮН КЕЙСІ</span></p><h2 id="edDailyTitle"></h2><p id="edDailyDesc"></p><div id="edDailyOptions"></div><p id="edDailyFeedback" role="status" aria-live="polite"></p><a href="cases.html"><span data-home-kk="Барлық кейстерді ашу" data-home-ru="Открыть все кейсы">Барлық кейстерді ашу</span></a></section>
 </main>
   <div id="sharedModalsRoot"></div>
 
@@ -108,6 +108,7 @@
 <script src="visual.js?v=design-system-2"></script>
   <script defer src="design-controls.js?v=2"></script>
 <script src="ed-home.js?v=global-redesign-2"></script>
+  <script type="module" src="home-layout-controls.mjs?v=1"></script>
   <script defer src="pwa.js?v=3"></script>
   <script defer src="site-search.js?v=2"></script>
   <script defer src="mobile-navigation.js?v=1"></script>
