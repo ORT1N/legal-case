@@ -863,6 +863,8 @@
   function loadStorage() {
     const savedCases = localStorage.getItem(STORAGE_KEYS.CASES);
     state.cases = savedCases ? safeParse(savedCases, [...INITIAL_CASES]) : [...INITIAL_CASES];
+    const contentMigration = window.migrateKnownBundledCaseContent?.(state.cases);
+    if (contentMigration && Array.isArray(contentMigration.cases)) state.cases = contentMigration.cases;
     const knownIds = new Set(state.cases.filter(c => c && typeof c.id === 'string').map(c => c.id));
     state.cases = state.cases.filter(c => c && typeof c.id === 'string');
     for (const c of INITIAL_CASES) if (!knownIds.has(c.id)) state.cases.push(c);

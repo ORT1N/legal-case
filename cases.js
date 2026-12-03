@@ -990,9 +990,51 @@ INITIAL_CASES.push(...[
   }
 ]);
 
+// Refresh a saved bundled case only when its legal content exactly matches a
+// prior published source revision. User-edited case text and other local fields
+// remain untouched; learner progress is stored separately by case ID.
+const LEGACY_BUNDLED_CASE_FINGERPRINTS = Object.freeze({
+  'lc-2': Object.freeze(['1efaa917']), 'lc-3': Object.freeze(['13c5f15b']),
+  'lc-4': Object.freeze(['6736d793']), 'lc-5': Object.freeze(['ca93edd5']),
+  'lc-6': Object.freeze(['385dbb48']), 'lc-7': Object.freeze(['e55cf17b']),
+  'lc-8': Object.freeze(['a5751f89']), 'lc-9': Object.freeze(['958a750d']),
+  'lc-10': Object.freeze(['2b7164b4']), 'lc-11': Object.freeze(['b2e45394']),
+  'lc-12': Object.freeze(['219a5ddf']), 'lc-13': Object.freeze(['b396e445']),
+  'lc-14': Object.freeze(['47e8a518']), 'lc-15': Object.freeze(['1e459d21']),
+  'lc-16': Object.freeze(['7a1a139c'])
+});
+
+function bundledCaseContentFingerprint(item) {
+  const source = JSON.stringify({ law:item?.law, title:item?.title, desc:item?.desc, options:item?.options, correct:item?.correct, explanation:item?.explanation });
+  let hash = 2166136261;
+  for (let index = 0; index < source.length; index += 1) {
+    hash ^= source.charCodeAt(index);
+    hash = Math.imul(hash, 16777619) >>> 0;
+  }
+  return hash.toString(16).padStart(8, '0');
+}
+
+function migrateKnownBundledCaseContent(savedCases) {
+  if (!Array.isArray(savedCases)) return { cases: savedCases, changed: false };
+  const currentById = new Map(INITIAL_CASES.map((item) => [item.id, item]));
+  let changed = false;
+  const cases = savedCases.map((saved) => {
+    const current = currentById.get(saved?.id);
+    const legacy = LEGACY_BUNDLED_CASE_FINGERPRINTS[saved?.id];
+    if (!current || !legacy?.includes(bundledCaseContentFingerprint(saved))) return saved;
+    changed = true;
+    return { ...saved, law: current.law, title: current.title, desc: current.desc, options: current.options, correct: current.correct, explanation: current.explanation };
+  });
+  return { cases, changed };
+}
+
 if (typeof window !== 'undefined') {
   Object.defineProperty(window, 'INITIAL_CASES', {
     value: INITIAL_CASES,
+    enumerable: false
+  });
+  Object.defineProperty(window, 'migrateKnownBundledCaseContent', {
+    value: migrateKnownBundledCaseContent,
     enumerable: false
   });
 }
