@@ -34,9 +34,9 @@ test('academy mobile navigation avoids duplicate routes and wraps the search con
   assert.match(academy, /visual\.js\?v=design-system-5/);
 });
 
-test('home navigation collapses into the keyboard-operable menu on tablet widths', () => {
+test('home navigation collapses into the keyboard-operable menu through 1100px, including 1024px tablets', () => {
   const styles = read('ed-home.css');
-  assert.match(styles, /@media \(min-width: 769px\) and \(max-width: 1000px\)/);
+  assert.match(styles, /@media \(min-width: 769px\) and \(max-width: 1100px\)/);
   assert.match(styles, /\.ed-home-page \.nav\.open \{ display: flex; \}/);
   assert.match(styles, /\.ed-home-page \.burger \{ display: flex; \}/);
   assert.match(read('index.html'), /aria-controls="mainNav" aria-expanded="false"/);
