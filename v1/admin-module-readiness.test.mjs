@@ -11,20 +11,22 @@ test('admin cards distinguish working tools from modules that are not connected 
   const registered = [...modulesMigration.matchAll(/\('([a-z][a-z0-9-]+)',\s*'[^']+'\)/g)].map(match => match[1]);
   const operational = [...script.matchAll(/const operationalModuleSlugs = new Set\(\[([^\]]+)\]\)/g)].flatMap(match => [...match[1].matchAll(/'([^']+)'/g)].map(item => item[1]));
   assert.equal(registered.length, 40);
-  assert.deepEqual(operational.sort(), ['academy-management', 'admin-dashboard', 'audit-center', 'design-control', 'legal-code-center', 'legal-help-center', 'navigation-control', 'release-center', 'report-center', 'system-health', 'translation-center'].sort());
+  assert.deepEqual(operational.sort(), ['academy-management', 'admin-dashboard', 'audit-center', 'design-control', 'homepage-control', 'legal-code-center', 'legal-help-center', 'navigation-control', 'release-center', 'report-center', 'system-health', 'translation-center'].sort());
   assert.match(script, /moduleStatusReady:/);
   assert.match(script, /moduleStatusPending:/);
   assert.match(script, /designReviewOpen:/);
   assert.match(script, /designReviewIntro:/);
   assert.match(script, /navigationReviewOpen:/);
   assert.match(script, /navigationReviewIntro:/);
+  assert.match(script, /homeReviewOpen:/);
+  assert.match(script, /homeReviewIntro:/);
   assert.match(script, /status\.dataset\.moduleStatus = operational \? 'ready' : 'pending'/);
   assert.match(script, /status\.textContent = t\(operational \? 'moduleStatusReady' : 'moduleStatusPending'\)/);
   for (const language of ['kk', 'ru', 'en']) {
     assert.match(script, new RegExp(`Object\\.assign\\(copy\\.${language}, \\{ moduleStatusReady:`));
   }
-  assert.match(html, /admin\.css\?v=admin-navigation-review-1/);
-  assert.match(html, /admin\.js\?v=admin-navigation-review-1/);
+  assert.match(html, /admin\.css\?v=admin-home-review-1/);
+  assert.match(html, /admin\.js\?v=admin-home-review-1/);
   assert.match(css, /\.module-status\[data-module-status="ready"\]/);
   assert.match(css, /\.module-status\[data-module-status="pending"\]/);
   const start = script.indexOf('function createModuleCard');

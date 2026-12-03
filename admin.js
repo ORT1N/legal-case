@@ -51,13 +51,16 @@
   Object.assign(copy.kk, { navigationReviewTitle:'Навигацияны шолу',navigationReviewIntro:'Жарияланған қазақ/орыс және ағылшын басты беттеріндегі жоғарғы мәзір мен тіл ауыстырғыш салыстырылады. Бұл беттің ашылуын немесе әр қосымша сілтемені тексермейді.',navigationReviewOpen:'Навигацияны тексеру',navigationReviewClose:'Модульдерге оралу',navigationReviewRefresh:'Қайта тексеру',navigationReviewLoading:'Жарияланған мәзірлер тексерілуде…',navigationReviewReady:'Жарияланған мәзір деректері тексерілді.',navigationReviewUnavailable:'Модуль құқығын немесе жария мәзірлерді тексеру мүмкін болмады.',navigationReviewLocalLinks:'KZ/RU мәзір сілтемелері',navigationReviewEnglishLinks:'EN мәзір сілтемелері',navigationReviewShared:'Ортақ бағыттар',navigationReviewTranslations:'KZ/RU аударма кілттері',navigationReviewEnglishLabels:'EN мәтіндері бар сілтемелер',navigationReviewLocalLocales:'KZ/RU тіл таңдауы',navigationReviewEnglishLocales:'EN тіл таңдауы',navigationReviewMissing:'Жетіспейтін бағыттар',navigationReviewDuplicates:'Қайталанатын бағыттар',navigationReviewUnknown:'Танылмаған сілтемелер' });
   Object.assign(copy.ru, { navigationReviewTitle:'Обзор навигации',navigationReviewIntro:'Сравниваются верхние меню и переключатели языка опубликованных главных страниц KZ/RU и EN. Проверка не открывает маршруты и не охватывает все ссылки сайта.',navigationReviewOpen:'Проверить навигацию',navigationReviewClose:'К модулям',navigationReviewRefresh:'Проверить снова',navigationReviewLoading:'Проверяем опубликованные меню…',navigationReviewReady:'Данные опубликованных меню проверены.',navigationReviewUnavailable:'Не удалось проверить права модуля или открытые меню.',navigationReviewLocalLinks:'Ссылки меню KZ/RU',navigationReviewEnglishLinks:'Ссылки меню EN',navigationReviewShared:'Общие направления',navigationReviewTranslations:'Ключи переводов KZ/RU',navigationReviewEnglishLabels:'Ссылки EN с текстом',navigationReviewLocalLocales:'Выбор языка KZ/RU',navigationReviewEnglishLocales:'Выбор языка EN',navigationReviewMissing:'Отсутствующие направления',navigationReviewDuplicates:'Повторяющиеся направления',navigationReviewUnknown:'Неизвестные ссылки' });
   Object.assign(copy.en, { navigationReviewTitle:'Navigation review',navigationReviewIntro:'Compares the top menus and language switches on the published KZ/RU and English homepages. It does not open routes or cover every site link.',navigationReviewOpen:'Review navigation',navigationReviewClose:'Back to modules',navigationReviewRefresh:'Check again',navigationReviewLoading:'Checking published menus…',navigationReviewReady:'Published menu data was checked.',navigationReviewUnavailable:'Could not verify module access or public menus.',navigationReviewLocalLinks:'KZ/RU menu links',navigationReviewEnglishLinks:'EN menu links',navigationReviewShared:'Shared destinations',navigationReviewTranslations:'KZ/RU translation keys',navigationReviewEnglishLabels:'EN links with labels',navigationReviewLocalLocales:'KZ/RU language choices',navigationReviewEnglishLocales:'EN language choices',navigationReviewMissing:'Missing destinations',navigationReviewDuplicates:'Duplicate destinations',navigationReviewUnknown:'Unrecognized links' });
+  Object.assign(copy.kk, { homeReviewTitle:'Басты бетті шолу',homeReviewIntro:'KZ/RU және EN басты беттерінің бастапқы блоктары, реті және блок баптауы тексеріледі. Бұл жерде бет дизайны мен әрекеті тексерілмейді.',homeReviewOpen:'Басты бетті тексеру',homeReviewClose:'Модульдерге оралу',homeReviewRefresh:'Қайта тексеру',homeReviewLoading:'Басты беттер тексерілуде…',homeReviewReady:'Басты беттердің бастапқы құрамы тексерілді.',homeReviewUnavailable:'Модуль құқығын немесе басты беттерді тексеру мүмкін болмады.',homeReviewLocalBlocks:'KZ/RU блоктары',homeReviewEnglishBlocks:'EN блоктары',homeReviewShared:'Ортақ блоктар',homeReviewOrder:'Блоктардың реті',homeReviewCustomize:'Блок баптауы',homeReviewMissing:'Жетіспейтін блоктар',homeReviewDuplicates:'Қайталанатын блоктар',homeReviewUnknown:'Белгісіз блоктар' });
+  Object.assign(copy.ru, { homeReviewTitle:'Обзор главной страницы',homeReviewIntro:'Проверяется исходная разметка блоков главной KZ/RU и EN, их порядок и наличие настройки блоков. Визуальный вид и поведение страницы здесь не проверяются.',homeReviewOpen:'Проверить главную страницу',homeReviewClose:'К модулям',homeReviewRefresh:'Проверить снова',homeReviewLoading:'Проверяем главные страницы…',homeReviewReady:'Состав главных страниц проверен.',homeReviewUnavailable:'Не удалось проверить права модуля или главные страницы.',homeReviewLocalBlocks:'Блоки KZ/RU',homeReviewEnglishBlocks:'Блоки EN',homeReviewShared:'Общие блоки',homeReviewOrder:'Порядок блоков',homeReviewCustomize:'Настройка блоков',homeReviewMissing:'Отсутствующие блоки',homeReviewDuplicates:'Повторяющиеся блоки',homeReviewUnknown:'Неизвестные блоки' });
+  Object.assign(copy.en, { homeReviewTitle:'Homepage review',homeReviewIntro:'Checks the source markup, order, and customization control for the KZ/RU and English homepages. It does not assess the rendered design or behavior.',homeReviewOpen:'Review homepage',homeReviewClose:'Back to modules',homeReviewRefresh:'Check again',homeReviewLoading:'Checking homepages…',homeReviewReady:'Homepage source structure was checked.',homeReviewUnavailable:'Could not verify module access or public homepages.',homeReviewLocalBlocks:'KZ/RU blocks',homeReviewEnglishBlocks:'EN blocks',homeReviewShared:'Shared blocks',homeReviewOrder:'Block order',homeReviewCustomize:'Block customization',homeReviewMissing:'Missing blocks',homeReviewDuplicates:'Repeated blocks',homeReviewUnknown:'Unknown blocks' });
   Object.assign(copy.kk, { designReviewOpen:'Дизайн жүйесін тексеру' });
   Object.assign(copy.ru, { designReviewOpen:'Проверить дизайн-систему' });
   Object.assign(copy.en, { designReviewOpen:'Review design system' });
   Object.assign(copy.kk, { navigationReviewDetails:'Меню құрамының бастапқы шолуы; беттердің нақты ашылуы тексерілмейді.' });
   Object.assign(copy.ru, { navigationReviewDetails:'Сверка состава меню; фактическое открытие страниц не проверяется.' });
   Object.assign(copy.en, { navigationReviewDetails:'Source-level menu comparison; pages are not opened.' });
-  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'academy-management', 'legal-help-center', 'design-control', 'navigation-control']);
+  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'academy-management', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control']);
   const groups = [
     ['groupOverview',['admin-dashboard']],
     ['groupUsers',['user-management','role-management','access-center']],
@@ -392,6 +395,15 @@
       action.addEventListener('click', () => openNavigationReview(action));
       card.append(action);
     }
+    if (module.slug === 'homepage-control') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.textContent = t('homeReviewOpen');
+      action.dataset.moduleAction = 'homepage-control';
+      action.addEventListener('click', () => openHomeReview(action));
+      card.append(action);
+    }
     return card;
   }
 
@@ -427,13 +439,14 @@
     navigationReviewBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('navigationReviewPanel').hidden = false;
     byId('navigationReviewRefresh').focus();
     await loadNavigationReview();
   }
   function closeNavigationReview() {
     byId('navigationReviewPanel').hidden = true;
+    byId('homeReviewPanel').hidden = true;
     byId('moduleGroups').hidden = false;
     byId('moduleNotice').hidden = false;
     (navigationReviewBackFocus?.isConnected ? navigationReviewBackFocus : byId('refreshModules')).focus();
@@ -486,6 +499,75 @@
     }
   }
 
+  async function fetchHomeSource(path) {
+    if (!['index.html', 'en.html'].includes(path)) throw new Error('path');
+    const url = new URL(path, location.href);
+    if (url.origin !== location.origin) throw new Error('origin');
+    const response = await fetch(url, { cache:'no-store', credentials:'omit' });
+    if (!response.ok) throw new Error('source');
+    const html = await response.text();
+    if (html.length > 2_000_000) throw new Error('source size');
+    return html;
+  }
+  function homeSnapshot(html) {
+    const page = new DOMParser().parseFromString(html, 'text/html');
+    return {
+      blocks:[...page.querySelectorAll('[data-home-block]')].map(node => node.getAttribute('data-home-block')),
+      customize:Boolean(page.querySelector('#homeCustomizeButton'))
+    };
+  }
+  let homeReviewBackFocus = null;
+  let summarizePublicHome = null;
+  async function openHomeReview(button) {
+    if (!activeModules.some(module => module.slug === 'homepage-control')) return;
+    homeReviewBackFocus = button;
+    byId('moduleGroups').hidden = true;
+    byId('moduleNotice').hidden = true;
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    byId('homeReviewPanel').hidden = false;
+    byId('homeReviewRefresh').focus();
+    await loadHomeReview();
+  }
+  function closeHomeReview() {
+    byId('homeReviewPanel').hidden = true;
+    byId('moduleGroups').hidden = false;
+    byId('moduleNotice').hidden = false;
+    (homeReviewBackFocus?.isConnected ? homeReviewBackFocus : byId('refreshModules')).focus();
+  }
+  async function loadHomeReview() {
+    byId('homeReviewStatus').textContent = t('homeReviewLoading');
+    byId('homeReviewMetrics').replaceChildren();
+    try {
+      const { data, error } = await client.rpc('lc_my_admin_modules');
+      if (error || !Array.isArray(data) || !data.some(module => module.slug === 'homepage-control')) throw new Error('permission');
+      const [localHtml, englishHtml] = await Promise.all([fetchHomeSource('index.html'), fetchHomeSource('en.html')]);
+      if (!summarizePublicHome) summarizePublicHome = (await import('./admin-home-core.mjs')).summarizePublicHome;
+      const summary = summarizePublicHome({ localPage:homeSnapshot(localHtml), englishPage:homeSnapshot(englishHtml) });
+      const blocks = value => value.length ? value.join(', ') : '—';
+      const metrics = [
+        ['homeReviewLocalBlocks', `${summary.local.blockCount} / ${summary.expectedBlockCount}`],
+        ['homeReviewEnglishBlocks', `${summary.english.blockCount} / ${summary.expectedBlockCount}`],
+        ['homeReviewShared', `${summary.sharedBlockCount} / ${summary.expectedBlockCount}`],
+        ['homeReviewOrder', summary.sameOrder ? 'OK' : '—'],
+        ['homeReviewCustomize', `${summary.local.customize ? 'KZ/RU: OK' : 'KZ/RU: —'} · ${summary.english.customize ? 'EN: OK' : 'EN: —'}`],
+        ['homeReviewMissing', `KZ/RU: ${blocks(summary.local.missing)} · EN: ${blocks(summary.english.missing)}`],
+        ['homeReviewDuplicates', `KZ/RU: ${blocks(summary.local.duplicates)} · EN: ${blocks(summary.english.duplicates)}`],
+        ['homeReviewUnknown', `KZ/RU: ${blocks(summary.local.unknown)} · EN: ${blocks(summary.english.unknown)}`]
+      ];
+      const fragment = document.createDocumentFragment();
+      for (const [key, value] of metrics) {
+        const item = document.createElement('li'); item.className = 'health-item report-metric';
+        const label = document.createElement('strong'); label.textContent = t(key);
+        const detail = document.createElement('span'); detail.textContent = value;
+        item.append(label, detail); fragment.append(item);
+      }
+      byId('homeReviewMetrics').append(fragment);
+      byId('homeReviewStatus').textContent = t('homeReviewReady');
+    } catch {
+      byId('homeReviewStatus').textContent = t('homeReviewUnavailable');
+    }
+  }
+
   let designReviewBackFocus = null;
   let summarizePublicDesign = null;
   const designReviewStylesheetNames = Object.freeze(['visual.css', 'global-design.css', 'card-system.css']);
@@ -514,7 +596,7 @@
     designReviewBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('designReviewPanel').hidden = false;
     byId('designReviewRefresh').focus();
     await loadDesignReview();
@@ -587,7 +669,7 @@
     reportBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('reportPanel').hidden = false;
     byId('reportRefresh').focus();
     await loadContentReport();
@@ -667,7 +749,7 @@
     legalCodeBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('legalCodePanel').hidden = false;
     byId('legalCodeRefresh').focus();
     await loadLegalCodeCenter();
@@ -701,7 +783,7 @@
     academyReviewBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('academyReviewPanel').hidden = false;
     byId('academyReviewRefresh').focus();
     await loadAcademyReview();
@@ -767,7 +849,7 @@
     legalHelpBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('legalHelpPanel').hidden = false;
     byId('legalHelpRefresh').focus();
     await loadLegalHelpCenter();
@@ -826,7 +908,7 @@
     healthBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('systemHealthPanel').hidden = false;
     byId('healthRefresh').focus();
     checkSystemHealth();
@@ -935,6 +1017,7 @@
     byId('legalHelpPanel').hidden = true;
     byId('designReviewPanel').hidden = true;
     byId('navigationReviewPanel').hidden = true;
+    byId('homeReviewPanel').hidden = true;
     byId('releasePanel').hidden = false;
     byId('releaseRefresh').focus();
     loadReleaseRevision();
@@ -1021,7 +1104,7 @@
     translationBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('translationPanel').hidden = false;
     byId('translationKey').focus();
   }
@@ -1035,7 +1118,7 @@
     auditBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('auditPanel').hidden = false;
     byId('auditRefresh').focus();
     loadAuditHistory({ reset: true });
@@ -1317,6 +1400,10 @@
         navigationReviewBackFocus = document.querySelector('[data-module-action="navigation-control"]');
         loadNavigationReview();
       }
+      if (!byId('homeReviewPanel').hidden) {
+        homeReviewBackFocus = document.querySelector('[data-module-action="homepage-control"]');
+        loadHomeReview();
+      }
       }
     }));
     byId('adminThemeSelect').addEventListener('change', event => applyAdminTheme(event.currentTarget.value, { persist: true }));
@@ -1383,6 +1470,8 @@
     byId('designReviewRefresh').addEventListener('click', loadDesignReview);
     byId('closeNavigationReview').addEventListener('click', closeNavigationReview);
     byId('navigationReviewRefresh').addEventListener('click', loadNavigationReview);
+    byId('closeHomeReview').addEventListener('click', closeHomeReview);
+    byId('homeReviewRefresh').addEventListener('click', loadHomeReview);
     byId('translationKey').addEventListener('input', updateTranslationSaveState);
     byId('translationLocale').addEventListener('change', updateTranslationSaveState);
     byId('copySecret').addEventListener('click', async () => {
