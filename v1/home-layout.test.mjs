@@ -13,7 +13,7 @@ test('home layout normalization keeps only known blocks and fills missing defaul
     hidden: ['stats', 'private', 'stats']
   }), {
     version: 1,
-    order: ['daily', 'learning', 'stats', 'continue', 'favorites', 'recommendations', 'recent', 'about', 'updates'],
+    order: ['daily', 'learning', 'stats', 'continue', 'favorites', 'recommendations', 'question', 'recent', 'about', 'updates'],
     hidden: ['stats']
   });
   assert.deepEqual(normalizeHomeLayout('{broken'), { version: 1, order: [...HOME_BLOCK_IDS], hidden: [] });
@@ -21,7 +21,7 @@ test('home layout normalization keeps only known blocks and fills missing defaul
 });
 
 test('home layout serialization round-trips a supported local preference only', () => {
-  const value = { version: 1, order: ['daily', 'stats', 'learning', 'continue', 'favorites', 'recommendations', 'recent', 'about', 'updates'], hidden: ['learning'] };
+  const value = { version: 1, order: ['daily', 'stats', 'learning', 'continue', 'favorites', 'recommendations', 'question', 'recent', 'about', 'updates'], hidden: ['learning'] };
   assert.deepEqual(normalizeHomeLayout(serializeHomeLayout(value)), value);
   assert.equal(HOME_LAYOUT_KEY, 'lc_home_layout_v1');
 });

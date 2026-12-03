@@ -54,7 +54,7 @@ test('public navigation settings are localized, keyboard-operable, local-only an
   assert.match(script, /localStorage\.setItem\(NAV_PREFERENCES_KEY/);
   assert.doesNotMatch(script, /fetch\(|supabase|cloud-auth|admin\.html/);
   assert.match(read('global-design.css'), /\.nav a\[hidden\], \.academy-nav a\[hidden\]/);
-  assert.match(worker, /legal-case-learning-shell-v81/);
+  assert.match(worker, /legal-case-learning-shell-v82/);
   assert.match(worker, /navigation-preferences\.js\?v=2/);
   assert.match(worker, /navigation-preferences-core\.mjs/);
 });
