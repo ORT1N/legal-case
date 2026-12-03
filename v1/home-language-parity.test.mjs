@@ -16,7 +16,7 @@ test('KZ/RU and EN home pages share the same core learning dashboard structure',
     assert.match(html, /id="edProfile"/);
     assert.match(html, /id="statCasesCount"/);
     assert.match(html, /id="statBranches"/);
-    assert.match(html, /ed-home\.css\?v=home-brand-9/);
+    assert.match(html, /ed-home\.css\?v=home-brand-10/);
     assert.match(html, /id="edPersonalHome" class="ed-personal-home"/);
     for (const page of ['goals.html', 'methodology.html', 'cases.html', 'faq.html', 'team.html']) {
       assert.ok(html.includes(`href="${page}"`), `${page} is reachable from both home headers`);
