@@ -147,6 +147,13 @@ test('English desktop brand keeps its label visible over the dark header', () =>
   assert.match(css, /\.ed-home-page \.brand-title \{ display: block; color: #fff; \}/);
 });
 
+test('320px homepage header wraps into branded and control rows without clipping', () => {
+  const css = read('ed-home.css');
+  assert.match(css, /@media\(max-width:360px\)\{\.ed-home-page \.header-inner\{flex-wrap:wrap/);
+  assert.match(css, /\.ed-home-page \.brand\{flex:1 0 100%/);
+  assert.match(css, /\.ed-home-page \.header-actions\{width:100%/);
+});
+
 test('all homepages display the actual number of legal areas', () => {
   const home = read('index.html');
   const page = read('en.html');

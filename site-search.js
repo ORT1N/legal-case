@@ -36,7 +36,10 @@
     const path = location.pathname.split('/').pop();
     if (!knownRecentPaths.has(path)) return;
     const recent = [path, ...readRecent().filter((item) => item !== path)].slice(0, 5);
-    try { localStorage.setItem(recentStorageKey, JSON.stringify(recent)); } catch { /* Search remains available when local storage is unavailable. */ }
+    try {
+      localStorage.setItem(recentStorageKey, JSON.stringify(recent));
+      window.dispatchEvent(new Event('lc:recent-pages-changed'));
+    } catch { /* Search remains available when local storage is unavailable. */ }
   }
 
   const dialog = document.createElement('dialog');
@@ -139,7 +142,10 @@
 
   input.addEventListener('input', updateResults);
   recentClear.addEventListener('click', () => {
-    try { localStorage.removeItem(recentStorageKey); } catch { /* Search remains available when local storage is unavailable. */ }
+    try {
+      localStorage.removeItem(recentStorageKey);
+      window.dispatchEvent(new Event('lc:recent-pages-changed'));
+    } catch { /* Search remains available when local storage is unavailable. */ }
     updateResults();
     status.textContent = labels[language()].recentCleared;
   });

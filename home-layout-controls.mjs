@@ -3,23 +3,42 @@ import { HOME_BLOCK_IDS, HOME_LAYOUT_KEY, normalizeHomeLayout, serializeHomeLayo
 const copy = {
   kk: {
     open: 'Басты бетті баптау', title: 'Басты бетті баптау', intro: 'Бөлімдердің ретін өзгертіңіз немесе қажет емес бөлімдерді жасырыңыз. Таңдау осы құрылғыда ғана сақталады.',
-    stats: 'Платформа статистикасы', learning: 'Оқу бөлімдері', daily: 'Күн кейсі', up: 'Жоғары жылжыту', down: 'Төмен жылжыту', hide: 'Жасыру', show: 'Көрсету',
-    reset: 'Әдепкі күйге қайтару', close: 'Жабу', saved: 'Басты бет баптаулары осы құрылғыда сақталды.', restored: 'Әдепкі баптаулар қалпына келтірілді.', moved: 'Бөлімдердің реті жаңартылды.', storageError: 'Баптауларды осы құрылғыда сақтау мүмкін болмады.'
+    stats: 'Платформа статистикасы', learning: 'Оқу бөлімдері', daily: 'Күн кейсі', recent: 'Соңғы ашылғандар', up: 'Жоғары жылжыту', down: 'Төмен жылжыту', hide: 'Жасыру', show: 'Көрсету',
+    reset: 'Әдепкі күйге қайтару', close: 'Жабу', saved: 'Басты бет баптаулары осы құрылғыда сақталды.', restored: 'Әдепкі баптаулар қалпына келтірілді.', moved: 'Бөлімдердің реті жаңартылды.', storageError: 'Баптауларды осы құрылғыда сақтау мүмкін болмады.', recentStorageError: 'Соңғы бөлімдер тарихын тазалау мүмкін болмады.',
+    recentNote: 'Қоғамдық бөлімдерге соңғы өту осы құрылғыда ғана сақталады.', recentClear: 'Тарихты тазалау', recentEmpty: 'Әзірге басқа бөлім ашылған жоқ.', recentCleared: 'Соңғы бөлімдер тазартылды.'
   },
   ru: {
     open: 'Настроить главную', title: 'Настроить главную', intro: 'Меняйте порядок разделов и скрывайте те, которые не нужны. Настройки сохраняются только на этом устройстве.',
-    stats: 'Статистика платформы', learning: 'Разделы обучения', daily: 'Кейс дня', up: 'Переместить вверх', down: 'Переместить вниз', hide: 'Скрыть', show: 'Показать',
-    reset: 'Вернуть по умолчанию', close: 'Закрыть', saved: 'Настройки главной сохранены на этом устройстве.', restored: 'Настройки по умолчанию восстановлены.', moved: 'Порядок разделов изменён.', storageError: 'Не удалось сохранить настройки на этом устройстве.'
+    stats: 'Статистика платформы', learning: 'Разделы обучения', daily: 'Кейс дня', recent: 'Недавно открывали', up: 'Переместить вверх', down: 'Переместить вниз', hide: 'Скрыть', show: 'Показать',
+    reset: 'Вернуть по умолчанию', close: 'Закрыть', saved: 'Настройки главной сохранены на этом устройстве.', restored: 'Настройки по умолчанию восстановлены.', moved: 'Порядок разделов изменён.', storageError: 'Не удалось сохранить настройки на этом устройстве.', recentStorageError: 'Не удалось очистить историю недавних разделов.',
+    recentNote: 'Недавние переходы по открытым разделам хранятся только на этом устройстве.', recentClear: 'Очистить историю', recentEmpty: 'Вы ещё не открывали другие разделы.', recentCleared: 'История недавних разделов очищена.'
   },
   en: {
     open: 'Customize home', title: 'Customize home', intro: 'Reorder sections or hide the ones you do not need. These settings are stored on this device only.',
-    stats: 'Platform statistics', learning: 'Learning sections', daily: 'Case of the day', up: 'Move up', down: 'Move down', hide: 'Hide', show: 'Show',
-    reset: 'Restore defaults', close: 'Close', saved: 'Home settings saved on this device.', restored: 'Default settings restored.', moved: 'Section order updated.', storageError: 'Could not save settings on this device.'
+    stats: 'Platform statistics', learning: 'Learning sections', daily: 'Case of the day', recent: 'Recently opened', up: 'Move up', down: 'Move down', hide: 'Hide', show: 'Show',
+    reset: 'Restore defaults', close: 'Close', saved: 'Home settings saved on this device.', restored: 'Default settings restored.', moved: 'Section order updated.', storageError: 'Could not save settings on this device.', recentStorageError: 'Could not clear recent section history.',
+    recentNote: 'Recent visits to public sections are stored on this device only.', recentClear: 'Clear history', recentEmpty: 'You have not opened other sections yet.', recentCleared: 'Recent section history cleared.'
   }
 };
 
-const names = { stats: 'stats', learning: 'learning', daily: 'daily' };
+const names = { stats: 'stats', learning: 'learning', daily: 'daily', recent: 'recent' };
 const labels = (id, locale) => copy[locale][names[id]];
+const RECENT_KEY = 'lc_site_recent_pages';
+const RECENT_PAGES = {
+  'index.html': { kk: 'Басты бет', ru: 'Главная', en: 'Home', href: (lang) => lang === 'en' ? 'en.html' : `index.html?lang=${lang}` },
+  'en.html': { kk: 'Басты бет', ru: 'Главная', en: 'Home', href: (lang) => lang === 'en' ? 'en.html' : `index.html?lang=${lang}` },
+  'cases.html': { kk: 'Кейстер', ru: 'Кейсы', en: 'Cases', href: () => 'cases.html' },
+  'academy-preview.html': { kk: 'Академия', ru: 'Академия', en: 'Academy', href: () => 'academy-preview.html' },
+  'legal-code.html': { kk: 'Құқықтық ұғымдар', ru: 'Правовые понятия', en: 'Legal concepts', href: () => 'legal-code.html' },
+  'goals.html': { kk: 'Мақсаттар', ru: 'Цели', en: 'Goals', href: () => 'goals.html' },
+  'methodology.html': { kk: 'Әдістеме', ru: 'Методика', en: 'Methodology', href: () => 'methodology.html' },
+  'faq.html': { kk: 'Көмек', ru: 'Помощь', en: 'Help', href: () => 'faq.html' },
+  'team.html': { kk: 'Команда', ru: 'Команда', en: 'Team', href: () => 'team.html' },
+  'legal-ai-kk.html': { kk: 'LEGAL AI', ru: 'LEGAL AI', en: 'LEGAL AI', href: (lang) => `legal-ai-${lang}.html` },
+  'legal-ai-ru.html': { kk: 'LEGAL AI', ru: 'LEGAL AI', en: 'LEGAL AI', href: (lang) => `legal-ai-${lang}.html` },
+  'legal-ai-en.html': { kk: 'LEGAL AI', ru: 'LEGAL AI', en: 'LEGAL AI', href: (lang) => `legal-ai-${lang}.html` },
+  'project.html': { kk: 'Жоба паспорты', ru: 'Паспорт проекта', en: 'Project guide', href: () => 'project.html' }
+};
 
 function start() {
   const trigger = document.getElementById('homeCustomizeButton');
@@ -52,6 +71,7 @@ function start() {
   document.body.append(dialog);
 
   let layout = loadLayout();
+  let recentAnnouncement = '';
   const locale = () => ['kk', 'ru', 'en'].includes(document.documentElement.lang)
     ? document.documentElement.lang
     : 'kk';
@@ -79,6 +99,47 @@ function start() {
       const block = document.querySelector(`[data-home-block="${id}"]`);
       if (block) block.hidden = layout.hidden.includes(id);
     }
+  }
+
+  function readRecentPaths() {
+    try {
+      const value = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+      return Array.isArray(value)
+        ? [...new Set(value.filter((path) => typeof path === 'string' && Object.hasOwn(RECENT_PAGES, path)))].slice(0, 5)
+        : [];
+    } catch { return []; }
+  }
+
+  function renderRecent() {
+    const section = document.getElementById('homeRecent');
+    const list = document.getElementById('homeRecentItems');
+    const note = document.getElementById('homeRecentNote');
+    const clear = document.getElementById('homeRecentClear');
+    const empty = document.getElementById('homeRecentEmpty');
+    const liveStatus = document.getElementById('homeRecentStatus');
+    if (!section || !list || !note || !clear || !empty) return;
+
+    const lang = locale();
+    const currentPath = location.pathname.split('/').pop();
+    const paths = readRecentPaths().filter((path) => path !== currentPath);
+    note.textContent = copy[lang].recentNote;
+    clear.textContent = copy[lang].recentClear;
+    clear.hidden = paths.length === 0;
+    empty.hidden = paths.length > 0;
+    empty.textContent = copy[lang].recentEmpty;
+    if (liveStatus) liveStatus.textContent = recentAnnouncement ? copy[lang][recentAnnouncement] : '';
+    list.replaceChildren();
+
+    for (const path of paths) {
+      const page = RECENT_PAGES[path];
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = page.href(lang);
+      link.textContent = page[lang];
+      item.append(link);
+      list.append(item);
+    }
+    section.hidden = layout.hidden.includes('recent') || (paths.length === 0 && !recentAnnouncement);
   }
 
   function button(text, label, onClick, disabled = false) {
@@ -151,8 +212,19 @@ function start() {
     status.textContent = restored ? copy[locale()].restored : copy[locale()].storageError;
     render();
   });
-  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  document.getElementById('homeRecentClear')?.addEventListener('click', () => {
+    let cleared = true;
+    try { localStorage.removeItem(RECENT_KEY); } catch { cleared = false; }
+    recentAnnouncement = cleared ? 'recentCleared' : 'recentStorageError';
+    renderRecent();
+  });
+  window.addEventListener('lc:recent-pages-changed', () => {
+    recentAnnouncement = '';
+    renderRecent();
+  });
+  new MutationObserver(() => { render(); renderRecent(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   applyLayout();
+  renderRecent();
 }
 
 function loadLayout() {
