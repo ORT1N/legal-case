@@ -90,6 +90,14 @@ test('design preferences include system theme, readable type, contrast and motio
   assert.match(controls, /prefers-reduced-motion: reduce/);
   assert.match(css, /data-lc-contrast="more"/);
   assert.match(css, /data-lc-motion="off"/);
+  assert.match(css, /--lc-motion-fast:\s*120ms/);
+  assert.match(css, /--lc-motion-standard:\s*180ms/);
+  assert.match(css, /--lc-motion-slow:\s*240ms/);
+  assert.doesNotMatch(read('visual.css'), /animation:[^;}]*infinite/);
+  assert.match(read('visual.css'), /lc-premium-enter 240ms/);
+  assert.match(read('visual.css'), /lc-intro-out 240ms/);
+  assert.match(read('visual.css'), /lc-premium-enter 180ms/);
+  assert.match(read('style.css'), /transition: width var\(--lc-motion-slow\) ease/);
   assert.match(css, /data-lc-text-scale="112"/);
   assert.match(css, /focus-visible/);
 });
@@ -99,7 +107,7 @@ test('all redesigned public pages load the shared preference controls', () => {
 
   for (const page of pages) {
     assert.match(read(page), /design-controls\.js\?v=2/, `${page} must load the design controls`);
-    assert.match(read(page), /global-design\.css\?v=phase8/, `${page} must load current shared design tokens`);
+    assert.match(read(page), /global-design\.css\?v=phase9/, `${page} must load current shared design tokens`);
     assert.match(read(page), /href="favicon\.svg"/, `${page} must use the shared favicon`);
   }
   assert.match(read('favicon.svg'), /viewBox="0 0 64 64"/);

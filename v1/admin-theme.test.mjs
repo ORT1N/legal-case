@@ -31,6 +31,20 @@ test('admin theme preference is local, validated, and isolated from learner appe
     /supabase|client\.auth|lc_design_preferences|lc_lang/i);
 });
 
+test('admin motion can be disabled locally and follows the system reduced-motion setting', () => {
+  assert.match(html, /id="adminMotionSelect"/);
+  assert.match(html, /lc_admin_motion_v1/);
+  assert.match(js, /const ADMIN_MOTION_KEY = 'lc_admin_motion_v1'/);
+  assert.match(js, /function getAdminMotionPreference\(\)/);
+  assert.match(js, /function applyAdminMotion\(motion, \{ persist = false \} = \{\}\)/);
+  assert.match(js, /prefers-reduced-motion: reduce/);
+  assert.match(js, /localStorage\.setItem\(ADMIN_MOTION_KEY, value\)/);
+  assert.match(html, /data-copy="motionSystem"/);
+  assert.match(html, /data-copy="motionOff"/);
+  assert.match(css, /\[data-motion="off"\] \*[^}]*animation-duration:[^}]*transition-duration:/);
+  assert.doesNotMatch(js, /lc_design_motion|lc_design_preferences/);
+});
+
 test('light, dark, and system palettes cover the admin surfaces and preserve responsive layout', () => {
   assert.match(css, /:root\[data-theme="light"\]/);
   assert.match(css, /:root\[data-theme="system"\]/);
@@ -43,4 +57,5 @@ test('light, dark, and system palettes cover the admin surfaces and preserve res
   assert.match(css, /background:\s*var\(--input-bg\)/);
   assert.match(css, /@media\s*\(max-width:\s*680px\)/);
   assert.match(css, /\.topbar\s*\{[^}]*flex-wrap:\s*wrap/s);
+  assert.match(css, /\.top-actions\s*\{[^}]*flex-wrap:\s*wrap/s);
 });

@@ -1,13 +1,13 @@
 /* Offline shell for the public learning experience. Auth/admin are always network-only. */
 'use strict';
 
-const CACHE_NAME = 'legal-case-learning-shell-v79';
+const CACHE_NAME = 'legal-case-learning-shell-v80';
 const SHELL = [
   './', './index.html', './en.html', './cases.html', './goals.html', './methodology.html',
   './faq.html', './team.html', './project.html', './updates.html', './updates.css?v=updates-1', './updates.js?v=updates-15', './legal-code.html',
   './legal-ai-kk.html', './legal-ai-ru.html', './legal-ai-en.html', './academy-preview.html',
-  './favicon.svg', './logo.png', './legal-icons.js?v=icons-1', './style.css?v=v1-design-2', './visual.css?v=global-redesign-3', './mobile-navigation.js?v=2',
-  './ed-home.css?v=home-icons-1', './home-recommendation-core.js?v=1', './global-design.css?v=phase8', './card-system.css?v=card-system-1', './breadcrumbs.css?v=breadcrumbs-1', './app.js?v=global-redesign-21',
+  './favicon.svg', './logo.png', './legal-icons.js?v=icons-1', './style.css?v=v1-design-2', './visual.css?v=global-redesign-4', './mobile-navigation.js?v=2',
+  './ed-home.css?v=home-icons-1', './home-recommendation-core.js?v=1', './global-design.css?v=phase9', './card-system.css?v=card-system-2', './breadcrumbs.css?v=breadcrumbs-1', './app.js?v=global-redesign-21',
   './cases.js?v=5.1.8', './case-translations.en.js?v=25', './case-language-filter.js?v=1', './glossary.js?v=6.0', './visual.js?v=design-system-5',
   './design-controls.js?v=2', './navigation-preferences.js?v=2', './navigation-preferences-core.mjs', './site-search.js?v=3', './ed-home.js?v=global-redesign-3',
   './home-layout-controls.mjs?v=8', './home-layout-core.mjs', './breadcrumbs.js?v=breadcrumbs-1',
