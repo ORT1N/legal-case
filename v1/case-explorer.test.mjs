@@ -17,7 +17,21 @@ test('case catalog exposes a responsive, accessible explorer and pagination', ()
   assert.match(css, /@media \(max-width: 600px\)[^{]*\{[^}]*\.case-explorer-grid(?::not\(\[data-layout="list"\]\))?\s*\{[^}]*1fr/s);
   assert.match(app, /CASE_EXPLORER_PAGE_SIZE = 12/);
   assert.match(app, /params\.get\('page'\)/);
-  assert.match(app, /syncCatalogLocation\(\);\s*renderCaseExplorer\(filtered\)/);
+  assert.match(app, /syncCatalogLocation\('push'\);\s*renderCaseExplorer\(filtered\)/);
+});
+
+test('browser history restores case catalog state and coalesces search typing', () => {
+  const app = read('app.js');
+
+  assert.match(app, /function syncCatalogLocation\(historyMode = 'replace'\)/);
+  assert.match(app, /historyMode === 'search' && currentState\.lcCatalogSearchDraft !== true/);
+  assert.match(app, /window\.history\.pushState\(nextState, '', url\)/);
+  assert.match(app, /syncCatalogLocation\('search'\)/);
+  assert.match(app, /state\.selectedCaseId = validSelectedId \? selectedId : null/);
+  assert.match(app, /window\.addEventListener\('popstate', \(event\) => \{/);
+  assert.match(app, /readCatalogLocation\(\);\s*state\.hintShownForCase = null/);
+  assert.match(app, /event\.state\?\.lcCatalogScrollY|restoredState\.lcCatalogScrollY/);
+  assert.match(app, /rememberCatalogEntry\(\);/);
 });
 
 test('category selection stays in the catalog and explorer uses escaped case content', () => {
@@ -53,7 +67,7 @@ test('trainer drafts recover per local profile without leaving the browser', () 
   assert.match(app, /Сохраняется только в этом браузере\. Не вводите ИИН и конфиденциальные данные\./);
   assert.match(app, /caseDraftStorageKey\(caseId, true\)/);
   assert.doesNotMatch(app.slice(app.indexOf('function readCaseDraft(caseId)'), app.indexOf('function bookmarkKey()')), /fetch\(|supabase|cloud|email|iin/i);
-  assert.match(page, /app\.js\?v=global-redesign-14/);
-  assert.match(worker, /legal-case-learning-shell-v40/);
-  assert.match(worker, /app\.js\?v=global-redesign-14/);
+  assert.match(page, /app\.js\?v=global-redesign-15/);
+  assert.match(worker, /legal-case-learning-shell-v41/);
+  assert.match(worker, /app\.js\?v=global-redesign-15/);
 });
