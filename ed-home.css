@@ -29,6 +29,11 @@
 .ed-favorite-items a:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 .ed-favorites-all { justify-self: start; min-height: 44px; display: inline-flex; align-items: center; color: var(--gold); text-underline-offset: .2em; }
 .ed-favorites-all:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-radius: 4px; }
+.ed-about { display: grid; gap: 10px; padding: clamp(18px, 3vw, 26px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.ed-about h2 { font-size: clamp(1.05rem, 2vw, 1.3rem); }
+.ed-about > p { max-width: 68ch; color: var(--ink-muted); line-height: 1.55; }
+.ed-about-link { display: inline-flex; align-items: center; min-height: 44px; justify-self: start; color: var(--gold); text-underline-offset: .2em; }
+.ed-about-link:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-radius: 4px; }
 .ed-daily { display: grid; gap: 12px; }
 .ed-home-page .burger { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
 .ed-daily a { color: var(--gold); }
