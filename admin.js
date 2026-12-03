@@ -36,7 +36,10 @@
   Object.assign(copy.kk, { reportTitle:'Ашық контент есебі',reportIntro:'Есеп тек жарияланған кейстер мен ашық құқықтық ұғымдар сөздігін тексереді. Ол құқықтық дұрыстықты немесе оқушы белсенділігін бағаламайды.',reportClose:'Модульдерге оралу',reportRefresh:'Қайта есептеу',reportLoading:'Ашық контент тексерілуде…',reportReady:'Есеп дайын.',reportUnavailable:'Бұл модульге қолжетімділікті немесе ашық контентті тексеру мүмкін болмады.',reportCases:'Жарияланған кейстер',reportKk:'Қазақша толық кейстер',reportRu:'Орысша толық кейстер',reportEn:'Ағылшынша тексерілген кейстер',reportAreas:'Қамтылған құқық салалары',reportGlossaryKk:'Қазақша толық ұғымдар',reportGlossaryRu:'Орысша толық ұғымдар',reportGlossaryEn:'Ағылшынша толық ұғымдар',reportDuplicates:'Қайталанған кейс ID',reportIncomplete:'Қазақша / орысша толық емес кейстер',reportOpen:'Контент есебін ашу' });
   Object.assign(copy.ru, { reportTitle:'Отчёт по открытому контенту',reportIntro:'Отчёт проверяет только опубликованные кейсы и открытый правовой словарь. Он не оценивает юридическую точность или активность учащихся.',reportClose:'К модулям',reportRefresh:'Пересчитать',reportLoading:'Проверяем открытый контент…',reportReady:'Отчёт готов.',reportUnavailable:'Не удалось проверить доступ к модулю или открытый контент.',reportCases:'Опубликованные кейсы',reportKk:'Полные кейсы на казахском',reportRu:'Полные кейсы на русском',reportEn:'Проверенные кейсы на английском',reportAreas:'Представленные отрасли права',reportGlossaryKk:'Полные термины на казахском',reportGlossaryRu:'Полные термины на русском',reportGlossaryEn:'Полные термины на английском',reportDuplicates:'Повторяющиеся ID кейсов',reportIncomplete:'Неполные кейсы на казахском / русском',reportOpen:'Открыть отчёт по контенту' });
   Object.assign(copy.en, { reportTitle:'Public content report',reportIntro:'This report checks published cases and the public legal glossary only. It does not assess legal accuracy or learner activity.',reportClose:'Back to modules',reportRefresh:'Recalculate',reportLoading:'Checking public content…',reportReady:'Report ready.',reportUnavailable:'Could not verify module access or public content.',reportCases:'Published cases',reportKk:'Complete Kazakh cases',reportRu:'Complete Russian cases',reportEn:'Verified English cases',reportAreas:'Legal areas represented',reportGlossaryKk:'Complete Kazakh glossary terms',reportGlossaryRu:'Complete Russian glossary terms',reportGlossaryEn:'Complete English glossary terms',reportDuplicates:'Duplicate case IDs',reportIncomplete:'Incomplete Kazakh / Russian cases',reportOpen:'Open content report' });
-  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center']);
+  Object.assign(copy.kk, { legalCodeTitle:'LEGAL CODE орталығы',legalCodeIntro:'Ашық сөздік терминдерін іздеп, қазақша, орысша және ағылшынша толықтығын тексеріңіз. Бұл шолу жариялауды немесе құқықтық тексеруді білдірмейді.',legalCodeClose:'Модульдерге оралу',legalCodeRefresh:'Қайта тексеру',legalCodeLanguage:'Сөздік тілі',legalCodeSearch:'Терминдерден іздеу',legalCodeSearchPlaceholder:'Термин немесе анықтама',legalCodeLoading:'Ашық сөздік тексерілуде…',legalCodeReady:'{shown} көрсетілді / {total} толық термин; толық емес жазба: {missing}.',legalCodeEmpty:'Осы іздеуге сәйкес толық термин табылмады.',legalCodeUnavailable:'Бұл модульге құқықты немесе сөздікті тексеру мүмкін болмады.',legalCodeOpen:'Сөздікті шолу' });
+  Object.assign(copy.ru, { legalCodeTitle:'Центр LEGAL CODE',legalCodeIntro:'Поиск по открытому словарю и проверка полноты терминов на казахском, русском и английском. Обзор не означает публикацию или юридическую экспертизу.',legalCodeClose:'К модулям',legalCodeRefresh:'Проверить заново',legalCodeLanguage:'Язык словаря',legalCodeSearch:'Поиск терминов',legalCodeSearchPlaceholder:'Термин или определение',legalCodeLoading:'Проверяем открытый словарь…',legalCodeReady:'Показано {shown} из {total} полных терминов; неполных записей: {missing}.',legalCodeEmpty:'По этому запросу полных терминов не найдено.',legalCodeUnavailable:'Не удалось проверить права на модуль или словарь.',legalCodeOpen:'Просмотреть словарь' });
+  Object.assign(copy.en, { legalCodeTitle:'LEGAL CODE Center',legalCodeIntro:'Search the public glossary and check term completeness in Kazakh, Russian, and English. This review does not publish changes or certify legal accuracy.',legalCodeClose:'Back to modules',legalCodeRefresh:'Check again',legalCodeLanguage:'Glossary language',legalCodeSearch:'Search glossary terms',legalCodeSearchPlaceholder:'Term or definition',legalCodeLoading:'Checking the public glossary…',legalCodeReady:'Showing {shown} of {total} complete terms; incomplete entries: {missing}.',legalCodeEmpty:'No complete terms match this search.',legalCodeUnavailable:'Could not verify module access or the glossary.',legalCodeOpen:'Review glossary' });
+  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center']);
   const groups = [
     ['groupOverview',['admin-dashboard']],
     ['groupUsers',['user-management','role-management','access-center']],
@@ -326,6 +329,15 @@
       action.addEventListener('click', () => openContentReport(action));
       card.append(action);
     }
+    if (module.slug === 'legal-code-center') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.textContent = t('legalCodeOpen');
+      action.dataset.moduleAction = 'legal-code-center';
+      action.addEventListener('click', () => openLegalCodeCenter(action));
+      card.append(action);
+    }
     return card;
   }
 
@@ -345,7 +357,7 @@
       reportAssetsPromise = (async () => {
         await loadReportAsset('cases.js?v=5.1.8');
         await loadReportAsset('case-translations.en.js?v=25');
-        await loadReportAsset('glossary.js?v=5.0');
+        await loadReportAsset('glossary.js?v=6.0');
       })().catch(error => { reportAssetsPromise = null; throw error; });
     }
     return reportAssetsPromise;
@@ -355,7 +367,7 @@
     reportBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','legalCodePanel'].forEach(id => { byId(id).hidden = true; });
     byId('reportPanel').hidden = false;
     byId('reportRefresh').focus();
     await loadContentReport();
@@ -397,13 +409,77 @@
     }
   }
 
+  let legalCodeBackFocus = null;
+  let legalCodeAssetsPromise = null;
+  let summarizeLegalCode = null;
+  async function ensureLegalCodeAssets() {
+    if (!legalCodeAssetsPromise) {
+      legalCodeAssetsPromise = (async () => {
+        await loadReportAsset('glossary.js?v=6.0');
+        const core = await import('./admin-legal-code-core.mjs');
+        summarizeLegalCode = core.summarizeLegalCode;
+      })().catch(error => { legalCodeAssetsPromise = null; throw error; });
+    }
+    return legalCodeAssetsPromise;
+  }
+  function renderLegalCodeEntries() {
+    if (typeof summarizeLegalCode !== 'function') return;
+    const locale = byId('legalCodeLocale').value;
+    const summary = summarizeLegalCode(window.LEGAL_CASE_GLOSSARY, locale, byId('legalCodeSearch').value);
+    const list = byId('legalCodeEntries');
+    list.replaceChildren();
+    for (const entry of summary.entries) {
+      const item = document.createElement('li');
+      item.className = 'legal-code-entry';
+      const term = document.createElement('h3');
+      term.textContent = entry.term;
+      const definition = document.createElement('p');
+      definition.textContent = entry.definition;
+      item.append(term, definition);
+      list.append(item);
+    }
+    byId('legalCodeStatus').textContent = summary.entries.length
+      ? t('legalCodeReady').replace('{shown}', String(summary.entries.length)).replace('{total}', String(summary.total)).replace('{missing}', String(summary.missing))
+      : t('legalCodeEmpty');
+  }
+  async function openLegalCodeCenter(button) {
+    if (!activeModules.some(module => module.slug === 'legal-code-center')) return;
+    legalCodeBackFocus = button;
+    byId('moduleGroups').hidden = true;
+    byId('moduleNotice').hidden = true;
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel'].forEach(id => { byId(id).hidden = true; });
+    byId('legalCodePanel').hidden = false;
+    byId('legalCodeRefresh').focus();
+    await loadLegalCodeCenter();
+  }
+  function closeLegalCodeCenter() {
+    byId('legalCodePanel').hidden = true;
+    byId('moduleGroups').hidden = false;
+    byId('moduleNotice').hidden = false;
+    (legalCodeBackFocus?.isConnected ? legalCodeBackFocus : byId('refreshModules')).focus();
+  }
+  async function loadLegalCodeCenter() {
+    byId('legalCodeStatus').textContent = t('legalCodeLoading');
+    byId('legalCodeEntries').replaceChildren();
+    try {
+      const { data, error } = await client.rpc('lc_my_admin_modules');
+      if (error) throw error;
+      const granted = Array.isArray(data) && data.some(module => module.slug === 'legal-code-center');
+      if (!granted) throw new Error('permission');
+      await ensureLegalCodeAssets();
+      if (!Array.isArray(window.LEGAL_CASE_GLOSSARY)) throw new Error('content');
+      renderLegalCodeEntries();
+    } catch {
+      byId('legalCodeStatus').textContent = t('legalCodeUnavailable');
+    }
+  }
+
   function openSystemHealth(button) {
     if (!activeModules.some(module => module.slug === 'system-health')) return;
     healthBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    byId('translationPanel').hidden = true;
-    byId('auditPanel').hidden = true;
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel'].forEach(id => { byId(id).hidden = true; });
     byId('systemHealthPanel').hidden = false;
     byId('healthRefresh').focus();
     checkSystemHealth();
@@ -506,6 +582,8 @@
     byId('translationPanel').hidden = true;
     byId('auditPanel').hidden = true;
     byId('systemHealthPanel').hidden = true;
+    byId('reportPanel').hidden = true;
+    byId('legalCodePanel').hidden = true;
     byId('releasePanel').hidden = false;
     byId('releaseRefresh').focus();
     loadReleaseRevision();
@@ -592,6 +670,7 @@
     translationBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
+    ['auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel'].forEach(id => { byId(id).hidden = true; });
     byId('translationPanel').hidden = false;
     byId('translationKey').focus();
   }
@@ -605,7 +684,7 @@
     auditBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    byId('translationPanel').hidden = true;
+    ['translationPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel'].forEach(id => { byId(id).hidden = true; });
     byId('auditPanel').hidden = false;
     byId('auditRefresh').focus();
     loadAuditHistory({ reset: true });
@@ -871,6 +950,10 @@
         reportBackFocus = document.querySelector('[data-module-action="report-center"]');
         loadContentReport();
       }
+      if (!byId('legalCodePanel').hidden) {
+        legalCodeBackFocus = document.querySelector('[data-module-action="legal-code-center"]');
+        loadLegalCodeCenter();
+      }
       }
     }));
     byId('adminThemeSelect').addEventListener('change', event => applyAdminTheme(event.currentTarget.value, { persist: true }));
@@ -921,6 +1004,10 @@
     byId('releaseRefresh').addEventListener('click', loadReleaseRevision);
     byId('closeReport').addEventListener('click', closeContentReport);
     byId('reportRefresh').addEventListener('click', loadContentReport);
+    byId('closeLegalCode').addEventListener('click', closeLegalCodeCenter);
+    byId('legalCodeRefresh').addEventListener('click', loadLegalCodeCenter);
+    byId('legalCodeLocale').addEventListener('change', renderLegalCodeEntries);
+    byId('legalCodeSearch').addEventListener('input', renderLegalCodeEntries);
     byId('translationKey').addEventListener('input', updateTranslationSaveState);
     byId('translationLocale').addEventListener('change', updateTranslationSaveState);
     byId('copySecret').addEventListener('click', async () => {

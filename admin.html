@@ -20,11 +20,11 @@
       } catch { document.documentElement.dataset.theme = 'system'; }
     })();
   </script>
-  <link rel="stylesheet" href="admin.css?v=admin-report-center-1">
+  <link rel="stylesheet" href="admin.css?v=admin-legal-code-center-1">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
-  <script defer src="admin.js?v=admin-report-center-1"></script>
+  <script defer src="admin.js?v=admin-legal-code-center-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -200,6 +200,19 @@
         </div>
         <div class="health-toolbar"><p id="reportStatus" class="muted" role="status" aria-live="polite"></p><button id="reportRefresh" class="button secondary" type="button" data-copy="reportRefresh">Пересчитать</button></div>
         <ul id="reportMetrics" class="health-list"></ul>
+      </section>
+      <section id="legalCodePanel" class="panel health-panel legal-code-panel" hidden aria-labelledby="legalCodeTitle">
+        <div class="translation-heading">
+          <div><h2 id="legalCodeTitle" data-copy="legalCodeTitle">Центр LEGAL CODE</h2><p class="muted" data-copy="legalCodeIntro">Поиск по открытому словарю и проверка полноты терминов на казахском, русском и английском. Обзор не означает публикацию или юридическую экспертизу.</p></div>
+          <button id="closeLegalCode" class="button secondary" type="button" data-copy="legalCodeClose">К модулям</button>
+        </div>
+        <div class="legal-code-toolbar">
+          <div><label for="legalCodeLocale" data-copy="legalCodeLanguage">Язык словаря</label><select id="legalCodeLocale"><option value="kk">Қазақша · KZ</option><option value="ru">Русский · RU</option><option value="en">English · EN</option></select></div>
+          <div><label for="legalCodeSearch" data-copy="legalCodeSearch">Поиск терминов</label><input id="legalCodeSearch" type="search" maxlength="100" autocomplete="off" data-copy-placeholder="legalCodeSearchPlaceholder" placeholder="Термин или определение"></div>
+          <button id="legalCodeRefresh" class="button secondary" type="button" data-copy="legalCodeRefresh">Проверить заново</button>
+        </div>
+        <p id="legalCodeStatus" class="muted" role="status" aria-live="polite"></p>
+        <ol id="legalCodeEntries" class="legal-code-entries" aria-live="polite"></ol>
       </section>
     </section>
 
