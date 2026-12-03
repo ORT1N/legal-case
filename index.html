@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="home-question.css?v=1" />
   <link rel="stylesheet" href="global-design.css?v=phase9" />
   <link rel="stylesheet" href="card-system.css?v=card-system-2">
-  <link rel="stylesheet" href="ed-home.css?v=home-adaptive-hero-1" />
+  <link rel="stylesheet" href="ed-home.css?v=home-cloud-account-1" />
   <link rel="stylesheet" href="site-footer.css?v=1">
 </head>
 <body class="theme-navy ed-home-page">
@@ -80,6 +80,11 @@
   <section id="edPersonalHome" class="ed-personal-home" aria-labelledby="edPersonalTitle" hidden>
     <div><p class="ed-kicker" data-home-kk="ЖЕКЕ КАБИНЕТ" data-home-ru="ЛИЧНЫЙ КАБИНЕТ">ЖЕКЕ КАБИНЕТ</p><h2 id="edPersonalTitle"></h2></div>
     <div class="ed-personal-metrics" aria-live="polite"><span><strong id="edSolvedCount">0</strong><span data-home-kk="шешілген кейс" data-home-ru="решено кейсов">шешілген кейс</span></span><span><strong id="edCorrectCount">0</strong><span data-home-kk="дұрыс жауап" data-home-ru="верных ответов">дұрыс жауап</span></span><span><strong id="edBookmarkCount">0</strong><span data-home-kk="таңдаулы кейс" data-home-ru="кейсов в избранном">таңдаулы кейс</span></span></div>
+  </section>
+  <section id="edCloudHomeNote" class="ed-cloud-home-note" aria-labelledby="edCloudHomeTitle" hidden>
+    <h2 id="edCloudHomeTitle"><span data-home-kk="Бұлттық аккаунтқа кірдіңіз" data-home-ru="Вы вошли в облачный аккаунт" data-home-en="You are signed in to your cloud account">Бұлттық аккаунтқа кірдіңіз</span></h2>
+    <p><span data-home-kk="Бұл браузердегі оқу прогресі бұлтқа автоматты түрде берілмейді. Қаласаңыз, оны аккаунт бөлімінде өзіңіз синхрондай аласыз." data-home-ru="Прогресс обучения в этом браузере не отправляется в облако автоматически. При желании его можно перенести вручную в разделе аккаунта." data-home-en="Learning progress in this browser is not sent to the cloud automatically. You can choose to sync it manually in your account.">Бұл браузердегі оқу прогресі бұлтқа автоматты түрде берілмейді. Қаласаңыз, оны аккаунт бөлімінде өзіңіз синхрондай аласыз.</span></p>
+    <a id="homeCloudAccountLink" href="cloud-auth.html"><span data-home-kk="Аккаунтты басқару" data-home-ru="Управление аккаунтом" data-home-en="Manage account">Аккаунтты басқару</span></a>
   </section>
   <section class="ed-stats" id="homeStats" data-home-block="stats" aria-label="Платформа туралы">
     <span class="lc-card" data-lc-card-kind="statistic"><strong id="statCasesCount">150</strong><span data-home-kk="үш тілдегі практикалық кейс" data-home-ru="практических кейсов на трёх языках">үш тілдегі практикалық кейс</span></span>
@@ -165,11 +170,13 @@
     }
   </script>
   <script src="home-recommendation-core.js?v=1"></script>
-  <script src="app.js?v=global-redesign-25"></script>
+  <script src="cloud-config.js?v=production-1"></script>
+  <script src="home-cloud-session.js?v=1"></script>
+  <script src="app.js?v=global-redesign-26"></script>
 <script src="legal-icons.js?v=icons-1"></script>
   <script src="visual.js?v=design-system-6"></script>
   <script defer src="design-controls.js?v=2"></script>
-  <script src="ed-home.js?v=global-redesign-4"></script>
+  <script src="ed-home.js?v=global-redesign-5"></script>
   <script type="module" src="home-layout-controls.mjs?v=8"></script>
   <script defer src="pwa.js?v=3"></script>
   <script defer src="site-search.js?v=4"></script>

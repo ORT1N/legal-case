@@ -26,8 +26,8 @@ test('practice exam resumes its tab-scoped attempt and never renders answers bef
   assert.match(finishExam, /localizeCase\(item\.explanation, item, 'explanation'\)/);
   assert.match(app, /caseDraftStorageKey/);
   assert.match(page, /app\.js\?v=global-redesign-25/);
-  assert.match(worker, /legal-case-learning-shell-v99/);
-  assert.match(worker, /app\.js\?v=global-redesign-25/);
+  assert.match(worker, /legal-case-learning-shell-v100/);
+  assert.match(worker, /app\.js\?v=global-redesign-26/);
   assert.doesNotMatch(app.slice(app.indexOf('function saveActiveExam()'), app.indexOf('function renderCompetition()')), /fetch\(|supabase|email|iin/i);
 });
 

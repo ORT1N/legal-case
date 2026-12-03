@@ -12,8 +12,8 @@ test('Kazakh/Russian and English homepages share the redesign assets', () => {
 
   assert.match(home, /global-design\.css\?v=phase9/);
   assert.match(english, /global-design\.css\?v=phase9/);
-  assert.match(home, /ed-home\.css\?v=home-adaptive-hero-1/);
-  assert.match(english, /ed-home\.css\?v=home-adaptive-hero-1/);
+  assert.match(home, /ed-home\.css\?v=home-cloud-account-1/);
+  assert.match(english, /ed-home\.css\?v=home-cloud-account-1/);
   assert.match(english, /<html lang="en">/i);
   assert.match(english, /href="en\.html" class="active" aria-current="page">Home/);
 });
@@ -140,7 +140,7 @@ test('personal homepage summarizes only the signed-in learner progress', () => {
   const englishHome = read('en.html');
   assert.match(home, /id="edPersonalHome"[^>]*hidden/);
   assert.match(englishHome, /id="edPersonalHome"[^>]*hidden/);
-  assert.match(app, /panel\.hidden = !isMember/);
+  assert.match(app, /panel\.hidden = !localMember/);
   assert.match(app, /guestHero\.hidden = isMember/);
   assert.match(app, /memberHero\.hidden = !isMember/);
   assert.match(app, /state\.currentUser\s*\?\s*`<button type="button" class="btn btn-outline btn-sm" id="openProfileBtn">/);

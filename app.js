@@ -9,6 +9,7 @@
   const EXAM_SESSION_KEY = 'lc_exam_attempt_v1';
   const EXAM_DURATION_MS = 10 * 60 * 1000;
   let catalogScrollSaveTimer = null;
+  let homeCloudAuthenticated = window.LEGAL_CASE_HOME_AUTHENTICATED === true;
 
   const STORAGE_KEYS = {
     LANG: 'lc_lang',
@@ -328,6 +329,16 @@
       english_content_notice: 'English interface. Full English translations are available for {translated} of {total} published cases. Other case content remains available in Kazakh and Russian.'
     }
   };
+
+  Object.assign(I18N.kk, { btn_manage_cloud:'Бұлттық аккаунт', cloud_account_notice:'Бұлттық аккаунтқа кірдіңіз. Оқу прогресін тек аккаунт бөлімінде өз таңдауыңызбен синхрондай аласыз.' });
+  Object.assign(I18N.ru, { btn_manage_cloud:'Облачный аккаунт', cloud_account_notice:'Вы вошли в облачный аккаунт. Учебный прогресс можно синхронизировать только по вашему выбору в разделе аккаунта.' });
+  Object.assign(I18N.en, { btn_manage_cloud:'Cloud account', cloud_account_notice:'You are signed in to your cloud account. Learning progress is synced only when you choose to do so in the account section.' });
+
+  document.addEventListener('legal-case-home-auth-state', (event) => {
+    if (typeof event.detail?.authenticated !== 'boolean' || homeCloudAuthenticated === event.detail.authenticated) return;
+    homeCloudAuthenticated = event.detail.authenticated;
+    renderUserStatus();
+  });
 
   const CATALOG_FEEDBACK = {
     layoutSaved: { kk: 'Каталог көрінісі осы құрылғыда сақталды.', ru: 'Вид каталога сохранён на этом устройстве.', en: 'Catalog view saved on this device.' },
@@ -998,14 +1009,16 @@
     const heroRegBtn = document.getElementById('heroRegBtn');
 
     if (heroRegBtn) {
-      heroRegBtn.style.display = state.currentUser ? 'none' : 'inline-flex';
+      heroRegBtn.style.display = state.currentUser || homeCloudAuthenticated ? 'none' : 'inline-flex';
     }
 
     if (area) {
       if (state.lang === 'en') {
         area.innerHTML = state.currentUser
           ? `<button type="button" class="btn btn-outline btn-sm" id="openProfileBtn">${t('btn_profile')}</button><button type="button" class="btn btn-outline btn-sm" id="logoutUserBtn">${t('btn_logout_user')}</button>`
-          : `<a class="btn btn-outline btn-sm" href="cloud-auth.html">${t('btn_register')}</a>`;
+          : homeCloudAuthenticated
+            ? `<a class="btn btn-outline btn-sm" href="cloud-auth.html">${t('btn_manage_cloud')}</a>`
+            : `<a class="btn btn-outline btn-sm" href="cloud-auth.html">${t('btn_register')}</a>`;
       } else if (state.currentUser) {
         const firstName = escapeHtml(state.currentUser.fio.split(' ')[0]);
         area.innerHTML = `
@@ -1013,6 +1026,8 @@
           <button type="button" class="btn btn-outline btn-sm" id="logoutUserBtn">${t('btn_logout_user')}</button>
           <button type="button" class="btn btn-gold btn-sm" id="openLoginBtn">${t('btn_login')}</button>
         `;
+      } else if (homeCloudAuthenticated) {
+        area.innerHTML = `<a class="btn btn-outline btn-sm" href="cloud-auth.html">${t('btn_manage_cloud')}</a>`;
       } else {
         area.innerHTML = `
           <button type="button" class="btn btn-outline btn-sm" id="openRegisterBtn">${t('btn_register')}</button>
@@ -1025,6 +1040,8 @@
       if (state.currentUser) {
         const orgText = state.currentUser.org ? ` • ${escapeHtml(state.currentUser.org)}` : '';
         banner.innerHTML = `<strong>${escapeHtml(state.currentUser.fio)}</strong> • ИИН: ${state.currentUser.iin.slice(0, 6)}******${orgText}`;
+      } else if (homeCloudAuthenticated) {
+        banner.textContent = t('cloud_account_notice');
       } else {
         banner.innerHTML = `<span>${t('guest_notice')}</span>`;
       }
@@ -1059,7 +1076,9 @@
   function renderPersonalHome() {
     renderHomeFavorites();
     renderHomeRecommendation();
-    const isMember = Boolean(state.currentUser);
+    const localMember = Boolean(state.currentUser);
+    const cloudOnlyMember = homeCloudAuthenticated && !localMember;
+    const isMember = localMember || cloudOnlyMember;
     const guestHero = document.getElementById('homeGuestHero');
     const memberHero = document.getElementById('homeMemberHero');
     if (guestHero) guestHero.hidden = isMember;
@@ -1068,8 +1087,14 @@
     if (hero) hero.setAttribute('aria-labelledby', isMember ? 'homeMemberTitle' : 'homeGuestTitle');
     const panel = document.getElementById('edPersonalHome');
     if (!panel) return;
-    panel.hidden = !isMember;
-    if (!isMember) return;
+    panel.hidden = !localMember;
+    const cloudNote = document.getElementById('edCloudHomeNote');
+    if (cloudNote) cloudNote.hidden = !cloudOnlyMember;
+    const cloudAccountAction = document.getElementById('homePersonalProgress');
+    if (cloudAccountAction && cloudOnlyMember) cloudAccountAction.textContent = t('btn_manage_cloud');
+    const personalContinue = document.getElementById('homePersonalContinue');
+    if (personalContinue && cloudOnlyMember) personalContinue.href = 'cases.html';
+    if (!localMember) return;
 
     const metrics = computeProgressMetrics(state.progress);
     const savedIds = new Set(getPublishedCases().map((item) => item.id));
@@ -1085,7 +1110,8 @@
   }
 
   document.getElementById('homePersonalProgress')?.addEventListener('click', () => {
-    document.getElementById('edProfile')?.click();
+    if (homeCloudAuthenticated && !state.currentUser) window.location.assign('cloud-auth.html');
+    else document.getElementById('edProfile')?.click();
   });
 
   function renderHomeRecommendation() {
