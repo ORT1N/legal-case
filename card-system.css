@@ -45,7 +45,7 @@
 .lc-card[data-lc-card-state="loading"] .lc-card__skeleton { display: grid; gap: 10px; }
 .lc-card[data-lc-card-state="loading"] .lc-card__content { display: none; }
 .lc-card__skeleton { display: none; gap: 10px; }
-.lc-skeleton { display: block; width: 100%; height: 14px; border-radius: 7px; background: linear-gradient(90deg, color-mix(in srgb, var(--surface-hover, #172B49), transparent 10%), var(--surface-hover, #172B49), color-mix(in srgb, var(--surface-hover, #172B49), transparent 10%)); background-size: 220% 100%; animation: lc-card-shimmer 1.4s ease-in-out infinite; }
+.lc-skeleton { display: block; width: 100%; height: 14px; border-radius: 7px; background: linear-gradient(90deg, color-mix(in srgb, var(--surface-hover, #172B49), transparent 10%), var(--surface-hover, #172B49), color-mix(in srgb, var(--surface-hover, #172B49), transparent 10%)); background-size: 100% 100%; }
 .lc-skeleton--title { width: 54%; height: 20px; }
 .lc-skeleton--short { width: 72%; }
 .lc-card[data-lc-card-state="empty"] { border-style: dashed; box-shadow: none; }
@@ -60,7 +60,6 @@
 .lc-card.academy-course { display: grid; padding: 11px; border-inline-start-width: 1px; box-shadow: none; }
 .lc-card.academy-result { display: block; min-height: 44px; padding: 10px; border-inline-start-width: 1px; border-radius: 10px; text-align: start; box-shadow: none; }
 .academy-empty.lc-card { border-inline-start-width: 1px; }
-@keyframes lc-card-shimmer { to { background-position: -220% 0; } }
 
 @media (max-width: 600px) {
   .lc-card { --lc-card-padding: 16px; }

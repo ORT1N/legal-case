@@ -20,6 +20,7 @@ test('cards support loading, empty, error, unavailable and completed states', ()
   assert.match(styles, /\.lc-card\[data-lc-card-state="loading"\][\s\S]*?\.lc-skeleton/);
   assert.match(styles, /\.lc-card\[data-lc-card-state="loading"\] \.lc-card__content\s*\{\s*display:\s*none/);
   assert.match(styles, /prefers-reduced-motion:\s*reduce[\s\S]*?\.lc-skeleton\s*\{\s*animation:\s*none/);
+  assert.doesNotMatch(styles, /animation:[^;}]*infinite/);
   assert.match(styles, /\.lc-card\[data-lc-card-state="error"\] \.lc-card__state/);
   assert.match(read('app.js'), /data-lc-card-state="empty"><p class="lc-card__state" role="status">/);
   assert.match(read('academy-preview.js'), /dataset\.lcCardState='empty'[\s\S]*setAttribute\('role','status'\)/);
@@ -27,10 +28,10 @@ test('cards support loading, empty, error, unavailable and completed states', ()
 
 test('card system is loaded consistently and included in the offline shell', () => {
   const pages = ['academy-preview.html', 'cases.html', 'en.html', 'faq.html', 'goals.html', 'index.html', 'legal-code.html', 'legal-ai-en.html', 'legal-ai-kk.html', 'legal-ai-ru.html', 'methodology.html', 'project.html', 'team.html'];
-  for (const page of pages) assert.match(read(page), /card-system\.css\?v=card-system-1/, `${page} must load the shared card system`);
+  for (const page of pages) assert.match(read(page), /card-system\.css\?v=card-system-2/, `${page} must load the shared card system`);
   const worker = read('sw.js');
-  assert.match(worker, /legal-case-learning-shell-v79/);
-  assert.match(worker, /card-system\.css\?v=card-system-1/);
+  assert.match(worker, /legal-case-learning-shell-v80/);
+  assert.match(worker, /card-system\.css\?v=card-system-2/);
 });
 
 test('card layouts keep keyboard focus visible and action targets touch-sized', () => {

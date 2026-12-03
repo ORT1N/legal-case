@@ -13,13 +13,17 @@
       try {
         const saved = localStorage.getItem('lc_admin_theme_v1');
         document.documentElement.dataset.theme = ['dark', 'light', 'system'].includes(saved) ? saved : 'system';
+        const savedMotion = localStorage.getItem('lc_admin_motion_v1');
+        const motion = savedMotion === 'off' ? 'off' : 'system';
+        const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false;
+        document.documentElement.dataset.motion = motion === 'off' || reduce ? 'off' : 'on';
       } catch { document.documentElement.dataset.theme = 'system'; }
     })();
   </script>
-  <link rel="stylesheet" href="admin.css?v=admin-security-2">
+  <link rel="stylesheet" href="admin.css?v=admin-motion-1">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
-  <script defer src="admin.js?v=admin-security-2"></script>
+  <script defer src="admin.js?v=admin-motion-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -33,6 +37,10 @@
         <option value="system" data-copy="themeSystem">Системная</option>
         <option value="light" data-copy="themeLight">Светлая</option>
         <option value="dark" data-copy="themeDark">Тёмная</option>
+      </select>
+      <select id="adminMotionSelect" class="theme-select" data-copy-label="motion" aria-label="Анимация административной панели">
+        <option value="system" data-copy="motionSystem">Как в системе</option>
+        <option value="off" data-copy="motionOff">Отключить анимацию</option>
       </select>
       <nav class="languages" aria-label="Language" data-copy-label="language">
         <button type="button" data-lang="kk" aria-pressed="false">KZ</button>

@@ -80,7 +80,7 @@ body.theme-navy:not(.site-light) {
 .ed-home .ed-stats strong { color: var(--gold); font-size: 1.4rem; }
 .ed-learning h2 { margin-bottom: 4px; }
 .ed-home .ed-modules { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px; }
-.ed-home .ed-module { min-height: 142px; align-content: start; padding: 20px; border-radius: var(--radius); transition: border-color .16s ease, background-color .16s ease, transform .16s ease; }
+.ed-home .ed-module { min-height: 142px; align-content: start; padding: 20px; border-radius: var(--radius); transition: border-color var(--lc-motion-standard) ease, background-color var(--lc-motion-standard) ease, transform var(--lc-motion-standard) ease; }
 .ed-home .ed-module strong { font-size: 1.1rem; }
 .ed-home .ed-daily { border-radius: var(--radius); }
 .site-light.theme-navy { background: var(--bg); color: var(--ink); }
@@ -165,6 +165,9 @@ button, input, select, textarea { font-family: var(--font-body); }
   --radius-sm: 8px;
   --radius: 12px;
   --radius-lg: 20px;
+  --lc-motion-fast: 120ms;
+  --lc-motion-standard: 180ms;
+  --lc-motion-slow: 240ms;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
