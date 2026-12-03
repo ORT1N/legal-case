@@ -7,13 +7,13 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>Бұлттық аккаунт · LEGAL CASE</title>
   <link rel="stylesheet" href="style.css?v=v1-design-2">
-  <link rel="stylesheet" href="cloud-auth.css?v=5.3.4">
+  <link rel="stylesheet" href="cloud-auth.css?v=5.3.5">
   <link rel="stylesheet" href="visual.css?v=global-redesign-4">
   <link rel="stylesheet" href="global-design.css?v=phase9">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="case-progress-sync.js?v=1"></script>
-  <script defer src="cloud-auth.js?v=production-6"></script>
+  <script defer src="cloud-auth.js?v=production-7"></script>
   <script type="module" src="local-learning-export.mjs?v=1"></script>
   <script src="legal-icons.js?v=icons-1"></script>
   <script defer src="visual.js?v=design-system-5"></script>
@@ -68,7 +68,23 @@
           <button id="submit" type="submit" class="btn btn-gold btn-full" disabled>Кіру</button>
         </form>
         <button id="resend" type="button" class="link-btn" data-text="resend" hidden>Хатты қайта жіберу</button>
+        <button id="forgotPassword" type="button" class="link-btn" data-text="forgotPassword">Құпиясөзді ұмыттыңыз ба?</button>
       </div>
+      <section id="passwordRecovery" class="password-recovery" aria-labelledby="passwordRecoveryTitle" hidden>
+        <h2 id="passwordRecoveryTitle" data-text="recoveryTitle">Жаңа құпиясөз</h2>
+        <p data-text="recoveryIntro">Жаңа құпиясөзді екі рет енгізіңіз.</p>
+        <form id="passwordRecoveryForm" novalidate>
+          <div class="form-group">
+            <label for="newPassword" data-text="newPassword">Жаңа құпиясөз</label>
+            <input id="newPassword" name="newPassword" type="password" autocomplete="new-password" required>
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword" data-text="confirmPassword">Жаңа құпиясөзді қайталаңыз</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required>
+          </div>
+          <button id="saveNewPassword" type="submit" class="btn btn-gold btn-full" data-text="savePassword">Құпиясөзді сақтау</button>
+        </form>
+      </section>
       <div id="account" hidden>
         <h2 data-text="signedIn">Аккаунтқа кірдіңіз</h2>
         <p id="account-email" dir="auto"></p>
