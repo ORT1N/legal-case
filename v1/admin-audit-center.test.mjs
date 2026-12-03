@@ -41,8 +41,8 @@ test('audit UI is only attached to the granted module and safely renders localiz
   assert.match(js, /auditActor:'[^']+'/);
   assert.match(js, /auditActor:'Account ID'/);
   assert.match(css, /\.audit-table-scroll\s*\{[^}]*overflow:\s*auto/s);
-  assert.match(html, /admin\.js\?v=admin-audit-1/);
-  assert.match(html, /admin\.css\?v=admin-audit-1/);
+  assert.match(html, /admin\.js\?v=admin-health-1/);
+  assert.match(html, /admin\.css\?v=admin-health-1/);
 });
 
 test('rollback disables new audit writes/API but preserves captured history', () => {

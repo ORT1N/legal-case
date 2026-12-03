@@ -8,10 +8,10 @@
   <meta name="theme-color" content="#0B1528">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>Администрирование · LEGAL CASE</title>
-  <link rel="stylesheet" href="admin.css?v=admin-audit-1">
+  <link rel="stylesheet" href="admin.css?v=admin-health-1">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
-  <script defer src="admin.js?v=admin-audit-1"></script>
+  <script defer src="admin.js?v=admin-health-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -126,6 +126,14 @@
             <tbody id="auditRows"></tbody>
           </table>
         </div>
+      </section>
+      <section id="systemHealthPanel" class="panel health-panel" hidden aria-labelledby="systemHealthTitle">
+        <div class="translation-heading">
+          <div><h2 id="systemHealthTitle" data-copy="healthTitle">Состояние системы</h2><p class="muted" data-copy="healthIntro">Проверяются только публичная доступность сайта и ваша защищённая сессия. Пользовательские данные не читаются.</p></div>
+          <button id="closeHealth" class="button secondary" type="button" data-copy="healthClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="healthStatus" class="muted" role="status" aria-live="polite"></p><button id="healthRefresh" class="button secondary" type="button" data-copy="healthRefresh">Проверить снова</button></div>
+        <ul id="healthRows" class="health-list" data-copy-label="healthChecks"></ul>
       </section>
     </section>
 
