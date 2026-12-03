@@ -9,6 +9,7 @@
       eyebrow: 'LEGAL CASE · САЙТ ЖАҢАРТУЛАРЫ', title: 'Сайт жаңартулары', intro: 'Сайтқа енгізілген соңғы өзгерістер. Бұл бөлім заңнама жаңалықтарын жарияламайды.',
       list: 'Жаңартулар тізімі', homeLink: 'Басты бетке оралу', region: 'Қазақстан Республикасы', project: 'Жоба туралы', help: 'Көмек', description: 'LEGAL CASE сайтындағы соңғы өзгерістер. Заңнама жаңалықтары емес.', brandLabel: 'LEGAL CASE — басты бет',
       entries: [
+        ['1414 кодына қатысты кейс', 'lc-6 кейсінде SMS-кодты сұраудың өзі автоматты түрде қылмыс болып саналмайтыны нақтыланды. Қауіпсіз әрекет пен нақты ниет пен әрекеттерге тәуелді құқықтық баға бөлек көрсетілді; ағылшынша толық нұсқа қосылды.'],
         ['Жоба туралы', 'Басты бетке жоба сипаттамасы, ТЗ-да көрсетілген сайт әзірлеушісі және жоба бетіне сілтеме қосылды.'],
         ['Таңдаулы кейстер', 'Басты бет енді осы браузерде сақталған жарияланған кейстердің үшеуіне дейін көрсетеді.'],
         ['Оқуды жалғастыру', 'Басты беттегі карточка осы қойындыда соңғы ашылған жарияланған кейске қайтарады.'],
@@ -22,6 +23,7 @@
       eyebrow: 'LEGAL CASE · ОБНОВЛЕНИЯ САЙТА', title: 'История обновлений', intro: 'Последние изменения сайта. Этот раздел не публикует новости об изменениях законодательства.',
       list: 'Список обновлений', homeLink: 'Вернуться на главную', region: 'Республика Казахстан', project: 'О проекте', help: 'Помощь', description: 'Последние изменения сайта LEGAL CASE. Не новости законодательства.', brandLabel: 'LEGAL CASE — главная',
       entries: [
+        ['Кейс о коде 1414', 'В кейсе lc-6 уточнено, что сама просьба назвать SMS-код автоматически не означает состав преступления. Безопасные действия отделены от квалификации, зависящей от умысла и конкретных действий; добавлен полный английский перевод.'],
         ['О проекте', 'На главной появились описание проекта, указанное в ТЗ имя разработчика сайта и ссылка на страницу проекта.'],
         ['Избранные кейсы', 'Главная показывает до трёх опубликованных кейсов, сохранённых в закладках этого браузера.'],
         ['Продолжить обучение', 'Карточка на главной возвращает к последнему открытому опубликованному кейсу в текущей вкладке.'],
@@ -35,6 +37,7 @@
       eyebrow: 'LEGAL CASE · SITE UPDATES', title: 'Update history', intro: 'Recent changes to the website. This page does not report legal changes.',
       list: 'Update list', homeLink: 'Back to home', region: 'Republic of Kazakhstan', project: 'About the project', help: 'Help', description: 'Recent LEGAL CASE website updates. Not legal news.', brandLabel: 'LEGAL CASE home',
       entries: [
+        ['The 1414 code case', 'Case lc-6 now distinguishes a suspicious request for an SMS code from a legal finding of attempted fraud: classification depends on intent and specific conduct. It gives safe response steps and links to the law and official guidance. A complete English translation is available.'],
         ['About the project', 'The homepage now includes a project summary, the developer credit specified in the brief, and a link to the project page.'],
         ['Saved cases', 'The homepage now shows up to three published cases saved in this browser.'],
         ['Continue learning', 'The homepage card returns to the last published case opened in the current tab.'],
