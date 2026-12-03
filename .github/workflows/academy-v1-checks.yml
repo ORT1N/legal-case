@@ -7,6 +7,7 @@ on:
       - "manifest.webmanifest"
       - "pwa.js"
       - "sw.js"
+      - "academy-local-progress-core.mjs"
       - "v1/pwa.test.mjs"
       - "academy-preview.css"
       - "academy-preview.js"
@@ -32,6 +33,7 @@ jobs:
           import { existsSync, readFileSync } from 'node:fs';
           const html = readFileSync('academy-preview.html', 'utf8');
           const js = readFileSync('academy-preview.js', 'utf8');
+          const progressCore = readFileSync('academy-local-progress-core.mjs', 'utf8');
           const ids = new Set([...html.matchAll(/id="([^"]+)"/g)].map(m => m[1]));
           for (const [, id] of js.matchAll(/\$\('([^']+)'\)/g)) {
             if (!ids.has(id)) throw new Error('Academy script expects missing element #' + id);
@@ -49,8 +51,11 @@ jobs:
           const visual = readFileSync('visual.js', 'utf8');
           if (!css.includes('grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr))')) throw new Error('Academy navigation must wrap on tablet and mobile');
           if (!visual.includes("hasNavPath('academy-preview.html')") || !visual.includes("hasNavPath('legal-code.html')")) throw new Error('Navigation injection must skip routes already present in markup');
-          for (const required of ['lc_academy_progress_v1', 'English case texts', 'function finishExam']) {
+          for (const required of ['English case texts', 'function finishExam']) {
             if (!js.includes(required)) throw new Error('Missing Academy behavior: ' + required);
+          }
+          if (!progressCore.includes('lc_academy_progress_v1') || !progressCore.includes('lc_academy_progress_v2:')) {
+            throw new Error('Academy progress must preserve the legacy source and use profile-scoped storage');
           }
           if (/\b(?:fetch|XMLHttpRequest)\s*\(/.test(js)) throw new Error('Academy must not make external requests');
           console.log('Academy markup, KZ/RU/EN controls, local-only progress, and assets checked.');
