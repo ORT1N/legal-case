@@ -30,6 +30,6 @@ test('mobile navigation respects tablet widths, touch targets, and device safe a
   assert.match(css, /env\(safe-area-inset-bottom\)/);
   assert.match(css, /has-mobile-bottom-nav\{padding-bottom:calc\(70px \+ env\(safe-area-inset-bottom\)\)\}/);
   const worker = read('sw.js');
-  assert.match(worker, /legal-case-learning-shell-v26/);
+  assert.match(worker, /legal-case-learning-shell-v27/);
   assert.ok(worker.includes('./mobile-navigation.js?v=1'));
 });

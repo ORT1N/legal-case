@@ -32,3 +32,28 @@ test('category selection stays in the catalog and explorer uses escaped case con
   assert.match(explorer, /state\.catalogView = 'trainer'/);
   assert.match(explorer, /state\.explorerPage = Number\(button\.dataset\.page\)/);
 });
+
+test('trainer drafts recover per local profile without leaving the browser', () => {
+  const page = read('cases.html');
+  const app = read('app.js');
+  const worker = read('sw.js');
+
+  assert.match(app, /id="caseReasoningDraft" maxlength="\$\{CASE_DRAFT_MAX_LENGTH\}"/);
+  assert.match(app, /id="caseDraftStatus" class="case-draft-status" role="status" aria-live="polite"/);
+  assert.match(app, /id="clearCaseDraftBtn"/);
+  assert.match(app, /const CASE_DRAFT_MAX_LENGTH = 4000/);
+  assert.match(app, /function caseDraftStorageKey\(caseId, createScope = false\)/);
+  assert.match(app, /state\.currentUser\.caseDraftScope = scope/);
+  assert.match(app, /return `lc_case_draft_v1:\$\{scope\}:\$\{encodeURIComponent\(String\(caseId\)\)\}`/);
+  assert.match(app, /function readCaseDraft\(caseId\)/);
+  assert.match(app, /function writeCaseDraft\(caseId, value\)/);
+  assert.match(app, /function clearCaseDraft\(caseId\)/);
+  assert.match(app, /draftInput\.addEventListener\('input'/);
+  assert.match(app, /clearDraftBtn\.onclick/);
+  assert.match(app, /Сохраняется только в этом браузере\. Не вводите ИИН и конфиденциальные данные\./);
+  assert.match(app, /caseDraftStorageKey\(caseId, true\)/);
+  assert.doesNotMatch(app.slice(app.indexOf('function readCaseDraft(caseId)'), app.indexOf('function bookmarkKey()')), /fetch\(|supabase|cloud|email|iin/i);
+  assert.match(page, /app\.js\?v=global-redesign-9/);
+  assert.match(worker, /legal-case-learning-shell-v27/);
+  assert.match(worker, /app\.js\?v=global-redesign-9/);
+});

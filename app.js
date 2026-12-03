@@ -5,6 +5,7 @@
   const CERT_MIN_ACCURACY = 95; // strictly > 95%
   const CASE_EXPLORER_PAGE_SIZE = 12;
   const CATALOG_DISPLAY_KEY = 'lc_case_catalog_display_v1';
+  const CASE_DRAFT_MAX_LENGTH = 4000;
 
   const STORAGE_KEYS = {
     LANG: 'lc_lang',
@@ -889,6 +890,46 @@
   function saveCases() { localStorage.setItem(STORAGE_KEYS.CASES, JSON.stringify(state.cases)); }
   function saveUsers() { localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(state.users)); }
   function saveCertificates() { localStorage.setItem(STORAGE_KEYS.CERTIFICATES, JSON.stringify(state.certificates)); }
+  function caseDraftStorageKey(caseId, createScope = false) {
+    let scope = 'guest';
+    if (sessionStorage.getItem('lc_demo5')) scope = 'demo';
+    else if (state.currentUser) {
+      scope = state.currentUser.caseDraftScope;
+      if (!scope && createScope) {
+        const randomPart = window.crypto?.randomUUID?.() || `${Date.now().toString(36)}_${Math.random().toString(36).slice(2)}`;
+        scope = `u_${randomPart}`;
+        state.currentUser.caseDraftScope = scope;
+        try { saveUsers(); }
+        catch (_) { delete state.currentUser.caseDraftScope; return null; }
+      }
+      if (typeof scope !== 'string' || !/^u_[a-zA-Z0-9_-]{12,60}$/.test(scope)) return null;
+    }
+    return `lc_case_draft_v1:${scope}:${encodeURIComponent(String(caseId))}`;
+  }
+  function readCaseDraft(caseId) {
+    try {
+      const key = caseDraftStorageKey(caseId);
+      const value = key ? localStorage.getItem(key) : null;
+      return typeof value === 'string' ? value.slice(0, CASE_DRAFT_MAX_LENGTH) : '';
+    } catch (_) { return ''; }
+  }
+  function writeCaseDraft(caseId, value) {
+    try {
+      const key = caseDraftStorageKey(caseId, true);
+      if (!key) return false;
+      const text = String(value).slice(0, CASE_DRAFT_MAX_LENGTH);
+      if (text.trim()) localStorage.setItem(key, text);
+      else localStorage.removeItem(key);
+      return true;
+    } catch (_) { return false; }
+  }
+  function clearCaseDraft(caseId) {
+    try {
+      const key = caseDraftStorageKey(caseId);
+      if (key) localStorage.removeItem(key);
+      return true;
+    } catch (_) { return false; }
+  }
   function bookmarkKey() { return STORAGE_KEYS.BOOKMARKS + ':' + (state.currentUser ? state.currentUser.iin : sessionStorage.getItem('lc_demo5') ? 'demo' : 'guest'); }
   function loadPersonalBookmarks() { state.bookmarks = safeParse(localStorage.getItem(bookmarkKey()), []); }
   function saveBookmarks() { localStorage.setItem(bookmarkKey(), JSON.stringify(state.bookmarks)); renderPersonalHome(); }
@@ -1404,6 +1445,7 @@
     const hasAnswered = chosen !== undefined;
     const isBookmarked = state.bookmarks.includes(current.id);
     const showHint = state.hintShownForCase === current.id;
+    const caseDraft = readCaseDraft(current.id);
 
     const contentLang = state.lang === 'en' ? 'ru' : state.lang;
     const optionsHtml = (current.options[contentLang] || current.options.ru || []).map((opt, idx) => {
@@ -1436,6 +1478,14 @@
       </div>
       <h3 class="ws-title">${escapeHtml(current.title[contentLang] || current.title.ru || '')}</h3>
       <div class="ws-desc">${escapeHtml(current.desc[contentLang] || current.desc.ru || '')}</div>
+      <section class="case-draft-panel" aria-labelledby="caseDraftLabel">
+        <label id="caseDraftLabel" for="caseReasoningDraft">${L('Черновик разбора','Жағдайды талдау жазбасы','Case analysis draft')}</label>
+        <textarea id="caseReasoningDraft" maxlength="${CASE_DRAFT_MAX_LENGTH}" rows="5" aria-describedby="caseDraftStatus" placeholder="${L('Запишите ход рассуждений или вопросы к кейсу…','Талдау жолын немесе кейске қатысты сұрақтарыңызды жазыңыз…','Write your reasoning or questions about this case…')}">${escapeHtml(caseDraft)}</textarea>
+        <div class="case-draft-actions">
+          <p id="caseDraftStatus" class="case-draft-status" role="status" aria-live="polite">${caseDraft ? L('Черновик сохранён в этом браузере.','Черновик осы браузерде сақталды.','Draft saved in this browser.') : L('Сохраняется только в этом браузере. Не вводите ИИН и конфиденциальные данные.','Тек осы браузерде сақталады. ЖСН мен құпия деректерді енгізбеңіз.','Saved only in this browser. Do not enter IIN or confidential information.')}</p>
+          <button type="button" class="btn btn-outline btn-sm" id="clearCaseDraftBtn" ${caseDraft ? '' : 'hidden'}>${L('Очистить черновик','Черновикті тазарту','Clear draft')}</button>
+        </div>
+      </section>
       ${hintHtml}
       <div class="options-stack">${optionsHtml}</div>
       ${explanationHtml}
@@ -1444,6 +1494,33 @@
         <button type="button" class="btn btn-gold btn-sm" id="nextCaseBtn" ${currentIndex >= filtered.length - 1 ? 'disabled' : ''}>${t('ws_next')}</button>
       </div>
     `;
+
+    const draftInput = document.getElementById('caseReasoningDraft');
+    const draftStatus = document.getElementById('caseDraftStatus');
+    const clearDraftBtn = document.getElementById('clearCaseDraftBtn');
+    if (draftInput && draftStatus) {
+      draftInput.addEventListener('input', () => {
+        if (draftInput.value.length > CASE_DRAFT_MAX_LENGTH) draftInput.value = draftInput.value.slice(0, CASE_DRAFT_MAX_LENGTH);
+        const saved = writeCaseDraft(current.id, draftInput.value);
+        draftStatus.textContent = saved
+          ? (draftInput.value.trim() ? L('Черновик сохранён в этом браузере.','Черновик осы браузерде сақталды.','Draft saved in this browser.') : L('Черновик очищен.','Черновик тазартылды.','Draft cleared.'))
+          : L('Не удалось сохранить черновик. Скопируйте текст, чтобы не потерять его.','Черновик сақталмады. Мәтінді жоғалтпау үшін көшіріп алыңыз.','Draft could not be saved. Copy the text to avoid losing it.');
+        if (clearDraftBtn) clearDraftBtn.hidden = !draftInput.value.trim();
+      });
+    }
+    if (clearDraftBtn && draftInput && draftStatus) {
+      clearDraftBtn.onclick = () => {
+        const cleared = clearCaseDraft(current.id);
+        if (cleared) {
+          draftInput.value = '';
+          clearDraftBtn.hidden = true;
+          draftStatus.textContent = L('Черновик очищен.','Черновик тазартылды.','Draft cleared.');
+          draftInput.focus();
+        } else {
+          draftStatus.textContent = L('Не удалось очистить черновик.','Черновикті тазарту мүмкін болмады.','Draft could not be cleared.');
+        }
+      };
+    }
 
     const hintBtn = document.getElementById('toggleHintBtn');
     if (hintBtn) {

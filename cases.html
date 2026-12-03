@@ -12,7 +12,20 @@
   <link rel="stylesheet" href="style.css?v=v1-design-2-en" />
 <style>
 .clean-trainer .clean-actions{display:flex;gap:10px;justify-content:flex-end;margin-bottom:16px}.clean-actions button{padding:10px 16px;border:1px solid #a58a50;border-radius:8px;background:transparent;color:inherit;cursor:pointer}.clean-trainer .trainer-layout{display:block;max-width:850px;margin:auto}.clean-trainer .case-list-panel{display:none}.clean-trainer .case-workspace{width:100%;min-width:0}.clean-trainer .section-head{margin-bottom:20px}.clean-trainer .section-kicker,.clean-trainer #demoNotice,.clean-trainer #v5Tools{display:none}.clean-trainer.catalog-mode #categoryFilters{display:flex;flex-wrap:wrap;gap:8px}.clean-trainer.catalog-mode .filter-chip{min-height:40px}.clean-trainer.catalog-mode .trainer-layout,.clean-trainer.catalog-mode .clean-stats,.clean-trainer.catalog-mode #cleanBack{display:none}.clean-trainer:not(.catalog-mode) #categoryFilters,.clean-trainer:not(.catalog-mode) .subfilter-bar,.clean-trainer:not(.catalog-mode) #caseExplorer{display:none}.clean-stats{margin:12px 0}.clean-stats summary{cursor:pointer}.clean-trainer #learningDashboard,.clean-trainer #v5Achievements{display:none}.clean-trainer.clean-light{background:#f4f6f9;color:#17263b;--ink:#17263b;--ink-muted:#475569}.clean-light .case-workspace,.clean-light .filter-chip,.clean-light .option-btn,.clean-light .header{background:#fff;color:#17263b}.clean-light .option-btn.is-correct{background:#d1fae5}.clean-light .option-btn.is-wrong{background:#fee2e2}@media(max-width:600px){.clean-trainer.catalog-mode #categoryFilters{display:flex;flex-wrap:wrap;gap:8px}.clean-trainer .case-workspace{padding:14px}.clean-trainer .clean-actions{flex-wrap:wrap}.clean-trainer .ws-meta{flex-wrap:wrap}}
-</style><link rel="stylesheet" href="visual.css?v=global-redesign-3" /><link rel="stylesheet" href="global-design.css?v=phase6" />
+</style>
+<style>
+.case-draft-panel{display:grid;gap:10px;margin:20px 0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.case-draft-panel>label{font-weight:700;color:var(--ink)}
+.case-draft-panel textarea{width:100%;min-height:120px;resize:vertical;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg-dark);color:var(--ink);font:inherit;line-height:1.55}
+.case-draft-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.case-draft-status{margin:0;max-width:62ch;color:var(--ink-muted);font-size:13px;line-height:1.5}
+.case-draft-actions button{min-height:44px}
+.case-draft-actions button[hidden]{display:none}
+.clean-light .case-draft-panel{background:#fff;color:#17263b}
+.clean-light .case-draft-panel textarea{background:#fff;color:#17263b}
+@media(max-width:480px){.case-draft-panel{padding:12px}.case-draft-actions{align-items:stretch;flex-direction:column}.case-draft-actions button{width:100%}}
+</style>
+<link rel="stylesheet" href="visual.css?v=global-redesign-3" /><link rel="stylesheet" href="global-design.css?v=phase6" />
 </head>
 <body class="theme-navy clean-trainer catalog-mode">
   <a class="skip-link" href="#caseWorkspace" data-i18n="skip_main">Мазмұнға өту</a>
@@ -151,7 +164,7 @@
 
   <script src="cases.js?v=5.1.4"></script>
   <script src="glossary.js?v=5.0"></script>
-<script src="app.js?v=global-redesign-8"></script>
+<script src="app.js?v=global-redesign-9"></script>
 <script>
 (()=>{const b=document.body;try{b.classList.toggle('clean-light',localStorage.getItem('lc_clean_theme')==='light')}catch(e){}document.getElementById('cleanTheme').onclick=()=>{b.classList.toggle('clean-light');try{localStorage.setItem('lc_clean_theme',b.classList.contains('clean-light')?'light':'dark')}catch(e){}};document.getElementById('cleanFull').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await b.requestFullscreen()}catch(e){}}})();
 </script><script src="visual.js?v=design-system-2"></script>
