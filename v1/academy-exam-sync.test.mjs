@@ -51,6 +51,7 @@ test('cloud results are opt-in and the RLS table stores only minimal result fiel
   assert.match(page, /examSyncNote:.*Сынақ нәтижелерін аккаунтқа өзіңіз жіберіп/);
   assert.match(page, /examSyncNote:.*сами сохранить результаты пробных экзаменов/);
   assert.match(page, /examSyncNote:.*choose to save practice exam results/);
+  assert.match(page, /notice:.*stay in this browser by default/);
   assert.match(script, /auth\.getUser\(\)/);
   assert.match(script, /\.upsert\(rows, \{ onConflict: 'user_id,attempt_id', ignoreDuplicates: true \}\)/);
   assert.match(script, /\.eq\('user_id', user\.id\)/);
