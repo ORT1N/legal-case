@@ -18,9 +18,9 @@
   Object.assign(copy.kk, { auditTitle:'Әкімшілік әрекеттер журналы', auditIntro:'Тек қорғалған MFA сессиясы және Audit Center құқығы бар аккаунттар көре алады. Журнал аударма черновигінің нұсқасын тіркейді, мәтінін сақтамайды.', auditOpen:'Журналды ашу', auditClose:'Модульдерге оралу', auditRefresh:'Жаңарту', auditOlder:'Ескі жазбалар', auditLoading:'Журнал жүктелуде…', auditError:'Журналды жүктеу мүмкін болмады.', auditEmpty:'Әзірге журнал жазбалары жоқ.', auditTime:'Уақыты', auditActor:'Аккаунт ID', auditAction:'Әрекет', auditResource:'Ресурс', auditRevision:'Нұсқа', auditDraftSaved:'Аударма черновигінің нұсқасы сақталды' });
   Object.assign(copy.ru, { auditTitle:'Журнал действий администраторов', auditIntro:'Доступен только аккаунтам с защищённой MFA-сессией и правом Audit Center. Журнал фиксирует сохранение версии черновика перевода, но не хранит его текст.', auditOpen:'Открыть журнал', auditClose:'К модулям', auditRefresh:'Обновить', auditOlder:'Более старые записи', auditLoading:'Загружаем журнал…', auditError:'Не удалось загрузить журнал.', auditEmpty:'Записей пока нет.', auditTime:'Время', auditActor:'ID аккаунта', auditAction:'Действие', auditResource:'Ресурс', auditRevision:'Версия', auditDraftSaved:'Сохранена версия черновика перевода' });
   Object.assign(copy.en, { auditTitle:'Admin activity log', auditIntro:'Only accounts with a verified MFA session and Audit Center permission can view this log. It records translation draft revisions, not their text.', auditOpen:'Open audit log', auditClose:'Back to modules', auditRefresh:'Refresh', auditOlder:'Older entries', auditLoading:'Loading audit log…', auditError:'Could not load the audit log.', auditEmpty:'There are no audit entries yet.', auditTime:'Time', auditActor:'Account ID', auditAction:'Action', auditResource:'Resource', auditRevision:'Revision', auditDraftSaved:'Translation draft revision saved' });
-  Object.assign(copy.kk, { healthTitle:'Жүйе күйі', healthIntro:'Тек сайттың ашық қолжетімділігі мен қорғалған сессияңыз тексеріледі. Пайдаланушы деректері оқылмайды.', healthClose:'Модульдерге оралу', healthRefresh:'Қайта тексеру', healthLoading:'Жүйе күйі тексерілуде…', healthChecked:'Соңғы тексеру', healthChecks:'Жүйе күйін тексеру', healthSite:'Жарияланған сайт', healthBuild:'Жарияланған нұсқа', healthPwa:'Офлайн қабық', healthAccess:'Әкімші сессиясы', healthReady:'Қолжетімді', healthUnavailable:'Қолжетімсіз', healthRevision:'Нұсқа', healthNoSite:'Жарияланған сайтқа қол жеткізу мүмкін болмады.', healthNoRevision:'Жарияланым нұсқасын растау мүмкін болмады.', healthNoShell:'Офлайн қабық нұсқасын растау мүмкін болмады.', healthNoAccess:'Қорғалған сессияны растау мүмкін болмады.', healthOpen:'Тексеру' });
-  Object.assign(copy.ru, { healthTitle:'Состояние системы', healthIntro:'Проверяются только публичная доступность сайта и ваша защищённая сессия. Данные пользователей не читаются.', healthClose:'К модулям', healthRefresh:'Проверить снова', healthLoading:'Проверяем состояние системы…', healthChecked:'Последняя проверка', healthChecks:'Проверки состояния системы', healthSite:'Опубликованный сайт', healthBuild:'Опубликованная версия', healthPwa:'Офлайн-оболочка', healthAccess:'Сессия администратора', healthReady:'Доступно', healthUnavailable:'Недоступно', healthRevision:'Ревизия', healthNoSite:'Не удалось открыть опубликованный сайт.', healthNoRevision:'Не удалось подтвердить ревизию публикации.', healthNoShell:'Не удалось подтвердить версию офлайн-оболочки.', healthNoAccess:'Не удалось подтвердить защищённую сессию.', healthOpen:'Проверить' });
-  Object.assign(copy.en, { healthTitle:'System health', healthIntro:'Checks only public site availability and your protected session. No learner records are read.', healthClose:'Back to modules', healthRefresh:'Check again', healthLoading:'Checking system health…', healthChecked:'Last checked', healthChecks:'System health checks', healthSite:'Published site', healthBuild:'Published revision', healthPwa:'Offline shell', healthAccess:'Admin session', healthReady:'Available', healthUnavailable:'Unavailable', healthRevision:'Revision', healthNoSite:'Could not open the published site.', healthNoRevision:'Could not confirm the published revision.', healthNoShell:'Could not confirm the offline shell version.', healthNoAccess:'Could not confirm the protected session.', healthOpen:'Check' });
+  Object.assign(copy.kk, { healthTitle:'Жүйе күйі', healthIntro:'Тек сайттың ашық қолжетімділігі мен қорғалған сессияңыз тексеріледі. Пайдаланушы деректері оқылмайды.', healthClose:'Модульдерге оралу', healthRefresh:'Қайта тексеру', healthLoading:'Жүйе күйі тексерілуде…', healthChecked:'Соңғы тексеру', healthChecks:'Жүйе күйін тексеру', healthSite:'Жарияланған сайт', healthBuild:'Жарияланған нұсқа', healthPwa:'Офлайн қабық', healthAccess:'Әкімші сессиясы', healthReady:'Қолжетімді', healthUnavailable:'Қолжетімсіз', healthRevision:'Нұсқа', healthNoSite:'Жарияланған сайтқа қол жеткізу мүмкін болмады.', healthNoRevision:'Жарияланым нұсқасын растау мүмкін болмады.', healthNoShell:'Офлайн қабық нұсқасын растау мүмкін болмады.', healthNoAccess:'Қорғалған сессияны растау мүмкін болмады.', healthOpen:'Тексеру', theme:'Әкімші панелінің тақырыбы', themeSystem:'Жүйелік', themeLight:'Жарық', themeDark:'Қараңғы' });
+  Object.assign(copy.ru, { healthTitle:'Состояние системы', healthIntro:'Проверяются только публичная доступность сайта и ваша защищённая сессия. Данные пользователей не читаются.', healthClose:'К модулям', healthRefresh:'Проверить снова', healthLoading:'Проверяем состояние системы…', healthChecked:'Последняя проверка', healthChecks:'Проверки состояния системы', healthSite:'Опубликованный сайт', healthBuild:'Опубликованная версия', healthPwa:'Офлайн-оболочка', healthAccess:'Сессия администратора', healthReady:'Доступно', healthUnavailable:'Недоступно', healthRevision:'Ревизия', healthNoSite:'Не удалось открыть опубликованный сайт.', healthNoRevision:'Не удалось подтвердить ревизию публикации.', healthNoShell:'Не удалось подтвердить версию офлайн-оболочки.', healthNoAccess:'Не удалось подтвердить защищённую сессию.', healthOpen:'Проверить', theme:'Тема административной панели', themeSystem:'Системная', themeLight:'Светлая', themeDark:'Тёмная' });
+  Object.assign(copy.en, { healthTitle:'System health', healthIntro:'Checks only public site availability and your protected session. No learner records are read.', healthClose:'Back to modules', healthRefresh:'Check again', healthLoading:'Checking system health…', healthChecked:'Last checked', healthChecks:'System health checks', healthSite:'Published site', healthBuild:'Published revision', healthPwa:'Offline shell', healthAccess:'Admin session', healthReady:'Available', healthUnavailable:'Unavailable', healthRevision:'Revision', healthNoSite:'Could not open the published site.', healthNoRevision:'Could not confirm the published revision.', healthNoShell:'Could not confirm the offline shell version.', healthNoAccess:'Could not confirm the protected session.', healthOpen:'Check', theme:'Admin panel theme', themeSystem:'System', themeLight:'Light', themeDark:'Dark' });
   const groups = [
     ['groupOverview',['admin-dashboard']],
     ['groupUsers',['user-management','role-management','access-center']],
@@ -38,6 +38,7 @@
     en: { pendingFactor: 'A previous MFA setup was not completed. For security, it cannot be reset here. Remove the unverified factor in Supabase Auth, then sign in again.' }
   };
   const byId = id => document.getElementById(id);
+  const ADMIN_THEME_KEY = 'lc_admin_theme_v1';
   const views = ['loginView','mfaView','deniedView','loadingView','dashboardView'];
   let lang = 'ru';
   let client;
@@ -64,6 +65,28 @@
   try { const saved = localStorage.getItem('lc_lang'); if (saved === 'kk' || saved === 'ru' || saved === 'en') lang = saved; } catch {}
 
   function t(key) { return statusCopy[lang]?.[key] || copy[lang][key] || copy.ru[key] || key; }
+  function getAdminThemePreference() {
+    try {
+      const saved = localStorage.getItem(ADMIN_THEME_KEY);
+      return ['dark', 'light', 'system'].includes(saved) ? saved : 'system';
+    } catch { return 'system'; }
+  }
+  function updateThemeColorMeta(theme) {
+    const meta = byId('themeColorMeta');
+    if (!meta) return;
+    const light = theme === 'light' || (theme === 'system' && window.matchMedia?.('(prefers-color-scheme: light)').matches);
+    meta.content = light ? '#F2F5F9' : '#0B1528';
+  }
+  function applyAdminTheme(theme, { persist = false } = {}) {
+    const value = ['dark', 'light', 'system'].includes(theme) ? theme : 'system';
+    document.documentElement.dataset.theme = value;
+    const control = byId('adminThemeSelect');
+    if (control) control.value = value;
+    updateThemeColorMeta(value);
+    if (persist) {
+      try { localStorage.setItem(ADMIN_THEME_KEY, value); } catch {}
+    }
+  }
   function setView(id) {
     for (const view of views) byId(view).hidden = view !== id;
   }
@@ -567,6 +590,7 @@
   }
 
   async function initialize() {
+    applyAdminTheme(getAdminThemePreference());
     renderLanguage();
     document.querySelectorAll('[data-lang]').forEach(button => button.addEventListener('click', () => {
       lang = button.dataset.lang;
@@ -589,6 +613,10 @@
         }
       }
     }));
+    byId('adminThemeSelect').addEventListener('change', event => applyAdminTheme(event.currentTarget.value, { persist: true }));
+    window.matchMedia?.('(prefers-color-scheme: light)').addEventListener('change', () => {
+      if (byId('adminThemeSelect').value === 'system') updateThemeColorMeta('system');
+    });
     byId('loginForm').addEventListener('submit', async event => {
       event.preventDefault();
       if (busy) return;
