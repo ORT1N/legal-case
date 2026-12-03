@@ -20,12 +20,12 @@
       } catch { document.documentElement.dataset.theme = 'system'; }
     })();
   </script>
-  <link rel="stylesheet" href="admin.css?v=admin-legal-help-1">
+  <link rel="stylesheet" href="admin.css?v=admin-design-review-1">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
-  <script defer src="admin.js?v=admin-legal-help-1"></script>
+  <script defer src="admin.js?v=admin-design-review-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -241,6 +241,14 @@
         </div>
         <p id="legalHelpAdminStatus" class="muted" role="status" aria-live="polite"></p>
         <ol id="legalHelpEntries" class="legal-help-entries" aria-live="polite"></ol>
+      </section>
+      <section id="designReviewPanel" class="panel health-panel design-review-panel" hidden aria-labelledby="designReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="designReviewTitle" data-copy="designReviewTitle">Проверка дизайн-системы</h2><p class="muted" data-copy="designReviewIntro">Проверяются общие открытые таблицы стилей: токены, карточки, точки адаптации и поддержка уменьшения анимации. Это не проверка каждой страницы и не подтверждение соответствия WCAG.</p></div>
+          <button id="closeDesignReview" class="button secondary" type="button" data-copy="designReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="designReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="designReviewRefresh" class="button secondary" type="button" data-copy="designReviewRefresh">Проверить снова</button></div>
+        <ul id="designReviewMetrics" class="health-list" aria-live="polite"></ul>
       </section>
     </section>
 

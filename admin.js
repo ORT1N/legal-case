@@ -45,7 +45,13 @@
   Object.assign(copy.kk, { legalHelpTitle:'LEGAL HELP орталығы',legalHelpIntro:'KZ/RU/EN тілдеріндегі жарияланған жалпы жауаптар көрсетіледі. Жеке өтініштер мен оқушылар деректері оқылмайды; бұл жерде жариялау және өңдеу қолжетімсіз.',legalHelpClose:'Модульдерге оралу',legalHelpLanguage:'Жауап тілі',legalHelpTopic:'Тақырып',legalHelpAll:'Барлық тақырып',legalHelpAbout:'Платформа',legalHelpLearning:'Оқу',legalHelpAccount:'Аккаунт',legalHelpPrivacy:'Деректер және құпиялық',legalHelpAi:'LEGAL AI',legalHelpSearch:'Сұрақтардан іздеу',legalHelpSearchPlaceholder:'Сұрақ немесе жауап мәтіні',legalHelpRefresh:'Шолуды жаңарту',legalHelpLoading:'Жарияланған анықтама тексерілуде…',legalHelpReady:'Көрсетілгені: {shown}/{total}; таңдалған тілде толық емес жауап: {missing}.',legalHelpEmpty:'Сәйкес сұрақ табылмады.',legalHelpUnavailable:'Модульге рұқсатты немесе ашық анықтаманы тексеру мүмкін болмады.',legalHelpOpen:'Анықтаманы шолу' });
   Object.assign(copy.ru, { legalHelpTitle:'Центр LEGAL HELP',legalHelpIntro:'Показываются опубликованные общие ответы на KZ/RU/EN. Личные обращения и данные учеников не читаются; редактирование и публикация здесь недоступны.',legalHelpClose:'К модулям',legalHelpLanguage:'Язык ответа',legalHelpTopic:'Тема',legalHelpAll:'Все темы',legalHelpAbout:'Платформа',legalHelpLearning:'Обучение',legalHelpAccount:'Аккаунт',legalHelpPrivacy:'Данные и приватность',legalHelpAi:'LEGAL AI',legalHelpSearch:'Поиск по вопросам',legalHelpSearchPlaceholder:'Текст вопроса или ответа',legalHelpRefresh:'Обновить обзор',legalHelpLoading:'Проверяем опубликованную справку…',legalHelpReady:'Показано: {shown} из {total}; неполных ответов на выбранном языке: {missing}.',legalHelpEmpty:'По запросу вопросы не найдены.',legalHelpUnavailable:'Не удалось проверить права на модуль или открытую справку.',legalHelpOpen:'Обзор справки' });
   Object.assign(copy.en, { legalHelpTitle:'LEGAL HELP Center',legalHelpIntro:'This view shows published general answers in KZ/RU/EN. It does not read personal support requests or learner data and cannot edit or publish content.',legalHelpClose:'Back to modules',legalHelpLanguage:'Answer language',legalHelpTopic:'Topic',legalHelpAll:'All topics',legalHelpAbout:'Platform',legalHelpLearning:'Learning',legalHelpAccount:'Account',legalHelpPrivacy:'Data and privacy',legalHelpAi:'LEGAL AI',legalHelpSearch:'Search questions',legalHelpSearchPlaceholder:'Question or answer text',legalHelpRefresh:'Refresh review',legalHelpLoading:'Checking published help content…',legalHelpReady:'Showing {shown} of {total}; incomplete answers in this language: {missing}.',legalHelpEmpty:'No questions match this search.',legalHelpUnavailable:'Could not verify module permission or public help content.',legalHelpOpen:'Review help content' });
-  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'academy-management', 'legal-help-center']);
+  Object.assign(copy.kk, { designReviewTitle:'Дизайн жүйесін шолу',designReviewIntro:'Ашық ортақ стиль файлдары тексеріледі: токендер, карточкалар, бейімдеу нүктелері және қозғалысты азайту қолдауы. Бұл барлық бетті тексеру немесе WCAG сәйкестігін растау емес.',designReviewClose:'Модульдерге оралу',designReviewRefresh:'Қайта тексеру',designReviewLoading:'Ашық дизайн жүйесі тексерілуде…',designReviewReady:'Дизайн жүйесінің бастапқы файлдары тексерілді.',designReviewUnavailable:'Модуль құқығын немесе ортақ стиль файлдарын растау мүмкін болмады.',designReviewSources:'Стиль файлдары',designReviewTokens:'Ортақ токендер',designReviewMissingTokens:'Жетіспейтін токендер',designReviewCards:'Карточка түрлері',designReviewBreakpoints:'Адаптивті ені',designReviewReducedMotion:'Қозғалысты азайту ережесі',designReviewFocus:'Фокус токені',designReviewYes:'Бар',designReviewNo:'Жоқ',designReviewNone:'Жоқ' });
+  Object.assign(copy.ru, { designReviewTitle:'Обзор дизайн-системы',designReviewIntro:'Проверяются общие открытые файлы стилей: токены, карточки, точки адаптации и поддержка уменьшения анимации. Это не проверка каждой страницы и не подтверждение соответствия WCAG.',designReviewClose:'К модулям',designReviewRefresh:'Проверить снова',designReviewLoading:'Проверяем открытую дизайн-систему…',designReviewReady:'Общие исходные файлы дизайн-системы проверены.',designReviewUnavailable:'Не удалось проверить права модуля или общие файлы стилей.',designReviewSources:'Файлы стилей',designReviewTokens:'Общие токены',designReviewMissingTokens:'Отсутствующие токены',designReviewCards:'Виды карточек',designReviewBreakpoints:'Адаптивные ширины',designReviewReducedMotion:'Правило уменьшения анимации',designReviewFocus:'Токен фокуса',designReviewYes:'Есть',designReviewNo:'Нет',designReviewNone:'Нет' });
+  Object.assign(copy.en, { designReviewTitle:'Design system review',designReviewIntro:'This reviews the shared public stylesheets: tokens, cards, responsive breakpoints, and reduced-motion support. It does not audit every page or certify WCAG conformance.',designReviewClose:'Back to modules',designReviewRefresh:'Check again',designReviewLoading:'Checking the public design system…',designReviewReady:'The shared design-system source files were checked.',designReviewUnavailable:'Could not verify module access or the shared stylesheets.',designReviewSources:'Stylesheets',designReviewTokens:'Shared tokens',designReviewMissingTokens:'Missing tokens',designReviewCards:'Card kinds',designReviewBreakpoints:'Responsive widths',designReviewReducedMotion:'Reduced-motion rule',designReviewFocus:'Focus token',designReviewYes:'Present',designReviewNo:'Missing',designReviewNone:'None' });
+  Object.assign(copy.kk, { designReviewOpen:'Дизайн жүйесін тексеру' });
+  Object.assign(copy.ru, { designReviewOpen:'Проверить дизайн-систему' });
+  Object.assign(copy.en, { designReviewOpen:'Review design system' });
+  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'academy-management', 'legal-help-center', 'design-control']);
   const groups = [
     ['groupOverview',['admin-dashboard']],
     ['groupUsers',['user-management','role-management','access-center']],
@@ -362,7 +368,91 @@
       action.addEventListener('click', () => openLegalHelpCenter(action));
       card.append(action);
     }
+    if (module.slug === 'design-control') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.textContent = t('designReviewOpen');
+      action.dataset.moduleAction = 'design-control';
+      action.addEventListener('click', () => openDesignReview(action));
+      card.append(action);
+    }
     return card;
+  }
+
+  let designReviewBackFocus = null;
+  let summarizePublicDesign = null;
+  const designReviewStylesheetNames = Object.freeze(['visual.css', 'global-design.css', 'card-system.css']);
+  async function locateDesignStylesheets() {
+    const response = await fetch(new URL('index.html', location.href), { cache: 'no-store', credentials: 'omit' });
+    if (!response.ok) throw new Error('homepage');
+    const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+    const links = [...page.querySelectorAll('link[rel="stylesheet"][href]')]
+      .map(link => new URL(link.getAttribute('href'), location.href))
+      .filter(url => url.origin === location.origin);
+    return designReviewStylesheetNames.map(name => {
+      const matches = links.filter(url => url.pathname.endsWith(`/${name}`));
+      if (matches.length !== 1) throw new Error('stylesheet reference');
+      return matches[0].href;
+    });
+  }
+  async function fetchDesignStylesheet(path) {
+    const url = new URL(path, location.href);
+    if (url.origin !== location.origin) throw new Error('origin');
+    const response = await fetch(url, { cache: 'no-store', credentials: 'omit' });
+    if (!response.ok) throw new Error('stylesheet');
+    return response.text();
+  }
+  async function openDesignReview(button) {
+    if (!activeModules.some(module => module.slug === 'design-control')) return;
+    designReviewBackFocus = button;
+    byId('moduleGroups').hidden = true;
+    byId('moduleNotice').hidden = true;
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    byId('designReviewPanel').hidden = false;
+    byId('designReviewRefresh').focus();
+    await loadDesignReview();
+  }
+  function closeDesignReview() {
+    byId('designReviewPanel').hidden = true;
+    byId('moduleGroups').hidden = false;
+    byId('moduleNotice').hidden = false;
+    (designReviewBackFocus?.isConnected ? designReviewBackFocus : byId('refreshModules')).focus();
+  }
+  async function loadDesignReview() {
+    byId('designReviewStatus').textContent = t('designReviewLoading');
+    byId('designReviewMetrics').replaceChildren();
+    try {
+      const { data, error } = await client.rpc('lc_my_admin_modules');
+      if (error || !Array.isArray(data) || !data.some(module => module.slug === 'design-control')) throw new Error('permission');
+      const stylesheets = await locateDesignStylesheets();
+      const styles = await Promise.all(stylesheets.map(fetchDesignStylesheet));
+      if (!summarizePublicDesign) {
+        const core = await import('./admin-design-core.mjs');
+        summarizePublicDesign = core.summarizePublicDesign;
+      }
+      const summary = summarizePublicDesign(Object.fromEntries(designReviewStylesheetNames.map((name, index) => [name, styles[index]])));
+      const metrics = [
+        ['designReviewSources', String(summary.stylesheetCount)],
+        ['designReviewTokens', `${summary.declaredTokenCount} / ${summary.requiredTokenCount}`],
+        ['designReviewMissingTokens', summary.missingTokens.length ? summary.missingTokens.join(', ') : t('designReviewNone')],
+        ['designReviewCards', `${summary.declaredCardKindCount} / ${summary.expectedCardKindCount}`],
+        ['designReviewBreakpoints', summary.breakpoints.map(width => `${width}px`).join(', ') || t('designReviewNone')],
+        ['designReviewReducedMotion', t(summary.reducedMotionSupported ? 'designReviewYes' : 'designReviewNo')],
+        ['designReviewFocus', t(summary.focusTokenDeclared ? 'designReviewYes' : 'designReviewNo')]
+      ];
+      const fragment = document.createDocumentFragment();
+      for (const [key, value] of metrics) {
+        const item = document.createElement('li'); item.className = 'health-item report-metric';
+        const label = document.createElement('strong'); label.textContent = t(key);
+        const detail = document.createElement('span'); detail.textContent = value;
+        item.append(label, detail); fragment.append(item);
+      }
+      byId('designReviewMetrics').append(fragment);
+      byId('designReviewStatus').textContent = t('designReviewReady');
+    } catch {
+      byId('designReviewStatus').textContent = t('designReviewUnavailable');
+    }
   }
 
   let reportBackFocus = null;
@@ -391,7 +481,7 @@
     reportBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','legalCodePanel','academyReviewPanel','legalHelpPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('reportPanel').hidden = false;
     byId('reportRefresh').focus();
     await loadContentReport();
@@ -471,7 +561,7 @@
     legalCodeBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','academyReviewPanel','legalHelpPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','academyReviewPanel','legalHelpPanel','designReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('legalCodePanel').hidden = false;
     byId('legalCodeRefresh').focus();
     await loadLegalCodeCenter();
@@ -505,7 +595,7 @@
     academyReviewBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('academyReviewPanel').hidden = false;
     byId('academyReviewRefresh').focus();
     await loadAcademyReview();
@@ -571,7 +661,7 @@
     legalHelpBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('legalHelpPanel').hidden = false;
     byId('legalHelpRefresh').focus();
     await loadLegalHelpCenter();
@@ -630,7 +720,7 @@
     healthBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('systemHealthPanel').hidden = false;
     byId('healthRefresh').focus();
     checkSystemHealth();
@@ -736,6 +826,8 @@
     byId('reportPanel').hidden = true;
     byId('legalCodePanel').hidden = true;
     byId('academyReviewPanel').hidden = true;
+    byId('legalHelpPanel').hidden = true;
+    byId('designReviewPanel').hidden = true;
     byId('releasePanel').hidden = false;
     byId('releaseRefresh').focus();
     loadReleaseRevision();
@@ -822,7 +914,7 @@
     translationBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel'].forEach(id => { byId(id).hidden = true; });
+    ['auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('translationPanel').hidden = false;
     byId('translationKey').focus();
   }
@@ -836,7 +928,7 @@
     auditBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('auditPanel').hidden = false;
     byId('auditRefresh').focus();
     loadAuditHistory({ reset: true });
@@ -1110,6 +1202,10 @@
         academyReviewBackFocus = document.querySelector('[data-module-action="academy-management"]');
         loadAcademyReview();
       }
+      if (!byId('designReviewPanel').hidden) {
+        designReviewBackFocus = document.querySelector('[data-module-action="design-control"]');
+        loadDesignReview();
+      }
       }
     }));
     byId('adminThemeSelect').addEventListener('change', event => applyAdminTheme(event.currentTarget.value, { persist: true }));
@@ -1172,6 +1268,8 @@
     byId('legalHelpLocale').addEventListener('change', renderLegalHelpEntries);
     byId('legalHelpTopic').addEventListener('change', renderLegalHelpEntries);
     byId('legalHelpAdminSearch').addEventListener('input', renderLegalHelpEntries);
+    byId('closeDesignReview').addEventListener('click', closeDesignReview);
+    byId('designReviewRefresh').addEventListener('click', loadDesignReview);
     byId('translationKey').addEventListener('input', updateTranslationSaveState);
     byId('translationLocale').addEventListener('change', updateTranslationSaveState);
     byId('copySecret').addEventListener('click', async () => {

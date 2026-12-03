@@ -11,17 +11,22 @@ test('admin cards distinguish working tools from modules that are not connected 
   const registered = [...modulesMigration.matchAll(/\('([a-z][a-z0-9-]+)',\s*'[^']+'\)/g)].map(match => match[1]);
   const operational = [...script.matchAll(/const operationalModuleSlugs = new Set\(\[([^\]]+)\]\)/g)].flatMap(match => [...match[1].matchAll(/'([^']+)'/g)].map(item => item[1]));
   assert.equal(registered.length, 40);
-  assert.deepEqual(operational.sort(), ['academy-management', 'admin-dashboard', 'audit-center', 'legal-code-center', 'legal-help-center', 'release-center', 'report-center', 'system-health', 'translation-center'].sort());
+  assert.deepEqual(operational.sort(), ['academy-management', 'admin-dashboard', 'audit-center', 'design-control', 'legal-code-center', 'legal-help-center', 'release-center', 'report-center', 'system-health', 'translation-center'].sort());
   assert.match(script, /moduleStatusReady:/);
   assert.match(script, /moduleStatusPending:/);
+  assert.match(script, /designReviewOpen:/);
+  assert.match(script, /designReviewIntro:/);
   assert.match(script, /status\.dataset\.moduleStatus = operational \? 'ready' : 'pending'/);
   assert.match(script, /status\.textContent = t\(operational \? 'moduleStatusReady' : 'moduleStatusPending'\)/);
   for (const language of ['kk', 'ru', 'en']) {
     assert.match(script, new RegExp(`Object\\.assign\\(copy\\.${language}, \\{ moduleStatusReady:`));
   }
-  assert.match(html, /admin\.css\?v=admin-legal-help-1/);
-  assert.match(html, /admin\.js\?v=admin-legal-help-1/);
+  assert.match(html, /admin\.css\?v=admin-design-review-1/);
+  assert.match(html, /admin\.js\?v=admin-design-review-1/);
   assert.match(css, /\.module-status\[data-module-status="ready"\]/);
   assert.match(css, /\.module-status\[data-module-status="pending"\]/);
-  assert.doesNotMatch(script.slice(script.indexOf('function createModuleCard'), script.indexOf('let reportBackFocus')), /fetch\(|\.rpc\(|\.from\(/);
+  const start = script.indexOf('function createModuleCard');
+  const end = script.indexOf('let designReviewBackFocus', start);
+  assert.ok(start >= 0 && end > start);
+  assert.doesNotMatch(script.slice(start, end), /fetch\(|\.rpc\(|\.from\(/);
 });
