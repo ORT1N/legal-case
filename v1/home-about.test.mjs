@@ -26,7 +26,7 @@ test('project block is keyboard visible, localizable, and part of the offline sh
   assert.match(controls, /about: 'Жоба туралы'/);
   assert.match(controls, /about: 'О проекте'/);
   assert.match(controls, /about: 'About the project'/);
-  assert.match(sw, /legal-case-learning-shell-v66/);
+  assert.match(sw, /legal-case-learning-shell-v67/);
   assert.match(sw, /ed-home\.css\?v=home-icons-1/);
   assert.match(sw, /home-layout-controls\.mjs\?v=8/);
 });
