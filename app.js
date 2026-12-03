@@ -1059,16 +1059,23 @@
   function renderPersonalHome() {
     renderHomeFavorites();
     renderHomeRecommendation();
+    const isMember = Boolean(state.currentUser);
+    const guestHero = document.getElementById('homeGuestHero');
+    const memberHero = document.getElementById('homeMemberHero');
+    if (guestHero) guestHero.hidden = isMember;
+    if (memberHero) memberHero.hidden = !isMember;
+    const hero = document.querySelector('.ed-welcome');
+    if (hero) hero.setAttribute('aria-labelledby', isMember ? 'homeMemberTitle' : 'homeGuestTitle');
     const panel = document.getElementById('edPersonalHome');
     if (!panel) return;
-    panel.hidden = !state.currentUser;
-    if (!state.currentUser) return;
+    panel.hidden = !isMember;
+    if (!isMember) return;
 
     const metrics = computeProgressMetrics(state.progress);
     const savedIds = new Set(getPublishedCases().map((item) => item.id));
     const savedCount = state.bookmarks.filter((id) => savedIds.has(id)).length;
     const title = document.getElementById('edPersonalTitle');
-    if (title) title.textContent = L('Рады видеть вас снова', 'Қайта оралғаныңызға қуаныштымыз', 'Welcome back');
+    if (title) title.textContent = L('Ваш прогресс', 'Үлгеріміңіз', 'Your progress');
     const solved = document.getElementById('edSolvedCount');
     const correct = document.getElementById('edCorrectCount');
     const bookmarks = document.getElementById('edBookmarkCount');
@@ -1076,6 +1083,10 @@
     if (correct) correct.textContent = String(metrics.correctCount);
     if (bookmarks) bookmarks.textContent = String(savedCount);
   }
+
+  document.getElementById('homePersonalProgress')?.addEventListener('click', () => {
+    document.getElementById('edProfile')?.click();
+  });
 
   function renderHomeRecommendation() {
     const section = document.getElementById('homeRecommendations');

@@ -2,6 +2,9 @@
 .ed-home { max-width: 1080px; display: grid; gap: clamp(20px, 3vw, 32px); padding-block: clamp(18px, 4vw, 48px); }
 .ed-home h1, .ed-home h2, .ed-home p { margin: 0; }
 .ed-welcome, .ed-daily { padding: clamp(18px, 4vw, 42px); background: var(--surface); border: 1px solid var(--line); border-radius: 20px; }
+.ed-welcome > [hidden] { display: none !important; }
+.ed-welcome > div:not([hidden]) { min-width: 0; }
+.ed-welcome .ed-actions { margin-top: 22px; }
 .ed-welcome h1 { margin-bottom: 12px; max-width: 24ch; line-height: 1.12; font-size: clamp(29px, 5.2vw, 52px); letter-spacing: -.035em; }
 .ed-welcome p { max-width: 48ch; color: var(--ink-muted); font-size: 1rem; }
 .ed-actions { display: flex; flex-wrap: wrap; align-items: center; column-gap: 18px; row-gap: 8px; margin-top: 20px; }
