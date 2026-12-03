@@ -355,6 +355,19 @@ body.theme-navy.site-light .preview-list li { color: var(--ink-muted); }
 }
 .lc-setting-check { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); font-size: .875rem; cursor: pointer; }
 .lc-setting-check input { width: 20px; height: 20px; accent-color: var(--gold); }
+.lc-nav-preferences { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--ink); }
+.lc-nav-preferences > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: .9rem; font-weight: 700; }
+.lc-nav-preferences-description { margin: 4px 0 10px; color: var(--ink-muted); font-size: .82rem; line-height: 1.4; }
+.lc-nav-preferences-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.lc-nav-preferences-item { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 8px; min-height: 44px; }
+.lc-nav-preferences-name { overflow-wrap: anywhere; font-size: .85rem; }
+.lc-nav-preferences-actions { display: flex; align-items: center; gap: 4px; }
+.lc-nav-preferences-actions button { min-width: 40px; min-height: 40px; padding: 4px 8px; }
+.lc-nav-preferences-actions button:disabled { opacity: .45; cursor: default; }
+.nav a[hidden], .academy-nav a[hidden] { display: none !important; }
+.lc-nav-preferences-toggle { display: grid; min-width: 40px; min-height: 40px; place-items: center; cursor: pointer; }
+.lc-nav-preferences-toggle input { width: 20px; height: 20px; accent-color: var(--gold); }
+.lc-nav-preferences-reset { width: 100%; min-height: 44px; margin-top: 10px; white-space: normal; }
 .case-empty-state { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 
 body[data-lc-motion="off"] *,
