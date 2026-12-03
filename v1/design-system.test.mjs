@@ -114,7 +114,7 @@ test('LEGAL AI fallbacks share the localized navigation and appearance controls'
 
   for (const [page, language] of pages) {
     const html = read(page);
-    const visualIndex = html.indexOf('visual.js?v=design-system-3');
+    const visualIndex = html.indexOf('visual.js?v=design-system-4');
     const controlsIndex = html.indexOf('design-controls.js?v=2');
     assert.match(html, new RegExp(`<html lang="${language}">`), `${page} must declare its content language`);
     assert.match(html, /class="header-actions"/, `${page} must expose global settings controls`);
@@ -131,9 +131,12 @@ test('LEGAL AI fallbacks share the localized navigation and appearance controls'
 test('legal category symbols use the shared SVG icon style instead of emoji', () => {
   const visual = read('visual.js');
   const academy = read('academy-preview.js');
+  const icons = read('legal-icons.js');
 
-  assert.match(visual, /createElementNS\('http:\/\/www\.w3\.org\/2000\/svg'/);
+  assert.match(icons, /createElementNS\('http:\/\/www\.w3\.org\/2000\/svg'/);
+  assert.match(visual, /LEGAL_CASE_ICONS\.createIcon/);
   assert.match(academy, /function createCategoryIcon\(id\)/);
+  assert.match(academy, /LEGAL_CASE_ICONS\.createIcon/);
   assert.doesNotMatch(visual, /\p{Extended_Pictographic}/u);
   assert.doesNotMatch(academy, /\p{Extended_Pictographic}/u);
 });

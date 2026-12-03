@@ -10,10 +10,77 @@ const legalAreas = [
 ];
 
 test('all 16 legal areas have dedicated SVG paths in category filters and Academy cards', () => {
+  const icons = read('legal-icons.js');
+  for (const area of legalAreas) assert.match(icons, new RegExp(`^    ${area}: 'M`, 'm'), `missing ${area} SVG path`);
   for (const file of ['visual.js', 'academy-preview.js']) {
     const source = read(file);
-    for (const area of legalAreas) {
-      assert.match(source, new RegExp(`(?:^|[,{])${area}:'M`), `${file} is missing the ${area} icon`);
-    }
+    assert.match(source, /LEGAL_CASE_ICONS\.createIcon/, `${file} must use the shared icon library`);
+    assert.doesNotMatch(source, /(?:const paths=|Object\.assign\(paths)/, `${file} must not duplicate icon paths`);
   }
+});
+
+test('shared icons provide fixed sizes and accessible decorative or labeled SVGs', async () => {
+  const { runInNewContext } = await import('node:vm');
+  const elements = [];
+  const document = {
+    createElementNS(namespace, name) {
+      const element = {
+        namespaceURI: namespace,
+        name,
+        attributes: {},
+        children: [],
+        setAttribute(key, value) { this.attributes[key] = value; },
+        append(child) { this.children.push(child); }
+      };
+      elements.push(element);
+      return element;
+    }
+  };
+  const window = {};
+  runInNewContext(read('legal-icons.js'), { document, window });
+  for (const size of [16, 20, 24, 32]) {
+    const icon = window.LEGAL_CASE_ICONS.createIcon('scale', { size });
+    assert.equal(icon.attributes.width, String(size));
+    assert.equal(icon.attributes.height, String(size));
+    assert.equal(icon.attributes['aria-hidden'], 'true');
+    assert.equal(icon.attributes.focusable, 'false');
+    assert.ok(icon.children[0].attributes.d);
+  }
+  const decorative = window.LEGAL_CASE_ICONS.createIcon('scale', { size: 18 });
+  assert.equal(decorative.attributes.width, '24');
+  assert.equal(decorative.attributes['aria-hidden'], 'true');
+  const labeled = window.LEGAL_CASE_ICONS.createIcon('user', { size: 32, label: 'Account profile' });
+  assert.equal(labeled.attributes.role, 'img');
+  assert.equal(labeled.attributes['aria-label'], 'Account profile');
+  assert.equal(labeled.children[0].name, 'title');
+  assert.ok(window.LEGAL_CASE_ICONS.has('shield'));
+  assert.ok(window.LEGAL_CASE_ICONS.has('accessibility'));
+  assert.equal(elements.length, 13);
+});
+
+test('public consumers load the original offline-ready icon library before using it', () => {
+  const pages = [
+    'academy-preview.html', 'cases.html', 'cloud-auth.html', 'en.html', 'faq.html', 'goals.html',
+    'index.html', 'legal-ai-en.html', 'legal-ai-kk.html', 'legal-ai-ru.html', 'legal-code.html',
+    'methodology.html', 'project.html', 'team.html', 'updates.html'
+  ];
+  for (const file of pages) {
+    const html = read(file);
+    const iconIndex = html.indexOf('legal-icons.js?v=icons-1');
+    const consumer = file === 'academy-preview.html' ? 'academy-preview.js?v=v1.1.7' : 'visual.js?v=design-system-4';
+    assert.ok(iconIndex >= 0, `${file} must load the icon library`);
+    assert.ok(iconIndex < html.indexOf(consumer), `${file} must load icons before its consumer`);
+  }
+  assert.match(read('sw.js'), /'\.\/legal-icons\.js\?v=icons-1'/);
+});
+
+test('Kazakh/Russian and English home learning cards use named legal SVG icons', () => {
+  const keys = ['scale', 'academy', 'certificate', 'index'];
+  for (const file of ['index.html', 'en.html']) {
+    const html = read(file);
+    for (const key of keys) assert.match(html, new RegExp(`data-icon="${key}"`), `${file} is missing ${key}`);
+  }
+  const library = read('legal-icons.js');
+  for (const key of keys) assert.match(library, new RegExp(`^    ${key}: 'M`, 'm'));
+  assert.match(read('ed-home.css'), /\.ed-module-icon svg/);
 });

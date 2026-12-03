@@ -13,6 +13,8 @@
 .ed-modules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
 .ed-module { display: grid; gap: 4px; min-width: 0; text-align: start; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; font: inherit; color: var(--ink); background: var(--surface); cursor: pointer; }
 .ed-module span, .ed-daily p { color: var(--ink-muted); font-size: .875rem; }
+.ed-module span.ed-module-icon { display: grid; width: 42px; height: 42px; place-items: center; margin-bottom: 6px; border-radius: 12px; color: var(--gold); background: color-mix(in srgb, var(--gold) 14%, var(--surface)); }
+.ed-module-icon svg { width: 23px; height: 23px; }
 .ed-module:hover, .ed-module:focus-visible { border-color: var(--gold); background: var(--surface-hover); }
 .ed-continue { display: grid; gap: 8px; padding: clamp(18px, 3vw, 28px); border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(135deg, var(--surface), color-mix(in srgb, var(--gold) 8%, var(--surface))); text-decoration: none; color: var(--ink); }
 .ed-continue:hover, .ed-continue:focus-visible { border-color: var(--gold); }
