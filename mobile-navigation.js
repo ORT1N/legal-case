@@ -6,10 +6,10 @@
   if (!body || document.querySelector('.lc-mobile-nav')) return;
 
   const routes = [
-    { href: 'index.html', key: 'home', icon: 'M3 11 12 3l9 8M5 10v11h14V10M9 21v-7h6v7' },
-    { href: 'cases.html', key: 'cases', icon: 'M4 4h16v16H4zM8 8h8M8 12h8M8 16h5' },
-    { href: 'academy-preview.html', key: 'academy', icon: 'M3 5h18v14H3zM7 9h10M7 13h7M7 16h5' },
-    { href: 'legal-code.html', key: 'legal', icon: 'M12 3v18M5 21h14M3 7h18M6 7l-4 8h8zM18 7l-4 8h8z' }
+    { href: 'index.html', key: 'home', icon: 'home' },
+    { href: 'cases.html', key: 'cases', icon: 'all' },
+    { href: 'academy-preview.html', key: 'academy', icon: 'academy' },
+    { href: 'legal-code.html', key: 'legal', icon: 'scale' }
   ];
   const labels = {
     kk: { nav: 'Негізгі навигация', home: 'Басты', cases: 'Кейстер', academy: 'Академия', legal: 'Құқық' },
@@ -23,17 +23,7 @@
 
   const links = routes.map((route) => {
     const link = document.createElement('a');
-    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    icon.setAttribute('viewBox', '0 0 24 24');
-    icon.setAttribute('aria-hidden', 'true');
-    icon.setAttribute('fill', 'none');
-    icon.setAttribute('stroke', 'currentColor');
-    icon.setAttribute('stroke-width', '1.7');
-    icon.setAttribute('stroke-linecap', 'round');
-    icon.setAttribute('stroke-linejoin', 'round');
-    const path = document.createElementNS(icon.namespaceURI, 'path');
-    path.setAttribute('d', route.icon);
-    icon.append(path);
+    const icon = window.LEGAL_CASE_ICONS.createIcon(route.icon, { size: 20 });
     link.append(icon);
     nav.append(link);
     return { link, route };
