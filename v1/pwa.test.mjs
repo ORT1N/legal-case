@@ -7,13 +7,13 @@ const read = (file) => readFileSync(new URL(file, root), 'utf8');
 
 test('offline learning shell is versioned and excludes authenticated routes', () => {
   const worker = read('sw.js');
-  assert.match(worker, /legal-case-learning-shell-v98/);
-  assert.ok(worker.includes('./ed-home.css?v=home-tablet-2'));
+  assert.match(worker, /legal-case-learning-shell-v99/);
+  assert.ok(worker.includes('./ed-home.css?v=home-adaptive-hero-1'));
   assert.ok(worker.includes('./cases.js?v=5.1.8'));
   assert.ok(worker.includes('./case-translations.en.js?v=25'));
   assert.ok(worker.includes('./home-layout-controls.mjs?v=8'));
   assert.ok(worker.includes('./home-layout-core.mjs'));
-  assert.match(worker, /app\.js\?v=global-redesign-24/);
+  assert.match(worker, /app\.js\?v=global-redesign-25/);
   assert.match(worker, /global-design\.css\?v=phase9/);
   assert.match(worker, /admin\|cloud-auth/);
   assert.match(worker, /request\.method !== 'GET'/);
@@ -57,7 +57,7 @@ test('public content pages expose the app manifest and register the offline shel
     const html = read(page);
     assert.match(html, /manifest\.webmanifest/, `${page} should expose the manifest`);
     assert.match(html, /pwa\.js\?v=3/, `${page} should register the latest offline update behavior`);
-    assert.doesNotMatch(html, /app\.js\?v=global-redesign-3/);
+    assert.doesNotMatch(html, /app\.js\?v=global-redesign-4/);
   }
   assert.doesNotMatch(read('admin.html'), /manifest\.webmanifest|pwa\.js/);
   assert.doesNotMatch(read('cloud-auth.html'), /manifest\.webmanifest|pwa\.js/);

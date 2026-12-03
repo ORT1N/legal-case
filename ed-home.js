@@ -99,6 +99,8 @@
     const locale = root.lang === 'en' ? 'en' : root.lang === 'ru' ? 'ru' : 'kk';
 
     link.href = lastCase ? `cases.html?view=trainer&case=${encodeURIComponent(lastCase.id)}` : 'cases.html';
+    const personalContinue = $('homePersonalContinue');
+    if (personalContinue) personalContinue.href = link.href;
     title.textContent = lastCase
       ? translate('Соңғы ашылған кейс', 'Последний открытый кейс', 'Your recent practice')
       : translate('Кейстерді зерттеңіз', 'Выберите практический кейс', 'Explore practice cases');

@@ -18,7 +18,7 @@ test('KZ/RU and EN home pages share the same core learning dashboard structure',
     assert.match(html, /id="edProfile"/);
     assert.match(html, /id="statCasesCount"/);
     assert.match(html, /id="statBranches"/);
-    assert.match(html, /ed-home\.css\?v=home-tablet-2/);
+    assert.match(html, /ed-home\.css\?v=home-adaptive-hero-1/);
     assert.match(html, /glossary\.js\?v=6\.0/);
     assert.match(html, /id="edPersonalHome" class="ed-personal-home"/);
     for (const page of ['goals.html', 'methodology.html', 'cases.html', 'faq.html', 'team.html']) {
@@ -44,7 +44,7 @@ test('KZ/RU and EN home pages share the same core learning dashboard structure',
   assert.match(english, /data-home-en="CASE OF THE DAY"/);
   assert.doesNotMatch(english, /English case translations are being prepared|currently available in Kazakh and Russian/);
   const homeScript = read('ed-home.js');
-  assert.ok(english.indexOf('case-translations.en.js?v=25') < english.indexOf('ed-home.js?v=global-redesign-3'));
+  assert.ok(english.indexOf('case-translations.en.js?v=25') < english.indexOf('ed-home.js?v=global-redesign-4'));
   assert.match(homeScript, /window\.getLegalCaseEnglishTranslation\?\.\(caseOfTheDay\)/);
   assert.match(homeScript, /English translations are available for all 150 published cases/);
 });
@@ -53,7 +53,7 @@ test('home learning cards respect the intended responsive columns after the shar
   const pages = [read('index.html'), read('en.html')];
   const css = read('ed-home.css');
   for (const html of pages) {
-    assert.ok(html.indexOf('global-design.css?v=phase9') < html.indexOf('ed-home.css?v=home-tablet-2'));
+    assert.ok(html.indexOf('global-design.css?v=phase9') < html.indexOf('ed-home.css?v=home-adaptive-hero-1'));
   }
   assert.match(css, /\.ed-home \.ed-modules \{ display: grid; grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
   assert.match(css, /@media \(max-width: 620px\)[\s\S]*?\.ed-home \.ed-modules \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
