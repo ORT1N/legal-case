@@ -7,6 +7,7 @@ import {
   nextRevision,
   progressPayload,
 } from './academy-cloud-progress-core.mjs';
+import { academyAnswerPayload, planAcademyAnswerSync } from './academy-answer-sync-core.mjs';
 
 const byId = id => document.getElementById(id);
 const panel = byId('academyCloudProgress');
@@ -18,6 +19,8 @@ const status = byId('academyCloudStatus');
 const examSaveButton = byId('academyExamSyncSave');
 const examRestoreButton = byId('academyExamSyncRestore');
 const examDeleteButton = byId('academyExamSyncDelete');
+const answerSaveButton = byId('academyAnswerSyncSave');
+const answerRestoreButton = byId('academyAnswerSyncRestore');
 let client = null;
 let authSubscription = null;
 let signedIn = false;
@@ -42,6 +45,8 @@ function renderAccess() {
   examSaveButton.disabled = busy;
   examRestoreButton.disabled = busy;
   examDeleteButton.disabled = busy;
+  answerSaveButton.disabled = busy;
+  answerRestoreButton.disabled = busy;
   panel.dataset.busy = String(busy);
   status.textContent = message(statusKey);
 }
@@ -254,11 +259,85 @@ async function deleteExamResults() {
   }
 }
 
+async function readCloudCaseAnswers(userId) {
+  const { data, error } = await client.from('v1_case_progress')
+    .select('case_id,selected_option,updated_at')
+    .eq('user_id', userId)
+    .limit(500);
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+}
+
+async function saveAcademyAnswers() {
+  if (busy) return;
+  setBusy(true);
+  try {
+    const user = await currentAccount();
+    if (!user) return;
+    const progress = window.LEGAL_CASE_ACADEMY_PROGRESS;
+    const rows = academyAnswerPayload(user.id, progress?.getCourseAnswers?.() || []);
+    if (!rows.length) { setStatus('academyAnswerSyncEmpty'); return; }
+    const cloudRows = await readCloudCaseAnswers(user.id);
+    const plan = planAcademyAnswerSync(rows, cloudRows);
+    if (!plan.localOnly.length && !plan.conflicts.length) { setStatus('academyAnswerSyncSaved'); return; }
+    if (plan.conflicts.length) {
+      const prompt = message('academyAnswerSyncConfirm').replace('{count}', String(plan.conflicts.length));
+      if (!window.confirm(prompt)) { setStatus('academyAnswerSyncCancelled'); return; }
+    }
+    if (plan.localOnly.length) {
+      const { error } = await client.from('v1_case_progress').upsert(plan.localOnly.map((row) => ({
+        user_id: user.id, case_id: row.case_id, selected_option: row.selected_option,
+      })), { onConflict: 'user_id,case_id', ignoreDuplicates: true });
+      if (error) throw error;
+    }
+    let raced = false;
+    for (const row of plan.conflicts) {
+      const updatedAt = new Date(Math.max(Date.now(), Date.parse(row.updated_at) + 1)).toISOString();
+      const { data, error } = await client.from('v1_case_progress')
+        .update({ selected_option: row.selected_option, updated_at: updatedAt })
+        .eq('user_id', user.id)
+        .eq('case_id', row.case_id)
+        .eq('updated_at', row.updated_at)
+        .select('case_id')
+        .maybeSingle();
+      if (error) throw error;
+      if (!data) raced = true;
+    }
+    const after = planAcademyAnswerSync(rows, await readCloudCaseAnswers(user.id));
+    setStatus(raced || after.localOnly.length || after.conflicts.length
+      ? 'academyAnswerSyncConflict' : 'academyAnswerSyncSaved');
+  } catch {
+    setStatus('academyAnswerSyncFailed');
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function restoreAcademyAnswers() {
+  if (busy) return;
+  setBusy(true);
+  try {
+    const user = await currentAccount();
+    if (!user) return;
+    const cloudRows = await readCloudCaseAnswers(user.id);
+    const result = window.LEGAL_CASE_ACADEMY_PROGRESS?.mergeCourseAnswers?.(cloudRows);
+    if (!result || (!result.restored && !result.conflicts)) { setStatus('academyAnswerSyncCloudEmpty'); return; }
+    setStatus(result.conflicts ? 'academyAnswerSyncConflict' : result.restored
+      ? 'academyAnswerSyncRestored' : 'academyAnswerSyncCloudEmpty');
+  } catch {
+    setStatus('academyAnswerSyncFailed');
+  } finally {
+    setBusy(false);
+  }
+}
+
 saveButton.addEventListener('click', savePosition);
 restoreButton.addEventListener('click', restorePosition);
 examSaveButton.addEventListener('click', saveExamResults);
 examRestoreButton.addEventListener('click', restoreExamResults);
 examDeleteButton.addEventListener('click', deleteExamResults);
+answerSaveButton.addEventListener('click', saveAcademyAnswers);
+answerRestoreButton.addEventListener('click', restoreAcademyAnswers);
 window.addEventListener('academy-language-changed', renderAccess);
 window.addEventListener('academy-position-changed', () => setStatus(signedIn ? 'cloudReady' : 'cloudSignInNeeded'));
 window.addEventListener('academy-exam-history-changed', () => setStatus(signedIn ? 'cloudReady' : 'cloudSignInNeeded'));

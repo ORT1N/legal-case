@@ -53,6 +53,13 @@ export function sanitizeAcademyProgress(value) {
       attempts: Number.isInteger(record.attempts) && record.attempts >= 0 && record.attempts <= 1000000 ? record.attempts : 0,
       correct: Number.isInteger(record.correct) && record.correct >= 0 && record.correct <= 1000000 ? record.correct : 0
     };
+    const rawAnswers = record.answers && typeof record.answers === 'object' && !Array.isArray(record.answers) ? record.answers : {};
+    const answers = {};
+    for (const [caseId, option] of Object.entries(rawAnswers).slice(0, 10000)) {
+      if (SAFE_ID.test(caseId) && !['__proto__', 'constructor', 'prototype'].includes(caseId)
+        && Number.isInteger(option) && option >= 0 && option <= 19) answers[caseId] = option;
+    }
+    if (Object.keys(answers).length) courses[id].answers = answers;
   }
   const exams = Array.isArray(data.exams) ? data.exams.filter((exam) => exam
     && Number.isInteger(exam.score) && exam.score >= 0 && exam.score <= 100
@@ -77,6 +84,7 @@ export function mergeAcademyProgress(current, incoming) {
       attempts: Math.max(old.attempts, next.attempts),
       correct: Math.max(old.correct, next.correct)
     };
+    if (old.answers || next.answers) merged.courses[id].answers = { ...(next.answers || {}), ...(old.answers || {}) };
   }
   const exams = [...merged.exams, ...added.exams];
   const unique = new Map(added.exams.map((exam) => [exam.attemptId || `${exam.at}|${exam.category}|${exam.score}`, exam]));

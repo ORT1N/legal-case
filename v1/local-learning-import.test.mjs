@@ -147,5 +147,5 @@ test('restore UI is localized, confirmation-gated, and has no network or Supabas
   for (const locale of ['kk', 'ru', 'en']) assert.match(module, new RegExp(`${locale}: \\{`));
   assert.doesNotMatch(module, /supabase|fetch\(|XMLHttpRequest|navigator\.sendBeacon|service_role|secret_key/i);
   assert.match(worker, /local-learning-import\.mjs\?v=3/);
-  assert.match(worker, /legal-case-learning-shell-v97/);
+  assert.match(worker, /legal-case-learning-shell-v98/);
 });
