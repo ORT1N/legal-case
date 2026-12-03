@@ -22,7 +22,7 @@ test('the update page presents only dated, verified website changes in KZ/RU/EN'
   const js = read('updates.js');
   assert.match(html, /id="updatesList"/);
   assert.match(html, /updates\.css\?v=updates-1/);
-  assert.match(html, /updates\.js\?v=updates-15/);
+  assert.match(html, /updates\.js\?v=updates-16/);
   assert.match(js, /2026-12-03/);
   for (const locale of ['kk', 'ru', 'en']) assert.match(js, new RegExp(`^\\s*${locale}: \\{`, 'm'));
   for (const feature of ['English homepage and Legal Code glossary', 'Английская главная и словарь правовых понятий', 'Ағылшын тіліндегі басты бет және құқықтық ұғымдар сөздігі', 'Кейсы на английском: равенство и понятия римского права', 'English cases: equality and Roman law concepts', 'Ағылшын тіліндегі кейстер: теңдік және рим құқығы ұғымдары', 'Ещё 12 кейсов на английском: товары и услуги', '12 more cases in English: products and services', 'Ағылшын тіліндегі кейстер: тауар және қызмет', 'Ещё 12 учебных кейсов на английском', '12 more practice cases in English', 'Ағылшын тіліндегі тағы 12 оқу кейсі', 'Ещё 14 кейсов на английском', '14 more cases in English', 'Ағылшын тіліндегі 14 жаңа кейс', 'Избранные кейсы', 'Продолжить обучение', 'О проекте', 'Обновления', 'Saved cases', 'Continue learning', 'About the project', 'Кейс о коде 1414', 'The 1414 code case', '1414 кодына қатысты кейс', 'Обновление сохранённых кейсов', 'Refresh for saved case copies', 'Бұрын сақталған кейстерді жаңарту']) assert.ok(js.includes(feature));
@@ -38,11 +38,13 @@ test('updates route participates in search, breadcrumbs and the offline shell', 
   const search = read('site-search.js');
   const breadcrumbs = read('breadcrumbs.js');
   const sw = read('sw.js');
+  const js = read('updates.js');
   assert.match(search, /paths: \['updates\.html'\]/);
   assert.match(breadcrumbs, /'updates\.html': 'updates'/);
   for (const label of ['Жаңартулар', 'Обновления', 'Updates']) assert.ok(breadcrumbs.includes(label));
-  assert.match(sw, /legal-case-learning-shell-v92/);
+  assert.match(sw, /legal-case-learning-shell-v93/);
   assert.ok(sw.includes('./updates.html'));
   assert.ok(sw.includes('./updates.css?v=updates-1'));
-  assert.ok(sw.includes('./updates.js?v=updates-15'));
+  assert.ok(sw.includes('./updates.js?v=updates-16'));
+  for (const entry of ['Уведомление о новой версии сайта', 'Сайт жаңартулары туралы хабарлама', 'Notice about a new site release']) assert.ok(js.includes(entry));
 });
