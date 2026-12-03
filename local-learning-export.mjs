@@ -1,7 +1,8 @@
+import { academyScopeFor, storedCloudUserId, readAcademyProgress, legacyAcademyProgress, hasLegacyAcademyProgress } from './academy-local-progress-core.mjs';
+
 const PROFILE_KEY = 'lc_current_user_v2_competition5';
 const PROFILE_PROGRESS_KEY = 'lc_user_progress_map_v3_competition5';
 const GUEST_PROGRESS_KEY = 'lc_guest_progress_v4_competition5';
-const ACADEMY_KEY = 'lc_academy_progress_v1';
 const BOOKMARK_PREFIX = 'lc_bookmarks_v4_competition5:';
 const DRAFT_PREFIX = 'lc_case_draft_v1:';
 const SAFE_KEY = /^[A-Za-z0-9_-]{1,80}$/;
@@ -12,22 +13,22 @@ const MAX_DRAFT_LENGTH = 4000;
 const COPY = {
   kk: {
     title: 'Жергілікті оқу деректерін жүктеу',
-    intro: 'Таңдалған браузер профилінің жауаптары, таңдаулылары, кейс жазбалары және Академия прогресі JSON файлына көшіріледі. Профильдегі ИИН, аты-жөні, байланыс деректері, құпиясөздер, сертификаттар және басқа профильдердің деректері кірмейді. Жазбалар өзгеріссіз экспортталады және жеке мәліметтерді қамтуы мүмкін — файлды бөліспес бұрын тексеріңіз. Деректер серверге жіберілмейді.',
-    source: 'Дерек көзі', guest: 'Қонақ профилі', profile: 'Ағымдағы жергілікті профиль', demo: 'Демо сеансы',
+    intro: 'Таңдалған браузер профилінің жауаптары, таңдаулылары мен кейс жазбалары және бөлек таңдалған Академия прогресі JSON файлына көшіріледі. ИИН, аты-жөні, контактілер, құпиясөздер, сертификаттар және басқа профильдердің кейс жазбалары кірмейді. Ескі ортақ Академия прогресі автоматты түрде аккаунтқа телінбейді. Деректер серверге жіберілмейді.',
+    source: 'Кейс деректерінің көзі', guest: 'Қонақ профилі', profile: 'Ағымдағы жергілікті профиль', demo: 'Демо сеансы', academySource: 'Академия прогресі', academySame: 'Кейс профилімен бірдей', academyActive: 'Ағымдағы оқу профилі', academyLegacy: 'Ескі ортақ прогресс',
     button: 'Жергілікті деректерді жүктеу', working: 'Файл дайындалып жатыр…', success: 'Жергілікті экспорт файлы жүктелді.',
     failed: 'Экспорт жасалмады. Браузер қоймасының қолжетімділігін тексеріңіз.'
   },
   ru: {
     title: 'Скачать локальные учебные данные',
-    intro: 'Ответы, избранное, заметки к кейсам и прогресс Академии выбранного профиля будут сохранены в JSON-файл. Данные профиля: ИИН, ФИО, контакты, пароли, сертификаты и сведения других профилей не включаются. Заметки экспортируются без изменений и могут содержать персональные сведения — проверьте файл перед передачей другим. Данные не отправляются на сервер.',
-    source: 'Источник данных', guest: 'Гостевой профиль', profile: 'Текущий локальный профиль', demo: 'Демо-сеанс',
+    intro: 'Ответы, избранное и заметки к кейсам выбранного профиля, а также отдельно выбранный прогресс Академии сохраняются в JSON-файл. ИИН, ФИО, контакты, пароли, сертификаты и записи других кейс-профилей не включаются. Старый общий прогресс Академии не приписывается аккаунту автоматически. Заметки могут содержать личные сведения; проверьте файл перед передачей. Данные не отправляются на сервер.',
+    source: 'Источник данных по кейсам', guest: 'Гостевой профиль', profile: 'Текущий локальный профиль', demo: 'Демо-сеанс', academySource: 'Прогресс Академии', academySame: 'Тот же, что и профиль кейсов', academyActive: 'Текущий профиль обучения', academyLegacy: 'Прежний общий прогресс',
     button: 'Скачать локальные данные', working: 'Готовим файл…', success: 'Файл локального экспорта скачан.',
     failed: 'Не удалось создать экспорт. Проверьте доступ к хранилищу браузера.'
   },
   en: {
     title: 'Download local learning data',
-    intro: 'Answers, bookmarks, case notes, and Academy progress for the selected browser profile will be saved as a JSON file. Profile IIN, name, contact details, passwords, certificates, and other profiles’ records are excluded. Notes are exported as entered and may contain personal information; review the file before sharing it. Nothing is sent to a server.',
-    source: 'Data source', guest: 'Guest profile', profile: 'Current local profile', demo: 'Demo session',
+    intro: 'Case answers, bookmarks, and notes for the selected browser profile, plus separately selected Academy progress, are saved as a JSON file. IIN, names, contact details, passwords, certificates, and other case profiles’ records are excluded. Earlier shared Academy progress is never assigned automatically. Notes may contain personal information; review the file before sharing. Nothing is sent to a server.',
+    source: 'Case data source', guest: 'Guest profile', profile: 'Current local profile', demo: 'Demo session', academySource: 'Academy progress', academySame: 'Same as the case profile', academyActive: 'Current learning profile', academyLegacy: 'Earlier shared progress',
     button: 'Download local data', working: 'Preparing the file…', success: 'The local export file was downloaded.',
     failed: 'Could not create the export. Check browser storage access.'
   }
@@ -60,39 +61,35 @@ function sanitizeProgress(progress) {
     .map(([caseId, selectedOption]) => ({ caseId, selectedOption }));
 }
 
-function sanitizeAcademy(value) {
-  const academy = parseObject(typeof value === 'string' ? value : JSON.stringify(value || {}));
-  const courses = {};
-  const rawCourses = academy.courses && typeof academy.courses === 'object' && !Array.isArray(academy.courses)
-    ? academy.courses : {};
-  for (const [courseId, record] of Object.entries(rawCourses).slice(0, 100)) {
-    if (!SAFE_KEY.test(courseId) || !record || typeof record !== 'object' || Array.isArray(record)) continue;
-    courses[courseId] = {
-      done: safeIds(record.done),
-      lastIndex: Number.isInteger(record.lastIndex) && record.lastIndex >= 0 && record.lastIndex <= 100000 ? record.lastIndex : 0,
-      attempts: Number.isInteger(record.attempts) && record.attempts >= 0 && record.attempts <= 1000000 ? record.attempts : 0,
-      correct: Number.isInteger(record.correct) && record.correct >= 0 && record.correct <= 1000000 ? record.correct : 0
-    };
-  }
-  const exams = Array.isArray(academy.exams) ? academy.exams.filter((exam) => exam
-    && Number.isInteger(exam.score) && exam.score >= 0 && exam.score <= 100
-    && typeof exam.at === 'string' && Number.isFinite(Date.parse(exam.at))
-    && typeof exam.category === 'string' && SAFE_KEY.test(exam.category))
-    .slice(0, 10).map(({ at, category, score }) => ({ at, category, score })) : [];
-  return { courses, exams };
-}
-
 function readSelectedProfile(localStorage, sessionStorage, source) {
-  if (source === 'guest') return { progress: parseObject(localStorage.getItem(GUEST_PROGRESS_KEY)), scope: 'guest' };
+  if (source === 'guest') return { progress: parseObject(localStorage.getItem(GUEST_PROGRESS_KEY)), scope: 'guest', academyScope: 'guest' };
   if (source === 'demo') {
     if (sessionStorage.getItem('lc_demo5') === null) throw new Error('Demo session is unavailable');
-    return { progress: parseObject(sessionStorage.getItem('lc_demo_progress5')), scope: 'demo' };
+    return { progress: parseObject(sessionStorage.getItem('lc_demo_progress5')), scope: 'demo', academyScope: 'demo' };
   }
   if (source !== 'profile') throw new Error('Unknown local profile');
   const user = parseObject(localStorage.getItem(PROFILE_KEY));
   if (typeof user.iin !== 'string' || !/^\d{12}$/.test(user.iin)) throw new Error('Current local profile is unavailable');
   const profiles = parseObject(localStorage.getItem(PROFILE_PROGRESS_KEY));
-  return { progress: parseObject(JSON.stringify(profiles[user.iin] || {})), scope: user.iin };
+  return { progress: parseObject(JSON.stringify(profiles[user.iin] || {})), scope: user.iin, academyScope: academyScopeFor({ profileIin: user.iin }) };
+}
+
+function activeAcademyScope(localStorage, sessionStorage) {
+  const user = parseObject(localStorage.getItem(PROFILE_KEY));
+  let demoActive = false;
+  try { demoActive = sessionStorage.getItem('lc_demo5') !== null; } catch {}
+  const cloudUserId = storedCloudUserId(localStorage, window.LEGAL_CASE_CLOUD_CONFIG?.storageKey || 'legal-case-cloud-production-v1');
+  return academyScopeFor({ cloudUserId, profileIin: typeof user.iin === 'string' ? user.iin : '', demoActive });
+}
+
+function readAcademySource(localStorage, sessionStorage, source, selected) {
+  if (source === 'same') return readAcademyProgress(localStorage, selected.academyScope);
+  if (source === 'active') return readAcademyProgress(localStorage, activeAcademyScope(localStorage, sessionStorage));
+  if (source === 'legacy') {
+    if (!hasLegacyAcademyProgress(localStorage)) throw new Error('Earlier shared Academy data is unavailable');
+    return legacyAcademyProgress(localStorage);
+  }
+  throw new Error('Unknown Academy source');
 }
 
 function readDrafts(localStorage, source, scope) {
@@ -118,19 +115,20 @@ function readDrafts(localStorage, source, scope) {
   return result;
 }
 
-export function buildLocalLearningExport({ localStorage, sessionStorage, source = 'guest', exportedAt = new Date().toISOString() }) {
+export function buildLocalLearningExport({ localStorage, sessionStorage, source = 'guest', academySource = 'same', exportedAt = new Date().toISOString() }) {
   if (!localStorage || !sessionStorage || !Number.isFinite(Date.parse(exportedAt))) throw new Error('Browser storage and a valid export time are required');
   const selected = readSelectedProfile(localStorage, sessionStorage, source);
   const bookmarks = safeIds(parseArray(localStorage.getItem(`${BOOKMARK_PREFIX}${selected.scope}`)), MAX_CASES);
-  const academy = sanitizeAcademy(localStorage.getItem(ACADEMY_KEY));
+  const academy = readAcademySource(localStorage, sessionStorage, academySource, selected);
   const caseDrafts = readDrafts(localStorage, source, selected.scope);
   return {
     format: 'LEGAL CASE local learning data export',
     schemaVersion: 1,
     exportedAt,
     source,
+    academySource,
     scope: {
-      included: ['selected local profile case answers', 'selected profile bookmarks', 'selected profile case notes', 'browser Academy course progress and practice results'],
+      included: ['selected local profile case answers', 'selected profile bookmarks', 'selected profile case notes', `Academy course progress and practice results (${academySource} profile)`],
       excluded: ['profile IIN, names, contact details and credentials', 'other local profiles', 'certificates, admin records and audit history', 'cloud account records']
     },
     learning: {
@@ -159,18 +157,27 @@ function availableSources() {
   return sources;
 }
 
+export function availableAcademySources(storage = localStorage) {
+  const sources = ['same', 'active'];
+  try { if (hasLegacyAcademyProgress(storage)) sources.push('legacy'); } catch {}
+  return sources;
+}
+
 function initializeUi() {
   const section = document.getElementById('localDataExport');
   const select = document.getElementById('localExportSource');
+  const academySelect = document.getElementById('localAcademySource');
   const button = document.getElementById('exportLocalData');
   const status = document.getElementById('localExportStatus');
-  if (!section || !select || !button || !status) return;
+  if (!section || !select || !academySelect || !button || !status) return;
   const renderCopy = () => {
     const copy = COPY[locale()];
     const selected = select.value || 'guest';
+    const selectedAcademy = academySelect.value || 'same';
     section.querySelector('[data-local-export-title]').textContent = copy.title;
     section.querySelector('[data-local-export-intro]').textContent = copy.intro;
     section.querySelector('[data-local-export-source]').textContent = copy.source;
+    section.querySelector('[data-local-export-academy-source]').textContent = copy.academySource;
     button.textContent = copy.button;
     select.replaceChildren(...availableSources().map((source) => {
       const option = document.createElement('option');
@@ -179,6 +186,13 @@ function initializeUi() {
       return option;
     }));
     if ([...select.options].some((option) => option.value === selected)) select.value = selected;
+    academySelect.replaceChildren(...availableAcademySources().map((source) => {
+      const option = document.createElement('option');
+      option.value = source;
+      option.textContent = copy[`academy${source[0].toUpperCase()}${source.slice(1)}`];
+      return option;
+    }));
+    if ([...academySelect.options].some((option) => option.value === selectedAcademy)) academySelect.value = selectedAcademy;
   };
   renderCopy();
   document.querySelectorAll('[data-lang]').forEach((control) => control.addEventListener('click', () => setTimeout(renderCopy, 0)));
@@ -187,7 +201,7 @@ function initializeUi() {
     const copy = COPY[locale()];
     status.textContent = copy.working;
     try {
-      const data = buildLocalLearningExport({ localStorage, sessionStorage, source: select.value });
+      const data = buildLocalLearningExport({ localStorage, sessionStorage, source: select.value, academySource: academySelect.value });
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');

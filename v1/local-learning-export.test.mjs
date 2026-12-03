@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { buildLocalLearningExport } from '../local-learning-export.mjs';
+import { availableAcademySources, buildLocalLearningExport } from '../local-learning-export.mjs';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
@@ -19,7 +19,7 @@ test('local export contains only the selected profile learning data and excludes
   const localStorage = storage({
     lc_guest_progress_v4_competition5: JSON.stringify({ 'lc-1': 2, 'bad id': 1, 'lc-2': '<script>' }),
     'lc_bookmarks_v4_competition5:guest': JSON.stringify(['lc-1', 'lc-1', '../private']),
-    lc_academy_progress_v1: JSON.stringify({
+    'lc_academy_progress_v2:guest': JSON.stringify({
       courses: { labor: { done: ['lc-1', '../private'], lastIndex: 2, attempts: 4, correct: 3, email: 'private@example.com' } },
       exams: [{ at: '2026-12-01T00:00:00Z', category: 'labor', score: 75, email: 'private@example.com' }]
     }),
@@ -65,6 +65,18 @@ test('local export selects only the current profile or active demo and never exp
   assert.throws(() => buildLocalLearningExport({ localStorage, sessionStorage: storage(), source: 'unknown' }));
 });
 
+test('the old shared Academy record can be exported only as an explicit source', () => {
+  const localStorage = storage({
+    lc_academy_progress_v1: JSON.stringify({ courses: { labor: { done: ['lesson-old'], lastIndex: 2, attempts: 1, correct: 1 } }, exams: [] })
+  });
+  assert.deepEqual(availableAcademySources(localStorage), ['same', 'active', 'legacy']);
+  const current = buildLocalLearningExport({ localStorage, sessionStorage: storage() });
+  assert.deepEqual(current.learning.academy, { courses: {}, exams: [] });
+  const legacy = buildLocalLearningExport({ localStorage, sessionStorage: storage(), academySource: 'legacy' });
+  assert.deepEqual(legacy.learning.academy.courses.labor.done, ['lesson-old']);
+  assert.equal(localStorage.getItem('lc_academy_progress_v1') !== null, true);
+});
+
 test('local export UI is available without sign-in, describes exclusions, and stays offline', () => {
   const html = read('cloud-auth.html');
   const script = read('local-learning-export.mjs');
@@ -73,10 +85,10 @@ test('local export UI is available without sign-in, describes exclusions, and st
   assert.match(html, /id="localExportSource"/);
   assert.match(html, /id="exportLocalData"/);
   assert.match(html, /local-learning-export\.mjs\?v=1/);
-  assert.match(script, /Данные профиля: ИИН, ФИО, контакты, пароли, сертификаты и сведения других профилей не включаются/);
+  assert.match(script, /ИИН, ФИО, контакты, пароли, сертификаты и записи других кейс-профилей не включаются/);
   assert.match(script, /Nothing is sent to a server/);
   assert.match(script, /Object\.hasOwn\(COPY, language\)/);
   assert.doesNotMatch(script, /supabase|fetch\(|service_role|secret_key/i);
   assert.match(worker, /local-learning-export\.mjs\?v=1/);
-  assert.match(worker, /legal-case-learning-shell-v90/);
+  assert.match(worker, /legal-case-learning-shell-v91/);
 });

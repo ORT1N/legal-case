@@ -15,7 +15,7 @@
   <script defer src="case-progress-sync.js?v=1"></script>
   <script defer src="cloud-auth.js?v=production-7"></script>
   <script type="module" src="local-learning-export.mjs?v=1"></script>
-  <script type="module" src="local-learning-import.mjs?v=2"></script>
+  <script type="module" src="local-learning-import.mjs?v=3"></script>
   <script src="legal-icons.js?v=icons-1"></script>
   <script defer src="visual.js?v=design-system-5"></script>
   <script defer src="design-controls.js?v=2"></script>
@@ -49,6 +49,8 @@
         <p data-local-export-intro>Таңдалған браузер профилінің жауаптары, таңдаулылары, кейс жазбалары және Академия прогресі JSON файлына көшіріледі. ИИН, аты-жөні, байланыс деректері, құпиясөздер, сертификаттар және басқа профильдердің деректері кірмейді. Деректер серверге жіберілмейді. Файлды құпия сақтаңыз.</p>
         <label for="localExportSource" data-local-export-source>Дерек көзі</label>
         <select id="localExportSource"></select>
+        <label for="localAcademySource" data-local-export-academy-source>Академия прогресі</label>
+        <select id="localAcademySource"></select>
         <button id="exportLocalData" type="button" class="btn btn-outline">Жергілікті деректерді жүктеу</button>
         <p id="localExportStatus" role="status" aria-live="polite"></p>
       </section>
@@ -57,6 +59,8 @@
         <p data-local-import-intro>Өз браузеріңізге бұрын жүктелген LEGAL CASE JSON файлын таңдаңыз. Деректер тек қонақ профиліне біріктіріледі, бар жауаптар мен жазбалар ауыстырылмайды және ешқайда жіберілмейді. Жазбаларда жеке мәлімет болуы мүмкін.</p>
         <label for="importLocalTarget" data-local-import-target-label>Қабылдайтын профиль</label>
         <select id="importLocalTarget"></select>
+        <label for="academyImportTarget" data-local-import-academy-label>Академия прогресінің профилі</label>
+        <select id="academyImportTarget"></select>
         <label for="importLocalFile" data-local-import-file-label>Экспорт файлы</label>
         <input id="importLocalFile" type="file" accept=".json,application/json">
         <button id="importLocalData" type="button" class="btn btn-outline" disabled>Деректерді қонақ профиліне біріктіру</button>
