@@ -8,7 +8,7 @@ const app = read('app.js');
 const help = read('legal-help.js');
 const styles = read('legal-help.css') + read('style.css');
 const worker = read('sw.js');
-const data = app.slice(app.indexOf('const FAQ_DATA'), app.indexOf('const PRIVACY_TEXT'));
+const data = read('legal-help-data.js');
 const renderer = app.slice(app.indexOf('function renderFAQ()'), app.indexOf('function openModal', app.indexOf('function renderFAQ()')));
 
 test('LEGAL HELP provides nine localized, topic-tagged answers without adding unverified products', () => {
@@ -40,8 +40,9 @@ test('answers use native keyboard-operable disclosure and preserve text-safe ren
 });
 
 test('the offline shell caches the updated FAQ code and styles', () => {
-  assert.match(worker, /legal-case-learning-shell-v94/);
-  assert.match(worker, /app\.js\?v=global-redesign-23/);
+  assert.match(worker, /legal-case-learning-shell-v95/);
+  assert.match(worker, /app\.js\?v=global-redesign-24/);
+  assert.match(worker, /legal-help-data\.js\?v=1/);
   assert.match(worker, /legal-help\.js\?v=3/);
   assert.match(worker, /legal-help\.css\?v=2/);
   assert.match(worker, /style\.css\?v=v1-design-3/);
