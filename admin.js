@@ -21,6 +21,9 @@
   Object.assign(copy.kk, { healthTitle:'Жүйе күйі', healthIntro:'Тек сайттың ашық қолжетімділігі мен қорғалған сессияңыз тексеріледі. Пайдаланушы деректері оқылмайды.', healthClose:'Модульдерге оралу', healthRefresh:'Қайта тексеру', healthLoading:'Жүйе күйі тексерілуде…', healthChecked:'Соңғы тексеру', healthChecks:'Жүйе күйін тексеру', healthSite:'Жарияланған сайт', healthBuild:'Жарияланған нұсқа', healthPwa:'Офлайн қабық', healthAccess:'Әкімші сессиясы', healthReady:'Қолжетімді', healthUnavailable:'Қолжетімсіз', healthRevision:'Нұсқа', healthNoSite:'Жарияланған сайтқа қол жеткізу мүмкін болмады.', healthNoRevision:'Жарияланым нұсқасын растау мүмкін болмады.', healthNoShell:'Офлайн қабық нұсқасын растау мүмкін болмады.', healthNoAccess:'Қорғалған сессияны растау мүмкін болмады.', healthOpen:'Тексеру', theme:'Әкімші панелінің тақырыбы', themeSystem:'Жүйелік', themeLight:'Жарық', themeDark:'Қараңғы' });
   Object.assign(copy.ru, { healthTitle:'Состояние системы', healthIntro:'Проверяются только публичная доступность сайта и ваша защищённая сессия. Данные пользователей не читаются.', healthClose:'К модулям', healthRefresh:'Проверить снова', healthLoading:'Проверяем состояние системы…', healthChecked:'Последняя проверка', healthChecks:'Проверки состояния системы', healthSite:'Опубликованный сайт', healthBuild:'Опубликованная версия', healthPwa:'Офлайн-оболочка', healthAccess:'Сессия администратора', healthReady:'Доступно', healthUnavailable:'Недоступно', healthRevision:'Ревизия', healthNoSite:'Не удалось открыть опубликованный сайт.', healthNoRevision:'Не удалось подтвердить ревизию публикации.', healthNoShell:'Не удалось подтвердить версию офлайн-оболочки.', healthNoAccess:'Не удалось подтвердить защищённую сессию.', healthOpen:'Проверить', theme:'Тема административной панели', themeSystem:'Системная', themeLight:'Светлая', themeDark:'Тёмная' });
   Object.assign(copy.en, { healthTitle:'System health', healthIntro:'Checks only public site availability and your protected session. No learner records are read.', healthClose:'Back to modules', healthRefresh:'Check again', healthLoading:'Checking system health…', healthChecked:'Last checked', healthChecks:'System health checks', healthSite:'Published site', healthBuild:'Published revision', healthPwa:'Offline shell', healthAccess:'Admin session', healthReady:'Available', healthUnavailable:'Unavailable', healthRevision:'Revision', healthNoSite:'Could not open the published site.', healthNoRevision:'Could not confirm the published revision.', healthNoShell:'Could not confirm the offline shell version.', healthNoAccess:'Could not confirm the protected session.', healthOpen:'Check', theme:'Admin panel theme', themeSystem:'System', themeLight:'Light', themeDark:'Dark' });
+  Object.assign(copy.kk, { setupMfa:'Аутентификаторды баптау' });
+  Object.assign(copy.ru, { setupMfa:'Настроить приложение-аутентификатор' });
+  Object.assign(copy.en, { setupMfa:'Set up authenticator app' });
   const groups = [
     ['groupOverview',['admin-dashboard']],
     ['groupUsers',['user-management','role-management','access-center']],
@@ -114,7 +117,7 @@
   }
   function setBusy(value) {
     busy = value;
-    for (const id of ['loginButton','mfaButton','mfaCancel','logout','deniedLogout','refreshModules','copySecret']) {
+    for (const id of ['loginButton','mfaButton','mfaCancel','mfaSetupButton','logout','deniedLogout','refreshModules','copySecret']) {
       const button = byId(id);
       if (button) button.disabled = busy;
     }
@@ -136,6 +139,7 @@
     byId('loginForm').reset();
     byId('mfaForm').reset();
     byId('mfaForm').hidden = false;
+    byId('mfaSetupButton').hidden = true;
     byId('mfaCancel').hidden = false;
     setView('loginView');
   }
@@ -528,6 +532,7 @@
       if (assurance.error) throw assurance.error;
       if (assurance.data.currentLevel === 'aal2') { await loadModules(); return; }
       byId('mfaForm').hidden = false;
+      byId('mfaSetupButton').hidden = true;
       byId('mfaIntro').textContent = t('mfaIntro');
       byId('enrollBox').hidden = true;
       setView('mfaView');
@@ -537,22 +542,40 @@
     const pending = totpFactors.find(factor => factor.status !== 'verified');
     if (pending) {
       byId('mfaForm').hidden = true;
+      byId('mfaSetupButton').hidden = true;
       byId('mfaIntro').textContent = t('pendingFactor');
       setView('mfaView');
       status('pendingFactor');
       return;
     }
-    const enrolled = await client.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'LEGAL CASE admin' });
-    if (enrolled.error) throw enrolled.error;
-    factorId = enrolled.data.id;
-    byId('mfaForm').hidden = false;
+    byId('mfaForm').hidden = true;
+    byId('mfaSetupButton').hidden = false;
     byId('mfaIntro').textContent = t('enrollNotice');
-    byId('enrollBox').hidden = false;
-    byId('manualSecret').textContent = enrolled.data.totp.secret;
-    byId('qrCode').src = enrolled.data.totp.qr_code;
-    byId('qrCode').hidden = false;
+    byId('enrollBox').hidden = true;
     setView('mfaView');
-    byId('mfaCode').focus();
+    byId('mfaSetupButton').focus();
+  }
+
+  async function beginMfaEnrollment() {
+    if (busy || factorId) return;
+    setBusy(true);
+    status('');
+    try {
+      const enrolled = await client.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'LEGAL CASE admin' });
+      if (enrolled.error) throw enrolled.error;
+      factorId = enrolled.data.id;
+      byId('mfaSetupButton').hidden = true;
+      byId('mfaForm').hidden = false;
+      byId('enrollBox').hidden = false;
+      byId('manualSecret').textContent = enrolled.data.totp.secret;
+      byId('qrCode').src = enrolled.data.totp.qr_code;
+      byId('qrCode').hidden = false;
+      byId('mfaCode').focus();
+    } catch {
+      safeError('enrollError');
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function verifyMfa(event) {
@@ -635,6 +658,7 @@
       finally { setBusy(false); }
     });
     byId('mfaForm').addEventListener('submit', verifyMfa);
+    byId('mfaSetupButton').addEventListener('click', beginMfaEnrollment);
     byId('mfaCancel').addEventListener('click', signOut);
     byId('deniedLogout').addEventListener('click', signOut);
     byId('logout').addEventListener('click', signOut);

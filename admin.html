@@ -16,10 +16,10 @@
       } catch { document.documentElement.dataset.theme = 'system'; }
     })();
   </script>
-  <link rel="stylesheet" href="admin.css?v=admin-theme-1">
+  <link rel="stylesheet" href="admin.css?v=admin-security-1">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
-  <script defer src="admin.js?v=admin-theme-1"></script>
+  <script defer src="admin.js?v=admin-security-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -62,6 +62,7 @@
       <p class="eyebrow">LEGAL CASE · MFA</p>
       <h1 id="mfaTitle" data-copy="mfaTitle">Подтвердите вход</h1>
       <p id="mfaIntro" class="intro" data-copy="mfaIntro">Введите одноразовый код из приложения-аутентификатора.</p>
+      <button id="mfaSetupButton" class="button primary" type="button" data-copy="setupMfa" hidden>Настроить приложение-аутентификатор</button>
       <div id="enrollBox" hidden>
         <p class="notice" data-copy="enrollNotice">Для OWNER требуется многофакторная авторизация. Добавьте LEGAL CASE в приложение-аутентификатор, затем подтвердите код.</p>
         <img id="qrCode" class="qr-code" alt="QR-код настройки приложения-аутентификатора" hidden>

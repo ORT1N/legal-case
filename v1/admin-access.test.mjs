@@ -35,6 +35,16 @@ test('admin access requires TOTP and server-verified module grants', () => {
   assert.match(migration, /where g\.account_id = auth\.uid\(\)/);
 });
 
+test('admin enrollment never creates an MFA secret until the administrator explicitly starts setup', () => {
+  const accessFlow = script.match(/async function beginAdminAccess\(session\) \{([\s\S]*?)\n  async function beginMfaEnrollment/);
+  assert.ok(accessFlow, 'Expected separated access-check and enrollment flows');
+  assert.doesNotMatch(accessFlow[1], /auth\.mfa\.enroll\(/);
+  assert.match(accessFlow[1], /mfaSetupButton'\)\.hidden = false/);
+  assert.match(html, /id="mfaSetupButton"[^>]*data-copy="setupMfa"[^>]*hidden/);
+  assert.match(script, /mfaSetupButton'\)\.addEventListener\('click', beginMfaEnrollment\)/);
+  assert.match(script, /Object\.assign\(copy\.(?:kk|ru|en), \{ setupMfa:/);
+});
+
 test('admin client contains no privileged key, injected HTML, or browser role authority', () => {
   assert.doesNotMatch(script, /service[_-]?role|secret[_-]?key|innerHTML|OWNER_ACCOUNT|DEMO Owner|demo2026/i);
   assert.match(html, /cloud-config\.js\?v=production-1/);
