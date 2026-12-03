@@ -731,6 +731,162 @@
         'Replace analysis with a personal opinion.'
       ]),
       explanation: 'Identify the participants, timeline, evidence, and possible remedies. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-5-1': Object.freeze({
+      sourceFingerprint: '63dc4790',
+      title: 'Defective product — First step',
+      desc: 'A hidden defect is discovered in an electronic device after purchase. What is the most appropriate action?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Document the defect and send a claim to the seller.',
+        'Assume the dispute is automatically resolved.',
+        'Destroy the documents.',
+        'Ignore the circumstances.'
+      ]),
+      explanation: 'Document the defect and send a claim to the seller. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-5-2': Object.freeze({
+      sourceFingerprint: '3eb2e4b3',
+      title: 'Defective product — Evidence',
+      desc: 'A hidden defect is discovered in an electronic device after purchase. Which materials would primarily help establish the facts?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Anonymous rumours.',
+        'The receipt, photographs, and a diagnostic report.',
+        'Unrelated advertising materials.',
+        'Unsupported assumptions.'
+      ]),
+      explanation: 'The receipt, photographs, and a diagnostic report. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-5-3': Object.freeze({
+      sourceFingerprint: '4236d328',
+      title: 'Defective product — Objection',
+      desc: 'A hidden defect is discovered in an electronic device after purchase. The other party disputes the facts. How should the objection be assessed?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Always believe the first party.',
+        'Refuse to check the facts.',
+        'Compare both parties’ positions with the records: the receipt, photographs, and diagnostic report.',
+        'Treat silence as an admission.'
+      ]),
+      explanation: 'Compare both parties’ positions with the records: the receipt, photographs, and diagnostic report. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-5-4': Object.freeze({
+      sourceFingerprint: '366ed9c8',
+      title: 'Defective product — Legal assessment',
+      desc: 'A hidden defect is discovered in an electronic device after purchase. How should a legal assessment be prepared when the facts are incomplete?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Apply any familiar article.',
+        'Choose a rule by its title without reading it.',
+        'Guarantee the outcome in advance.',
+        'Clarify the facts, applicable rules, and exceptions.'
+      ]),
+      explanation: 'Clarify the facts, applicable rules, and exceptions. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-5-5': Object.freeze({
+      sourceFingerprint: 'c9416cb4',
+      title: 'Defective product — Procedure',
+      desc: 'A hidden defect is discovered in an electronic device after purchase. What should be checked before seeking a remedy?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'The authority’s jurisdiction, time limits, and required documents.',
+        'Only the authority’s popularity.',
+        'Only the opinions of acquaintances.',
+        'Nothing; time limits are always the same.'
+      ]),
+      explanation: 'Check the authority’s jurisdiction, time limits, and required documents. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-5-6': Object.freeze({
+      sourceFingerprint: '49c530f7',
+      title: 'Defective product — Comprehensive analysis',
+      desc: 'A hidden defect is discovered in an electronic device after purchase. Conflicting documents and a new participant have emerged. How should the analysis be structured?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Assess only the latest document.',
+        'Identify the participants, timeline, evidence, and possible remedies.',
+        'Ignore the new participant.',
+        'Replace analysis with a personal opinion.'
+      ]),
+      explanation: 'Identify the participants, timeline, evidence, and possible remedies. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-6-1': Object.freeze({
+      sourceFingerprint: '6cb3568d',
+      title: 'Paid service — First step',
+      desc: 'A service provider has not completed a paid service by the agreed deadline. What is the most appropriate action?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Assume the dispute is automatically resolved.',
+        'Review the contract and make a substantiated claim.',
+        'Destroy the documents.',
+        'Ignore the circumstances.'
+      ]),
+      explanation: 'Review the contract and make a substantiated claim. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-6-2': Object.freeze({
+      sourceFingerprint: '342512c2',
+      title: 'Paid service — Evidence',
+      desc: 'A service provider has not completed a paid service by the agreed deadline. Which materials would primarily help establish the facts?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Anonymous rumours.',
+        'Unrelated advertising materials.',
+        'The contract, payment record, and messages.',
+        'Unsupported assumptions.'
+      ]),
+      explanation: 'The contract, payment record, and messages. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-6-3': Object.freeze({
+      sourceFingerprint: '0764aab9',
+      title: 'Paid service — Objection',
+      desc: 'A service provider has not completed a paid service by the agreed deadline. The other party disputes the facts. How should the objection be assessed?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Always believe the first party.',
+        'Refuse to check the facts.',
+        'Treat silence as an admission.',
+        'Compare both parties’ positions with the records: the contract, payment record, and messages.'
+      ]),
+      explanation: 'Compare both parties’ positions with the records: the contract, payment record, and messages. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-6-4': Object.freeze({
+      sourceFingerprint: '477c02b3',
+      title: 'Paid service — Legal assessment',
+      desc: 'A service provider has not completed a paid service by the agreed deadline. How should a legal assessment be prepared when the facts are incomplete?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Clarify the facts, applicable rules, and exceptions.',
+        'Apply any familiar article.',
+        'Choose a rule by its title without reading it.',
+        'Guarantee the outcome in advance.'
+      ]),
+      explanation: 'Clarify the facts, applicable rules, and exceptions. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-6-5': Object.freeze({
+      sourceFingerprint: '8567c2f5',
+      title: 'Paid service — Procedure',
+      desc: 'A service provider has not completed a paid service by the agreed deadline. What should be checked before seeking a remedy?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Only the authority’s popularity.',
+        'The authority’s jurisdiction, time limits, and required documents.',
+        'Only the opinions of acquaintances.',
+        'Nothing; time limits are always the same.'
+      ]),
+      explanation: 'Check the authority’s jurisdiction, time limits, and required documents. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-6-6': Object.freeze({
+      sourceFingerprint: '3c5c177a',
+      title: 'Paid service — Comprehensive analysis',
+      desc: 'A service provider has not completed a paid service by the agreed deadline. Conflicting documents and a new participant have emerged. How should the analysis be structured?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Assess only the latest document.',
+        'Ignore the new participant.',
+        'Identify the participants, timeline, evidence, and possible remedies.',
+        'Replace analysis with a personal opinion.'
+      ]),
+      explanation: 'Identify the participants, timeline, evidence, and possible remedies. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
     })
   });
 
