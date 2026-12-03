@@ -1482,6 +1482,12 @@
       }
     } catch {}
     try {
+      const url = new URL(translation?.guidanceSourceUrl);
+      if (url.protocol === 'https:' && url.hostname === 'www.gov.kz') {
+        links.push(`<a href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">${L('Официальное предупреждение (рус.)', 'Ресми ескерту (орысша)', 'Official safety guidance (Russian)')}</a>`);
+      }
+    } catch {}
+    try {
       const url = new URL(translation?.historicalSourceUrl);
       if (url.protocol === 'https:' && ['la.wikisource.org', 'www.fd.unl.pt'].includes(url.hostname)) {
         links.push(`<a href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">${L('Исторический источник', 'Тарихи дереккөз', 'Historical reference')}</a>`);

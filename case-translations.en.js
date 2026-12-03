@@ -72,6 +72,21 @@
       ]),
       explanation: 'Article 494 of the Code on Administrative Offences addresses unlawful seizure of identity documents and accepting them as collateral. Article 7 of the Personal Data Law requires a lawful basis and specific, predetermined purposes, prohibits excessive collection, and restricts collection of paper copies of identity documents subject to statutory exceptions. A request to photograph a document should be assessed separately: ask the organization to explain its legal basis, purpose, and retention period. This is a learning scenario, not individual legal advice.'
     }),
+    'lc-6': Object.freeze({
+      sourceFingerprint: 'c9cefd00',
+      title: 'Suspicious call requesting a 1414 code',
+      desc: 'A caller claiming to work for a delivery service asks you to disclose a one-time code sent from 1414 to confirm a parcel delivery. What is a safe and legally careful response?',
+      law: 'Criminal Code of the Republic of Kazakhstan, Articles 24(3) and 190',
+      sourceUrl: 'https://adilet.zan.kz/eng/docs/K1400000226',
+      guidanceSourceUrl: 'https://www.gov.kz/org/prokuror/press/news/details/1146237?lang=ru',
+      options: Object.freeze([
+        'Share the code because a delivery worker is entitled to verify it.',
+        'Do not share the code; end the call and contact the organization yourself through an official channel. Any criminal classification depends on intent and the specific acts.',
+        'Ignore the caller but forward the code to a friend for checking.',
+        'There can never be any legal issue unless money has already been taken.'
+      ]),
+      explanation: 'A one-time code should not be disclosed to a caller. Article 190 defines fraud in terms of taking property or acquiring a right to property by deception or abuse of trust. Under Article 24(3), an attempt requires direct intent and conduct directly aimed at committing an offence. A request for a code, by itself, does not automatically establish criminal liability; classification depends on the intent and conduct shown by the facts. End a suspicious call and contact the organization independently through an official channel. The Prosecutor General’s office warns that state bodies and banks do not request one-time SMS codes. This is a learning scenario, not individual legal advice.'
+    }),
     'lc-7': Object.freeze({
       sourceFingerprint: '9346c5aa',
       title: 'A personal loan without a receipt',
