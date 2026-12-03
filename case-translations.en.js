@@ -141,6 +141,20 @@
         'Criminal liability applies only after the person turns 18.'
       ]),
       explanation: 'Article 15 sets the general minimum age at 16 when the criminal offence is committed. A person aged 14 is liable only for the offences expressly listed in that Article; for some offences, only specified parts apply (for example, theft under Parts 2–4 of Article 188). The general age-16 rule applies to other offences and parts. This is a learning scenario, not individual legal advice.'
+    }),
+    'lc-12': Object.freeze({
+      sourceFingerprint: 'c30f8836',
+      title: 'Necessary defence against an armed attack',
+      desc: 'A person is attacked by an armed robber and injures the attacker while defending themselves. Is the injury automatically a criminal offence?',
+      law: 'Criminal Code of the Republic of Kazakhstan, Article 32',
+      sourceUrl: 'https://adilet.zan.kz/eng/docs/K1400000226',
+      options: Object.freeze([
+        'Yes. Any injury to an attacker is always a criminal offence.',
+        'No. Injury is not automatically a criminal offence; the circumstances of necessary defence and the attack must be assessed.',
+        'A person may defend themselves only after receiving police permission.',
+        'The defender is always imprisoned.'
+      ]),
+      explanation: 'Article 32 provides that harm caused to an assailant in necessary defence is not a criminal offence when the limits of defence are not exceeded. Exceeding those limits means a clear mismatch between the defence and the nature and danger of the attack. The Article also identifies situations such as an attack on life, an armed or life-threatening attack, and violent entry into a dwelling where exceeding the limits is not recognized. The outcome depends on the facts and applicable statutory conditions. This is a learning scenario, not individual legal advice.'
     })
   });
 
