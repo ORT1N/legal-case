@@ -575,6 +575,162 @@
         'Replace analysis with a personal opinion.'
       ]),
       explanation: 'Identify the participants, timeline, evidence, and possible remedies. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-3-1': Object.freeze({
+      sourceFingerprint: 'fc435ed1',
+      title: 'Loan agreement — First step',
+      desc: 'An acquaintance denies receiving money transferred to their account. What is the most appropriate action?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Assume the dispute is automatically resolved.',
+        'Destroy the documents.',
+        'Establish the reason for the transfer and the repayment terms.',
+        'Ignore the circumstances.'
+      ]),
+      explanation: 'Establish the reason for the transfer and the repayment terms. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-3-2': Object.freeze({
+      sourceFingerprint: 'cb15a16c',
+      title: 'Loan agreement — Evidence',
+      desc: 'An acquaintance denies receiving money transferred to their account. Which materials would primarily help establish the facts?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Anonymous rumours.',
+        'Unrelated advertising materials.',
+        'Unsupported assumptions.',
+        'A receipt, bank statement, and messages.'
+      ]),
+      explanation: 'A receipt, bank statement, and messages. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-3-3': Object.freeze({
+      sourceFingerprint: 'f7b6fc89',
+      title: 'Loan agreement — Objection',
+      desc: 'An acquaintance denies receiving transferred money. The other party disputes the facts. How should the objection be assessed?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Compare both parties’ positions with the records: the receipt, bank statement, and messages.',
+        'Always believe the first party.',
+        'Refuse to check the facts.',
+        'Treat silence as an admission.'
+      ]),
+      explanation: 'Compare both parties’ positions with the records: the receipt, bank statement, and messages. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-3-4': Object.freeze({
+      sourceFingerprint: 'b827206b',
+      title: 'Loan agreement — Legal assessment',
+      desc: 'An acquaintance denies receiving transferred money. How should a legal assessment be prepared when the facts are incomplete?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Apply any familiar article.',
+        'Clarify the facts, applicable rules, and exceptions.',
+        'Choose a rule by its title without reading it.',
+        'Guarantee the outcome in advance.'
+      ]),
+      explanation: 'Clarify the facts, applicable rules, and exceptions. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-3-5': Object.freeze({
+      sourceFingerprint: 'b423d49b',
+      title: 'Loan agreement — Procedure',
+      desc: 'An acquaintance denies receiving transferred money. What should be checked before seeking a remedy?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Only the authority’s popularity.',
+        'Only the opinions of acquaintances.',
+        'The authority’s jurisdiction, time limits, and required documents.',
+        'Nothing; time limits are always the same.'
+      ]),
+      explanation: 'Check the authority’s jurisdiction, time limits, and required documents. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-3-6': Object.freeze({
+      sourceFingerprint: '81c2f730',
+      title: 'Loan agreement — Comprehensive analysis',
+      desc: 'An acquaintance denies receiving transferred money. Conflicting documents and a new participant have emerged. How should the analysis be structured?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Assess only the latest document.',
+        'Ignore the new participant.',
+        'Replace analysis with a personal opinion.',
+        'Identify the participants, timeline, evidence, and possible remedies.'
+      ]),
+      explanation: 'Identify the participants, timeline, evidence, and possible remedies. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-4-1': Object.freeze({
+      sourceFingerprint: 'bb0466bb',
+      title: 'Residential lease — First step',
+      desc: 'A landlord withholds the security deposit after a tenant moves out. What is the most appropriate action?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Assume the dispute is automatically resolved.',
+        'Destroy the documents.',
+        'Ignore the circumstances.',
+        'Compare the lease terms with the evidence of damage.'
+      ]),
+      explanation: 'Compare the lease terms with the evidence of damage. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-4-2': Object.freeze({
+      sourceFingerprint: '6f6448cc',
+      title: 'Residential lease — Evidence',
+      desc: 'A landlord withholds the security deposit after a tenant moves out. Which materials would primarily help establish the facts?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'The lease and handover report.',
+        'Anonymous rumours.',
+        'Unrelated advertising materials.',
+        'Unsupported assumptions.'
+      ]),
+      explanation: 'The lease and handover report. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-4-3': Object.freeze({
+      sourceFingerprint: 'c33ec409',
+      title: 'Residential lease — Objection',
+      desc: 'A landlord withholds the security deposit after a tenant moves out. The other party disputes the facts. How should the objection be assessed?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Always believe the first party.',
+        'Compare both parties’ positions with the records: the lease and handover report.',
+        'Refuse to check the facts.',
+        'Treat silence as an admission.'
+      ]),
+      explanation: 'Compare both parties’ positions with the records: the lease and handover report. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-4-4': Object.freeze({
+      sourceFingerprint: '7bdabead',
+      title: 'Residential lease — Legal assessment',
+      desc: 'A landlord withholds the security deposit after a tenant moves out. How should a legal assessment be prepared when the facts are incomplete?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Apply any familiar article.',
+        'Choose a rule by its title without reading it.',
+        'Clarify the facts, applicable rules, and exceptions.',
+        'Guarantee the outcome in advance.'
+      ]),
+      explanation: 'Clarify the facts, applicable rules, and exceptions. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-4-5': Object.freeze({
+      sourceFingerprint: 'c1360ff7',
+      title: 'Residential lease — Procedure',
+      desc: 'A landlord withholds the security deposit after a tenant moves out. What should be checked before seeking a remedy?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Only the authority’s popularity.',
+        'Only the opinions of acquaintances.',
+        'Nothing; time limits are always the same.',
+        'The authority’s jurisdiction, time limits, and required documents.'
+      ]),
+      explanation: 'Check the authority’s jurisdiction, time limits, and required documents. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
+    }),
+    'v5-4-6': Object.freeze({
+      sourceFingerprint: 'd00f4d0a',
+      title: 'Residential lease — Comprehensive analysis',
+      desc: 'A landlord withholds the security deposit after a tenant moves out. Conflicting documents and a new participant have emerged. How should the analysis be structured?',
+      law: 'Educational material — verify current law',
+      options: Object.freeze([
+        'Identify the participants, timeline, evidence, and possible remedies.',
+        'Assess only the latest document.',
+        'Ignore the new participant.',
+        'Replace analysis with a personal opinion.'
+      ]),
+      explanation: 'Identify the participants, timeline, evidence, and possible remedies. The source case does not identify a specific statutory article. Verify the current law and exceptions. This general learning scenario is not individual legal advice.'
     })
   });
 
