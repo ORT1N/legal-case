@@ -117,7 +117,10 @@ test('event branding and the public jury demo entry are retired', () => {
   assert.doesNotMatch(admin, /вход для жюри|вход для гостей|публичная демо-админка/i);
   assert.doesNotMatch(admin, /ORTAQ|Демо без ИИН/i);
   assert.equal(existsSync(new URL('admin-demo.js', root)), false);
-  assert.doesNotMatch(read('ortaq2026/index.html'), /ORTAQ|конкурс|competition/i);
+  const retiredEventRoute = read('ortaq2026/index.html');
+  assert.match(retiredEventRoute, /http-equiv="refresh" content="0; url=\.\.\/index\.html"/);
+  assert.ok(!existsSync(new URL('ortaq2026/demo.js', root)), 'Retired event demo script must not ship');
+  assert.ok(!existsSync(new URL('ortaq2026/demo.css', root)), 'Retired event demo styles must not ship');
 });
 
 test('shared home design supports mobile, visible focus and reduced motion', () => {
