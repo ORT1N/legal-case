@@ -6,6 +6,8 @@
   const CASE_EXPLORER_PAGE_SIZE = 12;
   const CATALOG_DISPLAY_KEY = 'lc_case_catalog_display_v1';
   const CASE_DRAFT_MAX_LENGTH = 4000;
+  const EXAM_SESSION_KEY = 'lc_exam_attempt_v1';
+  const EXAM_DURATION_MS = 10 * 60 * 1000;
 
   const STORAGE_KEYS = {
     LANG: 'lc_lang',
@@ -2726,17 +2728,181 @@
 
   function L(ru,kk,en=ru){return state.lang==='kk'?kk:state.lang==='en'?en:ru;}
   function renderAchievements(m){const el=document.getElementById('v5Achievements');if(!el)return;el.textContent=L('Достижения: ','Жетістіктер: ')+[[m.totalSolved>=1,L('Первый кейс','Алғашқы кейс')],[m.totalSolved>=10,L('10 кейсов','10 кейс')],[m.eligible,L('Правовой практикум','Құқықтық практикум')]].map(([ok,t])=>(ok?'✓ ':'○ ')+t).join(' • ');}
-  let exam=null, examTimer=null;
-  function startExam(){const pool=getPublishedCases().slice();for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}exam={items:pool.slice(0,10),answers:{},end:Date.now()+600000};drawExam();clearInterval(examTimer);examTimer=setInterval(()=>{if(!exam)return;const left=Math.max(0,Math.ceil((exam.end-Date.now())/1000));const t=document.getElementById('examClock');if(t)t.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(!left)finishExam();},250);}
-  function drawExam(){const el=document.getElementById('v5Exam');if(!el||!exam)return;el.hidden=false;el.innerHTML='<h2>'+L('Экзамен • 10 минут','Емтихан • 10 минут')+' <span id="examClock">10:00</span></h2><p>'+L('Результат экзамена не изменяет учебный прогресс.','Емтихан нәтижесі оқу барысын өзгертпейді.')+'</p>'+exam.items.map((c,i)=>'<fieldset><legend>'+ (i+1)+'. '+escapeHtml(c.title[state.lang])+'</legend><p>'+escapeHtml(c.desc[state.lang])+'</p>'+c.options[state.lang].map((o,j)=>'<label class="v5-option"><input type="radio" name="exam'+i+'" value="'+j+'" '+(exam.answers[i]===j?'checked':'')+'> '+escapeHtml(o)+'</label>').join('')+'</fieldset>').join('')+'<button class="btn btn-gold" id="examFinish">'+L('Завершить','Аяқтау')+'</button>';el.querySelectorAll('input').forEach(x=>x.onchange=()=>{exam.answers[Number(x.name.slice(4))]=Number(x.value);});document.getElementById('examFinish').onclick=finishExam;el.scrollIntoView({behavior:'smooth'});}
-  function finishExam(){if(!exam)return;clearInterval(examTimer);const e=exam;exam=null;const score=e.items.filter((c,i)=>e.answers[i]===c.correct).length;document.getElementById('v5Exam').innerHTML='<h2>'+L('Результат экзамена','Емтихан нәтижесі')+': '+score+'/'+e.items.length+'</h2>'+e.items.map((c,i)=>'<p>'+ (e.answers[i]===c.correct?'✓':'✗')+' '+escapeHtml(c.title[state.lang])+' — '+escapeHtml(c.explanation[state.lang])+'</p>').join('');}
-  function renderCompetition(){const nav=document.getElementById('v5Tools');if(nav)nav.innerHTML='<a class="btn btn-outline" href="project.html">'+L('Паспорт и словарь','Паспорт және сөздік')+'</a>';const ex=document.getElementById('v5ExamStart');if(ex){ex.textContent=L('Экзамен','Емтихан');ex.onclick=()=>{if(!exam||confirm(L('Начать заново?','Қайта бастау керек пе?')))startExam();};}const wrong=document.getElementById('v5Wrong');if(wrong){wrong.textContent=L('Работа над ошибками','Қателермен жұмыс');wrong.onclick=()=>document.querySelector('[data-stfilter="wrong"]').click();}if(exam)drawExam();const g=document.getElementById('v5Glossary');if(g){const draw=()=>{const q=document.getElementById('v5Search').value.toLowerCase();g.innerHTML=LC_GLOSSARY.filter(x=>(x.ru+' '+x.kk).toLowerCase().includes(q)).map(x=>'<article><h3>'+escapeHtml(x[state.lang])+'</h3><p>'+escapeHtml(x.desc[state.lang])+'</p></article>').join('');};document.getElementById('v5Search').oninput=draw;draw();document.getElementById('v5Passport').textContent=L('Цель: развитие правовой грамотности через практические задачи. Аудитория: учащиеся и граждане. Метод: анализ ситуации, выбор решения, обратная связь. Оценка: точность и число решённых кейсов. Новые задания — учебные модели, не судебные дела; требуют экспертной проверки.','Мақсат: практикалық тапсырмалар арқылы құқықтық сауаттылықты дамыту. Аудитория: оқушылар және азаматтар. Әдіс: жағдайды талдау, шешім таңдау, кері байланыс. Бағалау: дәлдік және шешілген кейстер саны. Жаңа тапсырмалар — оқу үлгілері, сот істері емес; сараптамалық тексеру қажет.');}}
+  let exam = null;
+  let examTimer = null;
+
+  function saveActiveExam() {
+    if (!exam) return false;
+    try {
+      sessionStorage.setItem(EXAM_SESSION_KEY, JSON.stringify({
+        version: 1,
+        caseIds: exam.items.map((item) => item.id),
+        answers: exam.answers,
+        end: exam.end
+      }));
+      exam.persisted = true;
+      return true;
+    } catch (_) {
+      exam.persisted = false;
+      return false;
+    }
+  }
+
+  function restoreActiveExam() {
+    try {
+      const raw = sessionStorage.getItem(EXAM_SESSION_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (!saved || saved.version !== 1 || !Array.isArray(saved.caseIds) || saved.caseIds.length < 1 || saved.caseIds.length > 10 || !Number.isFinite(saved.end)) throw new Error('Invalid saved exam');
+      const byId = new Map(getPublishedCases().map((item) => [item.id, item]));
+      const items = saved.caseIds.map((id) => byId.get(id));
+      if (items.some((item) => !item)) throw new Error('Saved exam references unavailable cases');
+      const answers = {};
+      if (saved.answers && typeof saved.answers === 'object' && !Array.isArray(saved.answers)) {
+        for (const [rawIndex, rawChoice] of Object.entries(saved.answers)) {
+          const index = Number(rawIndex);
+          const choice = Number(rawChoice);
+          const options = items[index]?.options?.ru || items[index]?.options?.kk || [];
+          if (Number.isInteger(index) && index >= 0 && index < items.length && Number.isInteger(choice) && choice >= 0 && choice < options.length) answers[index] = choice;
+        }
+      }
+      exam = { items, answers, end: saved.end, persisted: true };
+    } catch (_) {
+      try { sessionStorage.removeItem(EXAM_SESSION_KEY); } catch (_) {}
+      exam = null;
+    }
+  }
+
+  function updateExamTrigger() {
+    const button = document.getElementById('v5ExamStart');
+    if (!button) return;
+    button.textContent = exam
+      ? L('Продолжить экзамен', 'Емтиханды жалғастыру', 'Continue exam')
+      : L('Начать экзамен', 'Емтиханды бастау', 'Start exam');
+    button.setAttribute('aria-controls', 'v5Exam');
+  }
+
+  function updateExamClock() {
+    if (!exam) return;
+    const left = Math.max(0, Math.ceil((exam.end - Date.now()) / 1000));
+    const clock = document.getElementById('examClock');
+    if (clock) clock.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+    if (left === 0) finishExam();
+  }
+
+  function startExamTimer() {
+    clearInterval(examTimer);
+    updateExamClock();
+    if (exam) examTimer = setInterval(updateExamClock, 1000);
+  }
+
+  function startExam() {
+    const pool = getPublishedCases().slice();
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    if (!pool.length) {
+      const area = document.getElementById('v5Exam');
+      if (area) {
+        area.hidden = false;
+        area.textContent = L('Сейчас нет опубликованных кейсов для экзамена.', 'Емтиханға арналған жарияланған кейстер жоқ.', 'There are no published cases available for an exam right now.');
+      }
+      return;
+    }
+    exam = { items: pool.slice(0, 10), answers: {}, end: Date.now() + EXAM_DURATION_MS, persisted: false };
+    saveActiveExam();
+    drawExam();
+    updateExamTrigger();
+    startExamTimer();
+  }
+
+  function drawExam() {
+    const area = document.getElementById('v5Exam');
+    if (!area || !exam) return;
+    area.hidden = false;
+    const savedMessage = exam.persisted
+      ? L('Ответы и время попытки сохраняются в этой вкладке. Экзамен не меняет общий прогресс.', 'Жауаптар мен уақыт осы қойындыда сақталады. Емтихан жалпы оқу барысын өзгертпейді.', 'Answers and time are saved in this tab. This exam does not change overall progress.')
+      : L('Не удалось сохранить попытку в этой вкладке. Не закрывайте страницу до завершения.', 'Әрекетті осы қойындыда сақтау мүмкін болмады. Аяқталғанша бетті жаппаңыз.', 'This attempt could not be saved in this tab. Keep the page open until you finish.');
+    const questions = exam.items.map((item, index) => {
+      const options = item.options?.[state.lang] || item.options?.ru || item.options?.kk || [];
+      return `<fieldset><legend>${index + 1}. ${escapeHtml(localizeCase(item.title))}</legend><p>${escapeHtml(localizeCase(item.desc))}</p>${options.map((option, choice) => `<label class="v5-option"><input type="radio" name="exam${index}" value="${choice}" ${exam.answers[index] === choice ? 'checked' : ''}> ${escapeHtml(option)}</label>`).join('')}</fieldset>`;
+    }).join('');
+    area.innerHTML = `
+      <h2>${L('Экзамен • 10 минут', 'Емтихан • 10 минут', 'Practice exam • 10 minutes')} <span id="examClock" role="timer" aria-live="off">10:00</span></h2>
+      <p>${L('Выберите один ответ в каждом вопросе. Верные варианты и объяснения появятся только после завершения попытки. Результат учебный и не меняет ваш прогресс.', 'Әр сұрақта бір жауапты таңдаңыз. Дұрыс жауаптар мен түсіндірмелер әрекет аяқталғаннан кейін ғана көрсетіледі. Нәтиже оқу үшін беріліп, жалпы прогресті өзгертпейді.', 'Choose one answer for each question. Correct answers and explanations appear only after the attempt ends. This is a practice result and does not change your overall progress.')}</p>
+      <p id="examSaveStatus" role="status" aria-live="polite">${savedMessage}</p>
+      ${questions}
+      <div class="exam-actions"><button type="button" class="btn btn-gold" id="examFinish">${L('Завершить попытку', 'Әрекетті аяқтау', 'Submit attempt')}</button><button type="button" class="btn btn-outline" id="examRestart">${L('Начать заново', 'Қайта бастау', 'Restart exam')}</button></div>`;
+    area.querySelectorAll('input[type="radio"]').forEach((input) => {
+      input.onchange = () => {
+        const index = Number(input.name.slice(4));
+        exam.answers[index] = Number(input.value);
+        const saved = saveActiveExam();
+        const status = document.getElementById('examSaveStatus');
+        if (status) status.textContent = saved
+          ? L('Ответ сохранён в этой вкладке.', 'Жауап осы қойындыда сақталды.', 'Answer saved in this tab.')
+          : L('Ответ не удалось сохранить. Не закрывайте страницу.', 'Жауап сақталмады. Бетті жаппаңыз.', 'Answer could not be saved. Keep the page open.');
+      };
+    });
+    document.getElementById('examFinish').onclick = finishExam;
+    document.getElementById('examRestart').onclick = () => {
+      if (confirm(L('Удалить ответы текущей попытки и начать заново?', 'Ағымдағы жауаптарды өшіріп, қайта бастау керек пе?', 'Discard this attempt and start over?'))) startExam();
+    };
+  }
+
+  function finishExam() {
+    if (!exam) return;
+    clearInterval(examTimer);
+    const completed = exam;
+    exam = null;
+    try { sessionStorage.removeItem(EXAM_SESSION_KEY); } catch (_) {}
+    const score = completed.items.filter((item, index) => completed.answers[index] === item.correct).length;
+    const area = document.getElementById('v5Exam');
+    if (!area) return;
+    area.hidden = false;
+    area.innerHTML = `<h2>${L('Результат учебного экзамена', 'Оқу емтиханының нәтижесі', 'Practice exam result')}: ${score}/${completed.items.length}</h2><p>${L('Результат не является официальной оценкой и не изменяет учебный прогресс. Ответы показаны после завершения попытки.', 'Нәтиже ресми баға емес және оқу барысын өзгертпейді. Жауаптар әрекет аяқталғаннан кейін көрсетілді.', 'This is not an official grade and does not change learning progress. Answers are shown after the attempt ends.')}</p>${completed.items.map((item, index) => `<p>${completed.answers[index] === item.correct ? '✓' : '✗'} ${escapeHtml(localizeCase(item.title))} — ${escapeHtml(localizeCase(item.explanation))}</p>`).join('')}`;
+    updateExamTrigger();
+  }
+
+  function renderCompetition() {
+    const nav = document.getElementById('v5Tools');
+    if (nav) nav.innerHTML = `<a class="btn btn-outline" href="project.html">${L('Паспорт и словарь', 'Паспорт және сөздік', 'Project and glossary')}</a>`;
+    const examButton = document.getElementById('v5ExamStart');
+    if (examButton) {
+      updateExamTrigger();
+      examButton.onclick = () => {
+        if (exam) document.getElementById('v5Exam')?.scrollIntoView({ behavior: 'smooth' });
+        else startExam();
+      };
+    }
+    const wrong = document.getElementById('v5Wrong');
+    if (wrong) {
+      wrong.textContent = L('Работа над ошибками', 'Қателермен жұмыс', 'Review mistakes');
+      wrong.onclick = () => document.querySelector('[data-stfilter="wrong"]').click();
+    }
+    if (exam) drawExam();
+    const glossary = document.getElementById('v5Glossary');
+    if (glossary) {
+      const search = document.getElementById('v5Search');
+      const passport = document.getElementById('v5Passport');
+      const draw = () => {
+        const query = search.value.toLowerCase();
+        glossary.innerHTML = LC_GLOSSARY.filter((item) => (item.ru + ' ' + item.kk).toLowerCase().includes(query)).map((item) => `<article><h3>${escapeHtml(item[state.lang] || item.ru)}</h3><p>${escapeHtml(item.desc[state.lang] || item.desc.ru)}</p></article>`).join('');
+      };
+      search.oninput = draw;
+      draw();
+      passport.textContent = L('Цель: развитие правовой грамотности через практические задачи. Аудитория: учащиеся и граждане. Метод: анализ ситуации, выбор решения, обратная связь. Оценка: точность и число решённых кейсов. Новые задания — учебные модели, не судебные дела; требуют экспертной проверки.', 'Мақсат: практикалық тапсырмалар арқылы құқықтық сауаттылықты дамыту. Аудитория: оқушылар және азаматтар. Әдіс: жағдайды талдау, шешім таңдау, кері байланыс. Бағалау: дәлдік және шешілген кейстер саны. Жаңа тапсырмалар — оқу үлгілері, сот істері емес; сараптамалық тексеру қажет.', 'Goal: build legal literacy through practical scenarios. Audience: students and the public. Method: analyze a situation, choose a response, and review feedback. New tasks are learning examples, not court cases, and need expert review.');
+    }
+  }
 
   document.addEventListener('DOMContentLoaded', () => {
     injectSharedModals();
     loadStorage();
+    restoreActiveExam();
     readCatalogLocation();
     applyTranslations();
+    if (exam) startExamTimer();
     initRegistrationAndProfile();
     ['regIin','loginUserIin','certIssueIin'].forEach(id => {
       const el = document.getElementById(id);
