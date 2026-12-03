@@ -15,6 +15,20 @@
         'Threaten the employer with posts on social media.'
       ]),
       explanation: 'Article 113 requires wages to be paid at least once a month, no later than the first ten days of the following month. If wages are not paid in full and on time, the employer must pay the outstanding amount and a statutory late-payment penalty for each overdue calendar day. Keep relevant records and verify the current complaint procedure with an official source. This is a learning scenario, not individual legal advice.'
+    }),
+    'lc-2': Object.freeze({
+      sourceFingerprint: '9938bbf7',
+      title: 'Hiring a 16-year-old student',
+      desc: 'A 16-year-old student wants to work as a waiter at a café during the summer break. What rules apply to the employment contract and working hours?',
+      law: 'Labour Code of the Republic of Kazakhstan, Articles 31, 33, 69 and 76',
+      sourceUrl: 'https://adilet.zan.kz/eng/docs/K1500000414',
+      options: Object.freeze([
+        'An employment contract may be concluded from age 16; working time for employees aged 16–18 must not exceed 36 hours per week.',
+        'Anyone under 18 is completely prohibited from formal employment.',
+        'The student may work based only on an oral agreement, without an employment contract.',
+        'The employer may schedule a 12-hour night shift.'
+      ]),
+      explanation: 'Article 31 allows an employment contract from age 16. Article 33 requires the employment contract to be concluded in writing. Article 69 limits working time for employees aged 16–18 to 36 hours per week, and Article 76 prohibits night work for employees under 18. Article 31 requires a legal representative to sign in the specific cases listed in paragraph 2; its general age-16 rule in paragraph 1 does not state that requirement. Other restrictions may apply to particular types of work. This is a learning scenario, not individual legal advice.'
     })
   });
 
