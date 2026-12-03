@@ -31,6 +31,8 @@ test('homepage favorites are limited to unique published cases and rendered as s
   assert.match(render, /encodeURIComponent\(item\.id\)/);
   assert.match(render, /L\(\s*'Избранное хранится в этом браузере\.'\s*,\s*'Таңдаулы кейстер осы браузерде сақталады\.'/);
   assert.match(app, /function renderPersonalHome\(\) \{\s*renderHomeFavorites\(\);/);
+  assert.match(render, /English translations are available for all 150 published cases/);
+  assert.doesNotMatch(render, /Case translations are being added gradually/);
   assert.match(app, /function saveBookmarks\(\) \{[^}]*renderPersonalHome\(\)/);
   assert.doesNotMatch(render, /supabase|fetch\(|iin|email/i);
 });
@@ -40,5 +42,11 @@ test('saved-cases card follows the responsive and keyboard-focus design', () => 
   assert.match(css, /\.ed-favorites/);
   assert.match(css, /\.ed-favorites-all:focus-visible/);
   assert.match(css, /@media\s*\(max-width:\s*620px\)/);
-  assert.match(read('sw.js'), /legal-case-learning-shell-v77/);
+  assert.match(read('sw.js'), /legal-case-learning-shell-v78/);
+});
+
+test('English exam notice reflects the published English case catalog', () => {
+  const app = read('app.js');
+  assert.match(app, /exam_content_notice: 'Practice exams use English translations for all 150 published cases\.'/);
+  assert.doesNotMatch(app, /exam content is currently available in Kazakh and Russian/);
 });

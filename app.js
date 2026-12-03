@@ -319,7 +319,7 @@
       faq_sub: 'Answers about the learning platform, accounts, and use of personal data.',
       team_title: 'Project team',
       team_sub: 'Republic of Kazakhstan · LEGAL CASE',
-      back_catalog: '← Case catalog', exam_content_notice: 'The exam content is currently available in Kazakh and Russian.',
+      back_catalog: '← Case catalog', exam_content_notice: 'Practice exams use English translations for all 150 published cases.',
       english_content_notice: 'English interface. Full English translations are available for {translated} of {total} published cases. Other case content remains available in Kazakh and Russian.'
     }
   };
@@ -1199,7 +1199,7 @@
     if (note) note.textContent = L(
       'Избранное хранится в этом браузере.',
       'Таңдаулы кейстер осы браузерде сақталады.',
-      'Favorites are stored in this browser. Case translations are being added gradually.'
+      'Favorites are stored in this browser. English translations are available for all 150 published cases.'
     );
     if (empty) {
       empty.hidden = favorites.length > 0;
