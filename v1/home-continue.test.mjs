@@ -16,7 +16,7 @@ test('both homepages expose one customizable, localized continue-learning card',
   }
 
   const layout = read('home-layout-core.mjs');
-  assert.match(layout, /'stats', 'learning', 'continue', 'favorites', 'daily', 'recent', 'about'/);
+  assert.match(layout, /'stats', 'learning', 'continue', 'favorites', 'recommendations', 'daily', 'recent', 'about'/);
   const controller = read('home-layout-controls.mjs');
   assert.match(controller, /continue: 'Оқуды жалғастыру'/);
   assert.match(controller, /continue: 'Продолжить обучение'/);
@@ -32,7 +32,7 @@ test('last case is remembered per tab only and direct resume accepts published c
   assert.match(home, /cases\.html\?view=trainer&case=\$\{encodeURIComponent\(lastCase\.id\)\}/);
   assert.match(app, /params\.get\('case'\)/);
   assert.doesNotMatch(home, /localStorage\.setItem|supabase|iin|email/i);
-  assert.match(read('cases.html'), /app\.js\?v=global-redesign-13/);
+  assert.match(read('cases.html'), /app\.js\?v=global-redesign-14/);
 });
 
 test('case-of-the-day receives the source cases without duplicating or rewriting the catalog', () => {
@@ -53,6 +53,6 @@ test('continue card is responsive, keyboard visible, and uses all three language
   assert.match(home, /'Последний открытый кейс'/);
   assert.match(home, /'Соңғы ашылған кейс'/);
   assert.match(home, /'Your recent practice'/);
-  assert.match(read('sw.js'), /legal-case-learning-shell-v35/);
-  assert.match(read('sw.js'), /home-layout-controls\.mjs\?v=7/);
+  assert.match(read('sw.js'), /legal-case-learning-shell-v36/);
+  assert.match(read('sw.js'), /home-layout-controls\.mjs\?v=8/);
 });

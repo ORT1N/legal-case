@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css?v=v1-design-2" />
 <link rel="stylesheet" href="visual.css?v=global-redesign-3" />
-  <link rel="stylesheet" href="ed-home.css?v=home-brand-11" />
+  <link rel="stylesheet" href="ed-home.css?v=home-recommendations-1" />
   <link rel="stylesheet" href="global-design.css?v=phase6" />
   <link rel="stylesheet" href="card-system.css?v=card-system-1">
 </head>
@@ -95,6 +95,12 @@
     <p id="homeFavoritesEmpty" class="ed-favorites-empty" role="status" aria-live="polite" hidden></p>
     <a class="ed-favorites-all" href="cases.html?status=bookmarked"><span data-home-kk="Барлық таңдаулы кейстер →" data-home-ru="Все избранные кейсы →">Барлық таңдаулы кейстер →</span></a>
   </section>
+  <section class="ed-recommendation lc-card" id="homeRecommendations" data-lc-card-kind="recommendation" data-home-block="recommendations" aria-labelledby="homeRecommendationsTitle">
+    <p class="ed-kicker"><span data-home-kk="КЕЛЕСІ ҚАДАМ" data-home-ru="СЛЕДУЮЩИЙ ШАГ">КЕЛЕСІ ҚАДАМ</span></p>
+    <h2 id="homeRecommendationsTitle"><span data-home-kk="Сізге ұсынылады" data-home-ru="Рекомендация для вас">Сізге ұсынылады</span></h2>
+    <p id="homeRecommendationNote" class="ed-recommendation-note"></p>
+    <a id="homeRecommendationLink" class="ed-recommendation-link" href="cases.html"><strong id="homeRecommendationCase"></strong><span id="homeRecommendationCategory"></span></a>
+  </section>
   <section class="ed-daily lc-card" id="homeDaily" data-lc-card-kind="case" data-home-block="daily"><p class="ed-kicker"><span data-home-kk="КҮН КЕЙСІ" data-home-ru="КЕЙС ДНЯ">КҮН КЕЙСІ</span></p><h2 id="edDailyTitle"></h2><p id="edDailyDesc"></p><div id="edDailyOptions"></div><p id="edDailyFeedback" role="status" aria-live="polite"></p><a href="cases.html"><span data-home-kk="Барлық кейстерді ашу" data-home-ru="Открыть все кейсы">Барлық кейстерді ашу</span></a></section>
   <section class="ed-recent" id="homeRecent" data-home-block="recent" aria-labelledby="homeRecentTitle">
     <div class="ed-recent-heading"><div><h2 id="homeRecentTitle"><span data-home-kk="Соңғы ашылғандар" data-home-ru="Недавно открывали">Соңғы ашылғандар</span></h2><p id="homeRecentNote"></p></div><button type="button" id="homeRecentClear" class="btn btn-outline"></button></div>
@@ -134,11 +140,12 @@
       try { localStorage.setItem('lc_lang', homeLanguage); } catch {}
     }
   </script>
-  <script src="app.js?v=global-redesign-13"></script>
+  <script src="home-recommendation-core.js?v=1"></script>
+  <script src="app.js?v=global-redesign-14"></script>
 <script src="visual.js?v=design-system-2"></script>
   <script defer src="design-controls.js?v=2"></script>
 <script src="ed-home.js?v=global-redesign-3"></script>
-  <script type="module" src="home-layout-controls.mjs?v=7"></script>
+  <script type="module" src="home-layout-controls.mjs?v=8"></script>
   <script defer src="pwa.js?v=3"></script>
   <script defer src="site-search.js?v=3"></script>
   <script defer src="mobile-navigation.js?v=1"></script>
