@@ -11,7 +11,7 @@ test('all public pages load the four-route localized mobile navigation', () => {
     'team.html', 'project.html', 'legal-code.html', 'academy-preview.html', 'cloud-auth.html',
     'legal-ai-kk.html', 'legal-ai-ru.html', 'legal-ai-en.html'
   ];
-  for (const pageName of pages) assert.match(read(pageName), /mobile-navigation\.js\?v=1/, pageName);
+  for (const pageName of pages) assert.match(read(pageName), /mobile-navigation\.js\?v=2/, pageName);
   assert.doesNotMatch(read('admin.html'), /mobile-navigation\.js/);
 
   const nav = read('mobile-navigation.js');
@@ -30,6 +30,6 @@ test('mobile navigation respects tablet widths, touch targets, and device safe a
   assert.match(css, /env\(safe-area-inset-bottom\)/);
   assert.match(css, /has-mobile-bottom-nav\{padding-bottom:calc\(70px \+ env\(safe-area-inset-bottom\)\)\}/);
   const worker = read('sw.js');
-  assert.match(worker, /legal-case-learning-shell-v57/);
-  assert.ok(worker.includes('./mobile-navigation.js?v=1'));
+  assert.match(worker, /legal-case-learning-shell-v58/);
+  assert.ok(worker.includes('./mobile-navigation.js?v=2'));
 });

@@ -55,7 +55,8 @@ test('shared icons provide fixed sizes and accessible decorative or labeled SVGs
   assert.equal(labeled.children[0].name, 'title');
   assert.ok(window.LEGAL_CASE_ICONS.has('shield'));
   assert.ok(window.LEGAL_CASE_ICONS.has('accessibility'));
-  assert.equal(elements.length, 13);
+  for (const name of ['sun', 'moon']) assert.equal(window.LEGAL_CASE_ICONS.createIcon(name, { size: 20 }).attributes['aria-hidden'], 'true');
+  assert.equal(elements.length, 17);
 });
 
 test('public consumers load the original offline-ready icon library before using it', () => {
@@ -67,7 +68,7 @@ test('public consumers load the original offline-ready icon library before using
   for (const file of pages) {
     const html = read(file);
     const iconIndex = html.indexOf('legal-icons.js?v=icons-1');
-    const consumer = file === 'academy-preview.html' ? 'academy-preview.js?v=v1.1.7' : 'visual.js?v=design-system-4';
+    const consumer = file === 'academy-preview.html' ? 'academy-preview.js?v=v1.1.7' : 'visual.js?v=design-system-5';
     assert.ok(iconIndex >= 0, `${file} must load the icon library`);
     assert.ok(iconIndex < html.indexOf(consumer), `${file} must load icons before its consumer`);
   }
@@ -83,4 +84,22 @@ test('Kazakh/Russian and English home learning cards use named legal SVG icons',
   const library = read('legal-icons.js');
   for (const key of keys) assert.match(library, new RegExp(`^    ${key}: 'M`, 'm'));
   assert.match(read('ed-home.css'), /\.ed-module-icon svg/);
+});
+
+test('shared icons also power mobile navigation and public appearance controls', () => {
+  const mobile = read('mobile-navigation.js');
+  const visual = read('visual.js');
+  const library = read('legal-icons.js');
+  for (const key of ['home', 'all', 'academy', 'scale', 'sun', 'moon', 'settings']) {
+    assert.match(library, new RegExp(`^    ${key}: 'M`, 'm'), `missing shared ${key} icon`);
+  }
+  assert.match(mobile, /LEGAL_CASE_ICONS\.createIcon\(route\.icon/);
+  assert.doesNotMatch(mobile, /createElementNS|setAttribute\('d'/, 'mobile navigation must not define duplicate SVG paths');
+  assert.match(visual, /LEGAL_CASE_ICONS\.createIcon\(light\?'moon':'sun'/);
+  assert.match(visual, /createIcon\('settings'/);
+  assert.doesNotMatch(visual, /settingsButton\.innerHTML=.*<svg/);
+  for (const page of ['index.html', 'en.html', 'cases.html', 'academy-preview.html']) {
+    const html = read(page);
+    assert.ok(html.indexOf('legal-icons.js?v=icons-1') < html.indexOf('mobile-navigation.js?v=2'), `${page} must load icons before mobile navigation`);
+  }
 });
