@@ -1281,7 +1281,7 @@
     if (countEl) countEl.textContent = filtered.length;
 
     if (filtered.length === 0) {
-      list.innerHTML = `<div class="case-empty-state" role="status"><p>${L('По этим условиям кейсов не найдено. Снимите часть фильтров или очистите поиск.','Бұл шарттар бойынша кейстер табылмады. Кейбір сүзгілерді алып тастаңыз немесе іздеуді тазалаңыз.','No cases match these filters. Remove a filter or clear your search.')}</p><button type="button" class="btn btn-outline btn-xs" data-reset-case-filters>${L('Сбросить фильтры','Сүзгілерді тазарту','Reset filters')}</button></div>`;
+      list.innerHTML = `<div class="case-empty-state lc-card" data-lc-card-kind="case" data-lc-card-state="empty"><p class="lc-card__state" role="status">${L('По этим условиям кейсов не найдено. Снимите часть фильтров или очистите поиск.','Бұл шарттар бойынша кейстер табылмады. Кейбір сүзгілерді алып тастаңыз немесе іздеуді тазалаңыз.','No cases match these filters. Remove a filter or clear your search.')}</p><button type="button" class="btn btn-outline btn-xs" data-reset-case-filters>${L('Сбросить фильтры','Сүзгілерді тазарту','Reset filters')}</button></div>`;
       list.querySelector('[data-reset-case-filters]').onclick = () => {
         state.selectedCategory = 'all';
         state.statusFilter = 'all';
@@ -1354,7 +1354,7 @@
     meta.textContent = L(`Найдено кейсов: ${filtered.length}`, `Табылған кейстер: ${filtered.length}`, `${filtered.length} cases found`);
 
     if (!items.length) {
-      grid.innerHTML = `<div class="case-explorer-empty"><p>${L('Подходящих кейсов не найдено. Измените фильтры или поиск.', 'Сәйкес кейстер табылмады. Сүзгілерді немесе іздеуді өзгертіңіз.', 'No cases match. Change your filters or search.')}</p><button type="button" class="btn btn-outline" data-explorer-reset>${L('Сбросить фильтры', 'Сүзгілерді тазарту', 'Reset filters')}</button></div>`;
+      grid.innerHTML = `<div class="case-explorer-empty lc-card" data-lc-card-kind="case" data-lc-card-state="empty"><p class="lc-card__state" role="status">${L('Подходящих кейсов не найдено. Измените фильтры или поиск.', 'Сәйкес кейстер табылмады. Сүзгілерді немесе іздеуді өзгертіңіз.', 'No cases match. Change your filters or search.')}</p><button type="button" class="btn btn-outline" data-explorer-reset>${L('Сбросить фильтры', 'Сүзгілерді тазарту', 'Reset filters')}</button></div>`;
       grid.querySelector('[data-explorer-reset]').onclick = () => {
         state.selectedCategory = 'all'; state.statusFilter = 'all'; state.caseSort = 'default'; state.publicSearch = ''; state.explorerPage = 1;
         const search = document.getElementById('publicCaseSearch'); if (search) search.value = '';
@@ -1377,7 +1377,7 @@
       const bookmarkLabel = bookmarked
         ? L('Убрать из избранного', 'Таңдаулылардан алып тастау', 'Remove bookmark')
         : L('Добавить в избранное', 'Таңдаулыларға қосу', 'Add bookmark');
-      return `<article class="case-explorer-card"><div class="case-explorer-card-top"><span class="case-explorer-category">${escapeHtml(getCategoryLabel(item.category))}</span><span class="case-explorer-status" data-state="${answered ? (isRight ? 'done' : 'review') : 'new'}">${status}</span><button type="button" class="case-explorer-bookmark" data-explorer-bookmark="${escapeHtml(item.id)}" aria-pressed="${bookmarked}" aria-label="${bookmarkLabel}" title="${bookmarkLabel}">${bookmarked ? '★' : '☆'}</button></div><h2>${title}</h2><p class="case-explorer-description">${description}</p>${law}<button type="button" class="btn btn-gold case-explorer-start" data-explorer-case="${escapeHtml(item.id)}">${L('Открыть кейс', 'Кейсті ашу', 'Open case')} <span aria-hidden="true">→</span></button></article>`;
+      return `<article class="case-explorer-card lc-card" data-lc-card-kind="case"><div class="case-explorer-card-top"><span class="case-explorer-category">${escapeHtml(getCategoryLabel(item.category))}</span><span class="case-explorer-status" data-state="${answered ? (isRight ? 'done' : 'review') : 'new'}">${status}</span><button type="button" class="case-explorer-bookmark" data-explorer-bookmark="${escapeHtml(item.id)}" aria-pressed="${bookmarked}" aria-label="${bookmarkLabel}" title="${bookmarkLabel}">${bookmarked ? '★' : '☆'}</button></div><h2>${title}</h2><p class="case-explorer-description">${description}</p>${law}<button type="button" class="btn btn-gold case-explorer-start" data-explorer-case="${escapeHtml(item.id)}">${L('Открыть кейс', 'Кейсті ашу', 'Open case')} <span aria-hidden="true">→</span></button></article>`;
     }).join('');
 
     grid.querySelectorAll('[data-explorer-bookmark]').forEach((button) => {

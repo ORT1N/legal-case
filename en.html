@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="visual.css?v=global-redesign-3">
   <link rel="stylesheet" href="ed-home.css?v=home-brand-7">
   <link rel="stylesheet" href="global-design.css?v=phase6">
+  <link rel="stylesheet" href="card-system.css?v=card-system-1">
 </head>
 <body class="theme-navy ed-home-page">
   <a class="skip-link" href="#mainContent" data-i18n="skip_main">Skip to main content</a>
@@ -54,20 +55,20 @@
       <a class="btn btn-gold" href="cases.html">Continue learning</a>
     </section>
     <section class="ed-stats" id="homeStats" data-home-block="stats" aria-label="Platform overview">
-      <span><strong id="statCasesCount">150</strong><span>practice cases in Kazakh and Russian</span></span>
-      <span><strong id="statBranches">16</strong><span>areas of law</span></span>
-      <span><strong>3</strong><span>interface languages</span></span>
+      <span class="lc-card" data-lc-card-kind="statistic"><strong id="statCasesCount">150</strong><span>practice cases in Kazakh and Russian</span></span>
+      <span class="lc-card" data-lc-card-kind="statistic"><strong id="statBranches">16</strong><span>areas of law</span></span>
+      <span class="lc-card" data-lc-card-kind="statistic"><strong>3</strong><span>interface languages</span></span>
     </section>
     <section class="ed-learning" id="homeLearning" data-home-block="learning" aria-labelledby="ed-learning-title">
       <h2 id="ed-learning-title">Start learning</h2>
       <div class="ed-modules">
-        <a href="cases.html" class="ed-module"><strong>Case library</strong><span>Practice with real-life legal situations</span><span class="ed-module-arrow" aria-hidden="true">→</span></a>
-        <a href="academy-preview.html" class="ed-module"><strong>Legal Academy</strong><span>Study legal concepts and lessons</span><span class="ed-module-arrow" aria-hidden="true">→</span></a>
-        <a href="academy-preview.html#examTitle" class="ed-module"><strong>Exams</strong><span>Check and reinforce your knowledge</span><span class="ed-module-arrow" aria-hidden="true">→</span></a>
-        <button type="button" id="edProfile" class="ed-module"><strong>My progress</strong><span>View your results and certificates</span><span class="ed-module-arrow" aria-hidden="true">→</span></button>
+        <a href="cases.html" class="ed-module lc-card" data-lc-card-kind="module"><strong>Case library</strong><span>Practice with real-life legal situations</span><span class="ed-module-arrow" aria-hidden="true">→</span></a>
+        <a href="academy-preview.html" class="ed-module lc-card" data-lc-card-kind="module"><strong>Legal Academy</strong><span>Study legal concepts and lessons</span><span class="ed-module-arrow" aria-hidden="true">→</span></a>
+        <a href="academy-preview.html#examTitle" class="ed-module lc-card" data-lc-card-kind="exam"><strong>Exams</strong><span>Check and reinforce your knowledge</span><span class="ed-module-arrow" aria-hidden="true">→</span></a>
+        <button type="button" id="edProfile" class="ed-module lc-card" data-lc-card-kind="action"><strong>My progress</strong><span>View your results and certificates</span><span class="ed-module-arrow" aria-hidden="true">→</span></button>
       </div>
     </section>
-    <section class="ed-daily ed-language-note" id="homeDaily" data-home-block="daily" aria-labelledby="english-content-title">
+    <section class="ed-daily ed-language-note lc-card" id="homeDaily" data-lc-card-kind="case" data-home-block="daily" aria-labelledby="english-content-title">
       <p class="ed-kicker">ENGLISH CONTENT</p>
       <h2 id="english-content-title">English case translations are being prepared</h2>
       <p>Case practice is currently available in Kazakh and Russian. You can use the English interface and switch languages to open the case library.</p>

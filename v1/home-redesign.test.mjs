@@ -99,7 +99,7 @@ test('case catalog empty state offers an accessible filter reset', () => {
   const app = read('app.js');
   const design = read('global-design.css');
 
-  assert.match(app, /class="case-empty-state" role="status"/);
+  assert.match(app, /class="case-empty-state lc-card" data-lc-card-kind="case" data-lc-card-state="empty"><p class="lc-card__state" role="status">/);
   assert.match(app, /data-reset-case-filters/);
   assert.match(app, /state\.selectedCategory = 'all'/);
   assert.match(app, /state\.statusFilter = 'all'/);
