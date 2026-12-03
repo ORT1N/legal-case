@@ -41,7 +41,8 @@ test('case-of-the-day receives the source cases without duplicating or rewriting
   assert.match(cases, /Object\.defineProperty\(window, 'INITIAL_CASES'/);
   assert.match(cases, /value: INITIAL_CASES/);
   assert.match(home, /window\.INITIAL_CASES\.filter\(\(item\) => item\.status === 'published'\)/);
-  assert.match(home, /caseOfTheDay\.options\[language\]\.forEach/);
+  assert.match(home, /options\.forEach\(\(option, index\) =>/);
+  assert.match(home, /window\.getLegalCaseEnglishTranslation\?\.\(caseOfTheDay\)/);
   assert.match(read('index.html'), /cases\.js\?v=5\.1\.8/);
 });
 
@@ -53,6 +54,6 @@ test('continue card is responsive, keyboard visible, and uses all three language
   assert.match(home, /'Последний открытый кейс'/);
   assert.match(home, /'Соңғы ашылған кейс'/);
   assert.match(home, /'Your recent practice'/);
-  assert.match(read('sw.js'), /legal-case-learning-shell-v75/);
+  assert.match(read('sw.js'), /legal-case-learning-shell-v76/);
   assert.match(read('sw.js'), /home-layout-controls\.mjs\?v=8/);
 });
