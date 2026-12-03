@@ -30,6 +30,10 @@
   Object.assign(copy.kk, { moduleSearchLabel:'Қолжетімді модульдерді іздеу', moduleSearchPlaceholder:'Модуль атауы', moduleGroupLabel:'Модуль тобы', moduleAllGroups:'Барлық топ', moduleResults:'{shown} / {total} модуль' });
   Object.assign(copy.ru, { moduleSearchLabel:'Поиск по доступным модулям', moduleSearchPlaceholder:'Название модуля', moduleGroupLabel:'Группа модулей', moduleAllGroups:'Все группы', moduleResults:'Показано {shown} из {total} модулей' });
   Object.assign(copy.en, { moduleSearchLabel:'Search available modules', moduleSearchPlaceholder:'Module name', moduleGroupLabel:'Module group', moduleAllGroups:'All groups', moduleResults:'Showing {shown} of {total} modules' });
+  Object.assign(copy.kk, { moduleStatusReady:'Құрал жұмыс істейді', moduleStatusPending:'Әкімші құралы әлі қосылмаған' });
+  Object.assign(copy.ru, { moduleStatusReady:'Инструмент работает', moduleStatusPending:'Инструмент модуля пока не подключён' });
+  Object.assign(copy.en, { moduleStatusReady:'Tool available', moduleStatusPending:'Admin tool not connected yet' });
+  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center']);
   const groups = [
     ['groupOverview',['admin-dashboard']],
     ['groupUsers',['user-management','role-management','access-center']],
@@ -265,7 +269,16 @@
     else mark.textContent = '✓';
     const title = document.createElement('strong');
     title.textContent = String(module.title || module.slug || '');
-    card.append(mark, title);
+    const description = document.createElement('div');
+    description.className = 'module-card-copy';
+    description.append(title);
+    const status = document.createElement('span');
+    const operational = operationalModuleSlugs.has(module.slug);
+    status.className = 'module-status';
+    status.dataset.moduleStatus = operational ? 'ready' : 'pending';
+    status.textContent = t(operational ? 'moduleStatusReady' : 'moduleStatusPending');
+    description.append(status);
+    card.append(mark, description);
     if (module.slug === 'translation-center') {
       const action = document.createElement('button');
       action.type = 'button';
