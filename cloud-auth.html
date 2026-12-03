@@ -14,6 +14,7 @@
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="case-progress-sync.js?v=1"></script>
   <script defer src="cloud-auth.js?v=production-6"></script>
+  <script type="module" src="local-learning-export.mjs?v=1"></script>
   <script src="legal-icons.js?v=icons-1"></script>
   <script defer src="visual.js?v=design-system-5"></script>
   <script defer src="design-controls.js?v=2"></script>
@@ -41,6 +42,14 @@
       <h1 id="heading" data-text="title">Бұлттық аккаунт</h1>
       <p class="cloud-intro" data-text="intro">Войдите по электронной почте. Ответы хранятся в этом браузере и попадут в облако только по вашему выбору.</p>
       <a class="cloud-admin-link" href="admin.html" data-text="adminPanel">Әкімші панеліне кіру</a>
+      <section id="localDataExport" class="account-data-export" aria-labelledby="localDataExportTitle">
+        <h2 id="localDataExportTitle" data-local-export-title>Жергілікті оқу деректерін жүктеу</h2>
+        <p data-local-export-intro>Таңдалған браузер профилінің жауаптары, таңдаулылары, кейс жазбалары және Академия прогресі JSON файлына көшіріледі. ИИН, аты-жөні, байланыс деректері, құпиясөздер, сертификаттар және басқа профильдердің деректері кірмейді. Деректер серверге жіберілмейді. Файлды құпия сақтаңыз.</p>
+        <label for="localExportSource" data-local-export-source>Дерек көзі</label>
+        <select id="localExportSource"></select>
+        <button id="exportLocalData" type="button" class="btn btn-outline">Жергілікті деректерді жүктеу</button>
+        <p id="localExportStatus" role="status" aria-live="polite"></p>
+      </section>
       <div id="guest" hidden>
         <div class="cloud-modes" role="group" id="modes">
           <button class="btn btn-outline" type="button" data-mode="login" data-text="login">Кіру</button>
