@@ -14,7 +14,7 @@ test('case catalog provides an English UI and reports translation coverage accur
   assert.match(page, /data-lang="en">EN/);
   assert.match(page, /id="caseLanguageNotice"/);
   assert.match(page, /data-i18n-placeholder="case_search_placeholder"/);
-  assert.match(page, /case-translations\.en\.js\?v=12/);
+  assert.match(page, /case-translations\.en\.js\?v=13/);
   assert.match(app, /english_content_notice: 'English interface\.[^']*\{translated\} of \{total\}/);
   assert.match(app, /hasCompleteLegalCaseEnglishTranslation/);
   assert.match(app, /englishAvailable = Boolean\(document\.querySelector\('\.lang-btn\[data-lang="en"\]'\)\)/);
@@ -25,7 +25,8 @@ test('case catalog provides an English UI and reports translation coverage accur
   assert.match(app, /case_search_placeholder: 'Search case text or legal reference/);
   assert.match(translationScript, /sourceFingerprint:/);
   assert.match(translationScript, /sourceUrl: 'https:\/\/adilet\.zan\.kz\/eng\/docs\/K1500000414'/);
-  assert.match(app, /url\.hostname !== 'adilet\.zan\.kz'/);
+  assert.match(app, /url\.hostname === 'adilet\.zan\.kz'/);
+  assert.match(app, /\['la\.wikisource\.org', 'www\.fd\.unl\.pt'\]\.includes\(url\.hostname\)/);
 });
 
 test('English case text is complete, official-source-linked, and only applies to unchanged source cases', () => {
@@ -35,7 +36,7 @@ test('English case text is complete, official-source-linked, and only applies to
   const published = sandbox.cases.filter((item) => item.status === 'published');
   const translated = published.filter((item) => sandbox.window.hasCompleteLegalCaseEnglishTranslation(item));
   assert.equal(published.length, 150);
-  assert.equal(translated.length, 13);
+  assert.equal(translated.length, 15);
   const source = published.find((item) => item.id === 'lc-1');
   const translation = sandbox.window.getLegalCaseEnglishTranslation(source);
   assert.equal(translation.options.length, source.options.ru.length);
@@ -109,6 +110,22 @@ test('English case text is complete, official-source-linked, and only applies to
   assert.match(presumptionCase.law, /19-бап/);
   assert.match(presumptionCase.explanation.ru, /статье 19 Конституции РК 2026 года/);
   assert.equal(presumptionTranslation.sourceUrl, 'https://adilet.zan.kz/rus/docs/K2600000000');
+  const ownershipCase = published.find((item) => item.id === 'lc-15');
+  const ownershipTranslation = sandbox.window.getLegalCaseEnglishTranslation(ownershipCase);
+  assert.ok(ownershipTranslation);
+  assert.match(ownershipCase.law, /188-бап/);
+  assert.match(ownershipCase.explanation.ru, /нельзя представлять как полностью тождественные/);
+  assert.equal(ownershipTranslation.sourceUrl, 'https://adilet.zan.kz/eng/docs/K940001000_');
+  assert.equal(ownershipTranslation.historicalSourceUrl, 'https://www.fd.unl.pt/Anexos/Investigacao/7877.pdf#page=55');
+  assert.match(ownershipTranslation.explanation, /not the wording of Article 188/);
+  const ulpianCase = published.find((item) => item.id === 'lc-16');
+  const ulpianTranslation = sandbox.window.getLegalCaseEnglishTranslation(ulpianCase);
+  assert.ok(ulpianTranslation);
+  assert.match(ulpianCase.law, /Дигест.*1\.1\.1\.2/);
+  assert.doesNotMatch(ulpianCase.law, /XII таблиц/);
+  assert.match(ulpianTranslation.explanation, /Digest 1\.1\.1\.2/);
+  assert.match(ulpianTranslation.explanation, /historical Roman definition/);
+  assert.equal(ulpianTranslation.historicalSourceUrl, 'https://la.wikisource.org/wiki/Digesta/Liber_I');
   assert.doesNotMatch(published.map((item) => item.law).join('\n'), /Конституция РК, ст\. (?:16|77)/);
   const editedSource = { ...source, desc: { ...source.desc, ru: `${source.desc.ru} edited` } };
   assert.equal(sandbox.window.getLegalCaseEnglishTranslation(editedSource), null);

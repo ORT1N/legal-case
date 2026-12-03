@@ -1473,12 +1473,21 @@
 
   function officialCaseSourceLink(item) {
     if (state.lang !== 'en' || !window.hasCompleteLegalCaseEnglishTranslation?.(item)) return '';
-    const sourceUrl = window.getLegalCaseEnglishTranslation?.(item)?.sourceUrl;
+    const translation = window.getLegalCaseEnglishTranslation?.(item);
+    const links = [];
     try {
-      const url = new URL(sourceUrl);
-      if (url.protocol !== 'https:' || url.hostname !== 'adilet.zan.kz') return '';
-      return `<a href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">${L('Официальный источник', 'Ресми дереккөз', 'Official legal source')}</a>`;
-    } catch { return ''; }
+      const url = new URL(translation?.sourceUrl);
+      if (url.protocol === 'https:' && url.hostname === 'adilet.zan.kz') {
+        links.push(`<a href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">${L('Официальный источник', 'Ресми дереккөз', 'Official legal source')}</a>`);
+      }
+    } catch {}
+    try {
+      const url = new URL(translation?.historicalSourceUrl);
+      if (url.protocol === 'https:' && ['la.wikisource.org', 'www.fd.unl.pt'].includes(url.hostname)) {
+        links.push(`<a href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">${L('Исторический источник', 'Тарихи дереккөз', 'Historical reference')}</a>`);
+      }
+    } catch {}
+    return links.join(' · ');
   }
 
   function renderCaseExplorer(filtered) {

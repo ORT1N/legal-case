@@ -183,6 +183,35 @@
         'As soon as an investigator brings a charge.'
       ]),
       explanation: 'Article 19 of the Constitution adopted in 2026 provides that a person is presumed innocent of a criminal offence until guilt is established by a court conviction that has entered into legal force. The English text is an informational translation; the authoritative Kazakh and Russian texts control. This is a learning scenario, not individual legal advice.'
+    }),
+    'lc-15': Object.freeze({
+      sourceFingerprint: 'c204fefe',
+      title: 'Ownership in Roman law and Kazakhstan’s Civil Code',
+      desc: 'Which three powers does Article 188 of Kazakhstan’s Civil Code expressly give an owner?',
+      law: 'Civil Code of the Republic of Kazakhstan (General Part), Article 188; comparative Roman-law context',
+      sourceUrl: 'https://adilet.zan.kz/eng/docs/K940001000_',
+      historicalSourceUrl: 'https://www.fd.unl.pt/Anexos/Investigacao/7877.pdf#page=55',
+      options: Object.freeze([
+        'Possess, use, and dispose of property belonging to them.',
+        'Buy, store, and give away any property.',
+        'Rent, mortgage, and destroy property.',
+        'Register property, pay tax, and insure it.'
+      ]),
+      explanation: 'Article 188 states that an owner may possess, use, and dispose of their property. Some Roman-law teaching describes ownership through usus, fructus, and abusus; these are comparative concepts and are not the wording of Article 188. The two formulations should not be presented as identical. This is a learning scenario, not individual legal advice.'
+    }),
+    'lc-16': Object.freeze({
+      sourceFingerprint: '45646fdc',
+      title: 'Ulpian’s definition of public and private law',
+      desc: 'According to Ulpian’s definition in Digest 1.1.1.2, what distinguishes public law from private law?',
+      law: 'Justinian’s Digest, Book 1, Title 1, fragment 2 (Ulpian)',
+      historicalSourceUrl: 'https://la.wikisource.org/wiki/Digesta/Liber_I',
+      options: Object.freeze([
+        'Public law concerns the status of the Roman state, while private law concerns the benefit of individuals.',
+        'Public law applies only to foreigners.',
+        'Private law governs only criminal penalties.',
+        'There is no distinction between the two.'
+      ]),
+      explanation: 'In Digest 1.1.1.2, Ulpian describes public law as relating to the status of the Roman state and private law as relating to the benefit of individuals. This is a historical Roman definition; it should not automatically be treated as the test for classifying branches of law in modern legal systems. The English text is an informational translation. This is a learning scenario, not individual legal advice.'
     })
   });
 
