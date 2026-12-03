@@ -983,6 +983,102 @@
       law: 'Educational material — verify current law',
       options: Object.freeze(["Identify the participants, timeline, evidence, and possible remedies","Assess only the latest document","Ignore the new participant","Replace analysis with a personal opinion"]),
       explanation: "Identify the participants, timeline, evidence, and possible remedies. In this scenario, identify the participants, timeline, evidence, and possible remedies The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-9-1': Object.freeze({
+      sourceFingerprint: '8201e1e8',
+      title: "Administrative decision — First step",
+      desc: "A person receives a decision from a public authority that refuses a request without clear reasons. What is the most reasonable action?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Request written reasons and check the available appeal procedure","Treat the dispute as automatically resolved","Destroy the documents","Ignore the circumstances"]),
+      explanation: "Request written reasons and check the available appeal procedure. In this scenario, request written reasons and check the available appeal procedure. The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-9-2': Object.freeze({
+      sourceFingerprint: 'cdad2f81',
+      title: "Administrative decision — Evidence",
+      desc: "A person receives a decision from a public authority that refuses a request without clear reasons. Which materials would help establish the facts first?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Anonymous rumors","The decision text and proof of when it was received","Unrelated promotional materials","Unsupported assumptions"]),
+      explanation: "The decision text and proof of when it was received. In this scenario, the decision text and proof of when it was received. The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-9-3': Object.freeze({
+      sourceFingerprint: 'd8c31434',
+      title: "Administrative decision — Objection",
+      desc: "A person receives a decision from a public authority that refuses a request without clear reasons. The other party denies the facts. How should that objection be assessed?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Always believe the first party","Stop checking the evidence","Compare the parties’ positions with the documents: the decision text and proof of receipt","Treat silence as an admission"]),
+      explanation: "Compare the parties’ positions with the documents: the decision text and proof of receipt. In this scenario, compare the parties’ positions with the documents: the decision text and proof of receipt The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-9-4': Object.freeze({
+      sourceFingerprint: '98c0a51c',
+      title: "Administrative decision — Legal classification",
+      desc: "A person receives a decision from a public authority that refuses a request without clear reasons. How should a legal assessment be prepared when facts are incomplete?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Apply any familiar statute","Choose a rule by its title without reading it","Guarantee the outcome in advance","Clarify the facts, applicable rules, and exceptions"]),
+      explanation: "Clarify the facts, applicable rules, and exceptions. In this scenario, clarify the facts, applicable rules, and exceptions The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-9-5': Object.freeze({
+      sourceFingerprint: '27b740e2',
+      title: "Administrative decision — Procedure",
+      desc: "A person receives a decision from a public authority that refuses a request without clear reasons. What should be checked before seeking protection?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["The authority’s competence, deadlines, and required documents","Only how well-known the authority is","Only what acquaintances think","Nothing; deadlines are always the same"]),
+      explanation: "The authority’s competence, deadlines, and required documents. In this scenario, check the authority’s competence, deadlines, and required documents The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-9-6': Object.freeze({
+      sourceFingerprint: '9c7d0c33',
+      title: "Administrative decision — Comprehensive analysis",
+      desc: "A person receives a decision from a public authority that refuses a request without clear reasons. Conflicting documents and a new participant have emerged. How should the analysis be structured?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Assess only the latest document","Identify the participants, timeline, evidence, and possible remedies","Ignore the new participant","Replace analysis with a personal opinion"]),
+      explanation: "Identify the participants, timeline, evidence, and possible remedies. In this scenario, identify the participants, timeline, evidence, and possible remedies The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-10-1': Object.freeze({
+      sourceFingerprint: 'cef64f55',
+      title: "Presumption of innocence — First step",
+      desc: "A person is under investigation, but a court has not established guilt. What is the most reasonable action?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Treat the dispute as automatically resolved","Distinguish an allegation or suspicion from guilt established by a court","Destroy the documents","Ignore the circumstances"]),
+      explanation: "Distinguish an allegation or suspicion from guilt established by a court. In this scenario, distinguish an allegation or suspicion from guilt established by a court. The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-10-2': Object.freeze({
+      sourceFingerprint: '778d8c9a',
+      title: "Presumption of innocence — Evidence",
+      desc: "A person is under investigation, but a court has not established guilt. Which materials would help establish the facts first?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Anonymous rumors","Unrelated promotional materials","Procedural records and court decisions","Unsupported assumptions"]),
+      explanation: "Procedural records and court decisions. In this scenario, procedural records and court decisions. The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-10-3': Object.freeze({
+      sourceFingerprint: '65758b9f',
+      title: "Presumption of innocence — Objection",
+      desc: "A person is under investigation, but a court has not established guilt. The other party denies the facts. How should that objection be assessed?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Always believe the first party","Stop checking the evidence","Treat silence as an admission","Compare the parties’ positions with the documents: procedural records and court decisions"]),
+      explanation: "Compare the parties’ positions with the documents: procedural records and court decisions. In this scenario, compare the parties’ positions with the documents: procedural records and court decisions The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-10-4': Object.freeze({
+      sourceFingerprint: '22fa2ff7',
+      title: "Presumption of innocence — Legal classification",
+      desc: "A person is under investigation, but a court has not established guilt. How should a legal assessment be prepared when facts are incomplete?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Clarify the facts, applicable rules, and exceptions","Apply any familiar statute","Choose a rule by its title without reading it","Guarantee the outcome in advance"]),
+      explanation: "Clarify the facts, applicable rules, and exceptions. In this scenario, clarify the facts, applicable rules, and exceptions The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-10-5': Object.freeze({
+      sourceFingerprint: '24e98a6b',
+      title: "Presumption of innocence — Procedure",
+      desc: "A person is under investigation, but a court has not established guilt. What should be checked before seeking protection?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Only how well-known the authority is","The authority’s competence, deadlines, and required documents","Only what acquaintances think","Nothing; deadlines are always the same"]),
+      explanation: "The authority’s competence, deadlines, and required documents. In this scenario, check the authority’s competence, deadlines, and required documents The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
+    }),
+    'v5-10-6': Object.freeze({
+      sourceFingerprint: '396b49b4',
+      title: "Presumption of innocence — Comprehensive analysis",
+      desc: "A person is under investigation, but a court has not established guilt. Conflicting documents and a new participant have emerged. How should the analysis be structured?",
+      law: 'Educational material — verify current law',
+      options: Object.freeze(["Assess only the latest document","Ignore the new participant","Identify the participants, timeline, evidence, and possible remedies","Replace analysis with a personal opinion"]),
+      explanation: "Identify the participants, timeline, evidence, and possible remedies. In this scenario, identify the participants, timeline, evidence, and possible remedies The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
     })
   });
 

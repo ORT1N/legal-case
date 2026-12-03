@@ -14,7 +14,7 @@ test('case catalog provides an English UI and reports translation coverage accur
   assert.match(page, /data-lang="en">EN/);
   assert.match(page, /id="caseLanguageNotice"/);
   assert.match(page, /data-i18n-placeholder="case_search_placeholder"/);
-  assert.match(page, /case-translations\.en\.js\?v=19/);
+  assert.match(page, /case-translations\.en\.js\?v=20/);
   assert.match(app, /english_content_notice: 'English interface\.[^']*\{translated\} of \{total\}/);
   assert.match(app, /hasCompleteLegalCaseEnglishTranslation/);
   assert.match(app, /englishAvailable = Boolean\(document\.querySelector\('\.lang-btn\[data-lang="en"\]'\)\)/);
@@ -37,7 +37,7 @@ test('English case text is complete, official-source-linked, and only applies to
   const published = sandbox.cases.filter((item) => item.status === 'published');
   const translated = published.filter((item) => sandbox.window.hasCompleteLegalCaseEnglishTranslation(item));
   assert.equal(published.length, 150);
-  assert.equal(translated.length, 78);
+  assert.equal(translated.length, 90);
   const translatedUserCases = published.filter((item) => /^v51-user-(?:[1-9]|1[0-4])$/.test(item.id));
   assert.equal(translatedUserCases.length, 14);
   for (const item of translatedUserCases) {
@@ -46,7 +46,7 @@ test('English case text is complete, official-source-linked, and only applies to
     assert.match(translation.explanation, /expert review/i);
     if (item.category !== 'roman') assert.match(translation.sourceUrl, /^https:\/\/adilet\.zan\.kz\/eng\/docs\//);
   }
-  const generalPracticeIds = [1, 2, 3, 4, 5, 6, 7, 8].flatMap((topic) =>
+  const generalPracticeIds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].flatMap((topic) =>
     Array.from({ length: 6 }, (_, index) => `v5-${topic}-${index + 1}`)
   );
   for (const id of generalPracticeIds) {
