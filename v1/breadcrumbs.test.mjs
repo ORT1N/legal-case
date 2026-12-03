@@ -35,7 +35,7 @@ test('breadcrumbs use a compact shared style and load on each mapped content pag
 
 test('breadcrumb assets are included in the current offline shell', () => {
   const worker = read('sw.js');
-  assert.match(worker, /legal-case-learning-shell-v62/);
+  assert.match(worker, /legal-case-learning-shell-v63/);
   assert.match(worker, /breadcrumbs\.css\?v=breadcrumbs-1/);
   assert.match(worker, /breadcrumbs\.js\?v=breadcrumbs-1/);
 });
