@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { availableImportTargets, mergeLocalLearningImport, parseLocalLearningImport } from '../local-learning-import.mjs';
+import { availableAcademyImportTargets, availableImportTargets, mergeLocalLearningImport, parseLocalLearningImport } from '../local-learning-import.mjs';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 function storage(seed = {}) {
@@ -43,7 +43,7 @@ test('local restore merges into guest profile and keeps existing answers, bookma
   const target = storage({
     lc_guest_progress_v4_competition5: JSON.stringify({ 'case-existing': 1 }),
     'lc_bookmarks_v4_competition5:guest': JSON.stringify(['case-existing']),
-    lc_academy_progress_v1: JSON.stringify({ courses: { labor: { done: ['lesson-0'], lastIndex: 5, attempts: 4, correct: 3 } }, exams: [] }),
+    'lc_academy_progress_v2:guest': JSON.stringify({ courses: { labor: { done: ['lesson-0'], lastIndex: 5, attempts: 4, correct: 3 } }, exams: [] }),
     'lc_case_draft_v1:guest:case-existing': 'Keep my note',
     lc_current_user_v2_competition5: JSON.stringify({ iin: '123456789012', fio: 'Private Learner' })
   });
@@ -52,7 +52,7 @@ test('local restore merges into guest profile and keeps existing answers, bookma
   assert.deepEqual(JSON.parse(target.getItem('lc_bookmarks_v4_competition5:guest')), ['case-existing', 'case-new']);
   assert.equal(target.getItem('lc_case_draft_v1:guest:case-existing'), 'Keep my note');
   assert.equal(target.getItem('lc_case_draft_v1:guest:case-new'), 'Imported note');
-  assert.deepEqual(JSON.parse(target.getItem('lc_academy_progress_v1')).courses.labor,
+  assert.deepEqual(JSON.parse(target.getItem('lc_academy_progress_v2:guest')).courses.labor,
     { done: ['lesson-0', 'lesson-1'], lastIndex: 5, attempts: 4, correct: 3 });
   assert.deepEqual(result, { answers: 2, bookmarks: 1, notes: 1, courses: 1 });
   assert.equal(target.getItem('lc_current_user_v2_competition5'), JSON.stringify({ iin: '123456789012', fio: 'Private Learner' }));
@@ -118,6 +118,18 @@ test('failed local storage write rolls back prior guest data', () => {
   assert.equal(target.getItem('lc_bookmarks_v4_competition5:guest'), null);
 });
 
+test('Academy import may target the locally active cloud profile independently from case data', () => {
+  const target = storage({
+    'legal-case-cloud-production-v1': JSON.stringify({ user: { id: 'cloud-account-1' } }),
+    'lc_academy_progress_v2:cloud_cloud-account-1': JSON.stringify({ courses: { labor: { done: ['old'], lastIndex: 1, attempts: 1, correct: 1 } }, exams: [] })
+  });
+  assert.deepEqual(availableAcademyImportTargets(target), ['same', 'cloud']);
+  mergeLocalLearningImport({ localStorage: target, imported: archive(), target: 'guest', academyTarget: 'cloud' });
+  assert.equal(target.getItem('lc_academy_progress_v2:guest'), null);
+  assert.deepEqual(JSON.parse(target.getItem('lc_academy_progress_v2:cloud_cloud-account-1')).courses.labor.done, ['old', 'lesson-1']);
+  assert.deepEqual(JSON.parse(target.getItem('lc_guest_progress_v4_competition5')), { 'case-new': 2, 'case-existing': 3 });
+});
+
 test('restore UI is localized, confirmation-gated, and has no network or Supabase path', () => {
   const html = read('cloud-auth.html');
   const module = read('local-learning-import.mjs');
@@ -125,15 +137,15 @@ test('restore UI is localized, confirmation-gated, and has no network or Supabas
   assert.match(html, /id="localDataImport"/);
   assert.match(html, /id="importLocalTarget"/);
   assert.match(html, /id="importLocalFile"[^>]*type="file"/);
-  assert.match(module, /mergeLocalLearningImport\(\{ localStorage, sessionStorage, imported: pending, target: target\.value \}\)/);
+  assert.match(module, /mergeLocalLearningImport\(\{ localStorage, sessionStorage, imported: pending, target: target\.value, academyTarget: academyTarget\.value \}\)/);
   assert.match(module, /availableImportTargets\(localStorage, sessionStorage\)/);
-  assert.match(module, /window\.confirm\(copy\.confirm\.replace\('\{target\}', targetName\)\)/);
+  assert.match(module, /window\.confirm\(confirmation\)/);
   assert.match(module, /button\.disabled = !pending/);
-  assert.match(module, /Академия прогресі осы браузерге ортақ сақталады/);
-  assert.match(module, /Прогресс Академии хранится в браузере совместно/);
-  assert.match(module, /Academy progress remains shared in this browser/);
+  assert.match(module, /Академия прогресінің профилін бөлек таңдауға болады/);
+  assert.match(module, /для прогресса Академии можно выбрать отдельный профиль/);
+  assert.match(module, /Academy progress can use a separate profile/);
   for (const locale of ['kk', 'ru', 'en']) assert.match(module, new RegExp(`${locale}: \\{`));
   assert.doesNotMatch(module, /supabase|fetch\(|XMLHttpRequest|navigator\.sendBeacon|service_role|secret_key/i);
-  assert.match(worker, /local-learning-import\.mjs\?v=2/);
-  assert.match(worker, /legal-case-learning-shell-v90/);
+  assert.match(worker, /local-learning-import\.mjs\?v=3/);
+  assert.match(worker, /legal-case-learning-shell-v91/);
 });

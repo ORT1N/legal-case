@@ -80,6 +80,15 @@
         <p id="academyCloudStatus" class="academy-empty" role="status" aria-live="polite"></p>
       </section>
 
+      <section class="academy-panel academy-cloud-progress" id="academyLegacyMigration" aria-labelledby="academyLegacyTitle" hidden>
+        <div>
+          <h2 id="academyLegacyTitle"></h2>
+          <p id="academyLegacyIntro"></p>
+        </div>
+        <button id="academyLegacyImport" class="btn btn-outline" type="button"></button>
+        <p id="academyLegacyStatus" class="academy-empty" role="status" aria-live="polite"></p>
+      </section>
+
       <section class="academy-panel academy-lesson">
         <div class="academy-lesson-top">
           <span id="lessonBadge" class="academy-badge"></span>
@@ -144,7 +153,7 @@
   <script src="cases.js?v=5.1.8"></script>
   <script src="case-translations.en.js?v=25"></script>
   <script src="legal-icons.js?v=icons-1"></script>
-  <script src="academy-preview.js?v=v1.1.9"></script>
+  <script type="module" src="academy-preview.js?v=v1.2.0"></script>
   <script type="module" src="academy-cloud-progress.mjs?v=v1.0.0"></script>
   <script src="visual.js?v=design-system-5"></script>
   <script defer src="design-controls.js?v=2"></script>
