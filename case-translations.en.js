@@ -1272,6 +1272,102 @@
       options: Object.freeze(["Assess only the latest document","Ignore the new participant","Identify the participants, timeline, evidence, and possible remedies","Replace analysis with a personal opinion"]),
       explanation: "Identify the participants, timeline, evidence, and possible remedies. In this scenario, identify the participants, timeline, evidence, and possible remedies The source case does not identify a specific statutory article. Verify the current law and any applicable exceptions. This general learning scenario is not individual legal advice."
 
+    }),
+    'v5-15-1': Object.freeze({
+      sourceFingerprint: '36719ef3',
+      title: "Environmental incident — First step",
+      desc: "Residents notice an unknown liquid being discharged near a body of water. What is the most reasonable action?",
+      law: 'Educational material — verify current law and procedures',
+      options: Object.freeze(["Treat the dispute as automatically resolved","Destroy the documents","Record the circumstances from a safe distance and contact the competent authority","Ignore the circumstances"]),
+      explanation: "Record the circumstances from a safe distance and contact the competent authority. In this scenario, record the circumstances from a safe distance and contact the competent authority. The source case does not identify a specific statutory article. Do not touch the unknown substance. This is a general safety and learning scenario, not individual legal advice."
+    }),
+    'v5-15-2': Object.freeze({
+      sourceFingerprint: '59782486',
+      title: "Environmental incident — Evidence",
+      desc: "Residents notice an unknown liquid being discharged near a body of water. Which materials would help establish the facts first?",
+      law: 'Educational material — verify current law and procedures',
+      options: Object.freeze(["Anonymous rumors","Unrelated promotional materials","Unsupported assumptions","A photograph taken from a safe distance and information about the location"]),
+      explanation: "A photograph taken from a safe distance and information about the location. In this scenario, a photograph taken from a safe distance and information about the location. The source case does not identify a specific statutory article. Do not touch the unknown substance. This is a general safety and learning scenario, not individual legal advice."
+    }),
+    'v5-15-3': Object.freeze({
+      sourceFingerprint: 'e5b6a995',
+      title: "Environmental incident — Objection",
+      desc: "Residents notice an unknown liquid being discharged near a body of water. The other party denies the facts. How should that objection be assessed?",
+      law: 'Educational material — verify current law and procedures',
+      options: Object.freeze(["Compare the parties’ positions with the documents: a safe-distance photograph and location details","Always believe the first party","Stop checking the evidence","Treat silence as an admission"]),
+      explanation: "Compare the parties’ positions with the documents: a safe-distance photograph and location details. In this scenario, compare the parties’ positions with the documents: a safe-distance photograph and location details The source case does not identify a specific statutory article. Do not touch the unknown substance. This is a general safety and learning scenario, not individual legal advice."
+    }),
+    'v5-15-4': Object.freeze({
+      sourceFingerprint: '429713ab',
+      title: "Environmental incident — Legal classification",
+      desc: "Residents notice an unknown liquid being discharged near a body of water. How should a legal assessment be prepared when facts are incomplete?",
+      law: 'Educational material — verify current law and procedures',
+      options: Object.freeze(["Apply any familiar statute","Clarify the facts, applicable rules, and exceptions","Choose a rule by its title without reading it","Guarantee the outcome in advance"]),
+      explanation: "Clarify the facts, applicable rules, and exceptions. In this scenario, clarify the facts, applicable rules, and exceptions The source case does not identify a specific statutory article. Do not touch the unknown substance. This is a general safety and learning scenario, not individual legal advice."
+    }),
+    'v5-15-5': Object.freeze({
+      sourceFingerprint: '45a05a2b',
+      title: "Environmental incident — Procedure",
+      desc: "Residents notice an unknown liquid being discharged near a body of water. What should be checked before seeking protection?",
+      law: 'Educational material — verify current law and procedures',
+      options: Object.freeze(["Only how well-known the authority is","Only what acquaintances think","The authority’s competence, deadlines, and required documents","Nothing; deadlines are always the same"]),
+      explanation: "The authority’s competence, deadlines, and required documents. In this scenario, check the authority’s competence, deadlines, and required documents The source case does not identify a specific statutory article. Do not touch the unknown substance. This is a general safety and learning scenario, not individual legal advice."
+    }),
+    'v5-15-6': Object.freeze({
+      sourceFingerprint: 'b599b3b0',
+      title: "Environmental incident — Comprehensive analysis",
+      desc: "Residents notice an unknown liquid being discharged near a body of water. Conflicting documents and a new participant have emerged. How should the analysis be structured?",
+      law: 'Educational material — verify current law and procedures',
+      options: Object.freeze(["Assess only the latest document","Ignore the new participant","Replace analysis with a personal opinion","Identify the participants, timeline, evidence, and possible remedies"]),
+      explanation: "Identify the participants, timeline, evidence, and possible remedies. In this scenario, identify the participants, timeline, evidence, and possible remedies The source case does not identify a specific statutory article. Do not touch the unknown substance. This is a general safety and learning scenario, not individual legal advice."
+    }),
+    'v5-16-1': Object.freeze({
+      sourceFingerprint: '9586a042',
+      title: "Tax notice — First step",
+      desc: "A business owner receives a notice about a discrepancy in a filing. What is the most reasonable action?",
+      law: 'Educational material — verify current law and procedures',
+      options: Object.freeze(["Treat the dispute as automatically resolved","Destroy the documents","Ignore the circumstances","Reconcile the calculations and check the current procedure for responding to the notice"]),
+      explanation: "Reconcile the calculations and check the current procedure for responding to the notice. In this scenario, reconcile the calculations and check the current procedure for responding to the notice. The source case does not identify a specific statutory article. Tax rules and response deadlines can change. Verify the current procedure with an official source. This general learning scenario is not individual tax advice."
+    }),
+    'v5-16-2': Object.freeze({
+      sourceFingerprint: '8d3639d5',
+      title: "Tax notice — Evidence",
+      desc: "A business owner receives a notice about a discrepancy in a filing. Which materials would help establish the facts first?",
+      law: 'Educational material — verify current law and procedures',
+      options: Object.freeze(["The tax return, the notice, and payment records","Anonymous rumors","Unrelated promotional materials","Unsupported assumptions"]),
+      explanation: "The tax return, the notice, and payment records. In this scenario, the tax return, the notice, and payment records. The source case does not identify a specific statutory article. Tax rules and response deadlines can change. Verify the current procedure with an official source. This general learning scenario is not individual tax advice."
+    }),
+    'v5-16-3': Object.freeze({
+      sourceFingerprint: 'd75d69c2',
+      title: "Tax notice — Objection",
+      desc: "A business owner receives a notice about a discrepancy in a filing. The other party denies the facts. How should that objection be assessed?",
+      law: 'Educational material — verify current law and procedures',
+      options: Object.freeze(["Always believe the first party","Compare the parties’ positions with the documents: the tax return, notice, and payment records","Stop checking the evidence","Treat silence as an admission"]),
+      explanation: "Compare the parties’ positions with the documents: the tax return, notice, and payment records. In this scenario, compare the parties’ positions with the documents: the tax return, notice, and payment records The source case does not identify a specific statutory article. Tax rules and response deadlines can change. Verify the current procedure with an official source. This general learning scenario is not individual tax advice."
+    }),
+    'v5-16-4': Object.freeze({
+      sourceFingerprint: '7d54244e',
+      title: "Tax notice — Legal classification",
+      desc: "A business owner receives a notice about a discrepancy in a filing. How should a legal assessment be prepared when facts are incomplete?",
+      law: 'Educational material — verify current law and procedures',
+      options: Object.freeze(["Apply any familiar statute","Choose a rule by its title without reading it","Clarify the facts, applicable rules, and exceptions","Guarantee the outcome in advance"]),
+      explanation: "Clarify the facts, applicable rules, and exceptions. In this scenario, clarify the facts, applicable rules, and exceptions The source case does not identify a specific statutory article. Tax rules and response deadlines can change. Verify the current procedure with an official source. This general learning scenario is not individual tax advice."
+    }),
+    'v5-16-5': Object.freeze({
+      sourceFingerprint: '6eb1dddc',
+      title: "Tax notice — Procedure",
+      desc: "A business owner receives a notice about a discrepancy in a filing. What should be checked before seeking protection?",
+      law: 'Educational material — verify current law and procedures',
+      options: Object.freeze(["Only how well-known the authority is","Only what acquaintances think","Nothing; deadlines are always the same","Check the authority’s competence, deadlines, and required documents"]),
+      explanation: "Check the authority’s competence, deadlines, and required documents. In this scenario, check the authority’s competence, deadlines, and required documents The source case does not identify a specific statutory article. Tax rules and response deadlines can change. Verify the current procedure with an official source. This general learning scenario is not individual tax advice."
+    }),
+    'v5-16-6': Object.freeze({
+      sourceFingerprint: '79bf3a03',
+      title: "Tax notice — Comprehensive analysis",
+      desc: "A business owner receives a notice about a discrepancy in a filing. Conflicting documents and a new participant have emerged. How should the analysis be structured?",
+      law: 'Educational material — verify current law and procedures',
+      options: Object.freeze(["Identify the participants, timeline, evidence, and possible remedies","Assess only the latest document","Ignore the new participant","Replace analysis with a personal opinion"]),
+      explanation: "Identify the participants, timeline, evidence, and possible remedies. In this scenario, identify the participants, timeline, evidence, and possible remedies The source case does not identify a specific statutory article. Tax rules and response deadlines can change. Verify the current procedure with an official source. This general learning scenario is not individual tax advice."
     })
   });
 

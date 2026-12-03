@@ -15,7 +15,7 @@ test('case language filter uses complete published content and verified English 
   assert.equal(published.length, 150);
   assert.equal(published.filter((item) => sandbox.window.hasCaseContentLanguage(item, 'kk')).length, 150);
   assert.equal(published.filter((item) => sandbox.window.hasCaseContentLanguage(item, 'ru')).length, 150);
-  assert.equal(published.filter((item) => sandbox.window.hasCaseContentLanguage(item, 'en')).length, 114);
+  assert.equal(published.filter((item) => sandbox.window.hasCaseContentLanguage(item, 'en')).length, 126);
   assert.equal(sandbox.window.hasCaseContentLanguage(published[0], 'all'), false);
   const changedTranslationSource = { ...published[0], law: `${published[0].law} updated` };
   assert.equal(sandbox.window.hasCaseContentLanguage(changedTranslationSource, 'en'), false);
@@ -34,5 +34,5 @@ test('catalog language filter is localized, URL-addressable, restorable, and cac
   assert.match(app, /contentLanguageControl\.onchange/);
   assert.match(app, /contentLanguageControl\.value = state\.contentLanguage/);
   assert.match(worker, /case-language-filter\.js\?v=1/);
-  assert.match(worker, /legal-case-learning-shell-v71/);
+  assert.match(worker, /legal-case-learning-shell-v72/);
 });
