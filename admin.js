@@ -27,6 +27,9 @@
   Object.assign(copy.kk, { setupMfa:'Аутентификаторды баптау' });
   Object.assign(copy.ru, { setupMfa:'Настроить приложение-аутентификатор' });
   Object.assign(copy.en, { setupMfa:'Set up authenticator app' });
+  Object.assign(copy.kk, { moduleSearchLabel:'Қолжетімді модульдерді іздеу', moduleSearchPlaceholder:'Модуль атауы', moduleGroupLabel:'Модуль тобы', moduleAllGroups:'Барлық топ', moduleResults:'{shown} / {total} модуль' });
+  Object.assign(copy.ru, { moduleSearchLabel:'Поиск по доступным модулям', moduleSearchPlaceholder:'Название модуля', moduleGroupLabel:'Группа модулей', moduleAllGroups:'Все группы', moduleResults:'Показано {shown} из {total} модулей' });
+  Object.assign(copy.en, { moduleSearchLabel:'Search available modules', moduleSearchPlaceholder:'Module name', moduleGroupLabel:'Module group', moduleAllGroups:'All groups', moduleResults:'Showing {shown} of {total} modules' });
   const groups = [
     ['groupOverview',['admin-dashboard']],
     ['groupUsers',['user-management','role-management','access-center']],
@@ -137,6 +140,7 @@
     document.title = t('admin') + ' · LEGAL CASE';
     document.querySelectorAll('[data-copy]').forEach(node => { node.textContent = t(node.dataset.copy); });
     document.querySelectorAll('[data-copy-label]').forEach(node => { node.setAttribute('aria-label', t(node.dataset.copyLabel)); });
+    document.querySelectorAll('[data-copy-placeholder]').forEach(node => { node.setAttribute('placeholder', t(node.dataset.copyPlaceholder)); });
     document.querySelectorAll('[data-lang]').forEach(button => {
       const active = button.dataset.lang === lang;
       button.setAttribute('aria-pressed', String(active));
@@ -205,7 +209,18 @@
   function renderModules(modules) {
     const root = byId('moduleGroups');
     root.replaceChildren();
-    const remaining = new Map(modules.map(module => [module.slug, module]));
+    const query = byId('moduleSearch').value.trim().toLocaleLowerCase();
+    const selectedGroup = byId('moduleGroupFilter').value;
+    const visibleModules = modules.filter(module => {
+      const groupKey = groups.find(([, slugs]) => slugs.includes(module.slug))?.[0] || 'groupInfra';
+      const title = String(module.title || module.slug || '').toLocaleLowerCase();
+      return (selectedGroup === 'all' || groupKey === selectedGroup) && (!query || title.includes(query));
+    });
+    const resultText = t('moduleResults')
+      .replace('{shown}', String(visibleModules.length))
+      .replace('{total}', String(modules.length));
+    byId('moduleResults').textContent = resultText;
+    const remaining = new Map(visibleModules.map(module => [module.slug, module]));
     for (const [groupKey, slugs] of groups) {
       const items = slugs.map(slug => remaining.get(slug)).filter(Boolean);
       for (const item of items) remaining.delete(item.slug);
@@ -795,6 +810,8 @@
     byId('deniedLogout').addEventListener('click', signOut);
     byId('logout').addEventListener('click', signOut);
     byId('refreshModules').addEventListener('click', loadModules);
+    byId('moduleSearch').addEventListener('input', () => renderModules(activeModules));
+    byId('moduleGroupFilter').addEventListener('change', () => renderModules(activeModules));
     byId('translationLoadForm').addEventListener('submit', event => { event.preventDefault(); loadTranslationHistory(); });
     byId('translationEditForm').addEventListener('submit', saveTranslationDraft);
     byId('closeTranslation').addEventListener('click', closeTranslationCenter);

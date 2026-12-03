@@ -20,11 +20,11 @@
       } catch { document.documentElement.dataset.theme = 'system'; }
     })();
   </script>
-  <link rel="stylesheet" href="admin.css?v=admin-icons-1">
+  <link rel="stylesheet" href="admin.css?v=admin-module-filter-1">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
-  <script defer src="admin.js?v=admin-icons-1"></script>
+  <script defer src="admin.js?v=admin-module-filter-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -118,6 +118,28 @@
       <div class="section-heading">
         <div><h2 data-copy="modulesTitle">Административные модули</h2><p class="muted" data-copy="modulesIntro">Список получен из Supabase после проверки сессии и полномочий.</p></div>
         <button id="refreshModules" class="button secondary" type="button" data-copy="refresh">Обновить список</button>
+      </div>
+      <div class="module-toolbar">
+        <div class="module-filter-field">
+          <label for="moduleSearch" data-copy="moduleSearchLabel">Поиск по доступным модулям</label>
+          <input id="moduleSearch" type="search" maxlength="100" autocomplete="off" data-copy-placeholder="moduleSearchPlaceholder" placeholder="Название модуля">
+        </div>
+        <div class="module-filter-field">
+          <label for="moduleGroupFilter" data-copy="moduleGroupLabel">Группа модулей</label>
+          <select id="moduleGroupFilter" data-copy-label="moduleGroupLabel">
+            <option value="all" data-copy="moduleAllGroups">Все группы</option>
+            <option value="groupOverview" data-copy="groupOverview">Обзор</option>
+            <option value="groupUsers" data-copy="groupUsers">Пользователи и доступ</option>
+            <option value="groupEducation" data-copy="groupEducation">Образование и практика</option>
+            <option value="groupLegal" data-copy="groupLegal">Правовые сервисы</option>
+            <option value="groupContent" data-copy="groupContent">Контент и оформление</option>
+            <option value="groupCommunication" data-copy="groupCommunication">Коммуникации</option>
+            <option value="groupSecurity" data-copy="groupSecurity">Безопасность</option>
+            <option value="groupAnalytics" data-copy="groupAnalytics">Аналитика</option>
+            <option value="groupInfra" data-copy="groupInfra">Инфраструктура</option>
+          </select>
+        </div>
+        <p id="moduleResults" class="module-results" role="status" aria-live="polite"></p>
       </div>
       <div id="moduleGroups" class="module-groups" aria-live="polite"></div>
       <p id="moduleNotice" class="notice footer-notice" data-copy="moduleRoadmap">Эта панель показывает действующие права. Рабочие инструменты отдельных модулей подключаются поэтапно; карточка модуля сама по себе не меняет данные.</p>
