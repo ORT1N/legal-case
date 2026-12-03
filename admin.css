@@ -185,6 +185,12 @@ input::placeholder { color: var(--placeholder); }
 .health-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
 .health-toolbar p { margin: 0; }
 .health-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.release-panel { margin-top: 24px; padding: clamp(18px, 3vw, 30px); }
+.release-current { display: grid; gap: 10px; padding: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--inset-bg); }
+.release-current a { width: fit-content; color: var(--gold); font-weight: 750; overflow-wrap: anywhere; }
+.release-panel > p { line-height: 1.5; }
+.release-panel > p a { color: var(--gold); }
+.release-panel > .button { margin-top: 8px; }
 .health-item { display: grid; grid-template-columns: minmax(140px, 1fr) minmax(0, 2fr) auto; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--inset-bg); }
 .health-item strong { font-size: .9rem; }
 .health-item > span:nth-child(2) { color: var(--muted); overflow-wrap: anywhere; }
