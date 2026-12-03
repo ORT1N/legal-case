@@ -58,7 +58,7 @@
       designMissing: 'Аккаунтта әлі сақталған дизайн баптаулары жоқ.',
       designSyncFailed: 'Баптауларды синхрондау мүмкін болмады. Байланысты тексеріп, қайта кіріңіз.',
       exportTitle: 'Аккаунт деректерін жүктеу',
-      exportIntro: 'Файлға расталған электрондық пошта, бұлттағы кейс жауаптары, Академиядағы оқу орны және рұқсат етілген көрініс баптаулары кіреді. ЖСН мен аты-жөні, браузердегі жергілікті жазбалар, таңдаулылар мен черновиктер кірмейді. Файл осы құрылғыға жүктеледі; оны құпия сақтаңыз.',
+      exportIntro: 'Файлға расталған электрондық пошта, бұлттағы кейс жауаптары, Академиядағы оқу орны мен сынақ нәтижелері және рұқсат етілген көрініс баптаулары кіреді. ЖСН мен аты-жөні, браузердегі жергілікті жазбалар, таңдаулылар мен черновиктер кірмейді. Файл осы құрылғыға жүктеледі; оны құпия сақтаңыз.',
       exportButton: 'Бұлттағы деректерді жүктеу', exportWorking: 'Аккаунт деректері оқылып жатыр…',
       exportSuccess: 'Экспорт файлы жүктелді.', exportFailed: 'Экспорт орындалмады. Есептік жазбаға кіріп, байланысты тексеріңіз.'
     },
@@ -118,7 +118,7 @@
       designMissing: 'В аккаунте пока нет сохранённых настроек оформления.',
       designSyncFailed: 'Не удалось синхронизировать настройки. Проверьте подключение и войдите снова.',
       exportTitle: 'Скачать данные аккаунта',
-      exportIntro: 'В файл войдут подтверждённая электронная почта, облачные ответы на кейсы, учебная позиция в Академии и разрешённые настройки оформления. ИИН и ФИО, локальные записи браузера, избранное и черновики не включаются. Файл скачивается на это устройство; храните его конфиденциально.',
+      exportIntro: 'В файл войдут подтверждённая электронная почта, облачные ответы на кейсы, учебная позиция и результаты пробных экзаменов в Академии, а также разрешённые настройки оформления. ИИН и ФИО, локальные записи браузера, избранное и черновики не включаются. Файл скачивается на это устройство; храните его конфиденциально.',
       exportButton: 'Скачать облачные данные', exportWorking: 'Читаем данные аккаунта…',
       exportSuccess: 'Файл экспорта скачан.', exportFailed: 'Не удалось выполнить экспорт. Войдите в аккаунт и проверьте соединение.'
     },
@@ -178,7 +178,7 @@
       designMissing: 'No appearance settings have been saved to this account yet.',
       designSyncFailed: 'Could not sync settings. Check your connection and sign in again.',
       exportTitle: 'Download account data',
-      exportIntro: 'The file includes your confirmed email, cloud case answers, Academy course positions, and allowlisted appearance preferences. It excludes IIN and names, browser-only records, bookmarks, and drafts. The file downloads to this device; keep it private.',
+      exportIntro: 'The file includes your confirmed email, cloud case answers, Academy course positions and practice exam results, and allowlisted appearance preferences. It excludes IIN and names, browser-only records, bookmarks, and drafts. The file downloads to this device; keep it private.',
       exportButton: 'Download cloud data', exportWorking: 'Reading account data…',
       exportSuccess: 'The export file was downloaded.', exportFailed: 'Could not export data. Sign in and check your connection.'
     }
