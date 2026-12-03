@@ -14,7 +14,7 @@ test('case catalog exposes a responsive, accessible explorer and pagination', ()
   assert.match(page, /id="caseExplorerPagination"/);
   assert.match(page, /aria-live="polite"/);
   assert.match(css, /\.case-explorer-grid\s*\{[^}]*repeat\(3/);
-  assert.match(css, /@media \(max-width: 600px\)[^{]*\{[^}]*\.case-explorer-grid\s*\{[^}]*1fr/s);
+  assert.match(css, /@media \(max-width: 600px\)[^{]*\{[^}]*\.case-explorer-grid(?::not\(\[data-layout="list"\]\))?\s*\{[^}]*1fr/s);
   assert.match(app, /CASE_EXPLORER_PAGE_SIZE = 12/);
   assert.match(app, /params\.get\('page'\)/);
   assert.match(app, /syncCatalogLocation\(\);\s*renderCaseExplorer\(filtered\)/);

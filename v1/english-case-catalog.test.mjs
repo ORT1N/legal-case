@@ -19,3 +19,29 @@ test('case catalog provides an English UI and clearly labels untranslated legal 
   assert.match(cases, /id: 'consumer'.*en: 'Consumer rights'/);
   assert.match(app, /case_search_placeholder: 'Search case text or legal reference/);
 });
+
+test('case catalog provides persistent grid/list density controls and direct bookmarks', () => {
+  const page = read('cases.html');
+  const app = read('app.js');
+  const css = read('global-design.css');
+  assert.match(page, /data-catalog-layout="grid"/);
+  assert.match(page, /data-catalog-layout="list"/);
+  for (const density of ['comfortable', 'standard', 'compact']) assert.match(page, new RegExp(`value="${density}"`));
+  assert.match(page, /id="caseExplorerFeedback"[^>]*aria-live="polite"/);
+  assert.match(app, /const CATALOG_DISPLAY_KEY = 'lc_case_catalog_display_v1'/);
+  assert.match(app, /layout: saved\.layout === 'list' \? 'list' : 'grid'/);
+  assert.match(app, /\['comfortable', 'compact'\]\.includes\(saved\.density\)/);
+  assert.match(app, /localStorage\.setItem\(CATALOG_DISPLAY_KEY, JSON\.stringify\(\{ layout: state\.catalogLayout, density: state\.catalogDensity \}\)\)/);
+  assert.match(app, /data-explorer-bookmark/);
+  assert.match(app, /aria-pressed="\$\{bookmarked\}"/);
+  assert.match(app, /saveBookmarks\(\)/);
+  assert.equal([...app.matchAll(/catalog_view_label:/g)].length, 3, 'catalog presentation labels must exist in KZ, RU, and EN');
+  assert.equal([...app.matchAll(/density_compact:/g)].length, 3, 'density choices must be localized in all three languages');
+  assert.match(app, /const CATALOG_FEEDBACK = \{/);
+  assert.match(app, /function renderCatalogFeedback\(key = catalogFeedbackKey\)/);
+  assert.match(app, /renderCatalogFeedback\(\);/);
+  assert.match(css, /\.case-explorer-grid\[data-layout="list"\]/);
+  assert.match(css, /\.case-explorer-grid\[data-density="compact"\]/);
+  assert.match(css, /@media \(max-width: 600px\).*case-explorer-grid\[data-layout="list"\]/);
+  assert.doesNotMatch(app.slice(app.indexOf('function loadCatalogDisplay()'), app.indexOf('function updateCatalogDisplayControls()')), /fetch\(|iin|email|supabase/i);
+});

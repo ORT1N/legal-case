@@ -4,6 +4,7 @@
   const CERT_MIN_SOLVED = 10;
   const CERT_MIN_ACCURACY = 95; // strictly > 95%
   const CASE_EXPLORER_PAGE_SIZE = 12;
+  const CATALOG_DISPLAY_KEY = 'lc_case_catalog_display_v1';
 
   const STORAGE_KEYS = {
     LANG: 'lc_lang',
@@ -89,6 +90,10 @@
       st_unsolved: 'Шешілмегендер',
       st_wrong: 'Қатемен',
       st_bookmarked: 'Таңдаулы',
+      case_search_placeholder: 'Мәтіннен немесе баптан іздеу…', sort_default: 'Әдепкі рет',
+      sort_title_asc: 'Атауы: A–Я', sort_title_desc: 'Атауы: Я–A', sort_label: 'Сұрыптау',
+      catalog_view_label: 'Карточка көрінісі', catalog_view_grid: 'Тор', catalog_view_list: 'Тізім',
+      catalog_density_label: 'Карточка тығыздығы', density_comfortable: 'Кең', density_standard: 'Қалыпты', density_compact: 'Ықшам',
       faq_title: 'Жиі қойылатын сұрақтар (FAQ)',
       faq_sub: 'Платформа жұмысы, тіркелу және дербес деректерді қорғау туралы жиі қойылатын сұрақтар.',
       team_title: 'Жоба командасы',
@@ -205,6 +210,10 @@
       st_unsolved: 'Нерешённые',
       st_wrong: 'С ошибкой',
       st_bookmarked: 'Избранное',
+      case_search_placeholder: 'Поиск по тексту или статье…', sort_default: 'По умолчанию',
+      sort_title_asc: 'Название: А–Я', sort_title_desc: 'Название: Я–А', sort_label: 'Сортировка',
+      catalog_view_label: 'Вид карточек', catalog_view_grid: 'Сетка', catalog_view_list: 'Список',
+      catalog_density_label: 'Плотность карточек', density_comfortable: 'Свободная', density_standard: 'Обычная', density_compact: 'Компактная',
       faq_title: 'Часто задаваемые вопросы (FAQ)',
       faq_sub: 'Ответы о работе платформы, регистрации и защите персональных данных.',
       team_title: 'Команда проекта',
@@ -268,6 +277,8 @@
       ws_basis: 'Legal reference:', ws_hint_btn: 'Show legal reference', ws_bookmark_btn: '★ Save bookmark',
       case_search_placeholder: 'Search case text or legal reference…', sort_default: 'Default order',
       sort_title_asc: 'Title: A–Z', sort_title_desc: 'Title: Z–A', sort_label: 'Sort',
+      catalog_view_label: 'Card view', catalog_view_grid: 'Grid', catalog_view_list: 'List',
+      catalog_density_label: 'Card density', density_comfortable: 'Comfortable', density_standard: 'Standard', density_compact: 'Compact',
       cases_page_title: 'Legal Case — Case library',
       page_goals_title: 'LEGAL CASE — Project goals',
       page_method_title: 'LEGAL CASE — Learning methodology',
@@ -304,6 +315,17 @@
       back_catalog: '← Case catalog', exam_content_notice: 'The exam content is currently available in Kazakh and Russian.',
       english_content_notice: 'English interface. Case descriptions, explanations and legal references are currently available in Kazakh and Russian.'
     }
+  };
+
+  const CATALOG_FEEDBACK = {
+    layoutSaved: { kk: 'Каталог көрінісі осы құрылғыда сақталды.', ru: 'Вид каталога сохранён на этом устройстве.', en: 'Catalog view saved on this device.' },
+    layoutStorageError: { kk: 'Каталог көрінісін сақтау мүмкін болмады.', ru: 'Не удалось сохранить вид каталога.', en: 'Could not save catalog view.' },
+    densitySaved: { kk: 'Карточка тығыздығы осы құрылғыда сақталды.', ru: 'Плотность карточек сохранена на этом устройстве.', en: 'Card density saved on this device.' },
+    densityStorageError: { kk: 'Карточка тығыздығын сақтау мүмкін болмады.', ru: 'Не удалось сохранить плотность карточек.', en: 'Could not save card density.' },
+    bookmarkAdded: { kk: 'Кейс таңдаулыларға қосылды.', ru: 'Кейс добавлен в избранное.', en: 'Case added to bookmarks.' },
+    bookmarkRemoved: { kk: 'Кейс таңдаулылардан алынды.', ru: 'Кейс удалён из избранного.', en: 'Case removed from bookmarks.' },
+    bookmarkStorageError: { kk: 'Таңдаулыларды осы браузерде сақтау мүмкін болмады.', ru: 'Не удалось сохранить избранное в этом браузере.', en: 'Could not save bookmarks in this browser.' },
+    bookmarksEmpty: { kk: 'Кейс таңдаулылардан алынды. Тізім бос.', ru: 'Кейс удалён из избранного. Список пуст.', en: 'Case removed from bookmarks. The list is empty.' }
   };
 
   const FAQ_DATA = [
@@ -379,6 +401,8 @@
     caseSort: 'default',
     explorerPage: 1,
     catalogView: 'catalog',
+    catalogLayout: 'grid',
+    catalogDensity: 'standard',
     publicSearch: '',
     selectedCaseId: null,
     hintShownForCase: null,
@@ -403,6 +427,7 @@
     adminCertSearch: '',
     parsedBackupCache: null
   };
+  let catalogFeedbackKey = '';
 
   function logAudit(action, details) {
     const actor = state.activeAdmin ? state.activeAdmin.login : (state.currentUser ? `user:${state.currentUser.iin}` : 'system');
@@ -932,6 +957,7 @@
 
   function applyTranslations() {
     document.documentElement.lang = state.lang;
+    renderCatalogFeedback();
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
       if (I18N[state.lang][key]) el.textContent = I18N[state.lang][key];
@@ -1110,6 +1136,10 @@
 
   function readCatalogLocation() {
     if (!document.getElementById('categoryFilters')) return;
+    const display = loadCatalogDisplay();
+    state.catalogLayout = display.layout;
+    state.catalogDensity = display.density;
+    updateCatalogDisplayControls();
     const params = new URLSearchParams(window.location.search);
     const category = params.get('category');
     const status = params.get('status');
@@ -1156,6 +1186,42 @@
       else url.searchParams.delete(key);
     }
     window.history.replaceState(null, '', url);
+  }
+
+  function loadCatalogDisplay() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(CATALOG_DISPLAY_KEY) || '{}');
+      return {
+        layout: saved.layout === 'list' ? 'list' : 'grid',
+        density: ['comfortable', 'compact'].includes(saved.density) ? saved.density : 'standard'
+      };
+    } catch { return { layout: 'grid', density: 'standard' }; }
+  }
+
+  function saveCatalogDisplay() {
+    try {
+      localStorage.setItem(CATALOG_DISPLAY_KEY, JSON.stringify({ layout: state.catalogLayout, density: state.catalogDensity }));
+      return true;
+    } catch { return false; }
+  }
+
+  function updateCatalogDisplayControls() {
+    const grid = document.getElementById('caseExplorerGrid');
+    if (grid) {
+      grid.dataset.layout = state.catalogLayout;
+      grid.dataset.density = state.catalogDensity;
+    }
+    document.querySelectorAll('[data-catalog-layout]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.catalogLayout === state.catalogLayout));
+    });
+    const density = document.getElementById('caseCatalogDensity');
+    if (density) density.value = state.catalogDensity;
+  }
+
+  function renderCatalogFeedback(key = catalogFeedbackKey) {
+    if (key) catalogFeedbackKey = key;
+    const feedback = document.getElementById('caseExplorerFeedback');
+    if (feedback) feedback.textContent = CATALOG_FEEDBACK[catalogFeedbackKey]?.[state.lang] || '';
   }
 
   function getCategoryLabel(catId) {
@@ -1236,6 +1302,7 @@
     const meta = document.getElementById('caseExplorerMeta');
     const pagination = document.getElementById('caseExplorerPagination');
     if (!grid || !meta || !pagination) return;
+    updateCatalogDisplayControls();
 
     const pageCount = Math.max(1, Math.ceil(filtered.length / CASE_EXPLORER_PAGE_SIZE));
     state.explorerPage = Math.min(Math.max(1, state.explorerPage), pageCount);
@@ -1259,12 +1326,49 @@
     grid.innerHTML = items.map((item, index) => {
       const answered = state.progress[item.id] !== undefined;
       const isRight = answered && state.progress[item.id] === item.correct;
+      const bookmarked = state.bookmarks.includes(item.id);
       const status = answered ? (isRight ? L('Решён верно', 'Дұрыс шешілді', 'Solved correctly') : L('Есть ошибка', 'Қате бар', 'Review needed')) : L('Не пройден', 'Өтілмеген', 'Not started');
       const title = escapeHtml(localizeCase(item.title));
       const description = escapeHtml(localizeCase(item.desc));
       const law = item.law ? `<p class="case-explorer-law"><strong>${L('Норма:', 'Норма:', 'Legal reference:')}</strong> ${escapeHtml(item.law)}</p>` : '';
-      return `<article class="case-explorer-card"><div class="case-explorer-card-top"><span class="case-explorer-category">${escapeHtml(getCategoryLabel(item.category))}</span><span class="case-explorer-status" data-state="${answered ? (isRight ? 'done' : 'review') : 'new'}">${status}</span></div><h2>${title}</h2><p class="case-explorer-description">${description}</p>${law}<button type="button" class="btn btn-gold case-explorer-start" data-explorer-case="${escapeHtml(item.id)}">${L('Открыть кейс', 'Кейсті ашу', 'Open case')} <span aria-hidden="true">→</span></button></article>`;
+      const bookmarkLabel = bookmarked
+        ? L('Убрать из избранного', 'Таңдаулылардан алып тастау', 'Remove bookmark')
+        : L('Добавить в избранное', 'Таңдаулыларға қосу', 'Add bookmark');
+      return `<article class="case-explorer-card"><div class="case-explorer-card-top"><span class="case-explorer-category">${escapeHtml(getCategoryLabel(item.category))}</span><span class="case-explorer-status" data-state="${answered ? (isRight ? 'done' : 'review') : 'new'}">${status}</span><button type="button" class="case-explorer-bookmark" data-explorer-bookmark="${escapeHtml(item.id)}" aria-pressed="${bookmarked}" aria-label="${bookmarkLabel}" title="${bookmarkLabel}">${bookmarked ? '★' : '☆'}</button></div><h2>${title}</h2><p class="case-explorer-description">${description}</p>${law}<button type="button" class="btn btn-gold case-explorer-start" data-explorer-case="${escapeHtml(item.id)}">${L('Открыть кейс', 'Кейсті ашу', 'Open case')} <span aria-hidden="true">→</span></button></article>`;
     }).join('');
+
+    grid.querySelectorAll('[data-explorer-bookmark]').forEach((button) => {
+      button.onclick = () => {
+        const id = button.dataset.explorerBookmark;
+        const wasBookmarked = state.bookmarks.includes(id);
+        if (wasBookmarked) state.bookmarks = state.bookmarks.filter((savedId) => savedId !== id);
+        else state.bookmarks.push(id);
+        let bookmarkSaved = true;
+        try { saveBookmarks(); } catch { bookmarkSaved = false; }
+        if (!bookmarkSaved) {
+          if (wasBookmarked) state.bookmarks.push(id);
+          else state.bookmarks = state.bookmarks.filter((savedId) => savedId !== id);
+          renderCatalogFeedback('bookmarkStorageError');
+          return;
+        }
+        const isSaved = !wasBookmarked;
+        renderCatalogFeedback(isSaved ? 'bookmarkAdded' : 'bookmarkRemoved');
+        if (state.statusFilter === 'bookmarked' && wasBookmarked) {
+          renderCaseList();
+          const nextBookmark = grid.querySelector('[data-explorer-bookmark]');
+          if (nextBookmark) nextBookmark.focus();
+          else renderCatalogFeedback('bookmarksEmpty');
+          return;
+        }
+        const label = isSaved
+          ? L('Убрать из избранного', 'Таңдаулылардан алып тастау', 'Remove bookmark')
+          : L('Добавить в избранное', 'Таңдаулыларға қосу', 'Add bookmark');
+        button.setAttribute('aria-pressed', String(isSaved));
+        button.setAttribute('aria-label', label);
+        button.title = label;
+        button.textContent = isSaved ? '★' : '☆';
+      };
+    });
 
     grid.querySelectorAll('[data-explorer-case]').forEach((button) => {
       button.onclick = () => {
@@ -2614,6 +2718,24 @@
         syncCatalogLocation();
         renderCaseList();
         renderWorkspace();
+      };
+    }
+
+    document.querySelectorAll('[data-catalog-layout]').forEach((button) => {
+      button.onclick = () => {
+        state.catalogLayout = button.dataset.catalogLayout === 'list' ? 'list' : 'grid';
+        const saved = saveCatalogDisplay();
+        updateCatalogDisplayControls();
+        renderCatalogFeedback(saved ? 'layoutSaved' : 'layoutStorageError');
+      };
+    });
+    const densityControl = document.getElementById('caseCatalogDensity');
+    if (densityControl) {
+      densityControl.onchange = () => {
+        state.catalogDensity = ['comfortable', 'compact'].includes(densityControl.value) ? densityControl.value : 'standard';
+        const saved = saveCatalogDisplay();
+        updateCatalogDisplayControls();
+        renderCatalogFeedback(saved ? 'densitySaved' : 'densityStorageError');
       };
     }
 
