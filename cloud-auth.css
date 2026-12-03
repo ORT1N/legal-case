@@ -4,6 +4,9 @@
 .cloud-card h1 { margin: 0 0 8px; font-size: clamp(24px, 5vw, 32px); line-height: 1.2; }
 .cloud-card h2 { margin: 1.2em 0 .25em; font-size: 18px; }
 .cloud-card .cloud-intro { margin-bottom: 24px; }
+.cloud-admin-link { display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0 20px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--ink); text-decoration: none; }
+.cloud-admin-link:hover { border-color: var(--gold); color: var(--gold); }
+.cloud-admin-link:focus-visible { outline: 3px solid var(--focus-ring, var(--gold)); outline-offset: 3px; }
 .cloud-modes, .cloud-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .cloud-modes { margin-bottom: 20px; }
 .cloud-modes button { flex: 1; }
