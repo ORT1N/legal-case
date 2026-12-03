@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { mergeLocalLearningImport, parseLocalLearningImport } from '../local-learning-import.mjs';
+import { availableImportTargets, mergeLocalLearningImport, parseLocalLearningImport } from '../local-learning-import.mjs';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 function storage(seed = {}) {
@@ -58,6 +58,56 @@ test('local restore merges into guest profile and keeps existing answers, bookma
   assert.equal(target.getItem('lc_current_user_v2_competition5'), JSON.stringify({ iin: '123456789012', fio: 'Private Learner' }));
 });
 
+test('local restore can target the selected local profile without changing other profiles', () => {
+  const target = storage({
+    lc_current_user_v2_competition5: JSON.stringify({ iin: '123456789012', fio: 'Private Learner', caseDraftScope: 'u_profile_scope_12345' }),
+    lc_users_v2_competition5: JSON.stringify([{ iin: '123456789012', fio: 'Private Learner' }, { iin: '999999999999', fio: 'Other Learner' }]),
+    lc_user_progress_map_v3_competition5: JSON.stringify({ '123456789012': { 'case-existing': 1 }, '999999999999': { secret: 4 } }),
+    'lc_bookmarks_v4_competition5:123456789012': JSON.stringify(['case-existing']),
+    'lc_case_draft_v1:u_profile_scope_12345:case-existing': 'Keep this profile note'
+  });
+  const session = storage();
+  assert.deepEqual(availableImportTargets(target, session), ['guest', 'profile']);
+  const result = mergeLocalLearningImport({ localStorage: target, sessionStorage: session, imported: archive(), target: 'profile', now: 1 });
+  const progress = JSON.parse(target.getItem('lc_user_progress_map_v3_competition5'));
+  assert.deepEqual(progress['123456789012'], { 'case-existing': 1, 'case-new': 2 });
+  assert.deepEqual(progress['999999999999'], { secret: 4 });
+  assert.deepEqual(JSON.parse(target.getItem('lc_bookmarks_v4_competition5:123456789012')), ['case-existing', 'case-new']);
+  assert.equal(target.getItem('lc_case_draft_v1:u_profile_scope_12345:case-existing'), 'Keep this profile note');
+  assert.equal(target.getItem('lc_case_draft_v1:u_profile_scope_12345:case-new'), 'Imported note');
+  assert.deepEqual(result, { answers: 2, bookmarks: 1, notes: 1, courses: 1 });
+  assert.doesNotMatch(JSON.stringify(parseLocalLearningImport(JSON.stringify(archive()))), /123456789012|Private Learner/);
+});
+
+test('local restore initializes a profile note scope and persists it for the active profile', () => {
+  const target = storage({
+    lc_current_user_v2_competition5: JSON.stringify({ iin: '123456789012', fio: 'Private Learner' }),
+    lc_users_v2_competition5: JSON.stringify([{ iin: '123456789012', fio: 'Private Learner' }])
+  });
+  mergeLocalLearningImport({ localStorage: target, imported: archive(), target: 'profile', now: 123 });
+  const user = JSON.parse(target.getItem('lc_current_user_v2_competition5'));
+  const users = JSON.parse(target.getItem('lc_users_v2_competition5'));
+  assert.match(user.caseDraftScope, /^u_[a-zA-Z0-9_-]{12,60}$/);
+  assert.equal(users[0].caseDraftScope, user.caseDraftScope);
+  assert.equal(target.getItem(`lc_case_draft_v1:${user.caseDraftScope}:case-new`), 'Imported note');
+});
+
+test('local restore targets only an active demo session and keeps its records separate', () => {
+  const target = storage({
+    lc_guest_progress_v4_competition5: JSON.stringify({ guestOnly: 3 }),
+    'lc_bookmarks_v4_competition5:guest': JSON.stringify(['guest-only'])
+  });
+  const session = storage({ lc_demo5: 'active', lc_demo_progress5: JSON.stringify({ 'case-existing': 1 }) });
+  assert.deepEqual(availableImportTargets(target, session), ['guest', 'demo']);
+  mergeLocalLearningImport({ localStorage: target, sessionStorage: session, imported: archive(), target: 'demo', now: 1 });
+  assert.deepEqual(JSON.parse(session.getItem('lc_demo_progress5')), { 'case-existing': 1, 'case-new': 2 });
+  assert.deepEqual(JSON.parse(target.getItem('lc_bookmarks_v4_competition5:demo')), ['case-new']);
+  assert.equal(target.getItem('lc_case_draft_v1:demo:case-new'), 'Imported note');
+  assert.deepEqual(JSON.parse(target.getItem('lc_guest_progress_v4_competition5')), { guestOnly: 3 });
+  assert.deepEqual(JSON.parse(target.getItem('lc_bookmarks_v4_competition5:guest')), ['guest-only']);
+  assert.throws(() => mergeLocalLearningImport({ localStorage: target, sessionStorage: storage(), imported: archive(), target: 'demo' }));
+});
+
 test('failed local storage write rolls back prior guest data', () => {
   const target = storage({ lc_guest_progress_v4_competition5: JSON.stringify({ old: 0 }) });
   const setItem = target.setItem;
@@ -73,12 +123,17 @@ test('restore UI is localized, confirmation-gated, and has no network or Supabas
   const module = read('local-learning-import.mjs');
   const worker = read('sw.js');
   assert.match(html, /id="localDataImport"/);
+  assert.match(html, /id="importLocalTarget"/);
   assert.match(html, /id="importLocalFile"[^>]*type="file"/);
-  assert.match(module, /mergeLocalLearningImport\(\{ localStorage, imported: pending \}\)/);
-  assert.match(module, /window\.confirm\(copy\.confirm\)/);
+  assert.match(module, /mergeLocalLearningImport\(\{ localStorage, sessionStorage, imported: pending, target: target\.value \}\)/);
+  assert.match(module, /availableImportTargets\(localStorage, sessionStorage\)/);
+  assert.match(module, /window\.confirm\(copy\.confirm\.replace\('\{target\}', targetName\)\)/);
   assert.match(module, /button\.disabled = !pending/);
+  assert.match(module, /Академия прогресі осы браузерге ортақ сақталады/);
+  assert.match(module, /Прогресс Академии хранится в браузере совместно/);
+  assert.match(module, /Academy progress remains shared in this browser/);
   for (const locale of ['kk', 'ru', 'en']) assert.match(module, new RegExp(`${locale}: \\{`));
   assert.doesNotMatch(module, /supabase|fetch\(|XMLHttpRequest|navigator\.sendBeacon|service_role|secret_key/i);
-  assert.match(worker, /local-learning-import\.mjs\?v=1/);
-  assert.match(worker, /legal-case-learning-shell-v89/);
+  assert.match(worker, /local-learning-import\.mjs\?v=2/);
+  assert.match(worker, /legal-case-learning-shell-v90/);
 });

@@ -12,7 +12,7 @@ test('cloud account provides a localized path to the separately protected admin 
 
   assert.match(page, /class="cloud-admin-link" href="admin\.html" data-text="adminPanel"/);
   assert.match(page, /cloud-auth\.js\?v=production-7/);
-  assert.match(page, /cloud-auth\.css\?v=5\.3\.6/);
+  assert.match(page, /cloud-auth\.css\?v=5\.3\.7/);
   for (const label of ['Әкімші панеліне кіру', 'Вход в панель администратора', 'Admin panel sign-in']) {
     assert.ok(script.includes(label), `Missing localized label: ${label}`);
   }
