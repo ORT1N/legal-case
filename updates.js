@@ -8,7 +8,8 @@
       signIn: 'Кіру', notice: 'Бұл — сайт интерфейсінің жаңартулары. Заңнама өзгерістері туралы хабарлама емес.',
       eyebrow: 'LEGAL CASE · САЙТ ЖАҢАРТУЛАРЫ', title: 'Сайт жаңартулары', intro: 'Сайтқа енгізілген соңғы өзгерістер. Бұл бөлім заңнама жаңалықтарын жарияламайды.',
       list: 'Жаңартулар тізімі', homeLink: 'Басты бетке оралу', region: 'Қазақстан Республикасы', project: 'Жоба туралы', help: 'Көмек', description: 'LEGAL CASE сайтындағы соңғы өзгерістер. Заңнама жаңалықтары емес.', brandLabel: 'LEGAL CASE — басты бет',
-      entries: [        ['Ағылшын тіліндегі кейстер: теңдік және рим құқығы ұғымдары', 'Толық ағылшын мәтіні тағы 12 кейске қосылды: барлығы 102/150. Рим құқығы кейстері тарихи оқу материалы екенін және қазіргі Қазақстан құқығы емес екенін ашық көрсетеді.'],
+      entries: [        ['Ағылшын тіліндегі кейстер: баланың мүдделері және жер учаскесінің шекаралары', 'Толық ағылшын мәтіні тағы 12 кейске қосылды: барлығы 114/150. Балалар мен жер даулары бойынша жағдайлар жалпы оқу материалы болып қалады; қолданылатын нормалар мен ерекшеліктерді тексеру қажет.'],
+        ['Ағылшын тіліндегі кейстер: теңдік және рим құқығы ұғымдары', 'Толық ағылшын мәтіні тағы 12 кейске қосылды: барлығы 102/150. Рим құқығы кейстері тарихи оқу материалы екенін және қазіргі Қазақстан құқығы емес екенін ашық көрсетеді.'],
         ['Ағылшын тіліндегі кейстер: әкімшілік шешімдер және кінәсіздік презумпциясы', 'Ағылшын тіліндегі толық мәтін тағы 12 кейске қосылды: барлығы 90/150. Бұл жалпы оқу сценарийлері нақты бап көрсетпейді; қолданыстағы заң мен ерекшеліктерді тексеру қажет.'],
 
         ['Ағылшын тіліндегі кейстер: дербес деректер және онлайн мәмілелер', 'Толық ағылшын мәтіні бар кейстер 66-дан 78-ге дейін көбейді. Жалпы оқу сценарийлерінде нақты бап көрсетілмеген; қолданылатын заң мен ерекшеліктерді бөлек тексеру керек.'],
@@ -29,7 +30,8 @@
       signIn: 'Войти', notice: 'Здесь перечислены обновления сайта. Это не уведомления об изменениях законодательства.',
       eyebrow: 'LEGAL CASE · ОБНОВЛЕНИЯ САЙТА', title: 'История обновлений', intro: 'Последние изменения сайта. Этот раздел не публикует новости об изменениях законодательства.',
       list: 'Список обновлений', homeLink: 'Вернуться на главную', region: 'Республика Казахстан', project: 'О проекте', help: 'Помощь', description: 'Последние изменения сайта LEGAL CASE. Не новости законодательства.', brandLabel: 'LEGAL CASE — главная',
-      entries: [        ['Кейсы на английском: равенство и понятия римского права', 'Полный английский текст добавлен ещё для 12 кейсов: теперь он есть у 102 из 150. Для кейсов по римскому праву указано, что это исторический учебный материал, а не современное право Казахстана.'],
+      entries: [        ['Кейсы на английском: интересы ребёнка и границы участков', 'Полный английский текст добавлен ещё для 12 кейсов: теперь он есть у 114 из 150. Сценарии о детях и земельных границах остаются общими учебными материалами; применимые нормы и исключения нужно проверить.'],
+        ['Кейсы на английском: равенство и понятия римского права', 'Полный английский текст добавлен ещё для 12 кейсов: теперь он есть у 102 из 150. Для кейсов по римскому праву указано, что это исторический учебный материал, а не современное право Казахстана.'],
         ['Кейсы на английском: административные решения и презумпция невиновности', 'Полный английский текст добавлен ещё для 12 кейсов: теперь он есть у 90 из 150. В этих общих учебных сценариях не указана конкретная статья; применимое право и исключения нужно проверить.'],
 
         ['Кейсы на английском: персональные данные и электронные сделки', 'Число кейсов с полным английским текстом выросло с 66 до 78. Общие учебные сценарии не содержат конкретной статьи закона; применимые нормы и исключения нужно проверять отдельно.'],
@@ -50,7 +52,8 @@
       signIn: 'Sign in', notice: 'These are website interface updates. They are not notices about changes to the law.',
       eyebrow: 'LEGAL CASE · SITE UPDATES', title: 'Update history', intro: 'Recent changes to the website. This page does not report legal changes.',
       list: 'Update list', homeLink: 'Back to home', region: 'Republic of Kazakhstan', project: 'About the project', help: 'Help', description: 'Recent LEGAL CASE website updates. Not legal news.', brandLabel: 'LEGAL CASE home',
-      entries: [        ['English cases: equality and Roman law concepts', 'Complete English text is now available for 12 more cases, bringing coverage to 102 of 150. Roman law cases are clearly marked as historical learning material, not current Kazakhstan law.'],
+      entries: [        ['English cases: children’s interests and land boundaries', 'Complete English text is now available for 12 more cases, bringing coverage to 114 of 150. The child-related and land-boundary scenarios remain general learning materials; verify applicable law and exceptions.'],
+        ['English cases: equality and Roman law concepts', 'Complete English text is now available for 12 more cases, bringing coverage to 102 of 150. Roman law cases are clearly marked as historical learning material, not current Kazakhstan law.'],
         ['English cases: administrative decisions and presumption of innocence', 'Complete English text is now available for 12 more cases, bringing coverage to 90 of 150. These general learning scenarios do not identify a specific statutory article; verify applicable law and exceptions.'],
 
         ['English cases: personal data and online transactions', 'The English catalog now provides complete text for 78 cases, up from 66. These general learning scenarios do not identify a specific statutory article; verify applicable law and exceptions separately.'],
