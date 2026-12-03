@@ -8,6 +8,7 @@
   const CASE_DRAFT_MAX_LENGTH = 4000;
   const EXAM_SESSION_KEY = 'lc_exam_attempt_v1';
   const EXAM_DURATION_MS = 10 * 60 * 1000;
+  let catalogScrollSaveTimer = null;
 
   const STORAGE_KEYS = {
     LANG: 'lc_lang',
@@ -3092,6 +3093,10 @@
     }
 
     window.addEventListener('popstate', (event) => {
+      if (catalogScrollSaveTimer !== null) {
+        window.clearTimeout(catalogScrollSaveTimer);
+        catalogScrollSaveTimer = null;
+      }
       const restoredState = event.state && typeof event.state === 'object' && !Array.isArray(event.state)
         ? event.state
         : {};
@@ -3106,6 +3111,18 @@
       }
       if (Number.isFinite(scrollY)) requestAnimationFrame(() => window.scrollTo(0, Math.max(0, scrollY)));
     });
+
+    window.addEventListener('scroll', () => {
+      if (catalogScrollSaveTimer !== null) window.clearTimeout(catalogScrollSaveTimer);
+      catalogScrollSaveTimer = window.setTimeout(() => {
+        catalogScrollSaveTimer = null;
+        const currentState = window.history.state && typeof window.history.state === 'object' && !Array.isArray(window.history.state)
+          ? window.history.state
+          : {};
+        if (currentState.lcCatalog !== true) return;
+        window.history.replaceState({ ...currentState, lcCatalogScrollY: window.scrollY }, '', window.location.href);
+      }, 180);
+    }, { passive: true });
 
     const cleanBack = document.getElementById('cleanBack');
     if (cleanBack) cleanBack.onclick = () => {
