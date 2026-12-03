@@ -29,7 +29,7 @@ test('goals, methodology, FAQ, and team pages expose complete English UI entries
 test('English FAQ text is available and IIN handling is described without overstating security', () => {
   const app = read('app.js');
   const faqData = app.slice(app.indexOf('const FAQ_DATA'), app.indexOf('const PRIVACY_TEXT'));
-  assert.equal((faqData.match(/\ben:/g) || []).length, 8);
+  assert.equal((faqData.match(/\ben:/g) || []).length, 18);
   assert.match(faqData, /Never send an IIN to LEGAL AI/);
   assert.match(faqData, /official certificate verification is active/);
   assert.match(faqData, /150 learning cases across 16 areas/);
