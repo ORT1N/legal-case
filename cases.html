@@ -29,6 +29,7 @@
 </style>
 <link rel="stylesheet" href="visual.css?v=global-redesign-3" /><link rel="stylesheet" href="global-design.css?v=phase6" />
   <link rel="stylesheet" href="card-system.css?v=card-system-1">
+  <link rel="stylesheet" href="breadcrumbs.css?v=breadcrumbs-1">
 </head>
 <body class="theme-navy clean-trainer catalog-mode">
   <a class="skip-link" href="#caseWorkspace" data-i18n="skip_main">Мазмұнға өту</a>
@@ -172,6 +173,7 @@
 (()=>{const b=document.body;try{b.classList.toggle('clean-light',localStorage.getItem('lc_clean_theme')==='light')}catch(e){}document.getElementById('cleanTheme').onclick=()=>{b.classList.toggle('clean-light');try{localStorage.setItem('lc_clean_theme',b.classList.contains('clean-light')?'light':'dark')}catch(e){}};document.getElementById('cleanFull').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await b.requestFullscreen()}catch(e){}}})();
 </script><script src="visual.js?v=design-system-2"></script>
   <script defer src="design-controls.js?v=2"></script>
+  <script defer src="breadcrumbs.js?v=breadcrumbs-1"></script>
   <script defer src="pwa.js?v=3"></script>
   <script defer src="site-search.js?v=3"></script>
   <script defer src="mobile-navigation.js?v=1"></script>
