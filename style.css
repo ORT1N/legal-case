@@ -151,9 +151,14 @@ body.theme-navy {
 
 /* FAQ & TEAM */
 .faq-list { display: flex; flex-direction: column; gap: 12px; max-width: 860px; }
-.faq-q { width: 100%; text-align: left; padding: 18px 20px; background: none; border: none; color: #ffffff; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.faq-q { width: 100%; text-align: left; padding: 18px 20px; background: none; border: none; color: #ffffff; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.faq-q::marker { content: ''; }
+.faq-q::-webkit-details-marker { display: none; }
+.faq-q:focus-visible { outline: 3px solid var(--gold, #e5b84b); outline-offset: 2px; border-radius: 8px; }
 .faq-a { display: none; padding: 14px 20px 18px; color: var(--ink-muted); font-size: 14px; border-top: 1px solid var(--line); }
-.faq-item.open .faq-a { display: block; }
+.faq-item[open] .faq-a { display: block; }
+.faq-item[open] .faq-toggle { transform: rotate(45deg); }
+.faq-toggle { transition: transform 180ms ease; }
 
 .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .team-card { padding: 28px 24px; text-align: center; }
