@@ -1368,6 +1368,102 @@
       law: 'Educational material — verify current law and procedures',
       options: Object.freeze(["Identify the participants, timeline, evidence, and possible remedies","Assess only the latest document","Ignore the new participant","Replace analysis with a personal opinion"]),
       explanation: "Identify the participants, timeline, evidence, and possible remedies. In this scenario, identify the participants, timeline, evidence, and possible remedies The source case does not identify a specific statutory article. Tax rules and response deadlines can change. Verify the current procedure with an official source. This general learning scenario is not individual tax advice."
+    }),
+    'v5-17-1': Object.freeze({
+      sourceFingerprint: '639b60eb',
+      title: "Evidence in civil proceedings — First step",
+      desc: "A party to a civil dispute relies on an oral agreement. What is the most reasonable action?",
+      law: 'Educational material — verify current law and procedure',
+      options: Object.freeze(["Assess whether the available evidence is relevant and admissible under the applicable procedure","Treat the dispute as automatically resolved","Destroy the documents","Ignore the circumstances"]),
+      explanation: "Assess whether the available evidence is relevant and admissible under the applicable procedure. In this scenario, assess whether the available evidence is relevant and admissible under the applicable procedure. The source case does not identify a specific statutory article. Rules on oral agreements and evidence vary by claim and procedure; verify the current rules. This general learning scenario is not individual legal advice."
+    }),
+    'v5-17-2': Object.freeze({
+      sourceFingerprint: 'ce7398a2',
+      title: "Evidence in civil proceedings — Evidence",
+      desc: "A party to a civil dispute relies on an oral agreement. Which materials would help establish the facts first?",
+      law: 'Educational material — verify current law and procedure',
+      options: Object.freeze(["Anonymous rumors","Correspondence and records showing performance of obligations","Unrelated promotional materials","Unsupported assumptions"]),
+      explanation: "Correspondence and records showing performance of obligations. In this scenario, correspondence and records showing performance of obligations. The source case does not identify a specific statutory article. Rules on oral agreements and evidence vary by claim and procedure; verify the current rules. This general learning scenario is not individual legal advice."
+    }),
+    'v5-17-3': Object.freeze({
+      sourceFingerprint: '1860d383',
+      title: "Evidence in civil proceedings — Objection",
+      desc: "A party to a civil dispute relies on an oral agreement. The other party denies the facts. How should that objection be assessed?",
+      law: 'Educational material — verify current law and procedure',
+      options: Object.freeze(["Always believe the first party","Stop checking the evidence","Compare the parties’ positions with the documents: correspondence and records of performance","Treat silence as an admission"]),
+      explanation: "Compare the parties’ positions with the documents: correspondence and records of performance. In this scenario, compare the parties’ positions with the documents: correspondence and records of performance The source case does not identify a specific statutory article. Rules on oral agreements and evidence vary by claim and procedure; verify the current rules. This general learning scenario is not individual legal advice."
+    }),
+    'v5-17-4': Object.freeze({
+      sourceFingerprint: 'd86a3cd9',
+      title: "Evidence in civil proceedings — Legal classification",
+      desc: "A party to a civil dispute relies on an oral agreement. How should a legal assessment be prepared when facts are incomplete?",
+      law: 'Educational material — verify current law and procedure',
+      options: Object.freeze(["Apply any familiar statute","Choose a rule by its title without reading it","Guarantee the outcome in advance","Clarify the facts, applicable rules, and exceptions"]),
+      explanation: "Clarify the facts, applicable rules, and exceptions. In this scenario, clarify the facts, applicable rules, and exceptions The source case does not identify a specific statutory article. Rules on oral agreements and evidence vary by claim and procedure; verify the current rules. This general learning scenario is not individual legal advice."
+    }),
+    'v5-17-5': Object.freeze({
+      sourceFingerprint: 'e16bbceb',
+      title: "Evidence in civil proceedings — Procedure",
+      desc: "A party to a civil dispute relies on an oral agreement. What should be checked before seeking protection?",
+      law: 'Educational material — verify current law and procedure',
+      options: Object.freeze(["The authority’s competence, deadlines, and required documents","Only how well-known the authority is","Only what acquaintances think","Nothing; deadlines are always the same"]),
+      explanation: "The authority’s competence, deadlines, and required documents. In this scenario, check the authority’s competence, deadlines, and required documents The source case does not identify a specific statutory article. Rules on oral agreements and evidence vary by claim and procedure; verify the current rules. This general learning scenario is not individual legal advice."
+    }),
+    'v5-17-6': Object.freeze({
+      sourceFingerprint: 'df649c34',
+      title: "Evidence in civil proceedings — Comprehensive analysis",
+      desc: "A party to a civil dispute relies on an oral agreement. Conflicting documents and a new participant have emerged. How should the analysis be structured?",
+      law: 'Educational material — verify current law and procedure',
+      options: Object.freeze(["Assess only the latest document","Identify the participants, timeline, evidence, and possible remedies","Ignore the new participant","Replace analysis with a personal opinion"]),
+      explanation: "Identify the participants, timeline, evidence, and possible remedies. In this scenario, identify the participants, timeline, evidence, and possible remedies The source case does not identify a specific statutory article. Rules on oral agreements and evidence vary by claim and procedure; verify the current rules. This general learning scenario is not individual legal advice."
+    }),
+    'v5-18-1': Object.freeze({
+      sourceFingerprint: '1d2c8eec',
+      title: "Cross-border contract — First step",
+      desc: "Companies from different countries disagree about performance of a contract. What is the most reasonable action?",
+      law: 'Educational material — verify current law and procedure',
+      options: Object.freeze(["Treat the dispute as automatically resolved","Identify the governing law and the competent forum under the contract and applicable rules","Destroy the documents","Ignore the circumstances"]),
+      explanation: "Identify the governing law and the competent forum under the contract and applicable rules. In this scenario, identify the governing law and the competent forum under the contract and applicable rules. The source case does not identify a specific statutory article. Cross-border disputes can depend on the governing law, forum, and treaty or contract terms. Verify the applicable rules with a qualified source. This general learning scenario is not individual legal advice."
+    }),
+    'v5-18-2': Object.freeze({
+      sourceFingerprint: '1788f997',
+      title: "Cross-border contract — Evidence",
+      desc: "Companies from different countries disagree about performance of a contract. Which materials would help establish the facts first?",
+      law: 'Educational material — verify current law and procedure',
+      options: Object.freeze(["Anonymous rumors","Unrelated promotional materials","The contract and its dispute-resolution clause","Unsupported assumptions"]),
+      explanation: "The contract and its dispute-resolution clause. In this scenario, the contract and its dispute-resolution clause. The source case does not identify a specific statutory article. Cross-border disputes can depend on the governing law, forum, and treaty or contract terms. Verify the applicable rules with a qualified source. This general learning scenario is not individual legal advice."
+    }),
+    'v5-18-3': Object.freeze({
+      sourceFingerprint: 'bf9dd300',
+      title: "Cross-border contract — Objection",
+      desc: "Companies from different countries disagree about performance of a contract. The other party denies the facts. How should that objection be assessed?",
+      law: 'Educational material — verify current law and procedure',
+      options: Object.freeze(["Always believe the first party","Stop checking the evidence","Treat silence as an admission","Compare the parties’ positions with the documents: the contract and dispute-resolution clause"]),
+      explanation: "Compare the parties’ positions with the documents: the contract and dispute-resolution clause. In this scenario, compare the parties’ positions with the documents: the contract and dispute-resolution clause The source case does not identify a specific statutory article. Cross-border disputes can depend on the governing law, forum, and treaty or contract terms. Verify the applicable rules with a qualified source. This general learning scenario is not individual legal advice."
+    }),
+    'v5-18-4': Object.freeze({
+      sourceFingerprint: 'c02a3bda',
+      title: "Cross-border contract — Legal classification",
+      desc: "Companies from different countries disagree about performance of a contract. How should a legal assessment be prepared when facts are incomplete?",
+      law: 'Educational material — verify current law and procedure',
+      options: Object.freeze(["Clarify the facts, applicable rules, and exceptions","Apply any familiar statute","Choose a rule by its title without reading it","Guarantee the outcome in advance"]),
+      explanation: "Clarify the facts, applicable rules, and exceptions. In this scenario, clarify the facts, applicable rules, and exceptions The source case does not identify a specific statutory article. Cross-border disputes can depend on the governing law, forum, and treaty or contract terms. Verify the applicable rules with a qualified source. This general learning scenario is not individual legal advice."
+    }),
+    'v5-18-5': Object.freeze({
+      sourceFingerprint: '1eeabf1a',
+      title: "Cross-border contract — Procedure",
+      desc: "Companies from different countries disagree about performance of a contract. What should be checked before seeking protection?",
+      law: 'Educational material — verify current law and procedure',
+      options: Object.freeze(["Only how well-known the authority is","The authority’s competence, deadlines, and required documents","Only what acquaintances think","Nothing; deadlines are always the same"]),
+      explanation: "The authority’s competence, deadlines, and required documents. In this scenario, check the authority’s competence, deadlines, and required documents The source case does not identify a specific statutory article. Cross-border disputes can depend on the governing law, forum, and treaty or contract terms. Verify the applicable rules with a qualified source. This general learning scenario is not individual legal advice."
+    }),
+    'v5-18-6': Object.freeze({
+      sourceFingerprint: 'bd4acd8f',
+      title: "Cross-border contract — Comprehensive analysis",
+      desc: "Companies from different countries disagree about performance of a contract. Conflicting documents and a new participant have emerged. How should the analysis be structured?",
+      law: 'Educational material — verify current law and procedure',
+      options: Object.freeze(["Assess only the latest document","Ignore the new participant","Identify the participants, timeline, evidence, and possible remedies","Replace analysis with a personal opinion"]),
+      explanation: "Identify the participants, timeline, evidence, and possible remedies. In this scenario, identify the participants, timeline, evidence, and possible remedies The source case does not identify a specific statutory article. Cross-border disputes can depend on the governing law, forum, and treaty or contract terms. Verify the applicable rules with a qualified source. This general learning scenario is not individual legal advice."
     })
   });
 
