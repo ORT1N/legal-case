@@ -1,17 +1,25 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="system">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#0B1528">
+  <meta id="themeColorMeta" name="theme-color" content="#0B1528">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>Администрирование · LEGAL CASE</title>
-  <link rel="stylesheet" href="admin.css?v=admin-health-1">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('lc_admin_theme_v1');
+        document.documentElement.dataset.theme = ['dark', 'light', 'system'].includes(saved) ? saved : 'system';
+      } catch { document.documentElement.dataset.theme = 'system'; }
+    })();
+  </script>
+  <link rel="stylesheet" href="admin.css?v=admin-theme-1">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
-  <script defer src="admin.js?v=admin-health-1"></script>
+  <script defer src="admin.js?v=admin-theme-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -21,6 +29,11 @@
       <span>LEGAL CASE <small data-copy="admin">Администрирование</small></span>
     </a>
     <div class="top-actions">
+      <select id="adminThemeSelect" class="theme-select" data-copy-label="theme" aria-label="Тема административной панели">
+        <option value="system" data-copy="themeSystem">Системная</option>
+        <option value="light" data-copy="themeLight">Светлая</option>
+        <option value="dark" data-copy="themeDark">Тёмная</option>
+      </select>
       <nav class="languages" aria-label="Language" data-copy-label="language">
         <button type="button" data-lang="kk" aria-pressed="false">KZ</button>
         <button type="button" data-lang="ru" aria-pressed="true">RU</button>
