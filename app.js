@@ -317,7 +317,7 @@
       team_title: 'Project team',
       team_sub: 'Republic of Kazakhstan · LEGAL CASE',
       back_catalog: '← Case catalog', exam_content_notice: 'The exam content is currently available in Kazakh and Russian.',
-      english_content_notice: 'English interface. Case descriptions, explanations and legal references are currently available in Kazakh and Russian.'
+      english_content_notice: 'English interface. Full English translations are available for {translated} of {total} published cases. Other case content remains available in Kazakh and Russian.'
     }
   };
 
@@ -1036,7 +1036,14 @@
     const demo = document.getElementById('demoNotice');
     if (demo) demo.textContent = L('Учебная версия • Данные хранятся в этом браузере. Не вводите реальные ИИН и конфиденциальные данные.','Оқу нұсқасы • Деректер осы браузерде сақталады. Нақты ЖСН мен құпия деректерді енгізбеңіз.','Learning demo • Data stays in this browser. Do not enter real IIN or confidential information.');
     const languageNotice = document.getElementById('caseLanguageNotice');
-    if (languageNotice) { languageNotice.textContent = I18N[state.lang].english_content_notice || ''; languageNotice.hidden = state.lang !== 'en'; }
+    if (languageNotice) {
+      const publishedCases = state.cases.filter((item) => item.status === 'published');
+      const translatedCases = publishedCases.filter((item) => window.hasCompleteLegalCaseEnglishTranslation?.(item)).length;
+      languageNotice.textContent = (I18N[state.lang].english_content_notice || '')
+        .replace('{translated}', String(translatedCases))
+        .replace('{total}', String(publishedCases.length));
+      languageNotice.hidden = state.lang !== 'en';
+    }
     renderUserStatus();
     renderCategoryFilters();
     renderCaseList();
@@ -1142,7 +1149,7 @@
     const recommendation = select(state.cases, state.progress);
     const item = recommendation.item;
     if (item) {
-      const itemTitle = item.title?.[state.lang] || item.title?.ru || item.title?.kk || L('Кейс', 'Кейс', 'Case');
+      const itemTitle = localizeCase(item.title, item, 'title') || L('Кейс', 'Кейс', 'Case');
       const categoryTitle = item.category ? getCategoryLabel(item.category) : '';
       title.textContent = itemTitle;
       category.textContent = categoryTitle;
@@ -1150,9 +1157,9 @@
       link.href = `cases.html?view=trainer&case=${encodeURIComponent(item.id)}`;
       link.setAttribute('aria-label', `${itemTitle}${categoryTitle ? ` — ${categoryTitle}` : ''}`);
       note.textContent = recommendation.kind === 'focus'
-        ? L('Кейс из отрасли, где раньше возникали ошибки.', 'Бұрын қате жіберілген сала бойынша кейс.', 'A new case from an area where earlier answers were incorrect. Case content is in Kazakh and Russian.')
+        ? L('Кейс из отрасли, где раньше возникали ошибки.', 'Бұрын қате жіберілген сала бойынша кейс.', `A new case from an area where earlier answers were incorrect.${state.lang === 'en' && !window.hasCompleteLegalCaseEnglishTranslation?.(item) ? ' Case content is in Kazakh and Russian.' : ''}`)
         : recommendation.kind === 'review'
-          ? L('Неразобранных кейсов не осталось — повторите кейс с ошибкой.', 'Жаңа кейстер қалмады — қате кеткен кейсті қайталаңыз.', 'No new cases remain. Review a case you answered incorrectly. Case content is in Kazakh and Russian.')
+          ? L('Неразобранных кейсов не осталось — повторите кейс с ошибкой.', 'Жаңа кейстер қалмады — қате кеткен кейсті қайталаңыз.', `No new cases remain. Review a case you answered incorrectly.${state.lang === 'en' && !window.hasCompleteLegalCaseEnglishTranslation?.(item) ? ' Case content is in Kazakh and Russian.' : ''}`)
           : L('Подбор использует ответы, сохранённые в этом браузере.', 'Ұсыныс осы браузерде сақталған жауаптарды пайдаланады.', 'This suggestion uses answers saved in this browser. Case content is in Kazakh and Russian.');
       return;
     }
@@ -1186,7 +1193,7 @@
     if (note) note.textContent = L(
       'Избранное хранится в этом браузере.',
       'Таңдаулы кейстер осы браузерде сақталады.',
-      'Favorites are stored in this browser. Case content is currently in Kazakh and Russian.'
+      'Favorites are stored in this browser. Case translations are being added gradually.'
     );
     if (empty) {
       empty.hidden = favorites.length > 0;
@@ -1198,7 +1205,7 @@
       const row = document.createElement('li');
       const link = document.createElement('a');
       link.href = `cases.html?view=trainer&case=${encodeURIComponent(item.id)}`;
-      link.textContent = item.title?.[state.lang] || item.title?.ru || item.title?.kk || L('Кейс', 'Кейс', 'Case');
+      link.textContent = localizeCase(item.title, item, 'title') || L('Кейс', 'Кейс', 'Case');
       row.append(link);
       list.append(row);
     }
@@ -1242,14 +1249,15 @@
     if (state.publicSearch.trim()) {
       const q = state.publicSearch.trim().toLowerCase();
       list = list.filter((c) => {
-        const text = `${c.title.ru} ${c.title.kk} ${c.desc.ru} ${c.desc.kk} ${c.law}`.toLowerCase();
+        const english = window.getLegalCaseEnglishTranslation?.(c);
+        const text = `${c.title.ru} ${c.title.kk} ${c.desc.ru} ${c.desc.kk} ${c.law} ${english ? [english.title, english.desc, english.law, ...(english.options || []), english.explanation].join(' ') : ''}`.toLowerCase();
         return text.includes(q);
       });
     }
     if (state.caseSort === 'title-asc' || state.caseSort === 'title-desc') {
       const direction = state.caseSort === 'title-asc' ? 1 : -1;
-      const locale = state.lang === 'kk' ? 'kk' : 'ru';
-      list.sort((a, b) => direction * a.title[locale].localeCompare(b.title[locale], locale));
+      const locale = state.lang === 'kk' ? 'kk' : state.lang === 'en' ? 'en' : 'ru';
+      list.sort((a, b) => direction * localizeCase(a.title, a, 'title').localeCompare(localizeCase(b.title, b, 'title'), locale));
     }
     return list;
   }
@@ -1421,7 +1429,7 @@
             <span>${star}${getCategoryLabel(item.category)}</span>
             <span>${badge}</span>
           </div>
-          <div class="case-item-title">${escapeHtml(localizeCase(item.title))}</div>
+          <div class="case-item-title">${escapeHtml(localizeCase(item.title, item, 'title'))}</div>
         </button>
       `;
     }).join('');
@@ -1439,9 +1447,23 @@
     updateScoreDisplay();
   }
 
-  function localizeCase(value) {
+  function localizeCase(value, item = null, field = '') {
+    if (item && field && typeof window.localizeLegalCaseField === 'function') {
+      return window.localizeLegalCaseField(item, field, state.lang);
+    }
+    if (Array.isArray(value)) return value;
     if (value && typeof value === 'object') return value[state.lang] || value.ru || value.kk || '';
     return value || '';
+  }
+
+  function officialCaseSourceLink(item) {
+    if (state.lang !== 'en' || !window.hasCompleteLegalCaseEnglishTranslation?.(item)) return '';
+    const sourceUrl = window.getLegalCaseEnglishTranslation?.(item)?.sourceUrl;
+    try {
+      const url = new URL(sourceUrl);
+      if (url.protocol !== 'https:' || url.hostname !== 'adilet.zan.kz') return '';
+      return `<a href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">${L('Официальный источник', 'Ресми дереккөз', 'Official legal source')}</a>`;
+    } catch { return ''; }
   }
 
   function renderCaseExplorer(filtered) {
@@ -1475,9 +1497,11 @@
       const isRight = answered && state.progress[item.id] === item.correct;
       const bookmarked = state.bookmarks.includes(item.id);
       const status = answered ? (isRight ? L('Решён верно', 'Дұрыс шешілді', 'Solved correctly') : L('Есть ошибка', 'Қате бар', 'Review needed')) : L('Не пройден', 'Өтілмеген', 'Not started');
-      const title = escapeHtml(localizeCase(item.title));
-      const description = escapeHtml(localizeCase(item.desc));
-      const law = item.law ? `<p class="case-explorer-law"><strong>${L('Норма:', 'Норма:', 'Legal reference:')}</strong> ${escapeHtml(item.law)}</p>` : '';
+      const title = escapeHtml(localizeCase(item.title, item, 'title'));
+      const description = escapeHtml(localizeCase(item.desc, item, 'desc'));
+      const caseLaw = localizeCase(item.law, item, 'law');
+      const sourceLink = officialCaseSourceLink(item);
+      const law = caseLaw ? `<p class="case-explorer-law"><strong>${L('Норма:', 'Норма:', 'Legal reference:')}</strong> ${escapeHtml(caseLaw)} ${sourceLink}</p>` : '';
       const bookmarkLabel = bookmarked
         ? L('Убрать из избранного', 'Таңдаулылардан алып тастау', 'Remove bookmark')
         : L('Добавить в избранное', 'Таңдаулыларға қосу', 'Add bookmark');
@@ -1556,8 +1580,13 @@
     const showHint = state.hintShownForCase === current.id;
     const caseDraft = readCaseDraft(current.id);
 
-    const contentLang = state.lang === 'en' ? 'ru' : state.lang;
-    const optionsHtml = (current.options[contentLang] || current.options.ru || []).map((opt, idx) => {
+    const currentTitle = localizeCase(current.title, current, 'title');
+    const currentDescription = localizeCase(current.desc, current, 'desc');
+    const currentLaw = localizeCase(current.law, current, 'law');
+    const currentOptions = localizeCase(current.options, current, 'options') || [];
+    const currentExplanation = localizeCase(current.explanation, current, 'explanation');
+    const sourceLink = officialCaseSourceLink(current);
+    const optionsHtml = currentOptions.map((opt, idx) => {
       let cls = 'option-btn';
       if (hasAnswered) {
         if (idx === current.correct) cls += ' is-correct';
@@ -1567,14 +1596,15 @@
     }).join('');
 
     const hintHtml = (!hasAnswered && showHint)
-      ? `<div class="hint-box"><strong>${L('Нормативный ориентир:', 'Нормативтік бағдар:', 'Legal reference:')}</strong> ${escapeHtml(current.law)}</div>`
+      ? `<div class="hint-box"><strong>${L('Нормативный ориентир:', 'Нормативтік бағдар:', 'Legal reference:')}</strong> ${escapeHtml(currentLaw)} ${sourceLink}</div>`
       : '';
 
     const explanationHtml = hasAnswered
       ? `<div class="explanation-box">
           <p id="caseAnswerFeedback" class="case-answer-feedback" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"><strong>${chosen === current.correct ? L('Верно.', 'Дұрыс.', 'Correct.') : L('Неверно.', 'Қате.', 'Incorrect.')}</strong></p>
-          <strong>${t('ws_basis')} ${escapeHtml(current.law)}</strong>
-          <div>${escapeHtml(current.explanation[contentLang] || current.explanation.ru || '')}</div>
+          <strong>${t('ws_basis')} ${escapeHtml(currentLaw)}</strong>
+          <div>${escapeHtml(currentExplanation)}</div>
+          ${sourceLink}
         </div>`
       : '';
 
@@ -1586,8 +1616,8 @@
           <button type="button" class="btn btn-outline btn-xs" id="toggleBookmarkBtn">${isBookmarked ? (state.lang === 'en' ? '★ Bookmarked' : state.lang === 'kk' ? '★ Таңдаулыда' : '★ В избранном') : t('ws_bookmark_btn')}</button>
         </div>
       </div>
-      <h3 class="ws-title">${escapeHtml(current.title[contentLang] || current.title.ru || '')}</h3>
-      <div class="ws-desc">${escapeHtml(current.desc[contentLang] || current.desc.ru || '')}</div>
+      <h3 class="ws-title">${escapeHtml(currentTitle)}</h3>
+      <div class="ws-desc">${escapeHtml(currentDescription)}</div>
       <section class="case-draft-panel" aria-labelledby="caseDraftLabel">
         <label id="caseDraftLabel" for="caseReasoningDraft">${L('Черновик разбора','Жағдайды талдау жазбасы','Case analysis draft')}</label>
         <textarea id="caseReasoningDraft" maxlength="${CASE_DRAFT_MAX_LENGTH}" rows="5" aria-describedby="caseDraftStatus" placeholder="${L('Запишите ход рассуждений или вопросы к кейсу…','Талдау жолын немесе кейске қатысты сұрақтарыңызды жазыңыз…','Write your reasoning or questions about this case…')}">${escapeHtml(caseDraft)}</textarea>
@@ -2934,8 +2964,8 @@
       ? L('Ответы и время попытки сохраняются в этой вкладке. Экзамен не меняет общий прогресс.', 'Жауаптар мен уақыт осы қойындыда сақталады. Емтихан жалпы оқу барысын өзгертпейді.', 'Answers and time are saved in this tab. This exam does not change overall progress.')
       : L('Не удалось сохранить попытку в этой вкладке. Не закрывайте страницу до завершения.', 'Әрекетті осы қойындыда сақтау мүмкін болмады. Аяқталғанша бетті жаппаңыз.', 'This attempt could not be saved in this tab. Keep the page open until you finish.');
     const questions = exam.items.map((item, index) => {
-      const options = item.options?.[state.lang] || item.options?.ru || item.options?.kk || [];
-      return `<fieldset><legend>${index + 1}. ${escapeHtml(localizeCase(item.title))}</legend><p>${escapeHtml(localizeCase(item.desc))}</p>${options.map((option, choice) => `<label class="v5-option"><input type="radio" name="exam${index}" value="${choice}" ${exam.answers[index] === choice ? 'checked' : ''}> ${escapeHtml(option)}</label>`).join('')}</fieldset>`;
+      const options = localizeCase(item.options, item, 'options') || [];
+      return `<fieldset><legend>${index + 1}. ${escapeHtml(localizeCase(item.title, item, 'title'))}</legend><p>${escapeHtml(localizeCase(item.desc, item, 'desc'))}</p>${options.map((option, choice) => `<label class="v5-option"><input type="radio" name="exam${index}" value="${choice}" ${exam.answers[index] === choice ? 'checked' : ''}> ${escapeHtml(option)}</label>`).join('')}</fieldset>`;
     }).join('');
     area.innerHTML = `
       <h2>${L('Экзамен • 10 минут', 'Емтихан • 10 минут', 'Practice exam • 10 minutes')} <span id="examClock" role="timer" aria-live="off">10:00</span></h2>
@@ -2970,7 +3000,7 @@
     const area = document.getElementById('v5Exam');
     if (!area) return;
     area.hidden = false;
-    area.innerHTML = `<h2>${L('Результат учебного экзамена', 'Оқу емтиханының нәтижесі', 'Practice exam result')}: ${score}/${completed.items.length}</h2><p>${L('Результат не является официальной оценкой и не изменяет учебный прогресс. Ответы показаны после завершения попытки.', 'Нәтиже ресми баға емес және оқу барысын өзгертпейді. Жауаптар әрекет аяқталғаннан кейін көрсетілді.', 'This is not an official grade and does not change learning progress. Answers are shown after the attempt ends.')}</p>${completed.items.map((item, index) => `<p>${completed.answers[index] === item.correct ? '✓' : '✗'} ${escapeHtml(localizeCase(item.title))} — ${escapeHtml(localizeCase(item.explanation))}</p>`).join('')}`;
+    area.innerHTML = `<h2>${L('Результат учебного экзамена', 'Оқу емтиханының нәтижесі', 'Practice exam result')}: ${score}/${completed.items.length}</h2><p>${L('Результат не является официальной оценкой и не изменяет учебный прогресс. Ответы показаны после завершения попытки.', 'Нәтиже ресми баға емес және оқу барысын өзгертпейді. Жауаптар әрекет аяқталғаннан кейін көрсетілді.', 'This is not an official grade and does not change learning progress. Answers are shown after the attempt ends.')}</p>${completed.items.map((item, index) => `<p>${completed.answers[index] === item.correct ? '✓' : '✗'} ${escapeHtml(localizeCase(item.title, item, 'title'))} — ${escapeHtml(localizeCase(item.explanation, item, 'explanation'))}</p>`).join('')}`;
     updateExamTrigger();
   }
 

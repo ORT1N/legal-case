@@ -92,7 +92,7 @@ test('case catalog filters can be shared in a direct URL', () => {
   assert.match(app, /sort: state\.caseSort/);
   assert.match(app, /window\.addEventListener\('popstate'/);
   assert.match(casesPage, /id="caseSortSelect"/);
-  assert.match(app, /localeCompare\(b\.title\[locale\], locale\)/);
+  assert.match(app, /localeCompare\(localizeCase\(b\.title, b, 'title'\), locale\)/);
 });
 
 test('case catalog empty state offers an accessible filter reset', () => {

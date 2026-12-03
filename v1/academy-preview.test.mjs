@@ -22,3 +22,14 @@ test('academy presents recent local practice results in all supported languages'
   assert.match(script, /progress\.exams=progress\.exams\.slice\(0,10\)/);
   assert.match(script, /item\.textContent=/);
 });
+
+test('academy uses verified English case translations when a published case has them', () => {
+  const html = read('academy-preview.html');
+  const script = read('academy-preview.js');
+  assert.ok(html.indexOf('case-translations.en.js?v=1') < html.indexOf('academy-preview.js?v=v1.1.6'));
+  assert.match(script, /function caseField\(obj,item=null,field=''/);
+  assert.match(script, /caseField\(current\.title,current,'title'\)/);
+  assert.match(script, /caseField\(current\.desc,current,'desc'\)/);
+  assert.match(script, /caseField\(current\.options,current,'options'\)/);
+  assert.match(script, /caseField\(c\.options,c,'options'\)/);
+});

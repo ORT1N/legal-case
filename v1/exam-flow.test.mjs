@@ -19,15 +19,15 @@ test('practice exam resumes its tab-scoped attempt and never renders answers bef
   assert.match(app, /restoreActiveExam\(\);[\s\S]{0,120}applyTranslations\(\);[\s\S]{0,80}if \(exam\) startExamTimer\(\)/);
   assert.match(app, /sessionStorage\.removeItem\(EXAM_SESSION_KEY\)/);
   assert.match(app, /Correct answers and explanations appear only after the attempt ends/);
-  assert.match(drawExam, /localizeCase\(item\.title\)/);
-  assert.match(drawExam, /item\.options\?\.\[state\.lang\] \|\| item\.options\?\.ru \|\| item\.options\?\.kk/);
+  assert.match(drawExam, /localizeCase\(item\.title, item, 'title'\)/);
+  assert.match(drawExam, /localizeCase\(item\.options, item, 'options'\)/);
   assert.doesNotMatch(drawExam, /item\.correct|item\.explanation/);
   assert.match(finishExam, /item\.correct/);
-  assert.match(finishExam, /localizeCase\(item\.explanation\)/);
+  assert.match(finishExam, /localizeCase\(item\.explanation, item, 'explanation'\)/);
   assert.match(app, /caseDraftStorageKey/);
-  assert.match(page, /app\.js\?v=global-redesign-16/);
-  assert.match(worker, /legal-case-learning-shell-v42/);
-  assert.match(worker, /app\.js\?v=global-redesign-16/);
+  assert.match(page, /app\.js\?v=global-redesign-17/);
+  assert.match(worker, /legal-case-learning-shell-v44/);
+  assert.match(worker, /app\.js\?v=global-redesign-17/);
   assert.doesNotMatch(app.slice(app.indexOf('function saveActiveExam()'), app.indexOf('function renderCompetition()')), /fetch\(|supabase|email|iin/i);
 });
 

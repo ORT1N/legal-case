@@ -42,9 +42,9 @@ test('category selection stays in the catalog and explorer uses escaped case con
   const explorer = app.slice(app.indexOf('function renderCaseExplorer('), app.indexOf('function renderWorkspace()'));
 
   assert.doesNotMatch(categoryHandler, /catalog-mode/);
-  assert.match(app, /function localizeCase\(value\)/);
-  assert.match(explorer, /escapeHtml\(localizeCase\(item\.title\)\)/);
-  assert.match(explorer, /escapeHtml\(localizeCase\(item\.desc\)\)/);
+  assert.match(app, /function localizeCase\(value, item = null, field = ''\)/);
+  assert.match(explorer, /escapeHtml\(localizeCase\(item\.title, item, 'title'\)\)/);
+  assert.match(explorer, /escapeHtml\(localizeCase\(item\.desc, item, 'desc'\)\)/);
   assert.match(explorer, /state\.catalogView = 'trainer'/);
   assert.match(explorer, /state\.explorerPage = Number\(button\.dataset\.page\)/);
 });
@@ -69,7 +69,7 @@ test('trainer drafts recover per local profile without leaving the browser', () 
   assert.match(app, /Сохраняется только в этом браузере\. Не вводите ИИН и конфиденциальные данные\./);
   assert.match(app, /caseDraftStorageKey\(caseId, true\)/);
   assert.doesNotMatch(app.slice(app.indexOf('function readCaseDraft(caseId)'), app.indexOf('function bookmarkKey()')), /fetch\(|supabase|cloud|email|iin/i);
-  assert.match(page, /app\.js\?v=global-redesign-16/);
-  assert.match(worker, /legal-case-learning-shell-v42/);
-  assert.match(worker, /app\.js\?v=global-redesign-16/);
+  assert.match(page, /app\.js\?v=global-redesign-17/);
+  assert.match(worker, /legal-case-learning-shell-v44/);
+  assert.match(worker, /app\.js\?v=global-redesign-17/);
 });

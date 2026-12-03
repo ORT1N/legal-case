@@ -11,6 +11,7 @@ on:
       - "academy-preview.css"
       - "academy-preview.js"
       - "cases.js"
+      - "case-translations.en.js"
       - ".github/workflows/academy-v1-checks.yml"
 
 jobs:
@@ -40,7 +41,7 @@ jobs:
             const asset = raw.split(/[?#]/, 1)[0];
             if (asset && !existsSync(asset)) throw new Error('Missing local Academy asset: ' + asset);
           }
-          for (const required of ['data-lang="kk"', 'data-lang="ru"', 'data-lang="en"', 'id="courseCatalog"', 'id="lessonChoices"', 'id="courseProgress"', 'v1.1.5']) {
+          for (const required of ['data-lang="kk"', 'data-lang="ru"', 'data-lang="en"', 'id="courseCatalog"', 'id="lessonChoices"', 'id="courseProgress"', 'v1.1.6', 'case-translations.en.js?v=1']) {
             if (!html.includes(required)) throw new Error('Missing Academy control: ' + required);
           }
           const css = readFileSync('academy-preview.css', 'utf8');
