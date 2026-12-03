@@ -5,6 +5,16 @@ body.theme-navy{overflow-wrap:anywhere}.header-inner{min-height:64px;gap:8px;pad
 }
 @media(max-width:380px){.brand-sub{display:none}.brand-logo{height:30px;max-width:34px}.brand-title{font-size:11px}.header-actions{gap:4px}.site-theme-toggle,.burger{width:36px;min-width:36px}.lang-btn{padding:8px 5px}.hero h1{font-size:23px}}
 
+.lc-settings summary{position:relative}
+.lc-site-notice{border:1px solid var(--line);border-radius:12px;background:var(--surface-hover);padding:12px;display:grid;gap:6px}
+.lc-site-notice h3{font-size:14px;line-height:1.35;margin:0;color:var(--ink)}
+.lc-site-notice p{font-size:12px;line-height:1.5;margin:0;color:var(--ink-muted)}
+.lc-site-notice a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;border:1px solid var(--line);border-radius:9px;padding:7px 10px;color:var(--ink);font-weight:600;text-decoration:none}
+.lc-site-notice a:hover,.lc-site-notice a:focus-visible{background:var(--surface);border-color:var(--gold);outline:2px solid transparent;box-shadow:0 0 0 2px var(--gold)}
+.lc-site-notice-dot{position:absolute;right:5px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--danger);box-shadow:0 0 0 2px var(--surface)}
+.lc-settings summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:380px){.lc-settings-panel{right:0;max-width:calc(100vw - 20px)}}
+
 /* Premium Legal phase 1 */
 .theme-navy .hero{background:radial-gradient(ellipse at 85% 15%,rgba(192,151,66,.12),transparent 55%),var(--bg)}
 .theme-navy .hero-card,.theme-navy .card-link{border-radius:20px;box-shadow:0 12px 32px #0002}
