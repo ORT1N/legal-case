@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>Бұлттық аккаунт · LEGAL CASE</title>
   <link rel="stylesheet" href="style.css?v=v1-design-2">
-  <link rel="stylesheet" href="cloud-auth.css?v=5.3.5">
+  <link rel="stylesheet" href="cloud-auth.css?v=5.3.6">
   <link rel="stylesheet" href="visual.css?v=global-redesign-4">
   <link rel="stylesheet" href="global-design.css?v=phase9">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
@@ -15,6 +15,7 @@
   <script defer src="case-progress-sync.js?v=1"></script>
   <script defer src="cloud-auth.js?v=production-7"></script>
   <script type="module" src="local-learning-export.mjs?v=1"></script>
+  <script type="module" src="local-learning-import.mjs?v=1"></script>
   <script src="legal-icons.js?v=icons-1"></script>
   <script defer src="visual.js?v=design-system-5"></script>
   <script defer src="design-controls.js?v=2"></script>
@@ -50,6 +51,14 @@
         <select id="localExportSource"></select>
         <button id="exportLocalData" type="button" class="btn btn-outline">Жергілікті деректерді жүктеу</button>
         <p id="localExportStatus" role="status" aria-live="polite"></p>
+      </section>
+      <section id="localDataImport" class="account-data-export" aria-labelledby="localDataImportTitle">
+        <h2 id="localDataImportTitle" data-local-import-title>Жергілікті оқу деректерін қалпына келтіру</h2>
+        <p data-local-import-intro>Өз браузеріңізге бұрын жүктелген LEGAL CASE JSON файлын таңдаңыз. Деректер тек қонақ профиліне біріктіріледі, бар жауаптар мен жазбалар ауыстырылмайды және ешқайда жіберілмейді. Жазбаларда жеке мәлімет болуы мүмкін.</p>
+        <label for="importLocalFile" data-local-import-file-label>Экспорт файлы</label>
+        <input id="importLocalFile" type="file" accept=".json,application/json">
+        <button id="importLocalData" type="button" class="btn btn-outline" disabled>Деректерді қонақ профиліне біріктіру</button>
+        <p id="localImportStatus" role="status" aria-live="polite"></p>
       </section>
       <div id="guest" hidden>
         <div class="cloud-modes" role="group" id="modes">
