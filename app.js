@@ -96,6 +96,7 @@
       st_bookmarked: 'Таңдаулы',
       case_search_placeholder: 'Мәтіннен немесе баптан іздеу…', sort_default: 'Әдепкі рет',
       sort_title_asc: 'Атауы: A–Я', sort_title_desc: 'Атауы: Я–A', sort_label: 'Сұрыптау',
+      case_content_language: 'Кейс тілі', case_language_all: 'Барлық тілдер', case_language_kk: 'Қазақша', case_language_ru: 'Орысша', case_language_en: 'Ағылшынша',
       catalog_view_label: 'Карточка көрінісі', catalog_view_grid: 'Тор', catalog_view_list: 'Тізім',
       catalog_density_label: 'Карточка тығыздығы', density_comfortable: 'Кең', density_standard: 'Қалыпты', density_compact: 'Ықшам',
       faq_title: 'Жиі қойылатын сұрақтар (FAQ)',
@@ -216,6 +217,7 @@
       st_bookmarked: 'Избранное',
       case_search_placeholder: 'Поиск по тексту или статье…', sort_default: 'По умолчанию',
       sort_title_asc: 'Название: А–Я', sort_title_desc: 'Название: Я–А', sort_label: 'Сортировка',
+      case_content_language: 'Язык кейса', case_language_all: 'Все языки', case_language_kk: 'Казахский', case_language_ru: 'Русский', case_language_en: 'Английский',
       catalog_view_label: 'Вид карточек', catalog_view_grid: 'Сетка', catalog_view_list: 'Список',
       catalog_density_label: 'Плотность карточек', density_comfortable: 'Свободная', density_standard: 'Обычная', density_compact: 'Компактная',
       faq_title: 'Часто задаваемые вопросы (FAQ)',
@@ -281,6 +283,7 @@
       ws_basis: 'Legal reference:', ws_hint_btn: 'Show legal reference', ws_bookmark_btn: '★ Save bookmark',
       case_search_placeholder: 'Search case text or legal reference…', sort_default: 'Default order',
       sort_title_asc: 'Title: A–Z', sort_title_desc: 'Title: Z–A', sort_label: 'Sort',
+      case_content_language: 'Case language', case_language_all: 'All languages', case_language_kk: 'Kazakh', case_language_ru: 'Russian', case_language_en: 'English',
       catalog_view_label: 'Card view', catalog_view_grid: 'Grid', catalog_view_list: 'List',
       catalog_density_label: 'Card density', density_comfortable: 'Comfortable', density_standard: 'Standard', density_compact: 'Compact',
       cases_page_title: 'Legal Case — Case library',
@@ -402,6 +405,7 @@
     cases: [],
     selectedCategory: 'all',
     statusFilter: 'all',
+    contentLanguage: 'all',
     caseSort: 'default',
     explorerPage: 1,
     catalogView: 'catalog',
@@ -1236,6 +1240,9 @@
 
   function getFilteredCases() {
     let list = getPublishedCases();
+    if (state.contentLanguage !== 'all') {
+      list = list.filter((item) => window.hasCaseContentLanguage?.(item, state.contentLanguage) === true);
+    }
     if (state.selectedCategory !== 'all') {
       list = list.filter((c) => c.category === state.selectedCategory);
     }
@@ -1271,8 +1278,10 @@
     const params = new URLSearchParams(window.location.search);
     const category = params.get('category');
     const status = params.get('status');
+    const contentLanguage = params.get('caseLanguage');
     state.selectedCategory = LEGAL_CATEGORIES.some((item) => item.id === category) ? category : 'all';
     state.statusFilter = ['all', 'unsolved', 'wrong', 'bookmarked'].includes(status) ? status : 'all';
+    state.contentLanguage = ['all', 'kk', 'ru', 'en'].includes(contentLanguage) ? contentLanguage : 'all';
     const sort = params.get('sort');
     state.caseSort = ['default', 'title-asc', 'title-desc'].includes(sort) ? sort : 'default';
     state.publicSearch = (params.get('q') || '').slice(0, 120);
@@ -1290,6 +1299,8 @@
     if (search) search.value = state.publicSearch;
     const sortControl = document.getElementById('caseSortSelect');
     if (sortControl) sortControl.value = state.caseSort;
+    const contentLanguageControl = document.getElementById('caseContentLanguage');
+    if (contentLanguageControl) contentLanguageControl.value = state.contentLanguage;
     document.querySelectorAll('[data-stfilter]').forEach((button) => {
       button.classList.toggle('active', button.dataset.stfilter === state.statusFilter);
     });
@@ -1301,6 +1312,7 @@
     const values = {
       category: state.selectedCategory === 'all' ? '' : state.selectedCategory,
       status: state.statusFilter === 'all' ? '' : state.statusFilter,
+      caseLanguage: state.contentLanguage === 'all' ? '' : state.contentLanguage,
       sort: state.caseSort === 'default' ? '' : state.caseSort,
       q: state.publicSearch.trim().slice(0, 120),
       page: state.explorerPage > 1 ? String(state.explorerPage) : '',
@@ -1397,6 +1409,7 @@
       list.querySelector('[data-reset-case-filters]').onclick = () => {
         state.selectedCategory = 'all';
         state.statusFilter = 'all';
+        state.contentLanguage = 'all';
         state.caseSort = 'default';
         state.publicSearch = '';
         state.explorerPage = 1;
@@ -1404,6 +1417,8 @@
         if (search) search.value = '';
         const sortControl = document.getElementById('caseSortSelect');
         if (sortControl) sortControl.value = 'default';
+        const contentLanguageControl = document.getElementById('caseContentLanguage');
+        if (contentLanguageControl) contentLanguageControl.value = 'all';
         document.querySelectorAll('[data-stfilter]').forEach((button) => {
           button.classList.toggle('active', button.dataset.stfilter === 'all');
         });
@@ -1483,8 +1498,10 @@
       grid.innerHTML = `<div class="case-explorer-empty lc-card" data-lc-card-kind="case" data-lc-card-state="empty"><p class="lc-card__state" role="status">${L('Подходящих кейсов не найдено. Измените фильтры или поиск.', 'Сәйкес кейстер табылмады. Сүзгілерді немесе іздеуді өзгертіңіз.', 'No cases match. Change your filters or search.')}</p><button type="button" class="btn btn-outline" data-explorer-reset>${L('Сбросить фильтры', 'Сүзгілерді тазарту', 'Reset filters')}</button></div>`;
       grid.querySelector('[data-explorer-reset]').onclick = () => {
         state.selectedCategory = 'all'; state.statusFilter = 'all'; state.caseSort = 'default'; state.publicSearch = ''; state.explorerPage = 1;
+        state.contentLanguage = 'all';
         const search = document.getElementById('publicCaseSearch'); if (search) search.value = '';
         const sort = document.getElementById('caseSortSelect'); if (sort) sort.value = 'default';
+        const contentLanguage = document.getElementById('caseContentLanguage'); if (contentLanguage) contentLanguage.value = 'all';
         document.querySelectorAll('[data-stfilter]').forEach((button) => button.classList.toggle('active', button.dataset.stfilter === 'all'));
         syncCatalogLocation('push'); renderCategoryFilters(); renderCaseList();
       };
@@ -3098,6 +3115,19 @@
         if (filtered.length && !filtered.some((item) => item.id === state.selectedCaseId)) {
           state.selectedCaseId = filtered[0].id;
         }
+        syncCatalogLocation('push');
+        renderCaseList();
+        renderWorkspace();
+      };
+    }
+
+    const contentLanguageControl = document.getElementById('caseContentLanguage');
+    if (contentLanguageControl) {
+      contentLanguageControl.onchange = () => {
+        state.contentLanguage = ['all', 'kk', 'ru', 'en'].includes(contentLanguageControl.value) ? contentLanguageControl.value : 'all';
+        state.explorerPage = 1;
+        const filtered = getFilteredCases();
+        if (!filtered.some((item) => item.id === state.selectedCaseId)) state.selectedCaseId = filtered[0]?.id || null;
         syncCatalogLocation('push');
         renderCaseList();
         renderWorkspace();

@@ -98,6 +98,15 @@
             <option value="title-desc" data-i18n="sort_title_desc">Атауы: Я–A / Название: Я–А</option>
           </select>
         </label>
+        <label class="case-sort-control" for="caseContentLanguage">
+          <span data-i18n="case_content_language">Язык кейса</span>
+          <select id="caseContentLanguage" aria-label="Язык кейса" data-i18n-aria-label="case_content_language">
+            <option value="all" data-i18n="case_language_all">Все языки</option>
+            <option value="kk" data-i18n="case_language_kk">Казахский</option>
+            <option value="ru" data-i18n="case_language_ru">Русский</option>
+            <option value="en" data-i18n="case_language_en">Английский</option>
+          </select>
+        </label>
         <div class="case-catalog-view" role="group" aria-label="Вид каталога" data-i18n-aria-label="catalog_view_label">
           <span data-i18n="catalog_view_label">Вид карточек</span>
           <div class="case-catalog-view-buttons">
@@ -168,8 +177,9 @@
 
   <script src="cases.js?v=5.1.6"></script>
   <script src="case-translations.en.js?v=1"></script>
+  <script src="case-language-filter.js?v=1"></script>
   <script src="glossary.js?v=5.0"></script>
-<script src="app.js?v=global-redesign-17"></script>
+<script src="app.js?v=global-redesign-18"></script>
 <script>
 (()=>{const b=document.body;try{b.classList.toggle('clean-light',localStorage.getItem('lc_clean_theme')==='light')}catch(e){}document.getElementById('cleanTheme').onclick=()=>{b.classList.toggle('clean-light');try{localStorage.setItem('lc_clean_theme',b.classList.contains('clean-light')?'light':'dark')}catch(e){}};document.getElementById('cleanFull').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await b.requestFullscreen()}catch(e){}}})();
 </script><script src="visual.js?v=design-system-3"></script>
