@@ -58,7 +58,11 @@ export function sanitizeAcademyProgress(value) {
     && Number.isInteger(exam.score) && exam.score >= 0 && exam.score <= 100
     && typeof exam.at === 'string' && Number.isFinite(Date.parse(exam.at))
     && typeof exam.category === 'string' && SAFE_ID.test(exam.category))
-    .slice(0, 10).map(({ at, category, score }) => ({ at, category, score })) : [];
+    .slice(0, 10).map(({ at, category, score, attemptId }) => ({
+      at, category, score,
+      ...(typeof attemptId === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(attemptId)
+        ? { attemptId } : {})
+    })) : [];
   return { courses, exams };
 }
 
@@ -75,7 +79,8 @@ export function mergeAcademyProgress(current, incoming) {
     };
   }
   const exams = [...merged.exams, ...added.exams];
-  const unique = new Map(exams.map((exam) => [`${exam.at}|${exam.category}|${exam.score}`, exam]));
+  const unique = new Map(added.exams.map((exam) => [exam.attemptId || `${exam.at}|${exam.category}|${exam.score}`, exam]));
+  for (const exam of merged.exams) unique.set(exam.attemptId || `${exam.at}|${exam.category}|${exam.score}`, exam);
   merged.exams = [...unique.values()].sort((a, b) => Date.parse(a.at) - Date.parse(b.at)).slice(-10);
   return merged;
 }
