@@ -62,7 +62,7 @@ test('Academy sync UI uses verified Auth, explicit actions and conditional updat
   assert.match(pageCopy, /cloudIntro:.*оқу жазбасына қосылмайды/);
   assert.match(pageCopy, /cloudIntro:.*в запись об обучении не включаются/);
   assert.match(pageCopy, /cloudIntro:.*not included in the learning record/);
-  assert.match(worker, /legal-case-learning-shell-v80/);
+  assert.match(worker, /legal-case-learning-shell-v81/);
   assert.match(worker, /vendor\/supabase-js-2\.120\.0\.js/);
   assert.match(worker, /cloud-config\.js\?v=production-1/);
   assert.match(worker, /academy-cloud-progress-core\.mjs/);
