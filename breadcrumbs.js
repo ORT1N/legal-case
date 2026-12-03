@@ -10,14 +10,15 @@
     'methodology.html': 'methodology',
     'team.html': 'team',
     'project.html': 'project',
+    'updates.html': 'updates',
     'legal-ai-kk.html': 'ai',
     'legal-ai-ru.html': 'ai',
     'legal-ai-en.html': 'ai'
   };
   const labels = {
-    kk: { home: 'Басты бет', cases: 'Кейстер', academy: 'Академия', concepts: 'Құқықтық ұғымдар', help: 'Көмек', goals: 'Мақсаттар', methodology: 'Әдістеме', team: 'Команда', project: 'Жоба туралы', ai: 'LEGAL AI', trail: 'Навигациялық жол' },
-    ru: { home: 'Главная', cases: 'Кейсы', academy: 'Академия права', concepts: 'Правовые понятия', help: 'Помощь', goals: 'Цели', methodology: 'Методика', team: 'Команда', project: 'О проекте', ai: 'LEGAL AI', trail: 'Навигационная цепочка' },
-    en: { home: 'Home', cases: 'Cases', academy: 'Academy', concepts: 'Legal concepts', help: 'Help', goals: 'Goals', methodology: 'Methodology', team: 'Team', project: 'About', ai: 'LEGAL AI', trail: 'Breadcrumb' }
+    kk: { home: 'Басты бет', cases: 'Кейстер', academy: 'Академия', concepts: 'Құқықтық ұғымдар', help: 'Көмек', goals: 'Мақсаттар', methodology: 'Әдістеме', team: 'Команда', project: 'Жоба туралы', updates: 'Жаңартулар', ai: 'LEGAL AI', trail: 'Навигациялық жол' },
+    ru: { home: 'Главная', cases: 'Кейсы', academy: 'Академия права', concepts: 'Правовые понятия', help: 'Помощь', goals: 'Цели', methodology: 'Методика', team: 'Команда', project: 'О проекте', updates: 'Обновления', ai: 'LEGAL AI', trail: 'Навигационная цепочка' },
+    en: { home: 'Home', cases: 'Cases', academy: 'Academy', concepts: 'Legal concepts', help: 'Help', goals: 'Goals', methodology: 'Methodology', team: 'Team', project: 'About', updates: 'Updates', ai: 'LEGAL AI', trail: 'Breadcrumb' }
   };
 
   const file = window.location.pathname.split('/').pop() || 'index.html';

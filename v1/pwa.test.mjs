@@ -7,10 +7,10 @@ const read = (file) => readFileSync(new URL(file, root), 'utf8');
 
 test('offline learning shell is versioned and excludes authenticated routes', () => {
   const worker = read('sw.js');
-  assert.match(worker, /legal-case-learning-shell-v34/);
-  assert.ok(worker.includes('./ed-home.css?v=home-brand-10'));
+  assert.match(worker, /legal-case-learning-shell-v35/);
+  assert.ok(worker.includes('./ed-home.css?v=home-brand-11'));
   assert.ok(worker.includes('./cases.js?v=5.1.5'));
-  assert.ok(worker.includes('./home-layout-controls.mjs?v=6'));
+  assert.ok(worker.includes('./home-layout-controls.mjs?v=7'));
   assert.ok(worker.includes('./home-layout-core.mjs'));
   assert.match(worker, /app\.js\?v=global-redesign-13/);
   assert.match(worker, /global-design\.css\?v=phase6/);
@@ -22,7 +22,7 @@ test('offline learning shell is versioned and excludes authenticated routes', ()
 
 test('service worker cache contains static learning pages and no user records', () => {
   const worker = read('sw.js');
-  for (const page of ['index.html', 'en.html', 'cases.html', 'academy-preview.html', 'legal-code.html']) {
+  for (const page of ['index.html', 'en.html', 'cases.html', 'academy-preview.html', 'legal-code.html', 'updates.html']) {
     assert.ok(worker.includes(`./${page}`));
   }
   assert.doesNotMatch(worker, /localStorage|sessionStorage|service_role|SUPABASE_SERVICE_ROLE/);
@@ -52,7 +52,7 @@ test('install prompt appears only when supported and follows the selected langua
 });
 
 test('public content pages expose the app manifest and register the offline shell', () => {
-  for (const page of ['academy-preview.html', 'cases.html', 'en.html', 'faq.html', 'goals.html', 'index.html', 'legal-code.html', 'legal-ai-en.html', 'legal-ai-kk.html', 'legal-ai-ru.html', 'methodology.html', 'project.html', 'team.html']) {
+  for (const page of ['academy-preview.html', 'cases.html', 'en.html', 'faq.html', 'goals.html', 'index.html', 'legal-code.html', 'legal-ai-en.html', 'legal-ai-kk.html', 'legal-ai-ru.html', 'methodology.html', 'project.html', 'team.html', 'updates.html']) {
     const html = read(page);
     assert.match(html, /manifest\.webmanifest/, `${page} should expose the manifest`);
     assert.match(html, /pwa\.js\?v=3/, `${page} should register the latest offline update behavior`);
