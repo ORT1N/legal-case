@@ -20,12 +20,12 @@
       } catch { document.documentElement.dataset.theme = 'system'; }
     })();
   </script>
-  <link rel="stylesheet" href="admin.css?v=admin-design-review-1">
+  <link rel="stylesheet" href="admin.css?v=admin-navigation-review-1">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
-  <script defer src="admin.js?v=admin-design-review-1"></script>
+  <script defer src="admin.js?v=admin-navigation-review-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -249,6 +249,14 @@
         </div>
         <div class="health-toolbar"><p id="designReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="designReviewRefresh" class="button secondary" type="button" data-copy="designReviewRefresh">Проверить снова</button></div>
         <ul id="designReviewMetrics" class="health-list" aria-live="polite"></ul>
+      </section>
+      <section id="navigationReviewPanel" class="panel health-panel navigation-review-panel" hidden aria-labelledby="navigationReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="navigationReviewTitle" data-copy="navigationReviewTitle">Обзор навигации</h2><p class="muted" data-copy="navigationReviewIntro">Сравниваются верхние меню и переключатели языка опубликованных главных страниц KZ/RU и EN. Проверка не открывает маршруты и не охватывает все ссылки сайта.</p></div>
+          <button id="closeNavigationReview" class="button secondary" type="button" data-copy="navigationReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="navigationReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="navigationReviewRefresh" class="button secondary" type="button" data-copy="navigationReviewRefresh">Проверить снова</button></div>
+        <ul id="navigationReviewMetrics" class="health-list" aria-live="polite"></ul>
       </section>
     </section>
 
