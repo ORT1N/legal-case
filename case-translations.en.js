@@ -29,6 +29,20 @@
         'The employer may schedule a 12-hour night shift.'
       ]),
       explanation: 'Article 31 allows an employment contract from age 16. Article 33 requires the employment contract to be concluded in writing. Article 69 limits working time for employees aged 16–18 to 36 hours per week, and Article 76 prohibits night work for employees under 18. Article 31 requires a legal representative to sign in the specific cases listed in paragraph 2; its general age-16 rule in paragraph 1 does not state that requirement. Other restrictions may apply to particular types of work. This is a learning scenario, not individual legal advice.'
+    }),
+    'lc-3': Object.freeze({
+      sourceFingerprint: 'b2e22927',
+      title: 'Returning a jacket that is still in good condition',
+      desc: 'A buyer purchases a jacket and later finds that the size does not fit. Five days have passed; it has not been worn, and its tags and receipt are intact. The shop refuses to accept it. What can the buyer request?',
+      law: 'Law of the Republic of Kazakhstan On Protection of Consumer Rights, Articles 14 and 30',
+      sourceUrl: 'https://adilet.zan.kz/eng/docs/Z100000274_',
+      options: Object.freeze([
+        'The shop is right; money is returned only if the item has a factory defect.',
+        'The buyer may request an exchange within 14 calendar days; if the seller does not have the required item for exchange, the buyer may request a refund, subject to statutory exceptions.',
+        'An exchange or return is allowed only on the day of purchase.',
+        'The shop must return only 50% of the price.'
+      ]),
+      explanation: 'Article 14 provides a right to exchange a non-food item of proper quality within 14 days after it is transferred to the buyer. Article 30 requires the item to be unused, with its marketable condition, consumer properties, seals and labels preserved; where the seller lacks the required goods for exchange, the buyer may return the item and receive the amount paid. Statutory exceptions apply. This is a learning scenario, not individual legal advice.'
     })
   });
 
