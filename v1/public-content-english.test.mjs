@@ -28,7 +28,7 @@ test('goals, methodology, FAQ, and team pages expose complete English UI entries
 
 test('English FAQ text is available and IIN handling is described without overstating security', () => {
   const app = read('app.js');
-  const faqData = app.slice(app.indexOf('const FAQ_DATA'), app.indexOf('const PRIVACY_TEXT'));
+  const faqData = read('legal-help-data.js');
   assert.equal((faqData.match(/\ben:/g) || []).length, 18);
   assert.match(faqData, /Never send an IIN to LEGAL AI/);
   assert.match(faqData, /official certificate verification is active/);

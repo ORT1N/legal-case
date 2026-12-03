@@ -20,11 +20,12 @@
       } catch { document.documentElement.dataset.theme = 'system'; }
     })();
   </script>
-  <link rel="stylesheet" href="admin.css?v=admin-academy-review-1">
+  <link rel="stylesheet" href="admin.css?v=admin-legal-help-1">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
-  <script defer src="admin.js?v=admin-academy-review-1"></script>
+  <script defer src="legal-help-data.js?v=1"></script>
+  <script defer src="admin.js?v=admin-legal-help-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -226,6 +227,20 @@
         </div>
         <p id="academyReviewStatus" class="muted" role="status" aria-live="polite"></p>
         <ul id="academyReviewTracks" class="academy-review-tracks" aria-live="polite"></ul>
+      </section>
+      <section id="legalHelpPanel" class="panel health-panel legal-help-panel" hidden aria-labelledby="legalHelpTitle">
+        <div class="translation-heading">
+          <div><h2 id="legalHelpTitle" data-copy="legalHelpTitle">LEGAL HELP Center</h2><p class="muted" data-copy="legalHelpIntro">Просмотр опубликованных общих ответов KZ/RU/EN. Личные обращения и данные учеников не читаются; публикация и редактирование здесь недоступны.</p></div>
+          <button id="closeLegalHelp" class="button secondary" type="button" data-copy="legalHelpClose">К модулям</button>
+        </div>
+        <div class="academy-review-toolbar legal-help-toolbar">
+          <div><label for="legalHelpLocale" data-copy="legalHelpLanguage">Язык ответа</label><select id="legalHelpLocale"><option value="kk">Қазақша · KZ</option><option value="ru">Русский · RU</option><option value="en">English · EN</option></select></div>
+          <div><label for="legalHelpTopic" data-copy="legalHelpTopic">Тема</label><select id="legalHelpTopic"><option value="all" data-copy="legalHelpAll">Все темы</option><option value="about" data-copy="legalHelpAbout">Платформа</option><option value="learning" data-copy="legalHelpLearning">Обучение</option><option value="account" data-copy="legalHelpAccount">Аккаунт</option><option value="privacy" data-copy="legalHelpPrivacy">Данные и приватность</option><option value="ai" data-copy="legalHelpAi">LEGAL AI</option></select></div>
+          <div><label for="legalHelpAdminSearch" data-copy="legalHelpSearch">Поиск по вопросам</label><input id="legalHelpAdminSearch" type="search" maxlength="100" autocomplete="off" data-copy-placeholder="legalHelpSearchPlaceholder" placeholder="Текст вопроса или ответа"></div>
+          <button id="legalHelpRefresh" class="button secondary" type="button" data-copy="legalHelpRefresh">Обновить обзор</button>
+        </div>
+        <p id="legalHelpAdminStatus" class="muted" role="status" aria-live="polite"></p>
+        <ol id="legalHelpEntries" class="legal-help-entries" aria-live="polite"></ol>
       </section>
     </section>
 
