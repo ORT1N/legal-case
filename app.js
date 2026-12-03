@@ -3242,6 +3242,7 @@
 
     const privacyFooterBtn = document.getElementById('openPrivacyFooterBtn');
     if (privacyFooterBtn) privacyFooterBtn.onclick = () => openModal('privacyModal');
+    if (new URLSearchParams(window.location.search).get('openPrivacy') === '1') openModal('privacyModal');
 
     document.querySelectorAll('[data-close]').forEach((btn) => {
       btn.onclick = () => closeModal(btn.dataset.close);
