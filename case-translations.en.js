@@ -113,6 +113,20 @@
         'A fine may be imposed only after 1:00 a.m.'
       ]),
       explanation: 'Article 437 restricts noisy work in or outside a dwelling that interferes with normal rest and is not urgently necessary from 10:00 p.m. to 9:00 a.m. It sets a separate schedule for entertainment venues in residential buildings and areas: 10:00 p.m. to 9:00 a.m. on weekdays, and 11:00 p.m. to 10:00 a.m. on weekends and public holidays. Therefore, the restriction for apartment noise on a weekday begins at 10:00 p.m. This is a learning scenario, not individual legal advice.'
+    }),
+    'lc-10': Object.freeze({
+      sourceFingerprint: '3cf5be74',
+      title: 'Your rights when an administrative-offence protocol is drawn up',
+      desc: 'A police officer is drawing up a protocol about an administrative offence. The person disagrees with the facts written in it. What should they do?',
+      law: 'Code of the Republic of Kazakhstan on Administrative Offences, Articles 744 and 803',
+      sourceUrl: 'https://adilet.zan.kz/eng/docs/K1400000235',
+      options: Object.freeze([
+        'Tear up the protocol.',
+        'Write the objections in the protocol, sign to confirm it was reviewed, and obtain a copy.',
+        'Never sign; the case will automatically be closed.',
+        'Take the officer’s identification card.'
+      ]),
+      explanation: 'Articles 744 and 803 provide rights that include reviewing case materials, giving explanations and remarks, using a defence counsel, and receiving a copy of the protocol. A person who disagrees may write objections in the protocol and sign to confirm they reviewed it; signing does not mean admitting guilt. Refusing to sign does not automatically close the case. The person may state the reasons for refusing. This is a learning scenario, not individual legal advice.'
     })
   });
 
