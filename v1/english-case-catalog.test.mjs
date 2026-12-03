@@ -1,23 +1,49 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 import test from 'node:test';
 
 const root = new URL('../', import.meta.url);
 const read = (file) => readFileSync(new URL(file, root), 'utf8');
 
-test('case catalog provides an English UI and clearly labels untranslated legal content', () => {
+test('case catalog provides an English UI and reports translation coverage accurately', () => {
   const page = read('cases.html');
   const app = read('app.js');
   const cases = read('cases.js');
+  const translationScript = read('case-translations.en.js');
   assert.match(page, /data-lang="en">EN/);
   assert.match(page, /id="caseLanguageNotice"/);
   assert.match(page, /data-i18n-placeholder="case_search_placeholder"/);
-  assert.match(app, /english_content_notice: 'English interface\./);
+  assert.match(page, /case-translations\.en\.js\?v=1/);
+  assert.match(app, /english_content_notice: 'English interface\.[^']*\{translated\} of \{total\}/);
+  assert.match(app, /hasCompleteLegalCaseEnglishTranslation/);
   assert.match(app, /englishAvailable = Boolean\(document\.querySelector\('\.lang-btn\[data-lang="en"\]'\)\)/);
   assert.match(app, /englishDocument = document\.documentElement\.lang === 'en' && !englishAvailable/);
-  assert.match(app, /const contentLang = state\.lang === 'en' \? 'ru' : state\.lang/);
+  assert.match(app, /currentOptions = localizeCase\(current\.options, current, 'options'\)/);
+  assert.match(app, /currentExplanation = localizeCase\(current\.explanation, current, 'explanation'\)/);
   assert.match(cases, /id: 'consumer'.*en: 'Consumer rights'/);
   assert.match(app, /case_search_placeholder: 'Search case text or legal reference/);
+  assert.match(translationScript, /sourceFingerprint:/);
+  assert.match(translationScript, /sourceUrl: 'https:\/\/adilet\.zan\.kz\/eng\/docs\/K1500000414'/);
+  assert.match(app, /url\.hostname !== 'adilet\.zan\.kz'/);
+});
+
+test('English case text is complete, official-source-linked, and only applies to unchanged source cases', () => {
+  const sandbox = { window: {} };
+  runInNewContext(read('cases.js') + '; globalThis.cases = INITIAL_CASES;', sandbox);
+  runInNewContext(read('case-translations.en.js'), sandbox);
+  const published = sandbox.cases.filter((item) => item.status === 'published');
+  const translated = published.filter((item) => sandbox.window.hasCompleteLegalCaseEnglishTranslation(item));
+  assert.equal(published.length, 150);
+  assert.equal(translated.length, 1);
+  const source = published.find((item) => item.id === 'lc-1');
+  const translation = sandbox.window.getLegalCaseEnglishTranslation(source);
+  assert.equal(translation.options.length, source.options.ru.length);
+  assert.match(translation.explanation, /Article 113/);
+  assert.equal(sandbox.window.localizeLegalCaseField(source, 'title', 'en'), translation.title);
+  const editedSource = { ...source, desc: { ...source.desc, ru: `${source.desc.ru} edited` } };
+  assert.equal(sandbox.window.getLegalCaseEnglishTranslation(editedSource), null);
+  assert.equal(sandbox.window.localizeLegalCaseField(editedSource, 'title', 'en'), source.title.ru);
 });
 
 test('all additional legal-area filter labels have English text', () => {
