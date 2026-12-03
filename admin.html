@@ -20,11 +20,11 @@
       } catch { document.documentElement.dataset.theme = 'system'; }
     })();
   </script>
-  <link rel="stylesheet" href="admin.css?v=admin-legal-code-center-1">
+  <link rel="stylesheet" href="admin.css?v=admin-academy-review-1">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
-  <script defer src="admin.js?v=admin-legal-code-center-1"></script>
+  <script defer src="admin.js?v=admin-academy-review-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -213,6 +213,19 @@
         </div>
         <p id="legalCodeStatus" class="muted" role="status" aria-live="polite"></p>
         <ol id="legalCodeEntries" class="legal-code-entries" aria-live="polite"></ol>
+      </section>
+      <section id="academyReviewPanel" class="panel health-panel academy-review-panel" hidden aria-labelledby="academyReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="academyReviewTitle" data-copy="academyReviewTitle">Каталог курсов Академии</h2><p class="muted" data-copy="academyReviewIntro">Показываются только опубликованные учебные кейсы и открытые разделы. Личные данные и прогресс учащихся не читаются; содержимое не изменяется.</p></div>
+          <button id="closeAcademyReview" class="button secondary" type="button" data-copy="academyReviewClose">К модулям</button>
+        </div>
+        <div class="academy-review-toolbar">
+          <label for="academyReviewSearch" data-copy="academyReviewSearch">Поиск курсов</label>
+          <input id="academyReviewSearch" type="search" maxlength="100" autocomplete="off" data-copy-placeholder="academyReviewSearchPlaceholder" placeholder="Отрасль права">
+          <button id="academyReviewRefresh" class="button secondary" type="button" data-copy="academyReviewRefresh">Пересчитать</button>
+        </div>
+        <p id="academyReviewStatus" class="muted" role="status" aria-live="polite"></p>
+        <ul id="academyReviewTracks" class="academy-review-tracks" aria-live="polite"></ul>
       </section>
     </section>
 
