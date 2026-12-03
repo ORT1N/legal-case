@@ -20,6 +20,20 @@ test('case catalog provides an English UI and clearly labels untranslated legal 
   assert.match(app, /case_search_placeholder: 'Search case text or legal reference/);
 });
 
+test('all additional legal-area filter labels have English text', () => {
+  const cases = read('cases.js');
+  const app = read('app.js');
+  const block = cases.match(/LEGAL_CATEGORIES\.push\(\.\.\.(\[[^\r\n]+\])\);/);
+  assert.ok(block, 'additional legal areas must be defined in the shared category catalog');
+  const addedAreas = JSON.parse(block[1]);
+  const expected = {
+    family: 'Family law', land: 'Land law', environment: 'Environmental law', tax: 'Tax law',
+    procedure: 'Procedural law', international: 'International law', ip: 'Intellectual property', business: 'Business law'
+  };
+  assert.deepEqual(Object.fromEntries(addedAreas.map(({ id, en }) => [id, en])), expected);
+  assert.match(app, /cat\[state\.lang\] \|\| cat\.ru \|\| cat\.kk/);
+});
+
 test('case catalog provides persistent grid/list density controls and direct bookmarks', () => {
   const page = read('cases.html');
   const app = read('app.js');
