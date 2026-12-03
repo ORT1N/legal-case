@@ -34,6 +34,11 @@
 .ed-about > p { max-width: 68ch; color: var(--ink-muted); line-height: 1.55; }
 .ed-about-link { display: inline-flex; align-items: center; min-height: 44px; justify-self: start; color: var(--gold); text-underline-offset: .2em; }
 .ed-about-link:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-radius: 4px; }
+.ed-updates { display: grid; gap: 10px; padding: clamp(18px, 3vw, 26px); border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(135deg, var(--surface), color-mix(in srgb, var(--gold) 5%, var(--surface))); }
+.ed-updates h2 { font-size: clamp(1.05rem, 2vw, 1.3rem); }
+.ed-updates > p:not(.ed-kicker) { max-width: 68ch; color: var(--ink-muted); line-height: 1.55; }
+.ed-updates-link { display: inline-flex; align-items: center; min-height: 44px; justify-self: start; color: var(--gold); text-underline-offset: .2em; }
+.ed-updates-link:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-radius: 4px; }
 .ed-daily { display: grid; gap: 12px; }
 .ed-home-page .burger { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
 .ed-daily a { color: var(--gold); }
