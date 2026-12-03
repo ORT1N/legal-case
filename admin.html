@@ -20,11 +20,11 @@
       } catch { document.documentElement.dataset.theme = 'system'; }
     })();
   </script>
-  <link rel="stylesheet" href="admin.css?v=admin-module-readiness-1">
+  <link rel="stylesheet" href="admin.css?v=admin-report-center-1">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
-  <script defer src="admin.js?v=admin-module-readiness-1"></script>
+  <script defer src="admin.js?v=admin-report-center-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -192,6 +192,14 @@
         <p id="releaseStatus" class="muted" role="status" aria-live="polite"></p>
         <p><a href="updates.html" data-copy="releaseHistory">История обновлений сайта</a></p>
         <button id="releaseRefresh" class="button secondary" type="button" data-copy="releaseRefresh">Проверить снова</button>
+      </section>
+      <section id="reportPanel" class="panel health-panel" hidden aria-labelledby="reportTitle">
+        <div class="translation-heading">
+          <div><h2 id="reportTitle" data-copy="reportTitle">Отчёт по открытому контенту</h2><p class="muted" data-copy="reportIntro">Отчёт проверяет только опубликованные кейсы и открытый правовой словарь. Он не оценивает юридическую точность или активность учащихся.</p></div>
+          <button id="closeReport" class="button secondary" type="button" data-copy="reportClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="reportStatus" class="muted" role="status" aria-live="polite"></p><button id="reportRefresh" class="button secondary" type="button" data-copy="reportRefresh">Пересчитать</button></div>
+        <ul id="reportMetrics" class="health-list"></ul>
       </section>
     </section>
 

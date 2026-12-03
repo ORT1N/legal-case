@@ -33,7 +33,10 @@
   Object.assign(copy.kk, { moduleStatusReady:'Құрал жұмыс істейді', moduleStatusPending:'Әкімші құралы әлі қосылмаған' });
   Object.assign(copy.ru, { moduleStatusReady:'Инструмент работает', moduleStatusPending:'Инструмент модуля пока не подключён' });
   Object.assign(copy.en, { moduleStatusReady:'Tool available', moduleStatusPending:'Admin tool not connected yet' });
-  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center']);
+  Object.assign(copy.kk, { reportTitle:'Ашық контент есебі',reportIntro:'Есеп тек жарияланған кейстер мен ашық құқықтық ұғымдар сөздігін тексереді. Ол құқықтық дұрыстықты немесе оқушы белсенділігін бағаламайды.',reportClose:'Модульдерге оралу',reportRefresh:'Қайта есептеу',reportLoading:'Ашық контент тексерілуде…',reportReady:'Есеп дайын.',reportUnavailable:'Бұл модульге қолжетімділікті немесе ашық контентті тексеру мүмкін болмады.',reportCases:'Жарияланған кейстер',reportKk:'Қазақша толық кейстер',reportRu:'Орысша толық кейстер',reportEn:'Ағылшынша тексерілген кейстер',reportAreas:'Қамтылған құқық салалары',reportGlossaryKk:'Қазақша толық ұғымдар',reportGlossaryRu:'Орысша толық ұғымдар',reportGlossaryEn:'Ағылшынша толық ұғымдар',reportDuplicates:'Қайталанған кейс ID',reportIncomplete:'Қазақша / орысша толық емес кейстер',reportOpen:'Контент есебін ашу' });
+  Object.assign(copy.ru, { reportTitle:'Отчёт по открытому контенту',reportIntro:'Отчёт проверяет только опубликованные кейсы и открытый правовой словарь. Он не оценивает юридическую точность или активность учащихся.',reportClose:'К модулям',reportRefresh:'Пересчитать',reportLoading:'Проверяем открытый контент…',reportReady:'Отчёт готов.',reportUnavailable:'Не удалось проверить доступ к модулю или открытый контент.',reportCases:'Опубликованные кейсы',reportKk:'Полные кейсы на казахском',reportRu:'Полные кейсы на русском',reportEn:'Проверенные кейсы на английском',reportAreas:'Представленные отрасли права',reportGlossaryKk:'Полные термины на казахском',reportGlossaryRu:'Полные термины на русском',reportGlossaryEn:'Полные термины на английском',reportDuplicates:'Повторяющиеся ID кейсов',reportIncomplete:'Неполные кейсы на казахском / русском',reportOpen:'Открыть отчёт по контенту' });
+  Object.assign(copy.en, { reportTitle:'Public content report',reportIntro:'This report checks published cases and the public legal glossary only. It does not assess legal accuracy or learner activity.',reportClose:'Back to modules',reportRefresh:'Recalculate',reportLoading:'Checking public content…',reportReady:'Report ready.',reportUnavailable:'Could not verify module access or public content.',reportCases:'Published cases',reportKk:'Complete Kazakh cases',reportRu:'Complete Russian cases',reportEn:'Verified English cases',reportAreas:'Legal areas represented',reportGlossaryKk:'Complete Kazakh glossary terms',reportGlossaryRu:'Complete Russian glossary terms',reportGlossaryEn:'Complete English glossary terms',reportDuplicates:'Duplicate case IDs',reportIncomplete:'Incomplete Kazakh / Russian cases',reportOpen:'Open content report' });
+  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center']);
   const groups = [
     ['groupOverview',['admin-dashboard']],
     ['groupUsers',['user-management','role-management','access-center']],
@@ -314,7 +317,84 @@
       action.addEventListener('click', () => openReleaseCenter(action));
       card.append(action);
     }
+    if (module.slug === 'report-center') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.textContent = t('reportOpen');
+      action.dataset.moduleAction = 'report-center';
+      action.addEventListener('click', () => openContentReport(action));
+      card.append(action);
+    }
     return card;
+  }
+
+  let reportBackFocus = null;
+  let reportAssetsPromise = null;
+  function loadReportAsset(src) {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = src;
+      script.onload = resolve;
+      script.onerror = () => reject(new Error('asset'));
+      document.head.append(script);
+    });
+  }
+  function ensureReportAssets() {
+    if (!reportAssetsPromise) {
+      reportAssetsPromise = (async () => {
+        await loadReportAsset('cases.js?v=5.1.8');
+        await loadReportAsset('case-translations.en.js?v=25');
+        await loadReportAsset('glossary.js?v=5.0');
+      })().catch(error => { reportAssetsPromise = null; throw error; });
+    }
+    return reportAssetsPromise;
+  }
+  async function openContentReport(button) {
+    if (!activeModules.some(module => module.slug === 'report-center')) return;
+    reportBackFocus = button;
+    byId('moduleGroups').hidden = true;
+    byId('moduleNotice').hidden = true;
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel'].forEach(id => { byId(id).hidden = true; });
+    byId('reportPanel').hidden = false;
+    byId('reportRefresh').focus();
+    await loadContentReport();
+  }
+  function closeContentReport() {
+    byId('reportPanel').hidden = true;
+    byId('moduleGroups').hidden = false;
+    byId('moduleNotice').hidden = false;
+    (reportBackFocus?.isConnected ? reportBackFocus : byId('refreshModules')).focus();
+  }
+  async function loadContentReport() {
+    byId('reportStatus').textContent = t('reportLoading');
+    byId('reportMetrics').replaceChildren();
+    try {
+      const { data, error } = await client.rpc('lc_my_admin_modules');
+      if (error) throw error;
+      const granted = Array.isArray(data) && data.some(module => module.slug === 'report-center');
+      if (!granted) throw new Error('permission');
+      await ensureReportAssets();
+      if (!Array.isArray(window.INITIAL_CASES) || !Array.isArray(window.LEGAL_CASE_PUBLIC_CATEGORIES) || !Array.isArray(window.LEGAL_CASE_GLOSSARY)) throw new Error('content');
+      const { buildAdminContentReport } = await import('./admin-report-core.mjs');
+      const report = buildAdminContentReport(window.INITIAL_CASES, window.LEGAL_CASE_PUBLIC_CATEGORIES, window.LEGAL_CASE_GLOSSARY, window.hasCompleteLegalCaseEnglishTranslation);
+      const metrics = [
+        ['reportCases',report.publishedCases],['reportKk',report.completeKkCases],['reportRu',report.completeRuCases],['reportEn',report.completeEnCases],
+        ['reportAreas',`${report.representedAreas} / ${report.totalAreas}`],['reportGlossaryKk',report.completeKkGlossary],['reportGlossaryRu',report.completeRuGlossary],['reportGlossaryEn',report.completeEnGlossary],
+        ['reportDuplicates',report.duplicateCaseIds],['reportIncomplete',`${report.incompleteKkCases} / ${report.incompleteRuCases}`]
+      ];
+      const fragment = document.createDocumentFragment();
+      for (const [key, value] of metrics) {
+        const item = document.createElement('li'); item.className = 'health-item report-metric';
+        const label = document.createElement('strong'); label.textContent = t(key);
+        const detail = document.createElement('span'); detail.textContent = String(value);
+        item.append(label, detail); fragment.append(item);
+      }
+      byId('reportMetrics').append(fragment);
+      byId('reportStatus').textContent = t('reportReady');
+    } catch {
+      byId('reportStatus').textContent = t('reportUnavailable');
+    }
   }
 
   function openSystemHealth(button) {
@@ -787,6 +867,10 @@
           releaseBackFocus = document.querySelector('[data-module-action="release-center"]');
           renderReleaseStatus();
         }
+      if (!byId('reportPanel').hidden) {
+        reportBackFocus = document.querySelector('[data-module-action="report-center"]');
+        loadContentReport();
+      }
       }
     }));
     byId('adminThemeSelect').addEventListener('change', event => applyAdminTheme(event.currentTarget.value, { persist: true }));
@@ -835,6 +919,8 @@
     byId('healthRefresh').addEventListener('click', checkSystemHealth);
     byId('closeRelease').addEventListener('click', closeReleaseCenter);
     byId('releaseRefresh').addEventListener('click', loadReleaseRevision);
+    byId('closeReport').addEventListener('click', closeContentReport);
+    byId('reportRefresh').addEventListener('click', loadContentReport);
     byId('translationKey').addEventListener('input', updateTranslationSaveState);
     byId('translationLocale').addEventListener('change', updateTranslationSaveState);
     byId('copySecret').addEventListener('click', async () => {

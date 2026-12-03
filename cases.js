@@ -1033,6 +1033,10 @@ if (typeof window !== 'undefined') {
     value: INITIAL_CASES,
     enumerable: false
   });
+  Object.defineProperty(window, 'LEGAL_CASE_PUBLIC_CATEGORIES', {
+    value: LEGAL_CATEGORIES.filter((category) => category.id !== 'all'),
+    enumerable: false
+  });
   Object.defineProperty(window, 'migrateKnownBundledCaseContent', {
     value: migrateKnownBundledCaseContent,
     enumerable: false
