@@ -26,7 +26,7 @@ test('academy presents recent local practice results in all supported languages'
 test('academy uses verified English case translations when a published case has them', () => {
   const html = read('academy-preview.html');
   const script = read('academy-preview.js');
-  assert.ok(html.indexOf('case-translations.en.js?v=7') < html.indexOf('academy-preview.js?v=v1.1.6'));
+  assert.ok(html.indexOf('case-translations.en.js?v=8') < html.indexOf('academy-preview.js?v=v1.1.6'));
   assert.match(script, /function caseField\(obj,item=null,field=''/);
   assert.match(script, /caseField\(current\.title,current,'title'\)/);
   assert.match(script, /caseField\(current\.desc,current,'desc'\)/);

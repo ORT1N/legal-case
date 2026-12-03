@@ -99,6 +99,20 @@
         'The students must pay a fine and leave.'
       ]),
       explanation: 'Article 24 of the Law On Housing Relations provides that a fixed-term dwelling lease ends when its term expires or a stated contractual event occurs; early termination at the landlord’s request is allowed on statutory or contractual grounds and under the applicable procedure. Article 556 of the Civil Code provides for early termination by a court at a party’s request in cases established by law, other legal acts, or the contract. A relative’s visit alone is not such a ground. If tenants do not leave, eviction is pursued through court. This is a learning scenario, not individual legal advice.'
+    }),
+    'lc-9': Object.freeze({
+      sourceFingerprint: 'c16c467b',
+      title: 'Noise during quiet hours',
+      desc: 'On a weekday at 11:30 p.m., a neighbor is playing loud music and carrying out renovation work. When do quiet-hour restrictions begin in Kazakhstan?',
+      law: 'Code of the Republic of Kazakhstan on Administrative Offences, Article 437',
+      sourceUrl: 'https://adilet.zan.kz/eng/docs/K1400000235',
+      options: Object.freeze([
+        'From 10:00 p.m. until 9:00 a.m. on weekdays.',
+        'From midnight until 6:00 a.m.',
+        'Noise is prohibited only on weekends.',
+        'A fine may be imposed only after 1:00 a.m.'
+      ]),
+      explanation: 'Article 437 restricts noisy work in or outside a dwelling that interferes with normal rest and is not urgently necessary from 10:00 p.m. to 9:00 a.m. It sets a separate schedule for entertainment venues in residential buildings and areas: 10:00 p.m. to 9:00 a.m. on weekdays, and 11:00 p.m. to 10:00 a.m. on weekends and public holidays. Therefore, the restriction for apartment noise on a weekday begins at 10:00 p.m. This is a learning scenario, not individual legal advice.'
     })
   });
 
