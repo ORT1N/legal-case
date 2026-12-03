@@ -56,29 +56,31 @@ test('Academy sync UI uses verified Auth, explicit actions and conditional updat
   assert.match(html, /id="academyCloudRestore"/);
   assert.match(html, /id="academyCloudStatus"[^>]*aria-live="polite"/);
   assert.match(html, /vendor\/supabase-js-2\.120\.0\.js/);
-  assert.match(html, /type="module" src="academy-cloud-progress\.mjs\?v=v1\.0\.0"/);
-  assert.ok(html.indexOf('vendor/supabase-js-2.120.0.js') < html.indexOf('academy-preview.js?v=v1.2.0'));
-  assert.ok(html.indexOf('academy-preview.js?v=v1.2.0') < html.indexOf('academy-cloud-progress.mjs?v=v1.0.0'));
+  assert.match(html, /type="module" src="academy-cloud-progress\.mjs\?v=v1\.1\.0"/);
+  assert.ok(html.indexOf('vendor/supabase-js-2.120.0.js') < html.indexOf('academy-preview.js?v=v1.3.0'));
+  assert.ok(html.indexOf('academy-preview.js?v=v1.3.0') < html.indexOf('academy-cloud-progress.mjs?v=v1.1.0'));
   assert.match(pageCopy, /cloudIntro:.*оқу жазбасына қосылмайды/);
   assert.match(pageCopy, /cloudIntro:.*в запись об обучении не включаются/);
   assert.match(pageCopy, /cloudIntro:.*not included in the learning record/);
-  assert.match(worker, /legal-case-learning-shell-v95/);
+  assert.match(worker, /legal-case-learning-shell-v96/);
   assert.match(worker, /vendor\/supabase-js-2\.120\.0\.js/);
   assert.match(worker, /cloud-config\.js\?v=production-1/);
   assert.match(worker, /academy-cloud-progress-core\.mjs/);
-  assert.match(worker, /academy-cloud-progress\.mjs\?v=v1\.0\.0/);
+  assert.match(worker, /academy-cloud-progress\.mjs\?v=v1\.1\.0/);
   assert.match(script, /auth\.getUser\(\)/);
   assert.match(script, /\.from\('v1_learning_position'\)/);
   assert.match(script, /\.eq\('updated_at',\s*existing\.updated_at\)/);
   assert.match(script, /addEventListener\('click'/);
-  assert.doesNotMatch(script, /\.upsert\(/);
+  assert.match(script, /\.from\('v1_academy_exam_result'\)\s*\.upsert/);
+  assert.doesNotMatch(script, /\.from\('v1_learning_position'\)[\s\S]{0,250}\.upsert/);
   assert.doesNotMatch(script, /service[_-]?role|secret[_-]?key/i);
 });
 
 test('browser sync waits for the user and preserves changed cloud progress', async () => {
   const elements = Object.fromEntries([
     'academyCloudProgress','academyCloudActions','academyCloudSignIn','academyCloudSave',
-    'academyCloudRestore','academyCloudStatus',
+    'academyCloudRestore','academyCloudStatus','academyExamSyncSave','academyExamSyncRestore',
+    'academyExamSyncDelete','academyExamSyncNote',
   ].map(id => [id, { hidden:false, disabled:false, dataset:{}, listeners:{},
     addEventListener(name, callback) { this.listeners[name] = callback; } }]));
   const state = { category:'labor', position:2, courseLength:4 };

@@ -2,6 +2,8 @@ import {
   isConfirmedLearner,
   isPositionInCourse,
   itemForCategory,
+  examResultFromCloud,
+  examResultPayload,
   nextRevision,
   progressPayload,
 } from './academy-cloud-progress-core.mjs';
@@ -13,6 +15,9 @@ const signIn = byId('academyCloudSignIn');
 const saveButton = byId('academyCloudSave');
 const restoreButton = byId('academyCloudRestore');
 const status = byId('academyCloudStatus');
+const examSaveButton = byId('academyExamSyncSave');
+const examRestoreButton = byId('academyExamSyncRestore');
+const examDeleteButton = byId('academyExamSyncDelete');
 let client = null;
 let authSubscription = null;
 let signedIn = false;
@@ -34,6 +39,9 @@ function renderAccess() {
   signIn.hidden = signedIn;
   saveButton.disabled = busy;
   restoreButton.disabled = busy;
+  examSaveButton.disabled = busy;
+  examRestoreButton.disabled = busy;
+  examDeleteButton.disabled = busy;
   panel.dataset.busy = String(busy);
   status.textContent = message(statusKey);
 }
@@ -184,10 +192,76 @@ async function restorePosition() {
   }
 }
 
+async function saveExamResults() {
+  if (busy) return;
+  setBusy(true);
+  try {
+    const user = await currentAccount();
+    if (!user) return;
+    const progress = window.LEGAL_CASE_ACADEMY_PROGRESS;
+    const exams = progress?.getExamResults?.() || [];
+    if (!exams.length) { setStatus('examSyncEmpty'); return; }
+    const rows = exams.map((exam) => examResultPayload(user.id, exam));
+    const { error } = await client.from('v1_academy_exam_result')
+      .upsert(rows, { onConflict: 'user_id,attempt_id', ignoreDuplicates: true });
+    if (error) throw error;
+    setStatus('examSyncSaved');
+  } catch {
+    setStatus('examSyncFailed');
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function restoreExamResults() {
+  if (busy) return;
+  setBusy(true);
+  try {
+    const user = await currentAccount();
+    if (!user) return;
+    const { data, error } = await client.from('v1_academy_exam_result')
+      .select('attempt_id,category,score,completed_at')
+      .eq('user_id', user.id)
+      .order('completed_at', { ascending: false })
+      .limit(50);
+    if (error) throw error;
+    const exams = (Array.isArray(data) ? data : []).map(examResultFromCloud).filter(Boolean);
+    if (!exams.length) { setStatus('examSyncCloudEmpty'); return; }
+    window.LEGAL_CASE_ACADEMY_PROGRESS?.mergeExamResults?.(exams);
+    setStatus('examSyncRestored');
+  } catch {
+    setStatus('examSyncFailed');
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function deleteExamResults() {
+  if (busy || !window.confirm(message('examSyncDeleteConfirm'))) return;
+  setBusy(true);
+  try {
+    const user = await currentAccount();
+    if (!user) return;
+    const { error } = await client.from('v1_academy_exam_result')
+      .delete()
+      .eq('user_id', user.id);
+    if (error) throw error;
+    setStatus('examSyncDeleted');
+  } catch {
+    setStatus('examSyncFailed');
+  } finally {
+    setBusy(false);
+  }
+}
+
 saveButton.addEventListener('click', savePosition);
 restoreButton.addEventListener('click', restorePosition);
+examSaveButton.addEventListener('click', saveExamResults);
+examRestoreButton.addEventListener('click', restoreExamResults);
+examDeleteButton.addEventListener('click', deleteExamResults);
 window.addEventListener('academy-language-changed', renderAccess);
 window.addEventListener('academy-position-changed', () => setStatus(signedIn ? 'cloudReady' : 'cloudSignInNeeded'));
+window.addEventListener('academy-exam-history-changed', () => setStatus(signedIn ? 'cloudReady' : 'cloudSignInNeeded'));
 
 try {
   const config = window.LEGAL_CASE_CLOUD_CONFIG;
