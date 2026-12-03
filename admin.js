@@ -38,6 +38,11 @@
     ['groupAnalytics',['analytics-center','report-center','system-health']],
     ['groupInfra',['backup-center','release-center','feature-control','maintenance-center','resource-control','platform-settings']]
   ];
+  const ADMIN_GROUP_ICONS = Object.freeze({
+    groupOverview: 'all', groupUsers: 'user', groupEducation: 'academy',
+    groupLegal: 'scale', groupContent: 'book', groupCommunication: 'notification',
+    groupSecurity: 'shield', groupAnalytics: 'all', groupInfra: 'settings'
+  });
   const statusCopy = {
     kk: { pendingFactor: 'Алдыңғы MFA баптауы аяқталмаған. Қауіпсіздік үшін оны осы беттен қалпына келтіру мүмкін емес. Supabase Auth ішінде расталмаған факторды өшіріп, қайта кіріңіз.' },
     ru: { pendingFactor: 'Предыдущая настройка MFA не завершена. В целях безопасности сбросить её здесь нельзя. Удалите неподтверждённый фактор в Supabase Auth и войдите снова.' },
@@ -76,6 +81,10 @@
   try { const saved = localStorage.getItem('lc_lang'); if (saved === 'kk' || saved === 'ru' || saved === 'en') lang = saved; } catch {}
 
   function t(key) { return statusCopy[lang]?.[key] || copy[lang][key] || copy.ru[key] || key; }
+  function createAdminIcon(name, size = 20) {
+    const icons = window.LEGAL_CASE_ICONS;
+    return icons?.has(name) ? icons.createIcon(name, { size }) : null;
+  }
   function getAdminThemePreference() {
     try {
       const saved = localStorage.getItem(ADMIN_THEME_KEY);
@@ -204,7 +213,9 @@
       const section = document.createElement('section');
       section.className = 'module-group';
       const heading = document.createElement('h3');
-      heading.textContent = t(groupKey);
+      const groupIcon = createAdminIcon(ADMIN_GROUP_ICONS[groupKey]);
+      if (groupIcon) heading.append(groupIcon);
+      heading.append(document.createTextNode(t(groupKey)));
       const grid = document.createElement('div');
       grid.className = 'module-grid';
       grid.setAttribute('role','list');
@@ -216,7 +227,9 @@
       const section = document.createElement('section');
       section.className = 'module-group';
       const heading = document.createElement('h3');
-      heading.textContent = t('groupInfra');
+      const groupIcon = createAdminIcon(ADMIN_GROUP_ICONS.groupInfra);
+      if (groupIcon) heading.append(groupIcon);
+      heading.append(document.createTextNode(t('groupInfra')));
       const grid = document.createElement('div');
       grid.className = 'module-grid';
       for (const module of remaining.values()) grid.append(createModuleCard(module));
@@ -231,7 +244,10 @@
     const mark = document.createElement('span');
     mark.className = 'module-mark';
     mark.setAttribute('aria-hidden','true');
-    mark.textContent = '✓';
+    const groupKey = groups.find(([, slugs]) => slugs.includes(module.slug))?.[0] || 'groupInfra';
+    const icon = createAdminIcon(ADMIN_GROUP_ICONS[groupKey]);
+    if (icon) mark.append(icon);
+    else mark.textContent = '✓';
     const title = document.createElement('strong');
     title.textContent = String(module.title || module.slug || '');
     card.append(mark, title);
