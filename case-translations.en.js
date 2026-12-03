@@ -71,6 +71,20 @@
         'The visitor may take the document from the administrator by force.'
       ]),
       explanation: 'Article 494 of the Code on Administrative Offences addresses unlawful seizure of identity documents and accepting them as collateral. Article 7 of the Personal Data Law requires a lawful basis and specific, predetermined purposes, prohibits excessive collection, and restricts collection of paper copies of identity documents subject to statutory exceptions. A request to photograph a document should be assessed separately: ask the organization to explain its legal basis, purpose, and retention period. This is a learning scenario, not individual legal advice.'
+    }),
+    'lc-7': Object.freeze({
+      sourceFingerprint: '9346c5aa',
+      title: 'A personal loan without a receipt',
+      desc: 'A person lent a friend 500,000 tenge without getting a receipt. They have a bank transfer record, but the borrower has not repaid the money. What evidence may the lender submit in court?',
+      law: 'Civil Code of the Republic of Kazakhstan (Special Part), Article 716; General Part, Articles 152 and 153',
+      sourceUrl: 'https://adilet.zan.kz/eng/docs/K990000409_',
+      options: Object.freeze([
+        'It is impossible to apply to court without a receipt.',
+        'The claim can be proved only through oral witness testimony.',
+        'The lender may apply to court and submit written evidence, including the transfer and messages; the court will assess the legal basis of the claim and whether the evidence is sufficient.',
+        'The lender must report a theft to the police.'
+      ]),
+      explanation: 'Article 152 requires written form for transactions exceeding 100 monthly calculation indices; Article 716 allows a borrower’s receipt or another document confirming transfer to evidence the loan and its written form. Article 153 restricts witness testimony when the required written form was not observed, while allowing written and other evidence. A bank transfer may show that money was sent but may not, by itself, prove that it was a loan. The court assesses the evidence as a whole and the legal basis of the claim. This is a learning scenario, not individual legal advice.'
     })
   });
 
