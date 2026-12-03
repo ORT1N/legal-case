@@ -34,5 +34,5 @@ test('catalog language filter is localized, URL-addressable, restorable, and cac
   assert.match(app, /contentLanguageControl\.onchange/);
   assert.match(app, /contentLanguageControl\.value = state\.contentLanguage/);
   assert.match(worker, /case-language-filter\.js\?v=1/);
-  assert.match(worker, /legal-case-learning-shell-v89/);
+  assert.match(worker, /legal-case-learning-shell-v90/);
 });

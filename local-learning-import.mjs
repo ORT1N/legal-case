@@ -1,8 +1,11 @@
 const FORMAT = 'LEGAL CASE local learning data export';
 const GUEST_PROGRESS_KEY = 'lc_guest_progress_v4_competition5';
+const USER_KEY = 'lc_current_user_v2_competition5';
+const USERS_KEY = 'lc_users_v2_competition5';
+const USER_PROGRESS_KEY = 'lc_user_progress_map_v3_competition5';
 const ACADEMY_KEY = 'lc_academy_progress_v1';
-const BOOKMARK_KEY = 'lc_bookmarks_v4_competition5:guest';
-const DRAFT_PREFIX = 'lc_case_draft_v1:guest:';
+const BOOKMARK_PREFIX = 'lc_bookmarks_v4_competition5:';
+const DRAFT_PREFIX = 'lc_case_draft_v1:';
 const SAFE_KEY = /^[A-Za-z0-9_-]{1,80}$/;
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const MAX_CASES = 10000;
@@ -14,26 +17,29 @@ const safeKey = (value) => typeof value === 'string' && SAFE_KEY.test(value)
 const COPY = {
   kk: {
     title: 'Жергілікті оқу деректерін қалпына келтіру',
-    intro: 'Бұрын жүктелген LEGAL CASE JSON файлын таңдаңыз. Деректер тек қонақ профиліне біріктіріледі: бар жауаптар мен жазбалар ауыстырылмайды, файл серверге жіберілмейді. Жазбалар жеке мәлімет қамтуы мүмкін.',
-    file: 'Экспорт файлы', button: 'Қонақ профиліне біріктіру', choose: 'Алдымен экспорт файлын таңдаңыз.',
-    confirm: 'Файлдағы оқу деректерін осы браузердегі қонақ профиліне біріктіру керек пе? Бар жауаптар мен жазбалар сақталады. Деректер серверге жіберілмейді.',
-    success: 'Оқу деректері қонақ профиліне біріктірілді.', invalid: 'Файл танылмады немесе өлшемі 5 МБ-тан үлкен.',
+    intro: 'Бұрын жүктелген LEGAL CASE JSON файлын таңдаңыз. Кейс жауаптары, таңдаулылар мен жазбалар таңдалған браузер профиліне біріктіріледі; бар жазбалар ауыстырылмайды. Академия прогресі осы браузерге ортақ сақталады. Файлда ЖСН болмайды және серверге жіберілмейді. Жазбалар жеке мәлімет қамтуы мүмкін.',
+    targetLabel: 'Қабылдайтын профиль', target: { guest: 'Қонақ профилі', profile: 'Ағымдағы жергілікті профиль', demo: 'Демо сеансы' },
+    file: 'Экспорт файлы', button: 'Профильге біріктіру', choose: 'Алдымен экспорт файлын таңдаңыз.',
+    confirm: 'Кейс деректерін «{target}» профиліне біріктіру керек пе? Бар жауаптар мен жазбалар сақталады. Академия прогресі браузерге ортақ. Файлда ЖСН жоқ, деректер серверге жіберілмейді.',
+    success: 'Оқу деректері таңдалған профильге біріктірілді.', invalid: 'Файл танылмады немесе өлшемі 5 МБ-тан үлкен.',
     failed: 'Деректерді сақтау мүмкін болмады. Қойманы тексеріп, қайта көріңіз.', cancelled: 'Импорт тоқтатылды.'
   },
   ru: {
     title: 'Восстановить локальные учебные данные',
-    intro: 'Выберите ранее скачанный JSON-файл LEGAL CASE. Данные объединятся только с гостевым профилем: существующие ответы и заметки сохраняются, файл никуда не отправляется. Заметки могут содержать личные сведения.',
-    file: 'Файл экспорта', button: 'Объединить с гостевым профилем', choose: 'Сначала выберите файл экспорта.',
-    confirm: 'Объединить учебные данные из файла с гостевым профилем этого браузера? Существующие ответы и заметки сохранятся. Данные не отправляются на сервер.',
-    success: 'Учебные данные объединены с гостевым профилем.', invalid: 'Файл не распознан или превышает 5 МБ.',
+    intro: 'Выберите ранее скачанный JSON-файл LEGAL CASE. Ответы, избранное и заметки объединятся с выбранным профилем браузера; существующие записи сохранятся. Прогресс Академии хранится в браузере совместно. В файле нет ИИН, он никуда не отправляется. Заметки могут содержать личные сведения.',
+    targetLabel: 'Профиль-получатель', target: { guest: 'Гостевой профиль', profile: 'Текущий локальный профиль', demo: 'Демо-сеанс' },
+    file: 'Файл экспорта', button: 'Объединить с профилем', choose: 'Сначала выберите файл экспорта.',
+    confirm: 'Объединить данные по кейсам с профилем «{target}»? Существующие ответы и заметки сохранятся. Прогресс Академии общий для браузера. В файле нет ИИН, данные не отправляются на сервер.',
+    success: 'Учебные данные объединены с выбранным профилем.', invalid: 'Файл не распознан или превышает 5 МБ.',
     failed: 'Не удалось сохранить данные. Проверьте хранилище и повторите попытку.', cancelled: 'Импорт отменён.'
   },
   en: {
     title: 'Restore local learning data',
-    intro: 'Choose a LEGAL CASE JSON file you downloaded earlier. Data is merged into this browser’s guest profile only: existing answers and notes are kept, and the file is never uploaded. Notes may contain personal information.',
-    file: 'Export file', button: 'Merge into guest profile', choose: 'Choose an export file first.',
-    confirm: 'Merge learning data from this file into this browser’s guest profile? Existing answers and notes will be kept. Nothing is sent to a server.',
-    success: 'Learning data was merged into the guest profile.', invalid: 'The file is not recognized or is larger than 5 MB.',
+    intro: 'Choose a LEGAL CASE JSON file you downloaded earlier. Case answers, bookmarks, and notes merge into the profile selected in this browser; existing entries are kept. Academy progress remains shared in this browser. The file contains no IIN and is never uploaded. Notes may contain personal information.',
+    targetLabel: 'Destination profile', target: { guest: 'Guest profile', profile: 'Current local profile', demo: 'Demo session' },
+    file: 'Export file', button: 'Merge into profile', choose: 'Choose an export file first.',
+    confirm: 'Merge case data into “{target}”? Existing answers and notes will be kept. Academy progress is shared across this browser. The file contains no IIN, and nothing is sent to a server.',
+    success: 'Learning data was merged into the selected profile.', invalid: 'The file is not recognized or is larger than 5 MB.',
     failed: 'Could not save the data. Check browser storage and try again.', cancelled: 'Import cancelled.'
   }
 };
@@ -114,26 +120,82 @@ export function parseLocalLearningImport(text) {
   return validateExport(JSON.parse(text));
 }
 
-export function mergeLocalLearningImport({ localStorage, imported, now = Date.now() }) {
+export function availableImportTargets(localStorage, sessionStorage) {
+  const targets = ['guest'];
+  const user = parseObject(localStorage?.getItem(USER_KEY));
+  if (typeof user.iin === 'string' && /^\d{12}$/.test(user.iin)) targets.push('profile');
+  try { if (sessionStorage?.getItem('lc_demo5') !== null) targets.push('demo'); } catch {}
+  return targets;
+}
+
+function makeDraftScope(now) {
+  const fallbackId = `${now.toString(36).padStart(8, '0')}_${Math.random().toString(36).slice(2).padEnd(12, '0')}`;
+  const id = globalThis.crypto?.randomUUID?.() || fallbackId;
+  return `u_${id}`;
+}
+
+function targetContext({ localStorage, sessionStorage, target, now }) {
+  if (target === 'guest') return {
+    progressStorage: localStorage, progressKey: GUEST_PROGRESS_KEY, progress: parseObject(localStorage.getItem(GUEST_PROGRESS_KEY)),
+    scope: 'guest', draftScope: 'guest', metadataWrites: []
+  };
+  if (target === 'demo') {
+    if (!sessionStorage || sessionStorage.getItem('lc_demo5') === null) throw new Error('Demo session unavailable');
+    return {
+      progressStorage: sessionStorage, progressKey: 'lc_demo_progress5', progress: parseObject(sessionStorage.getItem('lc_demo_progress5')),
+      scope: 'demo', draftScope: 'demo', metadataWrites: []
+    };
+  }
+  if (target === 'profile') {
+    const user = parseObject(localStorage.getItem(USER_KEY));
+    if (typeof user.iin !== 'string' || !/^\d{12}$/.test(user.iin)) throw new Error('Current local profile unavailable');
+    const profiles = parseObject(localStorage.getItem(USER_PROGRESS_KEY));
+    const rawScope = typeof user.caseDraftScope === 'string' && /^u_[a-zA-Z0-9_-]{12,60}$/.test(user.caseDraftScope)
+      ? user.caseDraftScope : makeDraftScope(now);
+    const metadataWrites = [];
+    if (rawScope !== user.caseDraftScope) {
+      const updatedUser = { ...user, caseDraftScope: rawScope };
+      const userList = parseArray(localStorage.getItem(USERS_KEY));
+      const updatedUsers = userList.map((record) => record?.iin === user.iin ? { ...record, caseDraftScope: rawScope } : record);
+      metadataWrites.push([localStorage, USER_KEY, JSON.stringify(updatedUser)]);
+      if (updatedUsers.some((record) => record?.iin === user.iin)) metadataWrites.push([localStorage, USERS_KEY, JSON.stringify(updatedUsers)]);
+    }
+    const profileProgress = profiles[user.iin];
+    return {
+      progressStorage: localStorage, progressKey: USER_PROGRESS_KEY, progressRoot: profiles,
+      progress: profileProgress && typeof profileProgress === 'object' && !Array.isArray(profileProgress) ? profileProgress : {},
+      scope: user.iin, draftScope: rawScope, metadataWrites
+    };
+  }
+  throw new Error('Unknown import target');
+}
+
+export function mergeLocalLearningImport({ localStorage, sessionStorage, imported, target = 'guest', now = Date.now() }) {
   if (!localStorage || !Number.isFinite(now)) throw new Error('Storage and valid time are required');
+  const context = targetContext({ localStorage, sessionStorage, target, now });
   const incoming = validateExport(imported);
-  const progress = parseObject(localStorage.getItem(GUEST_PROGRESS_KEY));
+  const progress = { ...context.progress };
   for (const [id, answer] of Object.entries(incoming.progress)) if (!Object.hasOwn(progress, id)) progress[id] = answer;
-  const bookmarks = safeIds([...parseArray(localStorage.getItem(BOOKMARK_KEY)), ...incoming.bookmarks]);
+  const bookmarkKey = `${BOOKMARK_PREFIX}${context.scope}`;
+  const bookmarks = safeIds([...parseArray(localStorage.getItem(bookmarkKey)), ...incoming.bookmarks]);
   const academy = mergeAcademy(parseObject(localStorage.getItem(ACADEMY_KEY)), incoming.academy);
-  const drafts = incoming.drafts.filter(({ caseId }) => localStorage.getItem(`${DRAFT_PREFIX}${encodeURIComponent(caseId)}`) === null);
+  const draftKey = (caseId) => `${DRAFT_PREFIX}${context.draftScope}:${encodeURIComponent(caseId)}`;
+  const drafts = incoming.drafts.filter(({ caseId }) => localStorage.getItem(draftKey(caseId)) === null);
+  const progressRoot = context.progressRoot || progress;
+  if (context.progressRoot) progressRoot[context.scope] = progress;
   const writes = [
-    [GUEST_PROGRESS_KEY, JSON.stringify(progress)],
-    [BOOKMARK_KEY, JSON.stringify(bookmarks)],
-    [ACADEMY_KEY, JSON.stringify(academy)],
-    ...drafts.map(({ caseId, text }) => [`${DRAFT_PREFIX}${encodeURIComponent(caseId)}`, text])
+    ...context.metadataWrites,
+    [context.progressStorage, context.progressKey, JSON.stringify(progressRoot)],
+    [localStorage, bookmarkKey, JSON.stringify(bookmarks)],
+    [localStorage, ACADEMY_KEY, JSON.stringify(academy)],
+    ...drafts.map(({ caseId, text }) => [localStorage, draftKey(caseId), text])
   ];
-  const previous = writes.map(([key]) => [key, localStorage.getItem(key)]);
+  const previous = writes.map(([storage, key]) => [storage, key, storage.getItem(key)]);
   try {
-    for (const [key, value] of writes) localStorage.setItem(key, value);
+    for (const [storage, key, value] of writes) storage.setItem(key, value);
   } catch (error) {
-    for (const [key, oldValue] of previous) {
-      try { if (oldValue === null) localStorage.removeItem(key); else localStorage.setItem(key, oldValue); } catch {}
+    for (const [storage, key, oldValue] of previous) {
+      try { if (oldValue === null) storage.removeItem(key); else storage.setItem(key, oldValue); } catch {}
     }
     throw error;
   }
@@ -148,16 +210,26 @@ function locale() {
 function initializeUi() {
   const section = document.getElementById('localDataImport');
   const file = document.getElementById('importLocalFile');
+  const target = document.getElementById('importLocalTarget');
   const button = document.getElementById('importLocalData');
   const status = document.getElementById('localImportStatus');
-  if (!section || !file || !button || !status) return;
+  if (!section || !file || !target || !button || !status) return;
   let pending;
   const renderCopy = () => {
     const copy = COPY[locale()];
+    const selectedTarget = target.value || 'guest';
     section.querySelector('[data-local-import-title]').textContent = copy.title;
     section.querySelector('[data-local-import-intro]').textContent = copy.intro;
+    section.querySelector('[data-local-import-target-label]').textContent = copy.targetLabel;
     section.querySelector('[data-local-import-file-label]').textContent = copy.file;
     button.textContent = copy.button;
+    target.replaceChildren(...availableImportTargets(localStorage, sessionStorage).map((id) => {
+      const option = document.createElement('option');
+      option.value = id;
+      option.textContent = copy.target[id];
+      return option;
+    }));
+    if ([...target.options].some((option) => option.value === selectedTarget)) target.value = selectedTarget;
   };
   renderCopy();
   document.querySelectorAll('[data-lang]').forEach((control) => control.addEventListener('click', () => setTimeout(renderCopy, 0)));
@@ -176,10 +248,11 @@ function initializeUi() {
   button.addEventListener('click', () => {
     const copy = COPY[locale()];
     if (!pending) { status.textContent = copy.choose; return; }
-    if (!window.confirm(copy.confirm)) { status.textContent = copy.cancelled; return; }
+    const targetName = copy.target[target.value] || copy.target.guest;
+    if (!window.confirm(copy.confirm.replace('{target}', targetName))) { status.textContent = copy.cancelled; return; }
     button.disabled = true;
     try {
-      mergeLocalLearningImport({ localStorage, imported: pending });
+      mergeLocalLearningImport({ localStorage, sessionStorage, imported: pending, target: target.value });
       status.textContent = copy.success;
       pending = null;
       file.value = '';
