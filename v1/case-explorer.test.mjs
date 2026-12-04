@@ -70,6 +70,6 @@ test('trainer drafts recover per local profile without leaving the browser', () 
   assert.match(app, /caseDraftStorageKey\(caseId, true\)/);
   assert.doesNotMatch(app.slice(app.indexOf('function readCaseDraft(caseId)'), app.indexOf('function bookmarkKey()')), /fetch\(|supabase|cloud|email|iin/i);
   assert.match(page, /app\.js\?v=global-redesign-31/);
-  assert.match(worker, /legal-case-learning-shell-v118/);
+  assert.match(worker, /legal-case-learning-shell-v119/);
   assert.match(worker, /app\.js\?v=global-redesign-31/);
 });
