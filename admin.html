@@ -25,7 +25,7 @@
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
-  <script defer src="admin.js?v=admin-legal-index-control-1"></script>
+  <script defer src="admin.js?v=admin-security-review-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -303,6 +303,15 @@
         </div>
         <div class="health-toolbar"><p id="legalIndexReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="legalIndexReviewRefresh" class="button secondary" type="button" data-copy="legalIndexReviewRefresh">Проверить снова</button></div>
         <ul id="legalIndexReviewMetrics" class="health-list" aria-live="polite"></ul>
+      </section>
+      <section id="securityReviewPanel" class="panel health-panel" hidden aria-labelledby="securityReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="securityReviewTitle" data-copy="securityReviewTitle">Проверка публичных признаков безопасности</h2><p class="muted" data-copy="securityReviewIntro">Проверяются публичная конфигурация, согласие для AI, блокировка ИИН-подобных номеров и исключение админ-страницы из офлайн-кэша. Это не аудит базы Supabase или всех работающих сред.</p></div>
+          <button id="closeSecurityReview" class="button secondary" type="button" data-copy="securityReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="securityReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="securityReviewRefresh" class="button secondary" type="button" data-copy="securityReviewRefresh">Проверить снова</button></div>
+        <ul id="securityReviewMetrics" class="health-list" aria-live="polite"></ul>
+        <p class="muted small" data-copy="securityScope">Читается только ограниченный набор публичных исходников. Это не аудит базы/RLS, настроек Auth, серверных функций, HTTP-заголовков, полного runtime или внешних сервисов.</p>
       </section>
     </section>
 
