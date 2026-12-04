@@ -63,7 +63,10 @@
   Object.assign(copy.kk, { privacyReviewTitle:'Құпиялық туралы хабарламаны шолу',privacyReviewIntro:'Жария беттердегі құпиялық хабарламасына өту жолы мен KZ/RU/EN мәтіндерінің бар-жоғы тексеріледі. Бұл дерекқорды, аккаунттарды немесе оқу деректерін оқымайды және заңдық сәйкестікті бағаламайды.',privacyReviewOpen:'Құпиялық хабарламасын тексеру',privacyReviewClose:'Модульдерге оралу',privacyReviewRefresh:'Қайта тексеру',privacyReviewLoading:'Жария құпиялық хабарламасы тексерілуде…',privacyReviewReady:'Жария хабарламаның бастапқы құрылымы тексерілді.',privacyReviewUnavailable:'Модуль құқығын немесе жария хабарламаны тексеру мүмкін болмады.',privacyReviewEntryPages:'Хабарлама сілтемесі бар беттер',privacyReviewLocales:'Табылған тіл нұсқалары',privacyReviewModal:'Хабарламаны ашу және көрсету',privacyReviewScope:'Шолу шектеуі' });
   Object.assign(copy.ru, { privacyReviewTitle:'Обзор уведомления о приватности',privacyReviewIntro:'Проверяются переход к уведомлению на опубликованных страницах и наличие текстов KZ/RU/EN. Проверка не читает базу, аккаунты и учебные данные, а также не оценивает юридическое соответствие.',privacyReviewOpen:'Проверить уведомление',privacyReviewClose:'К модулям',privacyReviewRefresh:'Проверить снова',privacyReviewLoading:'Проверяем опубликованное уведомление…',privacyReviewReady:'Структура опубликованного уведомления проверена.',privacyReviewUnavailable:'Не удалось проверить права модуля или опубликованное уведомление.',privacyReviewEntryPages:'Страницы со ссылкой на уведомление',privacyReviewLocales:'Найденные языковые версии',privacyReviewModal:'Открытие и показ уведомления',privacyReviewScope:'Ограничение проверки' });
   Object.assign(copy.en, { privacyReviewTitle:'Privacy notice review',privacyReviewIntro:'Checks links to the published privacy notice and the presence of KZ/RU/EN copy. It does not read the database, accounts, or learning records and does not assess legal compliance.',privacyReviewOpen:'Review privacy notice',privacyReviewClose:'Back to modules',privacyReviewRefresh:'Check again',privacyReviewLoading:'Checking the published notice…',privacyReviewReady:'The published notice structure was checked.',privacyReviewUnavailable:'Could not verify module access or the published notice.',privacyReviewEntryPages:'Pages linking to the notice',privacyReviewLocales:'Language versions found',privacyReviewModal:'Notice open and display wiring',privacyReviewScope:'Review scope' });
-  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'academy-management', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center']);
+  Object.assign(copy.kk, { caseReviewTitle:'Жария кейстер каталогын тексеру',caseReviewIntro:'Тек жарияланған оқу кейстерінің KZ/RU/EN мәтіндерінің толықтығы, санаттары және қайталанатын ID-лері тексеріледі. Бұл шолу заңдық дұрыстықты бағаламайды және контентті өзгертпейді.',caseReviewOpen:'Кейстерді тексеру',caseReviewClose:'Модульдерге оралу',caseReviewRefresh:'Қайта есептеу',caseReviewSearch:'Санаттарды іздеу',caseReviewSearchPlaceholder:'Санат атауы',caseReviewLoading:'Жария кейстер тексерілуде…',caseReviewUnavailable:'Модуль құқығын немесе ашық кейстер каталогын тексеру мүмкін болмады.',caseReviewReady:'Жария кейстер: {total}; KZ толық: {kk}; RU толық: {ru}; EN расталған: {en}; қайталанатын ID: {duplicates}; ID-сіз: {missing}; санатсыз: {uncategorized}.',caseReviewEmpty:'Сәйкес санат жоқ.',caseReviewCases:'жария кейс',caseReviewKk:'KZ',caseReviewRu:'RU',caseReviewEn:'EN' });
+  Object.assign(copy.ru, { caseReviewTitle:'Проверка каталога опубликованных кейсов',caseReviewIntro:'Проверяется полнота текстов KZ/RU/EN, категорий и повторяющихся ID только у опубликованных учебных кейсов. Проверка не оценивает юридическую точность и не меняет материалы.',caseReviewOpen:'Проверить кейсы',caseReviewClose:'К модулям',caseReviewRefresh:'Пересчитать',caseReviewSearch:'Поиск категории',caseReviewSearchPlaceholder:'Название категории',caseReviewLoading:'Проверяем опубликованные кейсы…',caseReviewUnavailable:'Не удалось проверить право модуля или открытый каталог кейсов.',caseReviewReady:'Опубликовано кейсов: {total}; KZ заполнено: {kk}; RU заполнено: {ru}; EN подтверждено: {en}; повторяющихся ID: {duplicates}; без ID: {missing}; без категории: {uncategorized}.',caseReviewEmpty:'Нет подходящих категорий.',caseReviewCases:'опубликованных кейсов',caseReviewKk:'KZ',caseReviewRu:'RU',caseReviewEn:'EN' });
+  Object.assign(copy.en, { caseReviewTitle:'Published case catalog review',caseReviewIntro:'Checks KZ/RU/EN text completeness, categories, and duplicate IDs for published learning cases only. It does not assess legal accuracy or change content.',caseReviewOpen:'Review cases',caseReviewClose:'Back to modules',caseReviewRefresh:'Recalculate',caseReviewSearch:'Search categories',caseReviewSearchPlaceholder:'Category name',caseReviewLoading:'Checking published cases…',caseReviewUnavailable:'Could not verify module access or the public case catalog.',caseReviewReady:'Published cases: {total}; KZ complete: {kk}; RU complete: {ru}; EN verified: {en}; duplicate IDs: {duplicates}; missing IDs: {missing}; missing categories: {uncategorized}.',caseReviewEmpty:'No matching categories.',caseReviewCases:'published cases',caseReviewKk:'KZ',caseReviewRu:'RU',caseReviewEn:'EN' });
+  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'academy-management', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center']);
   const groups = [
     ['groupOverview',['admin-dashboard']],
     ['groupUsers',['user-management','role-management','access-center']],
@@ -371,6 +374,15 @@
       action.addEventListener('click', () => openAcademyReview(action));
       card.append(action);
     }
+    if (module.slug === 'case-management') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.textContent = t('caseReviewOpen');
+      action.dataset.moduleAction = 'case-management';
+      action.addEventListener('click', () => openCaseReview(action));
+      card.append(action);
+    }
     if (module.slug === 'legal-help-center') {
       const action = document.createElement('button');
       action.type = 'button';
@@ -451,7 +463,7 @@
     navigationReviewBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','caseReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('navigationReviewPanel').hidden = false;
     byId('navigationReviewRefresh').focus();
     await loadNavigationReview();
@@ -535,7 +547,7 @@
     homeReviewBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','caseReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('homeReviewPanel').hidden = false;
     byId('homeReviewRefresh').focus();
     await loadHomeReview();
@@ -597,7 +609,7 @@
     privacyReviewBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('privacyReviewPanel').hidden = false;
     byId('privacyReviewRefresh').focus();
     await loadPrivacyReview();
@@ -666,7 +678,7 @@
     designReviewBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','caseReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('designReviewPanel').hidden = false;
     byId('designReviewRefresh').focus();
     await loadDesignReview();
@@ -739,7 +751,7 @@
     reportBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','caseReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('reportPanel').hidden = false;
     byId('reportRefresh').focus();
     await loadContentReport();
@@ -819,7 +831,7 @@
     legalCodeBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','caseReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('legalCodePanel').hidden = false;
     byId('legalCodeRefresh').focus();
     await loadLegalCodeCenter();
@@ -853,7 +865,7 @@
     academyReviewBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','caseReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('academyReviewPanel').hidden = false;
     byId('academyReviewRefresh').focus();
     await loadAcademyReview();
@@ -912,6 +924,58 @@
     }
   }
 
+  let caseReviewBackFocus = null;
+  async function openCaseReview(button) {
+    if (!activeModules.some(module => module.slug === 'case-management')) return;
+    caseReviewBackFocus = button;
+    byId('moduleGroups').hidden = true;
+    byId('moduleNotice').hidden = true;
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    byId('caseReviewPanel').hidden = false;
+    byId('caseReviewRefresh').focus();
+    await loadCaseReview();
+  }
+  function closeCaseReview() {
+    byId('caseReviewPanel').hidden = true;
+    byId('moduleGroups').hidden = false;
+    byId('moduleNotice').hidden = false;
+    (caseReviewBackFocus?.isConnected ? caseReviewBackFocus : byId('refreshModules')).focus();
+  }
+  let summarizeCaseCatalog = null;
+  function renderCaseReview() {
+    if (typeof summarizeCaseCatalog !== 'function' || !Array.isArray(window.INITIAL_CASES)) return;
+    const summary = summarizeCaseCatalog(window.INITIAL_CASES, window.LEGAL_CASE_PUBLIC_CATEGORIES, window.hasCompleteLegalCaseEnglishTranslation, lang, byId('caseReviewSearch').value);
+    const fragment = document.createDocumentFragment();
+    for (const track of summary.tracks) {
+      const item = document.createElement('li'); item.className = 'academy-review-track';
+      const heading = document.createElement('h3'); heading.textContent = track.name || track.id;
+      const count = document.createElement('p'); count.textContent = `${track.published} ${t('caseReviewCases')}`;
+      const locales = document.createElement('div'); locales.className = 'academy-review-locales';
+      for (const [key, value] of [['caseReviewKk', track.completeKk], ['caseReviewRu', track.completeRu], ['caseReviewEn', track.completeEn]]) {
+        const badge = document.createElement('span'); badge.textContent = `${t(key)}: ${value}/${track.published}`; locales.append(badge);
+      }
+      item.append(heading, count, locales); fragment.append(item);
+    }
+    byId('caseReviewTracks').replaceChildren(fragment);
+    const status = summary.tracks.length ? t('caseReviewReady') : t('caseReviewEmpty');
+    byId('caseReviewStatus').textContent = status
+      .replace('{total}', String(summary.published)).replace('{kk}', String(summary.completeKk)).replace('{ru}', String(summary.completeRu)).replace('{en}', String(summary.completeEn)).replace('{duplicates}', String(summary.duplicateIds)).replace('{missing}', String(summary.missingIds)).replace('{uncategorized}', String(summary.uncategorized));
+  }
+  async function loadCaseReview() {
+    byId('caseReviewStatus').textContent = t('caseReviewLoading');
+    byId('caseReviewTracks').replaceChildren();
+    try {
+      const { data, error } = await client.rpc('lc_my_admin_modules');
+      if (error || !Array.isArray(data) || !data.some(module => module.slug === 'case-management')) throw new Error('permission');
+      await ensureReportAssets();
+      if (!Array.isArray(window.INITIAL_CASES) || !Array.isArray(window.LEGAL_CASE_PUBLIC_CATEGORIES) || typeof window.hasCompleteLegalCaseEnglishTranslation !== 'function') throw new Error('catalog');
+      if (!summarizeCaseCatalog) ({ summarizeCaseCatalog } = await import('./admin-case-core.mjs'));
+      renderCaseReview();
+    } catch {
+      byId('caseReviewStatus').textContent = t('caseReviewUnavailable');
+    }
+  }
+
   let legalHelpBackFocus = null;
   let summarizeLegalHelp = null;
   async function openLegalHelpCenter(button) {
@@ -919,7 +983,7 @@
     legalHelpBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','caseReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('legalHelpPanel').hidden = false;
     byId('legalHelpRefresh').focus();
     await loadLegalHelpCenter();
@@ -978,7 +1042,7 @@
     healthBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','caseReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('systemHealthPanel').hidden = false;
     byId('healthRefresh').focus();
     checkSystemHealth();
@@ -1174,7 +1238,7 @@
     translationBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','caseReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('translationPanel').hidden = false;
     byId('translationKey').focus();
   }
@@ -1188,7 +1252,7 @@
     auditBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','caseReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('auditPanel').hidden = false;
     byId('auditRefresh').focus();
     loadAuditHistory({ reset: true });
@@ -1478,6 +1542,10 @@
         privacyReviewBackFocus = document.querySelector('[data-module-action="privacy-center"]');
         loadPrivacyReview();
       }
+      if (!byId('caseReviewPanel').hidden) {
+        caseReviewBackFocus = document.querySelector('[data-module-action="case-management"]');
+        loadCaseReview();
+      }
       }
     }));
     byId('adminThemeSelect').addEventListener('change', event => applyAdminTheme(event.currentTarget.value, { persist: true }));
@@ -1548,6 +1616,9 @@
     byId('homeReviewRefresh').addEventListener('click', loadHomeReview);
     byId('closePrivacyReview').addEventListener('click', closePrivacyReview);
     byId('privacyReviewRefresh').addEventListener('click', loadPrivacyReview);
+    byId('closeCaseReview').addEventListener('click', closeCaseReview);
+    byId('caseReviewRefresh').addEventListener('click', loadCaseReview);
+    byId('caseReviewSearch').addEventListener('input', renderCaseReview);
     byId('translationKey').addEventListener('input', updateTranslationSaveState);
     byId('translationLocale').addEventListener('change', updateTranslationSaveState);
     byId('copySecret').addEventListener('click', async () => {
