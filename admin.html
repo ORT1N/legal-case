@@ -25,7 +25,7 @@
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
-  <script defer src="admin.js?v=admin-user-management-1"></script>
+  <script defer src="admin.js?v=admin-user-management-2"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -417,12 +417,16 @@
       </section>
       <section id="userManagementPanel" class="panel health-panel" hidden aria-labelledby="userManagementTitle">
         <div class="translation-heading">
-          <div><h2 id="userManagementTitle" data-copy="userManagementTitle">Управление аккаунтами</h2><p class="muted" data-copy="userManagementIntro">Защищённая сводка без списка аккаунтов, адресов электронной почты, ИИН или учебных записей.</p></div>
+          <div><h2 id="userManagementTitle" data-copy="userManagementTitle">Управление аккаунтами</h2><p class="muted" data-copy="userManagementIntro">Поиск только по ID аккаунта. Email, ИИН, метаданные и учебные записи не показываются.</p></div>
           <button id="closeUserManagement" class="button secondary" type="button" data-copy="userManagementClose">К модулям</button>
         </div>
-        <div class="health-toolbar"><p id="userManagementStatus" class="muted" role="status" aria-live="polite"></p><button id="userManagementRefresh" class="button secondary" type="button" data-copy="userManagementRefresh">Обновить сводку</button></div>
-        <ul id="userManagementMetrics" class="health-list" aria-live="polite"></ul>
-        <p class="muted small" data-copy="userManagementScope">Показаны только агрегированные числа. Поиск, блокировка и изменение аккаунтов здесь не выполняются.</p>
+        <form id="userLookupForm" class="user-management-toolbar">
+          <div><label for="userLookupId" data-copy="userManagementSearchLabel">ID аккаунта · UUID</label><input id="userLookupId" name="accountId" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="36" data-copy-placeholder="userManagementSearchPlaceholder" placeholder="00000000-0000-0000-0000-000000000000" required></div>
+          <button class="button secondary" type="submit" data-copy="userManagementSearchButton">Найти</button>
+        </form>
+        <p id="userManagementStatus" class="muted" role="status" aria-live="polite"></p>
+        <ul id="userManagementResult" class="health-list" aria-live="polite" hidden></ul>
+        <p class="muted small" data-copy="userManagementScope">Доступен только поиск по точному ID. ИИН, адреса почты и список аккаунтов не показываются.</p>
       </section>
       <section id="roleCatalogPanel" class="panel health-panel" hidden aria-labelledby="roleCatalogTitle">
         <div class="translation-heading">

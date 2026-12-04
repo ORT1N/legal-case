@@ -1,0 +1,60 @@
+import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { withSupabase } from "npm:@supabase/server@^1";
+
+const UUID = /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i;
+
+function json(body: unknown, status = 200) {
+  return Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+}
+
+export default {
+  fetch: withSupabase({ auth: "user" }, async (request, context) => {
+    if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+    const claims = context.userClaims as { sub?: unknown; aal?: unknown } | undefined;
+    const requesterId = typeof claims?.sub === "string" ? claims.sub.toLowerCase() : "";
+    if (!UUID.test(requesterId) || claims?.aal !== "aal2") return json({ error: "forbidden" }, 403);
+
+    const { data: modules, error: moduleError } = await context.supabase.rpc("lc_my_admin_modules");
+    if (moduleError || !Array.isArray(modules) || !modules.some((module: { slug?: unknown }) => module.slug === "user-management")) {
+      return json({ error: "forbidden" }, 403);
+    }
+
+    const { data: grants, error: grantError } = await context.supabase.rpc("lc_role_access_grants");
+    if (grantError || !Array.isArray(grants) || !grants.some((grant: { target_account_id?: unknown; role_name?: unknown; module_slug?: unknown; is_active?: unknown }) =>
+      typeof grant.target_account_id === "string"
+      && grant.target_account_id.toLowerCase() === requesterId
+      && grant.role_name === "owner"
+      && grant.module_slug === "user-management"
+      && grant.is_active === true
+    )) return json({ error: "forbidden" }, 403);
+
+    let body: { action?: unknown; accountId?: unknown };
+    try {
+      const raw = await request.text();
+      if (raw.length > 1024) return json({ error: "invalid_request" }, 413);
+      body = JSON.parse(raw);
+    } catch {
+      return json({ error: "invalid_request" }, 400);
+    }
+    const accountId = typeof body.accountId === "string" ? body.accountId.trim().toLowerCase() : "";
+    if (body.action !== "lookup" || !UUID.test(accountId)) return json({ error: "invalid_request" }, 400);
+
+    const { data, error } = await context.supabaseAdmin.auth.admin.getUserById(accountId);
+    if (error) {
+      if (error.status === 404) return json({ error: "not_found" }, 200);
+      return json({ error: "service_unavailable" }, 503);
+    }
+    const user = data?.user;
+    if (!user || typeof user.created_at !== "string" || !Number.isFinite(Date.parse(user.created_at))) {
+      return json({ error: "not_found" }, 200);
+    }
+
+    const bannedUntil = typeof user.banned_until === "string" ? Date.parse(user.banned_until) : Number.NaN;
+    return json({ account: {
+      id: user.id.toLowerCase(),
+      created_at: new Date(user.created_at).toISOString(),
+      email_confirmed: Boolean(user.email_confirmed_at),
+      restricted: Number.isFinite(bannedUntil) && bannedUntil > Date.now()
+    } });
+  })
+};
