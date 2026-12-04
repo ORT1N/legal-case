@@ -18,7 +18,7 @@ test('navigation preferences accept only known public routes and preserve requir
     hidden: ['home', 'cases', 'team', 'team', 'admin.html']
   }), {
     version: 1,
-    order: ['updates', 'home', 'team', 'cases', 'academy', 'legal', 'shield', 'index', 'goals', 'methodology', 'help'],
+    order: ['updates', 'home', 'team', 'cases', 'academy', 'university', 'legal', 'shield', 'index', 'goals', 'methodology', 'help'],
     hidden: ['team']
   });
   assert.deepEqual(normalizeNavigationPreferences('{bad'), { version: 1, order: [...PUBLIC_NAV_ORDER], hidden: [] });
@@ -30,7 +30,7 @@ test('navigation preference serialization round-trips only the versioned local p
   const preferences = { version: 1, order: ['cases', 'home', 'academy'], hidden: ['help'] };
   assert.deepEqual(normalizeNavigationPreferences(serializeNavigationPreferences(preferences)), {
     version: 1,
-    order: ['cases', 'home', 'academy', 'legal', 'shield', 'index', 'goals', 'methodology', 'help', 'team', 'updates'],
+    order: ['cases', 'home', 'academy', 'university', 'legal', 'shield', 'index', 'goals', 'methodology', 'help', 'team', 'updates'],
     hidden: ['help']
   });
 });
@@ -39,7 +39,7 @@ test('public navigation settings are localized, keyboard-operable, local-only an
   const script = read('navigation-preferences.js');
   const worker = read('sw.js');
   const pages = [
-    'academy-preview.html', 'cases.html', 'cloud-auth.html', 'en.html', 'faq.html', 'goals.html',
+    'academy-preview.html', 'university.html', 'cases.html', 'cloud-auth.html', 'en.html', 'faq.html', 'goals.html',
     'index.html', 'legal-ai-en.html', 'legal-ai-kk.html', 'legal-ai-ru.html', 'legal-code.html', 'legal-index.html', 'legal-shield.html',
     'methodology.html', 'project.html', 'team.html', 'updates.html'
   ];
@@ -54,7 +54,7 @@ test('public navigation settings are localized, keyboard-operable, local-only an
   assert.match(script, /localStorage\.setItem\(NAV_PREFERENCES_KEY/);
   assert.doesNotMatch(script, /fetch\(|supabase|cloud-auth|admin\.html/);
   assert.match(read('global-design.css'), /\.nav a\[hidden\], \.academy-nav a\[hidden\]/);
-  assert.match(worker, /legal-case-learning-shell-v114/);
+  assert.match(worker, /legal-case-learning-shell-v115/);
   assert.match(worker, /navigation-preferences\.js\?v=2/);
   assert.match(worker, /navigation-preferences-core\.mjs/);
 });

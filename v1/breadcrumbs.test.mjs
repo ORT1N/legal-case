@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
-const pages = ['cases.html', 'academy-preview.html', 'legal-code.html', 'legal-shield.html', 'campus.html', 'faq.html', 'goals.html', 'methodology.html', 'team.html', 'project.html', 'updates.html', 'legal-ai-kk.html', 'legal-ai-ru.html', 'legal-ai-en.html'];
+const pages = ['cases.html', 'academy-preview.html', 'university.html', 'legal-code.html', 'legal-shield.html', 'campus.html', 'faq.html', 'goals.html', 'methodology.html', 'team.html', 'project.html', 'updates.html', 'legal-ai-kk.html', 'legal-ai-ru.html', 'legal-ai-en.html'];
 
 test('localized breadcrumbs cover every mapped content route and update with the document language', () => {
   const js = read('breadcrumbs.js');
@@ -35,7 +35,7 @@ test('breadcrumbs use a compact shared style and load on each mapped content pag
 
 test('breadcrumb assets are included in the current offline shell', () => {
   const worker = read('sw.js');
-  assert.match(worker, /legal-case-learning-shell-v114/);
+  assert.match(worker, /legal-case-learning-shell-v115/);
   assert.match(worker, /breadcrumbs\.css\?v=breadcrumbs-1/);
   assert.match(worker, /breadcrumbs\.js\?v=breadcrumbs-1/);
 });

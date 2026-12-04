@@ -12,7 +12,8 @@ test('KZ/RU and EN home pages share the same core learning dashboard structure',
     assert.match(html, /class="ed-stats"/);
     assert.match(html, /class="ed-learning"/);
     assert.match(html, /class="ed-daily(?: ed-language-note)?(?: lc-card)?"/);
-    assert.equal([...html.matchAll(/class="ed-module lc-card"/g)].length, 9);
+    assert.equal([...html.matchAll(/class="ed-module lc-card"/g)].length, 10);
+    assert.match(html, /href="university\.html\?lang=(?:kk|en)" class="ed-module lc-card"/);
     assert.match(html, /href="legal-shield\.html" class="ed-module lc-card"/);
     assert.match(html, /href="legal-index\.html" class="ed-module lc-card"/);
     assert.match(html, /href="legal-code\.html" class="ed-module lc-card"/);
@@ -30,12 +31,14 @@ test('KZ/RU and EN home pages share the same core learning dashboard structure',
 
   const english = pages[1];
   assert.ok(english.includes('href="academy-preview.html"'), 'Academy is reachable from the English header');
+  assert.ok(english.includes('href="university.html?lang=en"'), 'Learning paths are reachable from the English header');
   assert.ok(english.includes('href="legal-code.html"'), 'Legal concepts are reachable from the English header');
   const kazakhRussian = pages[0];
   assert.match(kazakhRussian, /href="academy-preview\.html" data-i18n="nav_academy"/);
+  assert.match(kazakhRussian, /href="university\.html\?lang=kk" data-i18n="nav_university"/);
   assert.match(kazakhRussian, /href="legal-code\.html" data-i18n="nav_legal_code"/);
   const app = read('app.js');
-  for (const label of ['Заң академиясы', 'Академия права', 'Legal Academy', 'Құқықтық ұғымдар', 'Правовые понятия', 'Legal concepts']) assert.ok(app.includes(label));
+  for (const label of ['Заң академиясы', 'Академия права', 'Legal Academy', 'Оқу бағыттары', 'Учебные направления', 'Learning paths', 'Құқықтық ұғымдар', 'Правовые понятия', 'Legal concepts']) assert.ok(app.includes(label));
   assert.match(app, /btn_login: 'Кіру'/);
   assert.match(app, /btn_login: 'Войти'/);
   assert.match(app, /btn_login: 'Sign in'/);

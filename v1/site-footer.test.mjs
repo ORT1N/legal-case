@@ -21,7 +21,7 @@ test('public pages load the shared institutional footer assets', () => {
   assert.match(footer, /Закон\. Знания\. Справедливость\./);
   assert.match(footer, /Law\. Knowledge\. Justice\./);
   assert.match(footer, /Заң\. Білім\. Әділет\./);
-  for (const path of ['index.html', 'en.html', 'cases.html', 'academy-preview.html', 'legal-code.html', 'legal-index.html', 'legal-shield.html', 'project.html', 'faq.html', 'updates.html', 'accessibility.html']) {
+  for (const path of ['index.html', 'en.html', 'cases.html', 'academy-preview.html', 'university.html', 'legal-code.html', 'legal-index.html', 'legal-shield.html', 'project.html', 'faq.html', 'updates.html', 'accessibility.html']) {
     assert.ok(existsSync(new URL(`../${path}`, import.meta.url)), `Footer route does not exist: ${path}`);
   }
 });
@@ -38,7 +38,7 @@ test('footer links follow the active document language after the language switch
   assert.match(languageSwitch, /const next = document\.documentElement\.lang\.toLowerCase\(\)\.slice\(0, 2\)/);
   assert.match(languageSwitch, /updateFooterLanguage\(\)/);
   const update = footer.slice(footer.indexOf('function updateFooterLanguage()'), footer.indexOf('\n  buildFooter();'));
-  for (const path of ['cases.html', 'academy-preview.html', 'legal-code.html', 'legal-shield.html', 'legal-index.html', 'project.html', 'faq.html', 'updates.html', 'accessibility.html']) {
+  for (const path of ['cases.html', 'academy-preview.html', 'university.html', 'legal-code.html', 'legal-shield.html', 'legal-index.html', 'project.html', 'faq.html', 'updates.html', 'accessibility.html']) {
     assert.ok(update.includes(`linkHref('${path}')`), `${path} should follow the active footer language`);
   }
   assert.match(update, /if \(Object\.hasOwn\(destinations, key\)\) node\.href = destinations\[key\]/);
@@ -75,7 +75,7 @@ test('accessibility page is localized and reports current verification limits', 
 test('privacy notice can be opened from footer links without changing stored learning data', () => {
   assert.match(footer, /openPrivacy=1/);
   assert.match(app, /get\('openPrivacy'\) === '1'\) openModal\('privacyModal'\)/);
-  assert.match(sw, /legal-case-learning-shell-v114/);
+  assert.match(sw, /legal-case-learning-shell-v115/);
   assert.match(sw, /'\.\/accessibility\.html'/);
   assert.match(sw, /'\.\/site-footer\.css\?v=1'/);
   assert.match(sw, /'\.\/site-footer\.js\?v=6'/);
