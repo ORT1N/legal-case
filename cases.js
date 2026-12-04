@@ -1030,16 +1030,13 @@ function migrateKnownBundledCaseContent(savedCases) {
 }
 
 if (typeof window !== 'undefined') {
-  Object.defineProperty(window, 'INITIAL_CASES', {
-    value: INITIAL_CASES,
-    enumerable: false
-  });
-  Object.defineProperty(window, 'LEGAL_CASE_PUBLIC_CATEGORIES', {
-    value: LEGAL_CATEGORIES.filter((category) => category.id !== 'all'),
-    enumerable: false
-  });
-  Object.defineProperty(window, 'migrateKnownBundledCaseContent', {
-    value: migrateKnownBundledCaseContent,
-    enumerable: false
-  });
+  const publicExports = {
+    INITIAL_CASES,
+    LEGAL_CASE_PUBLIC_CATEGORIES: LEGAL_CATEGORIES.filter((category) => category.id !== 'all'),
+    migrateKnownBundledCaseContent
+  };
+  for (const [name, value] of Object.entries(publicExports)) {
+    if (Object.prototype.hasOwnProperty.call(window, name)) continue;
+    Object.defineProperty(window, name, { value, enumerable: false });
+  }
 }

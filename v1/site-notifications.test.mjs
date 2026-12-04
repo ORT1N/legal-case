@@ -22,7 +22,7 @@ test('public settings show a localized badge for a new verified site release', (
   assert.match(css, /\.lc-site-notice/);
   assert.match(css, /\.lc-site-notice a:focus-visible/);
   assert.match(css, /\.lc-site-notice-dot/);
-  assert.match(worker, /legal-case-learning-shell-v120/);
+  assert.match(worker, /legal-case-learning-shell-v121/);
   assert.match(worker, /visual\.js\?v=design-system-8/);
   assert.match(worker, /visual\.css\?v=global-redesign-6/);
 });
