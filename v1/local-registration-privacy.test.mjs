@@ -27,6 +27,6 @@ test('legacy local sign-in remains available and stored profiles are not cleared
 });
 
 test('the app and service worker use refreshed assets for offline users', () => {
-  assert.match(worker, /legal-case-learning-shell-v122/);
+  assert.match(worker, /legal-case-learning-shell-v123/);
   assert.match(worker, /app\.js\?v=global-redesign-31/);
 });
