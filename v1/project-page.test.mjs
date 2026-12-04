@@ -8,6 +8,7 @@ test('project page has a distinct localized title and correct active navigation'
   const html = read('project.html');
   assert.match(html, /<title>LEGAL CASE · Жоба туралы<\/title>/);
   assert.match(html, /href="project\.html" class="active" aria-current="page"/);
+  assert.doesNotMatch(html, /id="v5Tools"/);
   assert.doesNotMatch(html, /FAQ \/ Вопросы и ответы/);
   for (const locale of ['kk', 'ru', 'en']) assert.match(html, new RegExp(`${locale}: \\{ title:`));
 });
