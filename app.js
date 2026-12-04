@@ -1746,9 +1746,9 @@
       });
     }
     const caseProPrev = document.getElementById('caseProPrev');
-    if (caseProPrev && casePro.step > 0) caseProPrev.onclick = () => { persistCasePro(); casePro.step -= 1; renderWorkspace(); document.getElementById('caseProAnswer')?.focus(); };
+    if (caseProPrev && casePro.step > 0) caseProPrev.onclick = () => { casePro.answers[casePro.step] = caseProInput?.value || ''; casePro.step -= 1; persistCasePro(); renderWorkspace(); document.getElementById('caseProAnswer')?.focus(); };
     const caseProNext = document.getElementById('caseProNext');
-    if (caseProNext && casePro.step < CASE_PRO_STEPS.length - 1) caseProNext.onclick = () => { casePro.answers[casePro.step] = caseProInput?.value || ''; persistCasePro(); casePro.step += 1; renderWorkspace(); document.getElementById('caseProAnswer')?.focus(); };
+    if (caseProNext && casePro.step < CASE_PRO_STEPS.length - 1) caseProNext.onclick = () => { casePro.answers[casePro.step] = caseProInput?.value || ''; casePro.step += 1; persistCasePro(); renderWorkspace(); document.getElementById('caseProAnswer')?.focus(); };
     const caseProClear = document.getElementById('caseProClear');
     if (caseProClear) caseProClear.onclick = () => {
       clearCasePro(current.id);
