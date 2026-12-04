@@ -20,13 +20,13 @@
       } catch { document.documentElement.dataset.theme = 'system'; }
     })();
   </script>
-  <link rel="stylesheet" href="admin.css?v=admin-analytics-1">
+  <link rel="stylesheet" href="admin.css?v=admin-access-center-1">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
   <script defer src="admin-analytics-copy.js?v=1"></script>
-  <script defer src="admin.js?v=admin-analytics-1"></script>
+  <script defer src="admin.js?v=admin-access-center-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -448,6 +448,13 @@
         </div>
         <div class="health-toolbar"><p id="roleCatalogStatus" class="muted" role="status" aria-live="polite"></p><button id="roleCatalogRefresh" class="button secondary" type="button" data-copy="roleCatalogRefresh">Проверить снова</button></div>
         <ul id="roleCatalogList" class="health-list role-catalog-list"></ul>
+      </section>
+      <section id="accessCenterPanel" class="panel health-panel" hidden aria-labelledby="accessCenterTitle">
+        <div class="translation-heading">
+          <div><h2 id="accessCenterTitle" data-copy="accessCenterTitle">Центр управления доступом</h2><p class="muted" data-copy="accessCenterIntro">Запросы, активные права и журнал доступа. Изменения подтверждает другой OWNER; самосогласование запрещено. Для поиска используется UUID аккаунта, ИИН не запрашивается.</p></div>
+          <button id="closeAccessCenter" class="button secondary" type="button" data-copy="accessCenterClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="accessCenterStatus" class="muted" role="status" aria-live="polite"></p><button id="accessCenterRefresh" class="button secondary" type="button" data-copy="accessCenterRefresh">Обновить</button></div>
         <section class="role-access-section" aria-labelledby="roleAccessTitle">
           <h3 id="roleAccessTitle" data-copy="roleAccessTitle">Заявки на изменение доступа</h3>
           <p class="muted" data-copy="roleAccessIntro">Каждое изменение должен независимо подтвердить другой OWNER. Нельзя выдать права себе или подтвердить собственную заявку. Здесь используется только UUID аккаунта; ИИН и email не запрашиваются.</p>
