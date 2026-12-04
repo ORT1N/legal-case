@@ -228,7 +228,7 @@
   document.addEventListener('click', event => {
     if (!event.target.closest('[data-lang], [data-language]')) return;
     window.setTimeout(() => {
-      const next = getLanguage();
+      const next = document.documentElement.lang.toLowerCase().slice(0, 2);
       if (['kk', 'ru', 'en'].includes(next) && next !== language) {
         language = next;
         updateFooterLanguage();

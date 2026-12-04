@@ -16,7 +16,7 @@ test('public pages load the shared institutional footer assets', () => {
   for (const page of htmlPages) {
     const html = read(`../${page}`);
     assert.match(html, /site-footer\.css\?v=1/, `${page} is missing footer styles`);
-    assert.match(html, /site-footer\.js\?v=2/, `${page} is missing the shared footer`);
+    assert.match(html, /site-footer\.js\?v=3/, `${page} is missing the shared footer`);
   }
   assert.match(footer, /Закон\. Знания\. Справедливость\./);
   assert.match(footer, /Law\. Knowledge\. Justice\./);
@@ -30,6 +30,13 @@ test('the English page language wins over a stale Kazakh or Russian browser pref
   const getLanguage = footer.slice(footer.indexOf('function getLanguage()'), footer.indexOf('let language = getLanguage()'));
   assert.ok(getLanguage.indexOf("if (pageLanguage === 'en') return 'en'") < getLanguage.indexOf("localStorage.getItem('lc_lang')"));
   assert.ok(getLanguage.indexOf("params.get('lang')") < getLanguage.indexOf("if (pageLanguage === 'en') return 'en'"));
+});
+
+test('footer links follow the active document language after the language switch', () => {
+  const languageSwitch = footer.slice(footer.indexOf("document.addEventListener('click'"));
+  assert.match(languageSwitch, /const next = document\.documentElement\.lang\.toLowerCase\(\)\.slice\(0, 2\)/);
+  assert.match(languageSwitch, /updateFooterLanguage\(\)/);
+  assert.doesNotMatch(languageSwitch, /getLanguage\(\)/);
 });
 
 test('footer revision link only displays a verified published build hash', () => {
@@ -55,9 +62,9 @@ test('accessibility page is localized and reports current verification limits', 
 test('privacy notice can be opened from footer links without changing stored learning data', () => {
   assert.match(footer, /openPrivacy=1/);
   assert.match(app, /get\('openPrivacy'\) === '1'\) openModal\('privacyModal'\)/);
-  assert.match(sw, /legal-case-learning-shell-v106/);
+  assert.match(sw, /legal-case-learning-shell-v107/);
   assert.match(sw, /'\.\/accessibility\.html'/);
   assert.match(sw, /'\.\/site-footer\.css\?v=1'/);
-  assert.match(sw, /'\.\/site-footer\.js\?v=2'/);
+  assert.match(sw, /'\.\/site-footer\.js\?v=3'/);
   assert.doesNotMatch(sw, /localStorage|auth\.sessions|user_records/i);
 });
