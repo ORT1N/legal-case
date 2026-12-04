@@ -25,6 +25,8 @@ test('LEGAL ARENA is available from search, site navigation preferences, footer,
   assert.match(read('navigation-preferences.js'), /\['arena\.html', 'arena'\]/);
   assert.match(read('navigation-preferences-core.mjs'), /'arena'/);
   assert.match(read('site-footer.js'), /\['arena', linkHref\('arena\.html'\)\]/);
+  assert.match(read('visual.js'), /arenaLink\.href = `arena\.html\?lang=\$\{language\}`/);
+  assert.match(read('visual.js'), /if \(!hasNavPath\('arena\.html'\) && !arenaLink\.isConnected\) nav\.append\(arenaLink\)/);
   const sw = read('sw.js');
-  for (const resource of ['arena.html', 'arena.css?v=1', 'arena.js?v=1', 'v116']) assert.ok(sw.includes(resource));
+  for (const resource of ['arena.html', 'arena.css?v=1', 'arena.js?v=1', 'visual.js?v=design-system-8', 'v117']) assert.ok(sw.includes(resource));
 });
