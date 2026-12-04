@@ -78,7 +78,10 @@
   Object.assign(copy.kk, { shieldReviewTitle:'LEGAL SHIELD мазмұнының шолуы',shieldReviewIntro:'Жарияланған қауіпсіздік парағының тілдерін, өзіндік тексеруін, сценарийлерін, ресми сілтемелерін және деректер шекарасын тексереді. Бұл сыртқы сайттарды немесе заңдық дұрыстықты тексермейді.',shieldReviewOpen:'LEGAL SHIELD шолу',shieldReviewClose:'Модульдерге оралу',shieldReviewRefresh:'Қайта тексеру',shieldReviewLoading:'LEGAL SHIELD ашық деректері тексерілуде…',shieldReviewReady:'LEGAL SHIELD бастапқы шолуы аяқталды.',shieldReviewIncomplete:'Кейбір ашық тексеру белгілері табылмады.',shieldReviewUnavailable:'Модуль құқығын немесе жария SHIELD деректерін тексеру мүмкін болмады.',shieldPageStructure:'Оқу бетінің құрылымы',shieldLocales:'KZ/RU/EN мәтіндерінің толықтығы',shieldChecklist:'Өзіндік тексеру тармақтары',shieldScenarios:'Күмәнді жағдай сценарийлері',shieldOfficialLinks:'Ресми дереккөз сілтемелері',shieldPrivacy:'Еркін мәтінсіз және дерек сақтамайтын шекара',shieldAccessibility:'Қолжетімді басқару және бейімделгіш стильдер',shieldScope:'Тек жария HTML, CSS және сценарий тексеріледі. Бұл нақты құрылғыдағы толық тексеру немесе құқықтық сараптама емес.' });
   Object.assign(copy.ru, { shieldReviewTitle:'Обзор содержания LEGAL SHIELD',shieldReviewIntro:'Проверяет языки опубликованной памятки, самопроверку, сценарии, официальные ссылки и границы работы с данными. Доступность внешних сайтов и юридическая точность здесь не проверяются.',shieldReviewOpen:'Проверить LEGAL SHIELD',shieldReviewClose:'К модулям',shieldReviewRefresh:'Проверить снова',shieldReviewLoading:'Проверяем открытые материалы LEGAL SHIELD…',shieldReviewReady:'Базовый обзор LEGAL SHIELD завершён.',shieldReviewIncomplete:'Некоторые признаки опубликованной памятки не найдены.',shieldReviewUnavailable:'Не удалось проверить право модуля или опубликованные материалы SHIELD.',shieldPageStructure:'Структура учебной страницы',shieldLocales:'Полнота текстов KZ/RU/EN',shieldChecklist:'Пункты самопроверки',shieldScenarios:'Сценарии подозрительных ситуаций',shieldOfficialLinks:'Ссылки на официальные источники',shieldPrivacy:'Нет свободного текста и сохранения данных',shieldAccessibility:'Доступные элементы и адаптивные стили',shieldScope:'Проверяется только опубликованный HTML, CSS и скрипт. Это не полный тест на устройстве и не юридическая экспертиза.' });
   Object.assign(copy.en, { shieldReviewTitle:'LEGAL SHIELD content review',shieldReviewIntro:'Checks the published guide’s languages, self-check, scenarios, official links, and data boundaries. External-site availability and legal accuracy are not checked.',shieldReviewOpen:'Review LEGAL SHIELD',shieldReviewClose:'Back to modules',shieldReviewRefresh:'Check again',shieldReviewLoading:'Checking public LEGAL SHIELD sources…',shieldReviewReady:'The LEGAL SHIELD baseline review is complete.',shieldReviewIncomplete:'Some published guide indicators were not found.',shieldReviewUnavailable:'Could not verify module access or published SHIELD sources.',shieldPageStructure:'Learning page structure',shieldLocales:'KZ/RU/EN text completeness',shieldChecklist:'Self-check items',shieldScenarios:'Suspicious-situation scenarios',shieldOfficialLinks:'Official source links',shieldPrivacy:'No free text or data storage',shieldAccessibility:'Accessible controls and responsive styles',shieldScope:'Only the published HTML, CSS, and script are checked. This is not a full device test or legal review.' });
-  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'academy-management', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control']);
+  Object.assign(copy.kk, { roleCatalogTitle:'Әкімші рөлдерінің анықтамалығы',roleCatalogIntro:'Тек бекітілген 12 рөлдің міндеттері көрсетілген. Бұл жерде құқық берілмейді немесе қайтарылмайды. Рөлдер мен модульдердің серверлік матрицасы бөлек бекітілуі керек.',roleCatalogOpen:'Рөлдер анықтамалығы',roleCatalogClose:'Модульдерге оралу',roleCatalogRefresh:'Қайта тексеру',roleCatalogLoading:'Рөлдер модуліне қолжетімділік тексерілуде…',roleCatalogReady:'12 бекітілген рөлдің анықтамалық сипаттамалары көрсетілді.',roleCatalogUnavailable:'Модуль құқығын немесе рөлдер анықтамалығын жүктеу мүмкін болмады.',roleOwnerScope:'Жоғары басқару; жоғары деңгейдегі әкімшілерді тағайындау; маңызды өзгерістерді бекіту.',roleSuperAdminScope:'Берілген өкілеттік шегінде күнделікті операцияларды басқару.',roleSystemAdminScope:'Техникалық баптаулар, диагностика, мониторинг және қызмет көрсету.',roleSecurityAdminScope:'Қолжетімділікті, аудитті және инциденттерді бақылау; күмәнді белсенділікті шектеу.',roleContentAdminScope:'Кейстер, курстар, құжаттар және жарияланымдар.',roleEducationAdminScope:'Оқу бағдарламалары, емтихандар, сертификаттар және іс-шаралар.',roleLegalExpertScope:'Құқықтық дұрыстықты тексеру және жарияланымдарды келісу.',roleAiAdminScope:'AI баптаулары, лимиттер, сапа және шығындар.',roleModeratorScope:'Шағымдар, өтініштер және пайдаланушы контенті.',roleSupportAdminScope:'Қажеттен тыс деректерге қол жеткізбей көмек көрсету.',roleAnalystScope:'Рұқсат етілген статистика және иесіздендірілген есептер.',roleAuditorScope:'Әрекет журналдарын өзгеріс енгізбей қарау.' });
+  Object.assign(copy.ru, { roleCatalogTitle:'Справочник административных ролей',roleCatalogIntro:'Показаны только обязанности 12 утверждённых ролей. Здесь нельзя назначать или отзывать права. Серверную матрицу ролей и модулей нужно утверждать отдельно.',roleCatalogOpen:'Справочник ролей',roleCatalogClose:'К модулям',roleCatalogRefresh:'Проверить снова',roleCatalogLoading:'Проверяем доступ к модулю ролей…',roleCatalogReady:'Показаны справочные описания 12 утверждённых ролей.',roleCatalogUnavailable:'Не удалось проверить право модуля или загрузить справочник ролей.',roleOwnerScope:'Высшее управление; назначение администраторов высшего уровня; утверждение критических изменений.',roleSuperAdminScope:'Операционная деятельность в пределах предоставленных полномочий.',roleSystemAdminScope:'Технические настройки, диагностика, мониторинг и обслуживание.',roleSecurityAdminScope:'Доступ, аудит и инциденты; ограничение подозрительной активности.',roleContentAdminScope:'Кейсы, курсы, документы и публикации.',roleEducationAdminScope:'Учебные программы, экзамены, сертификаты и мероприятия.',roleLegalExpertScope:'Проверка правовой достоверности и согласование публикаций.',roleAiAdminScope:'Настройки AI, лимиты, качество и расходы.',roleModeratorScope:'Жалобы, обращения и пользовательский контент.',roleSupportAdminScope:'Помощь без избыточного доступа к данным.',roleAnalystScope:'Разрешённая статистика и обезличенные отчёты.',roleAuditorScope:'Просмотр журналов действий без внесения изменений.' });
+  Object.assign(copy.en, { roleCatalogTitle:'Administrative role reference',roleCatalogIntro:'This reference describes the 12 approved roles. It cannot grant or revoke permissions. A server-side role-to-module matrix requires separate approval.',roleCatalogOpen:'View role reference',roleCatalogClose:'Back to modules',roleCatalogRefresh:'Check again',roleCatalogLoading:'Checking access to the role module…',roleCatalogReady:'The reference descriptions for all 12 approved roles are shown.',roleCatalogUnavailable:'Could not verify module access or load the role reference.',roleOwnerScope:'Highest-level governance; appointing senior administrators; approving critical changes.',roleSuperAdminScope:'Day-to-day operations within the authority granted.',roleSystemAdminScope:'Technical settings, diagnostics, monitoring, and maintenance.',roleSecurityAdminScope:'Access, audit, and incidents; restricting suspicious activity.',roleContentAdminScope:'Cases, courses, documents, and publications.',roleEducationAdminScope:'Education programs, exams, certificates, and events.',roleLegalExpertScope:'Reviewing legal accuracy and approving publications.',roleAiAdminScope:'AI configuration, quotas, quality, and costs.',roleModeratorScope:'Complaints, reports, and user-generated content.',roleSupportAdminScope:'Providing help without excessive access to data.',roleAnalystScope:'Permitted statistics and anonymized reports.',roleAuditorScope:'Reviewing activity logs without changing them.' });
+  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'academy-management', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management']);
   const groups = [
     ['groupOverview',['admin-dashboard']],
     ['groupUsers',['user-management','role-management','access-center']],
@@ -178,6 +181,7 @@
     byId('legalIndexReviewPanel').hidden = true;
     byId('securityReviewPanel').hidden = true;
     byId('shieldReviewPanel').hidden = true;
+    byId('roleCatalogPanel').hidden = true;
     for (const view of views) byId(view).hidden = view !== id;
   }
   function status(key, isError = true) {
@@ -478,6 +482,15 @@
       action.textContent = t('shieldReviewOpen');
       action.dataset.moduleAction = 'legal-shield-control';
       action.addEventListener('click', () => openShieldReview(action));
+      card.append(action);
+    }
+    if (module.slug === 'role-management') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.textContent = t('roleCatalogOpen');
+      action.dataset.moduleAction = 'role-management';
+      action.addEventListener('click', () => openRoleCatalog(action));
       card.append(action);
     }
     return card;
@@ -819,6 +832,45 @@
     }
   }
 
+  async function openRoleCatalog(button) {
+    if (!activeModules.some(module => module.slug === 'role-management')) return;
+    roleCatalogBackFocus = button;
+    byId('moduleGroups').hidden = true;
+    byId('moduleNotice').hidden = true;
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','roleCatalogPanel'].forEach(id => { byId(id).hidden = true; });
+    byId('roleCatalogPanel').hidden = false;
+    byId('roleCatalogRefresh').focus();
+    await loadRoleCatalog();
+  }
+  function closeRoleCatalog() {
+    byId('roleCatalogPanel').hidden = true;
+    byId('moduleGroups').hidden = false;
+    byId('moduleNotice').hidden = false;
+    (roleCatalogBackFocus?.isConnected ? roleCatalogBackFocus : byId('refreshModules')).focus();
+  }
+  async function loadRoleCatalog() {
+    byId('roleCatalogStatus').textContent = t('roleCatalogLoading');
+    byId('roleCatalogList').replaceChildren();
+    try {
+      const { data, error } = await client.rpc('lc_my_admin_modules');
+      if (error || !Array.isArray(data) || !data.some(module => module.slug === 'role-management')) throw new Error('permission');
+      const { getAdminRoleCatalog } = await import('./admin-role-core.mjs');
+      const roles = getAdminRoleCatalog();
+      const fragment = document.createDocumentFragment();
+      for (const role of roles) {
+        const item = document.createElement('li'); item.className = 'health-item role-catalog-item';
+        const details = document.createElement('details');
+        const summary = document.createElement('summary'); summary.textContent = role.label;
+        const description = document.createElement('p'); description.textContent = t(role.descriptionKey);
+        details.append(summary, description); item.append(details); fragment.append(item);
+      }
+      byId('roleCatalogList').append(fragment);
+      byId('roleCatalogStatus').textContent = t('roleCatalogReady');
+    } catch {
+      byId('roleCatalogStatus').textContent = t('roleCatalogUnavailable');
+    }
+  }
+  let roleCatalogBackFocus = null;
   let securityReviewBackFocus = null;
   let summarizeSecurityReview = null;
   const securityReviewSourceNames = new Set(['cloud-config.js', 'admin.html', 'sw.js', 'legal-ai-kk.html', 'legal-ai-ru.html', 'legal-ai-en.html', 'legal-ai-client.js']);
@@ -1872,6 +1924,10 @@
         shieldReviewBackFocus = document.querySelector('[data-module-action="legal-shield-control"]');
         loadShieldReview();
       }
+      if (!byId('roleCatalogPanel').hidden) {
+        roleCatalogBackFocus = document.querySelector('[data-module-action="role-management"]');
+        loadRoleCatalog();
+      }
       }
     }));
     byId('adminThemeSelect').addEventListener('change', event => applyAdminTheme(event.currentTarget.value, { persist: true }));
@@ -1950,6 +2006,8 @@
     byId('securityReviewRefresh').addEventListener('click', loadSecurityReview);
     byId('closeShieldReview').addEventListener('click', closeShieldReview);
     byId('shieldReviewRefresh').addEventListener('click', loadShieldReview);
+    byId('closeRoleCatalog').addEventListener('click', closeRoleCatalog);
+    byId('roleCatalogRefresh').addEventListener('click', loadRoleCatalog);
     byId('closeCaseReview').addEventListener('click', closeCaseReview);
     byId('caseReviewRefresh').addEventListener('click', loadCaseReview);
     byId('caseReviewSearch').addEventListener('input', renderCaseReview);

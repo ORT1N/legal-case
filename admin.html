@@ -25,7 +25,7 @@
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
-  <script defer src="admin.js?v=admin-shield-control-1"></script>
+  <script defer src="admin.js?v=admin-role-catalog-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -321,6 +321,14 @@
         <div class="health-toolbar"><p id="shieldReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="shieldReviewRefresh" class="button secondary" type="button" data-copy="shieldReviewRefresh">Проверить снова</button></div>
         <ul id="shieldReviewMetrics" class="health-list" aria-live="polite"></ul>
         <p class="muted small" data-copy="shieldScope">Проверяется только опубликованный HTML, CSS и скрипт. Это не полный тест на устройстве и не юридическая экспертиза.</p>
+      </section>
+      <section id="roleCatalogPanel" class="panel health-panel" hidden aria-labelledby="roleCatalogTitle">
+        <div class="translation-heading">
+          <div><h2 id="roleCatalogTitle" data-copy="roleCatalogTitle">Справочник административных ролей</h2><p class="muted" data-copy="roleCatalogIntro">Показаны только обязанности 12 утверждённых ролей. Здесь нельзя назначать или отзывать права. Серверную матрицу ролей и модулей нужно утверждать отдельно.</p></div>
+          <button id="closeRoleCatalog" class="button secondary" type="button" data-copy="roleCatalogClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="roleCatalogStatus" class="muted" role="status" aria-live="polite"></p><button id="roleCatalogRefresh" class="button secondary" type="button" data-copy="roleCatalogRefresh">Проверить снова</button></div>
+        <ul id="roleCatalogList" class="health-list role-catalog-list"></ul>
       </section>
     </section>
 
