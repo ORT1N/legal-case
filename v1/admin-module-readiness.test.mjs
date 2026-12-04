@@ -11,7 +11,7 @@ test('admin cards distinguish working tools from modules that are not connected 
   const registered = [...modulesMigration.matchAll(/\('([a-z][a-z0-9-]+)',\s*'[^']+'\)/g)].map(match => match[1]);
   const operational = [...script.matchAll(/const operationalModuleSlugs = new Set\(\[([^\]]+)\]\)/g)].flatMap(match => [...match[1].matchAll(/'([^']+)'/g)].map(item => item[1]));
   assert.equal(registered.length, 40);
-  assert.deepEqual(operational.sort(), ['academy-management', 'admin-dashboard', 'arena-management', 'audit-center', 'campus-management', 'case-management', 'certificate-center', 'design-control', 'exam-management', 'homepage-control', 'legal-ai-control', 'legal-code-center', 'legal-help-center', 'legal-index-control', 'legal-shield-control', 'media-library', 'navigation-control', 'news-center', 'privacy-center', 'release-center', 'report-center', 'resource-control', 'responsibility-control', 'role-management', 'security-center', 'system-health', 'translation-center', 'university-management'].sort());
+  assert.deepEqual(operational.sort(), ['academy-management', 'admin-dashboard', 'arena-management', 'audit-center', 'campus-management', 'case-management', 'case-pro-management', 'certificate-center', 'design-control', 'exam-management', 'homepage-control', 'legal-ai-control', 'legal-code-center', 'legal-help-center', 'legal-index-control', 'legal-shield-control', 'media-library', 'navigation-control', 'news-center', 'privacy-center', 'release-center', 'report-center', 'resource-control', 'responsibility-control', 'role-management', 'security-center', 'system-health', 'translation-center', 'university-management'].sort());
   assert.match(script, /moduleStatusReady:/);
   assert.match(script, /moduleStatusPending:/);
   assert.match(script, /designReviewOpen:/);
@@ -42,6 +42,9 @@ test('admin cards distinguish working tools from modules that are not connected 
   assert.match(script, /aiReviewIntro:/);
   assert.match(script, /arenaReviewOpen:/);
   assert.match(script, /arenaReviewIntro:/);
+  assert.match(script, /caseProReviewOpen:/);
+  assert.match(script, /caseProReviewIntro:/);
+  assert.match(script, /caseProReviewScope:/);
   assert.match(script, /homeReviewOpen:/);
   assert.match(script, /homeReviewIntro:/);
   assert.match(script, /status\.dataset\.moduleStatus = operational \? 'ready' : 'pending'/);
@@ -50,7 +53,9 @@ test('admin cards distinguish working tools from modules that are not connected 
     assert.match(script, new RegExp(`Object\\.assign\\(copy\\.${language}, \\{ moduleStatusReady:`));
   }
   assert.match(html, /admin\.css\?v=admin-media-library-1/);
-  assert.match(html, /admin\.js\?v=admin-arena-review-1/);
+  assert.match(html, /admin\.js\?v=admin-case-pro-review-1/);
+  assert.match(html, /id="caseProReviewPanel"/);
+  assert.match(html, /caseProReviewMetrics/);
   assert.match(css, /\.module-status\[data-module-status="ready"\]/);
   assert.match(css, /\.module-status\[data-module-status="pending"\]/);
   const start = script.indexOf('function createModuleCard');

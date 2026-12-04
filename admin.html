@@ -25,7 +25,7 @@
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
-  <script defer src="admin.js?v=admin-arena-review-1"></script>
+  <script defer src="admin.js?v=admin-case-pro-review-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -240,6 +240,15 @@
         </div>
         <p id="caseReviewStatus" class="muted" role="status" aria-live="polite"></p>
         <ul id="caseReviewTracks" class="academy-review-tracks" aria-live="polite"></ul>
+      </section>
+      <section id="caseProReviewPanel" class="panel health-panel" hidden aria-labelledby="caseProReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="caseProReviewTitle" data-copy="caseProReviewTitle">Проверка покрытия CASE PRO</h2><p class="muted" data-copy="caseProReviewIntro">Проверяет, для скольких опубликованных кейсов доступны упражнения CASE PRO, а также языки, границы хранения и офлайн-файлы. Инструмент ничего не меняет и не оценивает юридическую точность.</p></div>
+          <button id="closeCaseProReview" class="button secondary" type="button" data-copy="caseProReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="caseProReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="caseProReviewRefresh" class="button secondary" type="button" data-copy="caseProReviewRefresh">Проверить снова</button></div>
+        <ul id="caseProReviewMetrics" class="health-list" aria-live="polite"></ul>
+        <p class="muted small" data-copy="caseProReviewScope">Сначала сервер проверяет право на модуль. Затем анализируются только ограниченные открытые файлы сайта; аккаунты, ИИН, прогресс, заметки и таблицы Supabase не читаются.</p>
       </section>
       <section id="legalHelpPanel" class="panel health-panel legal-help-panel" hidden aria-labelledby="legalHelpTitle">
         <div class="translation-heading">
