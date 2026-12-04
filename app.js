@@ -329,7 +329,7 @@
       team_title: 'Project team',
       team_sub: 'Republic of Kazakhstan · LEGAL CASE',
       back_catalog: '← Case catalog', exam_content_notice: 'Practice exams use English translations for all 150 published cases.',
-      english_content_notice: 'English interface. Full English translations are available for {translated} of {total} published cases. Other case content remains available in Kazakh and Russian.'
+      english_content_notice: 'English interface. Verified English translations are available for {translated} of {total} published cases.'
     }
   };
 
@@ -357,10 +357,16 @@
   const FAQ_DATA = window.LEGAL_CASE_FAQ_DATA || [];
   let state = {
     lang: (() => {
-      const saved = localStorage.getItem(STORAGE_KEYS.LANG);
+      const saved = (() => { try { return localStorage.getItem(STORAGE_KEYS.LANG); } catch { return null; } })();
+      const requested = new URLSearchParams(location.search).get('lang');
+      const requestedLocale = ['kk', 'ru', 'en'].includes(requested) ? requested : null;
       const englishAvailable = Boolean(document.querySelector('.lang-btn[data-lang="en"]'));
       const englishDocument = document.documentElement.lang === 'en' && !englishAvailable;
-      return englishDocument || (saved === 'en' && englishAvailable) ? 'en' : ['kk', 'ru'].includes(saved) ? saved : 'kk';
+      const language = requestedLocale || (englishDocument || (saved === 'en' && englishAvailable) ? 'en' : ['kk', 'ru'].includes(saved) ? saved : 'kk');
+      if (requestedLocale || englishDocument) {
+        try { localStorage.setItem(STORAGE_KEYS.LANG, language); } catch {}
+      }
+      return language;
     })(),
     cases: [],
     selectedCategory: 'all',
@@ -1112,10 +1118,10 @@
       link.href = `cases.html?view=trainer&case=${encodeURIComponent(item.id)}`;
       link.setAttribute('aria-label', `${itemTitle}${categoryTitle ? ` — ${categoryTitle}` : ''}`);
       note.textContent = recommendation.kind === 'focus'
-        ? L('Кейс из отрасли, где раньше возникали ошибки.', 'Бұрын қате жіберілген сала бойынша кейс.', `A new case from an area where earlier answers were incorrect.${state.lang === 'en' && !window.hasCompleteLegalCaseEnglishTranslation?.(item) ? ' Case content is in Kazakh and Russian.' : ''}`)
+        ? L('Кейс из отрасли, где раньше возникали ошибки.', 'Бұрын қате жіберілген сала бойынша кейс.', 'A new case from an area where earlier answers were incorrect.')
         : recommendation.kind === 'review'
-          ? L('Неразобранных кейсов не осталось — повторите кейс с ошибкой.', 'Жаңа кейстер қалмады — қате кеткен кейсті қайталаңыз.', `No new cases remain. Review a case you answered incorrectly.${state.lang === 'en' && !window.hasCompleteLegalCaseEnglishTranslation?.(item) ? ' Case content is in Kazakh and Russian.' : ''}`)
-          : L('Подбор использует ответы, сохранённые в этом браузере.', 'Ұсыныс осы браузерде сақталған жауаптарды пайдаланады.', `This suggestion uses answers saved in this browser.${state.lang === 'en' && !window.hasCompleteLegalCaseEnglishTranslation?.(item) ? ' Case content is in Kazakh and Russian.' : ''}`);
+          ? L('Неразобранных кейсов не осталось — повторите кейс с ошибкой.', 'Жаңа кейстер қалмады — қате кеткен кейсті қайталаңыз.', 'No new cases remain. Review a case you answered incorrectly.')
+          : L('Подбор использует ответы, сохранённые в этом браузере.', 'Ұсыныс осы браузерде сақталған жауаптарды пайдаланады.', 'This suggestion uses answers saved in this browser.');
       return;
     }
 
@@ -2946,7 +2952,10 @@
     document.querySelectorAll('.lang-btn[data-lang]').forEach((btn) => {
       btn.onclick = () => {
         state.lang = btn.dataset.lang;
-        localStorage.setItem(STORAGE_KEYS.LANG, state.lang);
+        try { localStorage.setItem(STORAGE_KEYS.LANG, state.lang); } catch {}
+        const url = new URL(location.href);
+        url.searchParams.set('lang', state.lang);
+        history.replaceState(history.state, '', `${url.pathname}${url.search}${url.hash}`);
         applyTranslations();
       };
     });
