@@ -1,3 +1,7 @@
+## Homepage tablet navigation and hero — deployed 4 December 2026
+
+PR #330 merged as `7e9e575c47699714a54d4f18fa01ed1240754d35`. At 1250px the homepage header now switches to the existing keyboard-operable menu instead of wrapping navigation labels; the previously empty hero ornament now shows the existing project emblem and is hidden on small screens. Cache versioning refreshes the public styles and offline shell without touching learner data or preferences. All 341 local regression tests, all three PR workflows, and both post-merge workflows passed. The live Pages `build-info.json` reports the merge commit, and a visual check confirmed the compact header and emblem. Full physical-device and accessibility review remains outstanding.
+
 ## Homepage adaptive density and 24-block dashboard — deployed 4 December 2026
 
 The public KZ/RU and EN homepages now expose the same 24 individually customizable blocks: 12 module paths and 12 dashboard sections. The primary four learning paths remain visible; secondary module cards and the lower-priority information panels are collapsed into keyboard-accessible disclosure groups. Narrow layouts reduce the cards to two columns and then one. Existing `lc_home_layout_v1` settings migrate in memory to the version-two 24-block format; old hidden/order choices are mapped to the corresponding new blocks without clearing local data. Layout preferences and homepage feedback remain device-local.
