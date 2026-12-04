@@ -13,6 +13,18 @@ function loadMetadata(catalog = false) {
   return context.window.LegalCaseExplorerMetadata;
 }
 
+test('public catalog exports tolerate the same bundle loading in isolated script contexts', () => {
+  const sharedWindow = {};
+  const script = read('cases.js');
+  vm.runInNewContext(script, { window: sharedWindow });
+  const original = sharedWindow.INITIAL_CASES;
+  assert.equal(original.length, 150);
+  assert.doesNotThrow(() => vm.runInNewContext(script, { window: sharedWindow }));
+  assert.equal(sharedWindow.INITIAL_CASES, original);
+  assert.equal(sharedWindow.LEGAL_CASE_PUBLIC_CATEGORIES.length, 16);
+  assert.equal(typeof sharedWindow.migrateKnownBundledCaseContent, 'function');
+});
+
 test('case catalog metadata labels only declared difficulty and supported exercise formats', () => {
   const metadata = loadMetadata(true);
   const context = { window: {} };
@@ -55,5 +67,5 @@ test('case explorer metadata filters remain localized, URL-addressable, resettab
   assert.match(app, /format: state\.formatFilter/);
   assert.match(app, /time: state\.timeFilter/);
   assert.ok(worker.includes('./case-explorer-metadata.js?v=1'));
-  assert.match(worker, /legal-case-learning-shell-v120/);
+  assert.match(worker, /legal-case-learning-shell-v121/);
 });
