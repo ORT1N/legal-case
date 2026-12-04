@@ -87,7 +87,10 @@
   Object.assign(copy.kk, { campusReviewTitle:'LEGAL CAMPUS оқу сценарийін шолу',campusReviewIntro:'Жарияланған ойдан шығарылған сценарийдің тілдерін, жауап таңдауларын, кері байланысын және дерек шекарасын тексереді. Нақты өтініштер қабылданбайды.',campusReviewOpen:'LEGAL CAMPUS шолу',campusReviewClose:'Модульдерге оралу',campusReviewRefresh:'Қайта тексеру',campusReviewLoading:'LEGAL CAMPUS ашық материалдары тексерілуде…',campusReviewReady:'LEGAL CAMPUS бастапқы шолуы аяқталды.',campusReviewIncomplete:'Кейбір оқу сценарийінің белгілері табылмады.',campusReviewUnavailable:'Модуль құқығын немесе жария LEGAL CAMPUS деректерін тексеру мүмкін болмады.',campusPageStructure:'Оқу бетінің құрылымы',campusLocales:'KZ/RU/EN мазмұнының толықтығы',campusChoices:'Жауап таңдаулары',campusFeedback:'Таңдауларға кері байланыс',campusPrivacy:'Нақты өтініш, дерек жинау немесе сақтау жоқ',campusAccessibility:'Қолжетімді басқару',campusResponsive:'Адаптивті стильдер',campusScope:'Тек бекітілген жария файлдар оқылады. Бұл нақты өтініштерді қабылдамайды немесе дерекқорды тексермейді.' });
   Object.assign(copy.ru, { campusReviewTitle:'Проверка учебного сценария LEGAL CAMPUS',campusReviewIntro:'Проверяет языки опубликованного вымышленного сценария, варианты ответов, обратную связь и границы работы с данными. Реальные обращения не принимаются.',campusReviewOpen:'Проверить LEGAL CAMPUS',campusReviewClose:'К модулям',campusReviewRefresh:'Проверить снова',campusReviewLoading:'Проверяем открытые материалы LEGAL CAMPUS…',campusReviewReady:'Базовая проверка LEGAL CAMPUS завершена.',campusReviewIncomplete:'Некоторые признаки учебного сценария не найдены.',campusReviewUnavailable:'Не удалось проверить право модуля или опубликованные материалы LEGAL CAMPUS.',campusPageStructure:'Структура учебной страницы',campusLocales:'Полнота KZ/RU/EN',campusChoices:'Варианты ответа',campusFeedback:'Обратная связь по вариантам',campusPrivacy:'Нет реальных обращений, сбора или хранения данных',campusAccessibility:'Доступные элементы управления',campusResponsive:'Адаптивные стили',campusScope:'Читается только утверждённый набор опубликованных файлов. Это не приём реальных обращений и не проверка базы данных.' });
   Object.assign(copy.en, { campusReviewTitle:'LEGAL CAMPUS learning-scenario review',campusReviewIntro:'Checks the published fictional scenario’s languages, choices, feedback, and data boundaries. Real reports are not accepted.',campusReviewOpen:'Review LEGAL CAMPUS',campusReviewClose:'Back to modules',campusReviewRefresh:'Check again',campusReviewLoading:'Checking public LEGAL CAMPUS sources…',campusReviewReady:'The LEGAL CAMPUS baseline review is complete.',campusReviewIncomplete:'Some learning-scenario indicators were not found.',campusReviewUnavailable:'Could not verify module access or published LEGAL CAMPUS sources.',campusPageStructure:'Learning-page structure',campusLocales:'KZ/RU/EN completeness',campusChoices:'Answer choices',campusFeedback:'Choice feedback',campusPrivacy:'No real intake, data collection, or storage',campusAccessibility:'Accessible controls',campusResponsive:'Responsive styles',campusScope:'Only the fixed set of published files is read. This does not accept real reports or inspect the database.' });
-  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'academy-management', 'campus-management', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management']);
+  Object.assign(copy.kk, { resourceReviewTitle:'PWA ресурстарының шолуы',resourceReviewIntro:'Офлайн қабық пен қолданба манифестінің жария бастапқы файлдарын тексереді. Бұл құрылғыдағы кэштің орындалу сынағы емес.',resourceReviewOpen:'PWA ресурстарын шолу',resourceReviewClose:'Модульдерге оралу',resourceReviewRefresh:'Қайта тексеру',resourceReviewLoading:'Жария PWA конфигурациясы тексерілуде…',resourceReviewReady:'PWA ресурстарының бастапқы шолуы аяқталды.',resourceReviewIncomplete:'Кейбір PWA конфигурация белгілері табылмады.',resourceReviewUnavailable:'Модуль құқығын немесе жария PWA файлдарын тексеру мүмкін болмады.',resourceShell:'Офлайн қабықтағы біртекті ресурстар',resourceRoutes:'Офлайн ашылатын жария беттер',resourcePrivate:'Әкімшілік және кіру беттерін кэштен тыс ұстау',resourceManifest:'Қолданбаны орнату манифесті',resourceNoUserData:'Кэште жеке оқу деректері жоқ',resourceScope:'Тек sw.js пен webmanifest-тің жария мазмұны оқылады. Құрылғының нақты офлайн режимі жеке тексерілмейді.' });
+  Object.assign(copy.ru, { resourceReviewTitle:'Проверка ресурсов PWA',resourceReviewIntro:'Проверяет опубликованные исходники офлайн-оболочки и манифеста приложения. Это не испытание кэша на устройстве.',resourceReviewOpen:'Проверить ресурсы PWA',resourceReviewClose:'К модулям',resourceReviewRefresh:'Проверить снова',resourceReviewLoading:'Проверяем публичные настройки PWA…',resourceReviewReady:'Базовая проверка ресурсов PWA завершена.',resourceReviewIncomplete:'Некоторые признаки конфигурации PWA не найдены.',resourceReviewUnavailable:'Не удалось проверить право модуля или публичные файлы PWA.',resourceShell:'Однодоменные ресурсы офлайн-оболочки',resourceRoutes:'Публичные страницы для офлайн-доступа',resourcePrivate:'Админка и вход исключены из кэша',resourceManifest:'Манифест установки приложения',resourceNoUserData:'Личные учебные данные не кэшируются',resourceScope:'Читается только публичное содержимое sw.js и webmanifest. Реальный офлайн-режим на устройстве отдельно не проверяется.' });
+  Object.assign(copy.en, { resourceReviewTitle:'PWA resource review',resourceReviewIntro:'Checks the published offline-shell and app-manifest source. This is not an on-device cache test.',resourceReviewOpen:'Review PWA resources',resourceReviewClose:'Back to modules',resourceReviewRefresh:'Check again',resourceReviewLoading:'Checking public PWA configuration…',resourceReviewReady:'The PWA resource baseline review is complete.',resourceReviewIncomplete:'Some PWA configuration indicators were not found.',resourceReviewUnavailable:'Could not verify module access or public PWA files.',resourceShell:'Same-origin offline-shell assets',resourceRoutes:'Public pages available offline',resourcePrivate:'Admin and sign-in excluded from cache',resourceManifest:'App-install manifest',resourceNoUserData:'No private learning records cached',resourceScope:'Only public sw.js and web-manifest source is read. On-device offline behavior is not tested here.' });
+  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'academy-management', 'campus-management', 'resource-control', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management']);
   const groups = [
     ['groupOverview',['admin-dashboard']],
     ['groupUsers',['user-management','role-management','access-center']],
@@ -189,6 +192,7 @@
     byId('securityReviewPanel').hidden = true;
     byId('shieldReviewPanel').hidden = true;
     byId('campusReviewPanel').hidden = true;
+    byId('resourceReviewPanel').hidden = true;
     byId('roleCatalogPanel').hidden = true;
     for (const view of views) byId(view).hidden = view !== id;
   }
@@ -500,6 +504,15 @@
       action.textContent = t('campusReviewOpen');
       action.dataset.moduleAction = 'campus-management';
       action.addEventListener('click', () => openCampusReview(action));
+      card.append(action);
+    }
+    if (module.slug === 'resource-control') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.textContent = t('resourceReviewOpen');
+      action.dataset.moduleAction = 'resource-control';
+      action.addEventListener('click', () => openResourceReview(action));
       card.append(action);
     }
     if (module.slug === 'role-management') {
@@ -868,7 +881,7 @@
     campusReviewBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','roleCatalogPanel','campusReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','roleCatalogPanel','campusReviewPanel','resourceReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('campusReviewPanel').hidden = false;
     byId('campusReviewRefresh').focus();
     await loadCampusReview();
@@ -902,6 +915,61 @@
       byId('campusReviewStatus').textContent = t(summary.ready ? 'campusReviewReady' : 'campusReviewIncomplete');
     } catch {
       byId('campusReviewStatus').textContent = t('campusReviewUnavailable');
+    }
+  }
+
+  let resourceReviewBackFocus = null;
+  let summarizeResources = null;
+  const resourceReviewSourceNames = new Set(['sw.js', 'manifest.webmanifest']);
+  async function fetchResourceReviewSource(path) {
+    if (!resourceReviewSourceNames.has(path)) throw new Error('path');
+    const url = new URL(path, location.href);
+    if (url.origin !== location.origin) throw new Error('origin');
+    const response = await fetch(url, { cache:'no-store', credentials:'omit' });
+    if (!response.ok) throw new Error('source');
+    const source = await response.text();
+    if (source.length > 1_000_000) throw new Error('source size');
+    return source;
+  }
+  async function openResourceReview(button) {
+    if (!activeModules.some(module => module.slug === 'resource-control')) return;
+    resourceReviewBackFocus = button;
+    byId('moduleGroups').hidden = true;
+    byId('moduleNotice').hidden = true;
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','campusReviewPanel','roleCatalogPanel','resourceReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    byId('resourceReviewPanel').hidden = false;
+    byId('resourceReviewRefresh').focus();
+    await loadResourceReview();
+  }
+  function closeResourceReview() {
+    byId('resourceReviewPanel').hidden = true;
+    byId('moduleGroups').hidden = false;
+    byId('moduleNotice').hidden = false;
+    (resourceReviewBackFocus?.isConnected ? resourceReviewBackFocus : byId('refreshModules')).focus();
+  }
+  async function loadResourceReview() {
+    byId('resourceReviewStatus').textContent = t('resourceReviewLoading');
+    byId('resourceReviewMetrics').replaceChildren();
+    try {
+      const { data, error } = await client.rpc('lc_my_admin_modules');
+      if (error || !Array.isArray(data) || !data.some(module => module.slug === 'resource-control')) throw new Error('permission');
+      const [worker, manifest] = await Promise.all(['sw.js','manifest.webmanifest'].map(fetchResourceReviewSource));
+      if (!summarizeResources) summarizeResources = (await import('./admin-resource-core.mjs')).summarizeResources;
+      const summary = summarizeResources({ worker, manifest, origin:location.href });
+      const labels = { shell:'resourceShell', publicRoutes:'resourceRoutes', privateRoutes:'resourcePrivate', manifest:'resourceManifest', noUserData:'resourceNoUserData' };
+      const fragment = document.createDocumentFragment();
+      for (const check of summary.checks) {
+        const item = document.createElement('li'); item.className = 'health-item report-metric';
+        const label = document.createElement('strong'); label.textContent = t(labels[check.id]);
+        const detail = document.createElement('span');
+        const count = /^\d+\/\d+$/.test(check.value) ? ` · ${check.value}` : '';
+        detail.textContent = `${t(check.passed ? 'designReviewYes' : 'designReviewNo')}${count}`;
+        item.append(label, detail); fragment.append(item);
+      }
+      byId('resourceReviewMetrics').append(fragment);
+      byId('resourceReviewStatus').textContent = t(summary.ready ? 'resourceReviewReady' : 'resourceReviewIncomplete');
+    } catch {
+      byId('resourceReviewStatus').textContent = t('resourceReviewUnavailable');
     }
   }
 
@@ -2203,6 +2271,10 @@
         campusReviewBackFocus = document.querySelector('[data-module-action="campus-management"]');
         loadCampusReview();
       }
+      if (!byId('resourceReviewPanel').hidden) {
+        resourceReviewBackFocus = document.querySelector('[data-module-action="resource-control"]');
+        loadResourceReview();
+      }
       if (!byId('roleCatalogPanel').hidden) {
         roleCatalogBackFocus = document.querySelector('[data-module-action="role-management"]');
         loadRoleCatalog();
@@ -2287,6 +2359,8 @@
     byId('shieldReviewRefresh').addEventListener('click', loadShieldReview);
     byId('closeCampusReview').addEventListener('click', closeCampusReview);
     byId('campusReviewRefresh').addEventListener('click', loadCampusReview);
+    byId('closeResourceReview').addEventListener('click', closeResourceReview);
+    byId('resourceReviewRefresh').addEventListener('click', loadResourceReview);
     byId('closeRoleCatalog').addEventListener('click', closeRoleCatalog);
     byId('roleCatalogRefresh').addEventListener('click', loadRoleCatalog);
     byId('roleAccessAction').addEventListener('change', updateRoleAccessActionFields);
