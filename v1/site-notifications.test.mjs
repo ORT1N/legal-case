@@ -22,16 +22,16 @@ test('public settings show a localized badge for a new verified site release', (
   assert.match(css, /\.lc-site-notice/);
   assert.match(css, /\.lc-site-notice a:focus-visible/);
   assert.match(css, /\.lc-site-notice-dot/);
-  assert.match(worker, /legal-case-learning-shell-v103/);
-  assert.match(worker, /visual\.js\?v=design-system-6/);
-  assert.match(worker, /visual\.css\?v=global-redesign-5/);
+  assert.match(worker, /legal-case-learning-shell-v104/);
+  assert.match(worker, /visual\.js\?v=design-system-7/);
+  assert.match(worker, /visual\.css\?v=global-redesign-6/);
 });
 
 test('all public pages load the versioned notification-capable settings and styles', () => {
   const pages = ['academy-preview.html', 'cases.html', 'cloud-auth.html', 'en.html', 'faq.html', 'goals.html', 'index.html', 'legal-ai-en.html', 'legal-ai-kk.html', 'legal-ai-ru.html', 'legal-code.html', 'methodology.html', 'project.html', 'team.html', 'updates.html'];
   for (const page of pages) {
     const html = read(page);
-    assert.match(html, /visual\.js\?v=design-system-6/, `${page} is missing updated settings`);
-    assert.match(html, /visual\.css\?v=global-redesign-5/, `${page} is missing notification styles`);
+    assert.match(html, /visual\.js\?v=design-system-7/, `${page} is missing updated settings`);
+    assert.match(html, /visual\.css\?v=global-redesign-6/, `${page} is missing notification styles`);
   }
 });
