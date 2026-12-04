@@ -99,7 +99,10 @@
   Object.assign(copy.kk, { mediaTitle:'Медиа кітапханасы',mediaIntro:'Сайтта қолданылатын жария логотипті, белгішені және бастапқы SVG таңбаларын қарап, сілтемесін немесе таңбасын көшіруге болады. Бұл каталог тек оқуға арналған: файл жүктелмейді, өзгертілмейді немесе жарияланбайды.',mediaOpen:'Медиа кітапханасын ашу',mediaClose:'Модульдерге оралу',mediaRefresh:'Қайта тексеру',mediaLoading:'Жария медиа ресурстары тексерілуде…',mediaReady:'Медиа ресурстар кітапханасы дайын.',mediaIncomplete:'Кейбір жария медиа ресурстары қолжетімсіз немесе жарамсыз.',mediaUnavailable:'Модуль құқығын не жария медиа ресурстарын тексеру мүмкін болмады.',mediaSearch:'Медиа ресурстарынан іздеу',mediaSearchPlaceholder:'Логотип, белгіше немесе SVG таңбасы',mediaFiles:'Жария файлдар',mediaIconSet:'Түпнұсқа вектор таңбалары',mediaLogo:'LEGAL CASE логотипі',mediaFavicon:'Сайт белгішесі',mediaIcons:'Белгішелер жиыны',mediaCopy:'Атауын көшіру',mediaCopyFile:'Файл сілтемесін көшіру',mediaCopied:'Алмасу буферіне көшірілді.',mediaCopyError:'Көшіру мүмкін болмады. Мәнді қолмен таңдаңыз.',mediaShowing:'{shown} / {total}',mediaEmpty:'Сәйкес медиа табылмады.',mediaScope:'Тек осы сайттағы бір домендегі logo.png, favicon.svg және 45 бекітілген таңба қолданылады. Каталог файлдарды жүктемейді және аккаунт деректеріне қатынамайды.' });
   Object.assign(copy.ru, { mediaTitle:'Медиатека',mediaIntro:'Просматривайте опубликованные логотип, значок сайта и встроенные SVG-символы, копируйте путь к файлу или имя символа. Каталог только для просмотра: файлы нельзя загрузить, изменить или опубликовать.',mediaOpen:'Открыть медиатеку',mediaClose:'К модулям',mediaRefresh:'Проверить снова',mediaLoading:'Проверяем публичные медиа-ресурсы…',mediaReady:'Медиатека публичных ресурсов готова.',mediaIncomplete:'Некоторые публичные медиа-ресурсы недоступны или некорректны.',mediaUnavailable:'Не удалось проверить право модуля или публичные медиа-ресурсы.',mediaSearch:'Поиск по медиатеке',mediaSearchPlaceholder:'Логотип, значок или SVG-символ',mediaFiles:'Публичные файлы',mediaIconSet:'Оригинальные векторные символы',mediaLogo:'Логотип LEGAL CASE',mediaFavicon:'Значок сайта',mediaIcons:'Набор значков',mediaCopy:'Копировать имя',mediaCopyFile:'Копировать путь к файлу',mediaCopied:'Скопировано в буфер обмена.',mediaCopyError:'Не удалось скопировать. Выберите значение вручную.',mediaShowing:'{shown} из {total}',mediaEmpty:'Медиа по этому запросу не найдено.',mediaScope:'Используются только файлы с того же домена: logo.png, favicon.svg и 45 встроенных символов. Каталог не загружает файлы и не обращается к данным аккаунта.' });
   Object.assign(copy.en, { mediaTitle:'Media library',mediaIntro:'Browse the published logo, site icon, and built-in SVG symbols; copy a file path or symbol name. This is a read-only catalog: files cannot be uploaded, changed, or published here.',mediaOpen:'Open media library',mediaClose:'Back to modules',mediaRefresh:'Check again',mediaLoading:'Checking public media assets…',mediaReady:'The public media catalog is ready.',mediaIncomplete:'Some public media assets are unavailable or invalid.',mediaUnavailable:'Could not verify module access or public media assets.',mediaSearch:'Search media',mediaSearchPlaceholder:'Logo, favicon, or SVG symbol',mediaFiles:'Public files',mediaIconSet:'Original vector symbols',mediaLogo:'LEGAL CASE logo',mediaFavicon:'Site icon',mediaIcons:'Icon set',mediaCopy:'Copy name',mediaCopyFile:'Copy file path',mediaCopied:'Copied to clipboard.',mediaCopyError:'Could not copy. Select the value manually.',mediaShowing:'{shown} of {total}',mediaEmpty:'No media matches this search.',mediaScope:'Only same-origin logo.png, favicon.svg, and 45 built-in symbols are included. The catalog does not upload files or access account data.' });
-  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'academy-management', 'campus-management', 'university-management', 'resource-control', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management', 'news-center', 'media-library']);
+  Object.assign(copy.kk, { examReviewTitle:'Сынақ емтиханын шолу',examReviewIntro:'Жария сынақ емтиханының тілдерін, уақыт пен ұпай шектерін, жария кейстерді және нәтижелер туралы ескертуді тексереді. Қатысушылардың нәтижелері оқылмайды.',examReviewOpen:'Сынақ емтиханын тексеру',examReviewClose:'Модульдерге оралу',examReviewRefresh:'Қайта тексеру',examReviewLoading:'Сынақ емтиханының ашық материалдары тексерілуде…',examReviewReady:'Сынақ емтиханының бастапқы шолуы аяқталды.',examReviewIncomplete:'Емтиханның кейбір бастапқы белгілері табылмады.',examReviewUnavailable:'Модуль құқығын немесе сынақ емтиханының жария материалдарын тексеру мүмкін болмады.',examPageStructure:'Емтихан басқару элементтері',examLocales:'KZ/RU/EN мәтіндері',examBounds:'Сұрақ саны, уақыт және өту ұпайының шегі',examPublished:'Тек жария кейстер',examOutcome:'Ресми емес нәтиже туралы ескерту',examResultShape:'Сақталатын нәтиженің құрамы',examAccessibility:'Белгіленген өрістер мен күй',examPrivacy:'Қатысушылардың деректері оқылмайды',examSafeRender:'Қауіпсіз мәтін көрсету',examScope:'Тек емтиханның жария HTML/JS/CSS кодын қарайды. Бұл сұрақтардың заңдық дәлдігін, жауап сапасын немесе аккаунттағы нәтижелерді тексермейді.' });
+  Object.assign(copy.ru, { examReviewTitle:'Проверка пробного экзамена',examReviewIntro:'Проверяет языки опубликованного пробного экзамена, ограничения времени и баллов, опубликованные кейсы и предупреждения о результатах. Результаты участников не читаются.',examReviewOpen:'Проверить пробный экзамен',examReviewClose:'К модулям',examReviewRefresh:'Проверить снова',examReviewLoading:'Проверяем публичные материалы пробного экзамена…',examReviewReady:'Базовая проверка пробного экзамена завершена.',examReviewIncomplete:'Некоторые признаки экзамена не найдены.',examReviewUnavailable:'Не удалось проверить право модуля или опубликованные материалы пробного экзамена.',examPageStructure:'Элементы управления экзаменом',examLocales:'Тексты KZ/RU/EN',examBounds:'Лимит вопросов, времени и проходного балла',examPublished:'Только опубликованные кейсы',examOutcome:'Предупреждение о неофициальном результате',examResultShape:'Минимальный состав результата',examAccessibility:'Подписанные поля и состояние',examPrivacy:'Данные участников не читаются',examSafeRender:'Безопасный вывод текста',examScope:'Проверяется только публичный HTML/JS/CSS экзамена. Это не проверка юридической точности вопросов, качества ответов или результатов в аккаунтах.' });
+  Object.assign(copy.en, { examReviewTitle:'Practice exam review',examReviewIntro:'Checks the published practice exam locales, time and score bounds, published cases, and result notices. Participant results are not read.',examReviewOpen:'Review practice exam',examReviewClose:'Back to modules',examReviewRefresh:'Check again',examReviewLoading:'Checking public practice-exam sources…',examReviewReady:'The practice-exam baseline review is complete.',examReviewIncomplete:'Some practice-exam indicators were not found.',examReviewUnavailable:'Could not verify module access or published practice-exam sources.',examPageStructure:'Exam controls',examLocales:'KZ/RU/EN copy',examBounds:'Question, time, and passing-score limits',examPublished:'Published cases only',examOutcome:'Non-official result notice',examResultShape:'Minimal saved result fields',examAccessibility:'Labeled fields and status',examPrivacy:'Participant data is not read',examSafeRender:'Safe text rendering',examScope:'Only public exam HTML/JS/CSS source is checked. This does not review legal accuracy, answer quality, or account results.' });
+  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'academy-management', 'campus-management', 'university-management', 'exam-management', 'resource-control', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management', 'news-center', 'media-library']);
   const groups = [
     ['groupOverview',['admin-dashboard']],
     ['groupUsers',['user-management','role-management','access-center']],
@@ -202,6 +205,7 @@
     byId('shieldReviewPanel').hidden = true;
     byId('campusReviewPanel').hidden = true;
     byId('universityReviewPanel').hidden = true;
+    byId('examReviewPanel').hidden = true;
     byId('resourceReviewPanel').hidden = true;
     byId('roleCatalogPanel').hidden = true;
     for (const view of views) byId(view).hidden = view !== id;
@@ -523,6 +527,15 @@
       action.textContent = t('universityReviewOpen');
       action.dataset.moduleAction = 'university-management';
       action.addEventListener('click', () => openUniversityReview(action));
+      card.append(action);
+    }
+    if (module.slug === 'exam-management') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.textContent = t('examReviewOpen');
+      action.dataset.moduleAction = 'exam-management';
+      action.addEventListener('click', () => openExamReview(action));
       card.append(action);
     }
     if (module.slug === 'resource-control') {
@@ -876,7 +889,7 @@
     shieldReviewBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','campusReviewPanel','universityReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','campusReviewPanel','universityReviewPanel','examReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('shieldReviewPanel').hidden = false;
     byId('shieldReviewRefresh').focus();
     await loadShieldReview();
@@ -918,7 +931,7 @@
     campusReviewBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','roleCatalogPanel','campusReviewPanel','universityReviewPanel','resourceReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','roleCatalogPanel','campusReviewPanel','universityReviewPanel','examReviewPanel','resourceReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('campusReviewPanel').hidden = false;
     byId('campusReviewRefresh').focus();
     await loadCampusReview();
@@ -973,13 +986,14 @@
     universityReviewBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','roleCatalogPanel','campusReviewPanel','universityReviewPanel','resourceReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','roleCatalogPanel','campusReviewPanel','universityReviewPanel','examReviewPanel','resourceReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('universityReviewPanel').hidden = false;
     byId('universityReviewRefresh').focus();
     await loadUniversityReview();
   }
   function closeUniversityReview() {
     byId('universityReviewPanel').hidden = true;
+    byId('examReviewPanel').hidden = true;
     byId('moduleGroups').hidden = false;
     byId('moduleNotice').hidden = false;
     (universityReviewBackFocus?.isConnected ? universityReviewBackFocus : byId('refreshModules')).focus();
@@ -1010,6 +1024,61 @@
     }
   }
 
+  let examReviewBackFocus = null;
+  let summarizePracticeExam = null;
+  const examReviewSourceNames = new Set(['academy-preview.html', 'academy-preview.js', 'academy-preview.css']);
+  async function fetchExamReviewSource(path) {
+    if (!examReviewSourceNames.has(path)) throw new Error('path');
+    const url = new URL(path, location.href);
+    if (url.origin !== location.origin) throw new Error('origin');
+    const response = await fetch(url, { cache:'no-store', credentials:'omit', redirect:'error' });
+    if (!response.ok) throw new Error('source');
+    const source = await response.text();
+    if (source.length > 1_000_000) throw new Error('source size');
+    return source;
+  }
+  async function openExamReview(button) {
+    if (!activeModules.some(module => module.slug === 'exam-management')) return;
+    examReviewBackFocus = button;
+    byId('moduleGroups').hidden = true;
+    byId('moduleNotice').hidden = true;
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','roleCatalogPanel','campusReviewPanel','universityReviewPanel','examReviewPanel','resourceReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    byId('examReviewPanel').hidden = false;
+    byId('examReviewRefresh').focus();
+    await loadExamReview();
+  }
+  function closeExamReview() {
+    byId('examReviewPanel').hidden = true;
+    byId('moduleGroups').hidden = false;
+    byId('moduleNotice').hidden = false;
+    (examReviewBackFocus?.isConnected ? examReviewBackFocus : byId('refreshModules')).focus();
+  }
+  async function loadExamReview() {
+    byId('examReviewStatus').textContent = t('examReviewLoading');
+    byId('examReviewMetrics').replaceChildren();
+    try {
+      const { data, error } = await client.rpc('lc_my_admin_modules');
+      if (error || !Array.isArray(data) || !data.some(module => module.slug === 'exam-management')) throw new Error('permission');
+      const [page, script, stylesheet] = await Promise.all(['academy-preview.html','academy-preview.js','academy-preview.css'].map(fetchExamReviewSource));
+      if (!summarizePracticeExam) summarizePracticeExam = (await import('./admin-exam-core.mjs')).summarizePracticeExam;
+      const summary = summarizePracticeExam({ page, script, stylesheet });
+      const labels = { pageStructure:'examPageStructure', locales:'examLocales', boundedExam:'examBounds', publishedOnly:'examPublished', minimalResults:'examResultShape', honestNotice:'examOutcome', noIinPrompt:'examPrivacy', responsiveAndAccessible:'examAccessibility', safeRendering:'examSafeRender' };
+      const fragment = document.createDocumentFragment();
+      for (const check of summary.checks) {
+        const item = document.createElement('li'); item.className = 'health-item report-metric';
+        const label = document.createElement('strong'); label.textContent = t(labels[check.id]);
+        const detail = document.createElement('span');
+        const count = /^\d+\/\d+$/.test(check.value) ? ` · ${check.value}` : '';
+        detail.textContent = `${t(check.passed ? 'designReviewYes' : 'designReviewNo')}${count}`;
+        item.append(label, detail); fragment.append(item);
+      }
+      byId('examReviewMetrics').append(fragment);
+      byId('examReviewStatus').textContent = t(summary.ready ? 'examReviewReady' : 'examReviewIncomplete');
+    } catch {
+      byId('examReviewStatus').textContent = t('examReviewUnavailable');
+    }
+  }
+
   let resourceReviewBackFocus = null;
   let summarizeResources = null;
   const resourceReviewSourceNames = new Set(['sw.js', 'manifest.webmanifest']);
@@ -1028,7 +1097,7 @@
     resourceReviewBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','campusReviewPanel','universityReviewPanel','roleCatalogPanel','resourceReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','campusReviewPanel','universityReviewPanel','examReviewPanel','roleCatalogPanel','resourceReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('resourceReviewPanel').hidden = false;
     byId('resourceReviewRefresh').focus();
     await loadResourceReview();
@@ -1091,7 +1160,7 @@
     newsReviewBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','campusReviewPanel','universityReviewPanel','resourceReviewPanel','roleCatalogPanel','newsReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','campusReviewPanel','universityReviewPanel','examReviewPanel','resourceReviewPanel','roleCatalogPanel','newsReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('newsReviewPanel').hidden = false;
     byId('newsReviewRefresh').focus();
     await loadNewsReview();
@@ -1268,7 +1337,7 @@
     mediaLibraryBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','campusReviewPanel','universityReviewPanel','resourceReviewPanel','roleCatalogPanel','newsReviewPanel','mediaLibraryPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','campusReviewPanel','universityReviewPanel','examReviewPanel','resourceReviewPanel','roleCatalogPanel','newsReviewPanel','mediaLibraryPanel'].forEach(id => { byId(id).hidden = true; });
     byId('mediaLibraryPanel').hidden = false;
     byId('mediaLibraryRefresh').focus();
     await loadMediaLibrary();
@@ -2614,6 +2683,10 @@
         universityReviewBackFocus = document.querySelector('[data-module-action="university-management"]');
         loadUniversityReview();
       }
+      if (!byId('examReviewPanel').hidden) {
+        examReviewBackFocus = document.querySelector('[data-module-action="exam-management"]');
+        loadExamReview();
+      }
       if (!byId('resourceReviewPanel').hidden) {
         resourceReviewBackFocus = document.querySelector('[data-module-action="resource-control"]');
         loadResourceReview();
@@ -2712,6 +2785,8 @@
     byId('campusReviewRefresh').addEventListener('click', loadCampusReview);
     byId('closeUniversityReview').addEventListener('click', closeUniversityReview);
     byId('universityReviewRefresh').addEventListener('click', loadUniversityReview);
+    byId('closeExamReview').addEventListener('click', closeExamReview);
+    byId('examReviewRefresh').addEventListener('click', loadExamReview);
     byId('closeResourceReview').addEventListener('click', closeResourceReview);
     byId('resourceReviewRefresh').addEventListener('click', loadResourceReview);
     byId('closeNewsReview').addEventListener('click', closeNewsReview);
