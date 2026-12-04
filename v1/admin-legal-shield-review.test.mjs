@@ -44,7 +44,7 @@ test('legal-shield-control is displayed as operational and remains a protected r
   assert.match(script, /credentials:'omit'/);
   assert.match(script, /admin-legal-shield-core\.mjs/);
   assert.match(html, /id="shieldReviewPanel"/);
-  assert.match(html, /admin\.js\?v=admin-shield-control-1/);
+  assert.match(html, /admin\.js\?v=admin-role-catalog-1/);
   const start = script.indexOf('async function loadShieldReview');
   const end = script.indexOf('\n  let securityReviewBackFocus', start);
   assert.ok(start >= 0 && end > start);
