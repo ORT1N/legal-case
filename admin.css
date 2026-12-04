@@ -246,6 +246,15 @@ input::placeholder { color: var(--placeholder); }
 .role-access-row > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .role-access-meta { color: var(--muted); font-size: .86rem; overflow-wrap: anywhere; }
 .role-access-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.media-search-label { display: block; margin: 10px 0 7px; color: var(--muted); font-size: .9rem; font-weight: 650; }
+.media-search { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--input-bg); color: var(--ink); font: inherit; }
+.media-library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 12px; margin-top: 16px; }
+.media-library-card { display: grid; align-content: start; gap: 10px; min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--inset-bg); }
+.media-library-preview { display: grid; place-items: center; min-height: 100px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--gold); }
+.media-library-preview img { display: block; width: 100%; max-width: 132px; height: 76px; object-fit: contain; }
+.media-library-card > strong { overflow-wrap: anywhere; }
+.media-library-card > code { color: var(--muted); font-size: .78rem; overflow-wrap: anywhere; }
+.media-library-copy { width: 100%; }
 .health-state { font-weight: 700; font-size: .84rem; }
 .status { width: min(100%, 560px); margin: 20px auto 0; padding: 12px 14px; border-radius: 10px; background: var(--error-bg); color: var(--red); line-height: 1.5; }
 .status[data-error="false"] { background: var(--success-bg); color: var(--green); }
