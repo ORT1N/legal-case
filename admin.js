@@ -90,7 +90,10 @@
   Object.assign(copy.kk, { resourceReviewTitle:'PWA ресурстарының шолуы',resourceReviewIntro:'Офлайн қабық пен қолданба манифестінің жария бастапқы файлдарын тексереді. Бұл құрылғыдағы кэштің орындалу сынағы емес.',resourceReviewOpen:'PWA ресурстарын шолу',resourceReviewClose:'Модульдерге оралу',resourceReviewRefresh:'Қайта тексеру',resourceReviewLoading:'Жария PWA конфигурациясы тексерілуде…',resourceReviewReady:'PWA ресурстарының бастапқы шолуы аяқталды.',resourceReviewIncomplete:'Кейбір PWA конфигурация белгілері табылмады.',resourceReviewUnavailable:'Модуль құқығын немесе жария PWA файлдарын тексеру мүмкін болмады.',resourceShell:'Офлайн қабықтағы біртекті ресурстар',resourceRoutes:'Офлайн ашылатын жария беттер',resourcePrivate:'Әкімшілік және кіру беттерін кэштен тыс ұстау',resourceManifest:'Қолданбаны орнату манифесті',resourceNoUserData:'Кэште жеке оқу деректері жоқ',resourceScope:'Тек sw.js пен webmanifest-тің жария мазмұны оқылады. Құрылғының нақты офлайн режимі жеке тексерілмейді.' });
   Object.assign(copy.ru, { resourceReviewTitle:'Проверка ресурсов PWA',resourceReviewIntro:'Проверяет опубликованные исходники офлайн-оболочки и манифеста приложения. Это не испытание кэша на устройстве.',resourceReviewOpen:'Проверить ресурсы PWA',resourceReviewClose:'К модулям',resourceReviewRefresh:'Проверить снова',resourceReviewLoading:'Проверяем публичные настройки PWA…',resourceReviewReady:'Базовая проверка ресурсов PWA завершена.',resourceReviewIncomplete:'Некоторые признаки конфигурации PWA не найдены.',resourceReviewUnavailable:'Не удалось проверить право модуля или публичные файлы PWA.',resourceShell:'Однодоменные ресурсы офлайн-оболочки',resourceRoutes:'Публичные страницы для офлайн-доступа',resourcePrivate:'Админка и вход исключены из кэша',resourceManifest:'Манифест установки приложения',resourceNoUserData:'Личные учебные данные не кэшируются',resourceScope:'Читается только публичное содержимое sw.js и webmanifest. Реальный офлайн-режим на устройстве отдельно не проверяется.' });
   Object.assign(copy.en, { resourceReviewTitle:'PWA resource review',resourceReviewIntro:'Checks the published offline-shell and app-manifest source. This is not an on-device cache test.',resourceReviewOpen:'Review PWA resources',resourceReviewClose:'Back to modules',resourceReviewRefresh:'Check again',resourceReviewLoading:'Checking public PWA configuration…',resourceReviewReady:'The PWA resource baseline review is complete.',resourceReviewIncomplete:'Some PWA configuration indicators were not found.',resourceReviewUnavailable:'Could not verify module access or public PWA files.',resourceShell:'Same-origin offline-shell assets',resourceRoutes:'Public pages available offline',resourcePrivate:'Admin and sign-in excluded from cache',resourceManifest:'App-install manifest',resourceNoUserData:'No private learning records cached',resourceScope:'Only public sw.js and web-manifest source is read. On-device offline behavior is not tested here.' });
-  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'academy-management', 'campus-management', 'resource-control', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management']);
+  Object.assign(copy.kk, { newsReviewTitle:'Сайт жаңартуларының шолуы',newsReviewIntro:'Жарияланған жаңарту тарихының құрылымын, үш тілдегі сәйкестігін және құқықтық жаңалықтардан айырмасын тексереді. Бұл редактор немесе жариялау құралы емес.',newsReviewOpen:'Жаңарту тарихын тексеру',newsReviewClose:'Модульдерге оралу',newsReviewRefresh:'Қайта тексеру',newsReviewLoading:'Жария жаңарту тарихы тексерілуде…',newsReviewReady:'Жария жаңарту тарихының бастапқы шолуы аяқталды.',newsReviewIncomplete:'Кейбір жаңарту тарихы белгілері табылмады.',newsReviewUnavailable:'Модуль құқығын немесе жария жаңарту тарихын тексеру мүмкін болмады.',newsReviewPage:'Жаңарту бетінің құрылымы',newsReviewLocales:'KZ/RU/EN нұсқалары',newsReviewParity:'Әр тілдегі жазбалар саны',newsReviewBoundary:'Құқықтық жаңалықтардан нақты айырмасы',newsReviewRendering:'Қауіпсіз мәтіндік көрсету',newsReviewData:'Жергілікті дерек шегі',newsReviewScope:'Тек жария updates.html және updates.js оқылады. Ешбір мазмұн өзгермейді, дерекқорға немесе аудиторияға қатынамайды.' });
+  Object.assign(copy.ru, { newsReviewTitle:'Проверка истории обновлений сайта',newsReviewIntro:'Проверяет структуру опубликованной истории, совпадение записей на трёх языках и отличие от юридических новостей. Это не редактор и не публикация.',newsReviewOpen:'Проверить историю обновлений',newsReviewClose:'К модулям',newsReviewRefresh:'Проверить снова',newsReviewLoading:'Проверяем опубликованную историю обновлений…',newsReviewReady:'Базовая проверка опубликованной истории завершена.',newsReviewIncomplete:'Некоторые признаки истории обновлений не найдены.',newsReviewUnavailable:'Не удалось проверить право модуля или опубликованную историю обновлений.',newsReviewPage:'Структура страницы обновлений',newsReviewLocales:'Версии KZ/RU/EN',newsReviewParity:'Число записей по языкам',newsReviewBoundary:'Ясное отличие от юридических новостей',newsReviewRendering:'Безопасный вывод текста',newsReviewData:'Граница локальных данных',newsReviewScope:'Читаются только публичные updates.html и updates.js. Контент не меняется, данные пользователей и база не затрагиваются.' });
+  Object.assign(copy.en, { newsReviewTitle:'Website update history review',newsReviewIntro:'Checks the published history structure, matching entries in all three languages, and its distinction from legal news. This is not an editor or publishing tool.',newsReviewOpen:'Review update history',newsReviewClose:'Back to modules',newsReviewRefresh:'Check again',newsReviewLoading:'Checking the published update history…',newsReviewReady:'The published update-history baseline review is complete.',newsReviewIncomplete:'Some update-history indicators were not found.',newsReviewUnavailable:'Could not verify module access or the published update history.',newsReviewPage:'Update page structure',newsReviewLocales:'KZ/RU/EN versions',newsReviewParity:'Entry count per language',newsReviewBoundary:'Clear distinction from legal news',newsReviewRendering:'Safe text rendering',newsReviewData:'Local data boundary',newsReviewScope:'Only public updates.html and updates.js are read. Nothing is edited, and no learner data or database is accessed.' });
+  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'academy-management', 'campus-management', 'resource-control', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management', 'news-center']);
   const groups = [
     ['groupOverview',['admin-dashboard']],
     ['groupUsers',['user-management','role-management','access-center']],
@@ -513,6 +516,15 @@
       action.textContent = t('resourceReviewOpen');
       action.dataset.moduleAction = 'resource-control';
       action.addEventListener('click', () => openResourceReview(action));
+      card.append(action);
+    }
+    if (module.slug === 'news-center') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.textContent = t('newsReviewOpen');
+      action.dataset.moduleAction = 'news-center';
+      action.addEventListener('click', () => openNewsReview(action));
       card.append(action);
     }
     if (module.slug === 'role-management') {
@@ -970,6 +982,69 @@
       byId('resourceReviewStatus').textContent = t(summary.ready ? 'resourceReviewReady' : 'resourceReviewIncomplete');
     } catch {
       byId('resourceReviewStatus').textContent = t('resourceReviewUnavailable');
+    }
+  }
+
+  const newsReviewSourceNames = new Set(['updates.html', 'updates.js']);
+  let newsReviewBackFocus = null;
+  let summarizeNewsHistory = null;
+  async function fetchNewsReviewSource(path) {
+    if (!newsReviewSourceNames.has(path)) throw new Error('source');
+    const url = new URL(path, window.location.href);
+    if (url.origin !== window.location.origin) throw new Error('origin');
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 6000);
+    try {
+      const response = await fetch(url, { cache:'no-store', credentials:'omit', redirect:'error', signal:controller.signal });
+      if (!response.ok) throw new Error('source');
+      const declaredLength = Number(response.headers.get('content-length') || 0);
+      if (declaredLength > 1_000_000) throw new Error('source size');
+      const source = await response.text();
+      if (source.length > 1_000_000) throw new Error('source size');
+      return source;
+    } finally {
+      window.clearTimeout(timer);
+    }
+  }
+  async function openNewsReview(button) {
+    if (!activeModules.some(module => module.slug === 'news-center')) return;
+    newsReviewBackFocus = button;
+    byId('moduleGroups').hidden = true;
+    byId('moduleNotice').hidden = true;
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','campusReviewPanel','resourceReviewPanel','roleCatalogPanel','newsReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    byId('newsReviewPanel').hidden = false;
+    byId('newsReviewRefresh').focus();
+    await loadNewsReview();
+  }
+  function closeNewsReview() {
+    byId('newsReviewPanel').hidden = true;
+    byId('moduleGroups').hidden = false;
+    byId('moduleNotice').hidden = false;
+    (newsReviewBackFocus?.isConnected ? newsReviewBackFocus : byId('refreshModules')).focus();
+  }
+  async function loadNewsReview() {
+    byId('newsReviewStatus').textContent = t('newsReviewLoading');
+    byId('newsReviewMetrics').replaceChildren();
+    try {
+      const { data, error } = await client.rpc('lc_my_admin_modules');
+      if (error || !Array.isArray(data) || !data.some(module => module.slug === 'news-center')) throw new Error('permission');
+      const [html, script] = await Promise.all(['updates.html', 'updates.js'].map(fetchNewsReviewSource));
+      if (!summarizeNewsHistory) summarizeNewsHistory = (await import('./admin-news-core.mjs')).summarizeNewsCenter;
+      const summary = summarizeNewsHistory({ html, script });
+      const labels = { page:'newsReviewPage', locales:'newsReviewLocales', parity:'newsReviewParity', boundary:'newsReviewBoundary', safeRendering:'newsReviewRendering', localData:'newsReviewData' };
+      const fragment = document.createDocumentFragment();
+      for (const check of summary.checks) {
+        const item = document.createElement('li'); item.className = 'health-item report-metric';
+        const label = document.createElement('strong'); label.textContent = t(labels[check.id]);
+        const detail = document.createElement('span');
+        const count = /^(?:\d+\/\d+|\d+\/locale)$/.test(check.value) ? ` · ${check.value}` : '';
+        detail.textContent = `${t(check.passed ? 'designReviewYes' : 'designReviewNo')}${count}`;
+        item.append(label, detail); fragment.append(item);
+      }
+      byId('newsReviewMetrics').append(fragment);
+      byId('newsReviewStatus').textContent = t(summary.ready ? 'newsReviewReady' : 'newsReviewIncomplete');
+    } catch {
+      byId('newsReviewStatus').textContent = t('newsReviewUnavailable');
     }
   }
 
@@ -2279,6 +2354,10 @@
         roleCatalogBackFocus = document.querySelector('[data-module-action="role-management"]');
         loadRoleCatalog();
       }
+      if (!byId('newsReviewPanel').hidden) {
+        newsReviewBackFocus = document.querySelector('[data-module-action="news-center"]');
+        loadNewsReview();
+      }
       }
     }));
     byId('adminThemeSelect').addEventListener('change', event => applyAdminTheme(event.currentTarget.value, { persist: true }));
@@ -2361,6 +2440,8 @@
     byId('campusReviewRefresh').addEventListener('click', loadCampusReview);
     byId('closeResourceReview').addEventListener('click', closeResourceReview);
     byId('resourceReviewRefresh').addEventListener('click', loadResourceReview);
+    byId('closeNewsReview').addEventListener('click', closeNewsReview);
+    byId('newsReviewRefresh').addEventListener('click', loadNewsReview);
     byId('closeRoleCatalog').addEventListener('click', closeRoleCatalog);
     byId('roleCatalogRefresh').addEventListener('click', loadRoleCatalog);
     byId('roleAccessAction').addEventListener('change', updateRoleAccessActionFields);
