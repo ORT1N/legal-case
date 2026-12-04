@@ -6,6 +6,14 @@
   const CASE_EXPLORER_PAGE_SIZE = 12;
   const CATALOG_DISPLAY_KEY = 'lc_case_catalog_display_v1';
   const CASE_DRAFT_MAX_LENGTH = 4000;
+  const CASE_PRO_MAX_LENGTH = 1500;
+  const CASE_PRO_STEPS = [
+    { key: 'facts', ru: 'Факты и доказательства', kk: 'Фактілер мен дәлелдер', en: 'Facts and evidence', hintRu: 'Что достоверно известно из условия? Какие факты нужно подтвердить?', hintKk: 'Шарттан қандай деректер белгілі? Қай фактілерді растау керек?', hintEn: 'What is established by the scenario? Which facts still need evidence?' },
+    { key: 'issue', ru: 'Правовой вопрос', kk: 'Құқықтық мәселе', en: 'Legal issue', hintRu: 'Сформулируйте конкретный вопрос, который нужно решить.', hintKk: 'Шешілуі тиіс нақты сұрақты тұжырымдаңыз.', hintEn: 'State the specific question that needs to be resolved.' },
+    { key: 'rule', ru: 'Норма и источник', kk: 'Норма және дереккөз', en: 'Rule and source', hintRu: 'Какую норму проверить? Используйте указанный в кейсе источник и сверяйте актуальную редакцию.', hintKk: 'Қандай норманы тексеру керек? Кейс көрсеткен дереккөзді қолданып, қолданыстағы редакциясын салыстырыңыз.', hintEn: 'Which rule should be checked? Use the case reference and verify the current official text.' },
+    { key: 'apply', ru: 'Применение нормы', kk: 'Норманы қолдану', en: 'Apply the rule', hintRu: 'Свяжите правило с фактами. Отметьте, чего пока не хватает для вывода.', hintKk: 'Норманы фактілермен байланыстырыңыз. Қорытындыға не жетіспейтінін белгілеңіз.', hintEn: 'Connect the rule to the facts. Note what is still missing for a conclusion.' },
+    { key: 'conclusion', ru: 'Вывод и следующий шаг', kk: 'Қорытынды және келесі қадам', en: 'Conclusion and next step', hintRu: 'Дайте краткий вывод и безопасный практический следующий шаг.', hintKk: 'Қысқаша қорытынды жасап, қауіпсіз практикалық келесі қадамды көрсетіңіз.', hintEn: 'Give a concise conclusion and a safe, practical next step.' }
+  ];
   const EXAM_SESSION_KEY = 'lc_exam_attempt_v1';
   const EXAM_DURATION_MS = 10 * 60 * 1000;
   let catalogScrollSaveTimer = null;
@@ -870,6 +878,42 @@
       return true;
     } catch (_) { return false; }
   }
+  function caseProStorageKey(caseId, createScope = false) {
+    const draftKey = caseDraftStorageKey(caseId, createScope);
+    return draftKey ? draftKey.replace('lc_case_draft_v1:', 'lc_case_pro_v1:') : null;
+  }
+  function readCasePro(caseId) {
+    try {
+      const key = caseProStorageKey(caseId);
+      const saved = key ? safeParse(localStorage.getItem(key), null) : null;
+      if (!saved || saved.version !== 1 || !Array.isArray(saved.answers)) return { step: 0, answers: Array(CASE_PRO_STEPS.length).fill('') };
+      return {
+        step: Number.isInteger(saved.step) ? Math.max(0, Math.min(CASE_PRO_STEPS.length - 1, saved.step)) : 0,
+        answers: CASE_PRO_STEPS.map((_, index) => typeof saved.answers[index] === 'string' ? saved.answers[index].slice(0, CASE_PRO_MAX_LENGTH) : '')
+      };
+    } catch (_) { return { step: 0, answers: Array(CASE_PRO_STEPS.length).fill('') }; }
+  }
+  function writeCasePro(caseId, value) {
+    try {
+      const key = caseProStorageKey(caseId, true);
+      if (!key) return false;
+      const data = {
+        version: 1,
+        step: Math.max(0, Math.min(CASE_PRO_STEPS.length - 1, Number(value.step) || 0)),
+        answers: CASE_PRO_STEPS.map((_, index) => String(value.answers?.[index] || '').slice(0, CASE_PRO_MAX_LENGTH))
+      };
+      if (data.answers.some((answer) => answer.trim())) localStorage.setItem(key, JSON.stringify(data));
+      else localStorage.removeItem(key);
+      return true;
+    } catch (_) { return false; }
+  }
+  function clearCasePro(caseId) {
+    try {
+      const key = caseProStorageKey(caseId);
+      if (key) localStorage.removeItem(key);
+      return true;
+    } catch (_) { return false; }
+  }
   function bookmarkKey() { return STORAGE_KEYS.BOOKMARKS + ':' + (state.currentUser ? state.currentUser.iin : sessionStorage.getItem('lc_demo5') ? 'demo' : 'guest'); }
   function loadPersonalBookmarks() { state.bookmarks = safeParse(localStorage.getItem(bookmarkKey()), []); }
   function saveBookmarks() { localStorage.setItem(bookmarkKey(), JSON.stringify(state.bookmarks)); renderPersonalHome(); }
@@ -1570,6 +1614,7 @@
     const isBookmarked = state.bookmarks.includes(current.id);
     const showHint = state.hintShownForCase === current.id;
     const caseDraft = readCaseDraft(current.id);
+    const casePro = readCasePro(current.id);
 
     const currentTitle = localizeCase(current.title, current, 'title');
     const currentDescription = localizeCase(current.desc, current, 'desc');
@@ -1617,6 +1662,26 @@
           <button type="button" class="btn btn-outline btn-sm" id="clearCaseDraftBtn" ${caseDraft ? '' : 'hidden'}>${L('Очистить черновик','Черновикті тазарту','Clear draft')}</button>
         </div>
       </section>
+      <details class="case-pro-panel" id="caseProPanel" ${casePro.answers.some((answer) => answer.trim()) ? 'open' : ''}>
+        <summary><strong>CASE PRO</strong> · ${L('Пошаговый разбор кейса','Кейсті кезең-кезеңімен талдау','Step-by-step case analysis')}</summary>
+        <p class="case-pro-privacy">${L('Ответы хранятся только в этом браузере и не отправляются в облако. Не вводите ИИН или конфиденциальные сведения.','Жауаптар тек осы браузерде сақталады және бұлтқа жіберілмейді. ЖСН немесе құпия мәліметтерді енгізбеңіз.','Answers stay in this browser and are not sent to the cloud. Do not enter IIN or confidential information.')}</p>
+        <div class="case-pro-progress" role="status" aria-live="polite" id="caseProProgress">${L('Этап','Кезең','Step')} ${casePro.step + 1} / ${CASE_PRO_STEPS.length} · ${casePro.answers.filter((answer) => answer.trim()).length} ${L('заполнено','толтырылды','completed')}</div>
+        <progress class="case-pro-meter" max="${CASE_PRO_STEPS.length}" value="${casePro.answers.filter((answer) => answer.trim()).length}" aria-label="${L('Заполненные этапы разбора','Толтырылған талдау кезеңдері','Completed analysis steps')}"></progress>
+        <label class="case-pro-label" for="caseProAnswer">${state.lang === 'kk' ? CASE_PRO_STEPS[casePro.step].kk : state.lang === 'en' ? CASE_PRO_STEPS[casePro.step].en : CASE_PRO_STEPS[casePro.step].ru}</label>
+        <p class="case-pro-hint">${state.lang === 'kk' ? CASE_PRO_STEPS[casePro.step].hintKk : state.lang === 'en' ? CASE_PRO_STEPS[casePro.step].hintEn : CASE_PRO_STEPS[casePro.step].hintRu}</p>
+        <textarea id="caseProAnswer" maxlength="${CASE_PRO_MAX_LENGTH}" rows="4" aria-describedby="caseProStatus" placeholder="${L('Ваш учебный ответ…','Жауабыңыз…','Your study response…')}">${escapeHtml(casePro.answers[casePro.step])}</textarea>
+        <p id="caseProStatus" class="case-pro-status" role="status" aria-live="polite">${L('Автосохранение в этом браузере.','Осы браузерде автоматты сақталады.','Autosaved in this browser.')}</p>
+        <div class="case-pro-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="caseProPrev" ${casePro.step === 0 ? 'disabled' : ''}>${L('← Назад','← Артқа','← Back')}</button>
+          <button type="button" class="btn btn-gold btn-sm" id="caseProNext" ${casePro.step >= CASE_PRO_STEPS.length - 1 ? 'disabled' : ''}>${L('Следующий этап →','Келесі кезең →','Next step →')}</button>
+          <button type="button" class="btn btn-outline btn-sm" id="caseProClear" ${casePro.answers.some((answer) => answer.trim()) ? '' : 'hidden'}>${L('Очистить разбор','Талдауды тазарту','Clear analysis')}</button>
+        </div>
+        <section class="case-pro-review" id="caseProReview" ${casePro.answers.every((answer) => answer.trim()) ? '' : 'hidden'} aria-label="${L('Сводка разбора','Талдау қорытындысы','Analysis summary')}">
+          <h4>${L('Ваш разбор готов к самопроверке','Өзін-өзі тексеруге арналған талдауыңыз дайын','Your analysis is ready for self-review')}</h4>
+          <ol>${CASE_PRO_STEPS.map((step, index) => `<li><strong>${state.lang === 'kk' ? step.kk : state.lang === 'en' ? step.en : step.ru}</strong><p>${escapeHtml(casePro.answers[index])}</p></li>`).join('')}</ol>
+          <p>${L('Теперь выберите учебный ответ ниже и сравните рассуждение с объяснением и ссылкой на источник.','Енді төмендегі оқу жауабын таңдап, талдауыңызды түсіндірме және дереккөзбен салыстырыңыз.','Now choose an answer below and compare your reasoning with the explanation and source.')}</p>
+        </section>
+      </details>
       ${hintHtml}
       <div class="options-stack">${optionsHtml}</div>
       ${explanationHtml}
@@ -1652,6 +1717,47 @@
         }
       };
     }
+
+    const caseProInput = document.getElementById('caseProAnswer');
+    const caseProStatus = document.getElementById('caseProStatus');
+    const caseProPanel = document.getElementById('caseProPanel');
+    const persistCasePro = () => writeCasePro(current.id, casePro);
+    if (caseProInput && caseProStatus) {
+      caseProInput.addEventListener('input', () => {
+        casePro.answers[casePro.step] = caseProInput.value.slice(0, CASE_PRO_MAX_LENGTH);
+        caseProStatus.textContent = persistCasePro()
+          ? L('Разбор сохранён в этом браузере.','Талдау осы браузерде сақталды.','Analysis saved in this browser.')
+          : L('Не удалось сохранить. Скопируйте текст, чтобы не потерять его.','Сақтау мүмкін болмады. Мәтінді көшіріп алыңыз.','Could not save. Copy the text to avoid losing it.');
+        const count = casePro.answers.filter((answer) => answer.trim()).length;
+        const progress = document.getElementById('caseProProgress');
+        if (progress) progress.textContent = `${L('Этап','Кезең','Step')} ${casePro.step + 1} / ${CASE_PRO_STEPS.length} · ${count} ${L('заполнено','толтырылды','completed')}`;
+        const meter = caseProPanel?.querySelector('progress');
+        if (meter) meter.value = count;
+        const clearButton = document.getElementById('caseProClear');
+        if (clearButton) clearButton.hidden = count === 0;
+        const review = document.getElementById('caseProReview');
+        if (review) {
+          review.hidden = count !== CASE_PRO_STEPS.length;
+          if (!review.hidden) {
+            const list = review.querySelector('ol');
+            if (list) list.innerHTML = CASE_PRO_STEPS.map((step, index) => `<li><strong>${state.lang === 'kk' ? step.kk : state.lang === 'en' ? step.en : step.ru}</strong><p>${escapeHtml(casePro.answers[index])}</p></li>`).join('');
+          }
+        }
+      });
+    }
+    const caseProPrev = document.getElementById('caseProPrev');
+    if (caseProPrev && casePro.step > 0) caseProPrev.onclick = () => { persistCasePro(); casePro.step -= 1; renderWorkspace(); document.getElementById('caseProAnswer')?.focus(); };
+    const caseProNext = document.getElementById('caseProNext');
+    if (caseProNext && casePro.step < CASE_PRO_STEPS.length - 1) caseProNext.onclick = () => { casePro.answers[casePro.step] = caseProInput?.value || ''; persistCasePro(); casePro.step += 1; renderWorkspace(); document.getElementById('caseProAnswer')?.focus(); };
+    const caseProClear = document.getElementById('caseProClear');
+    if (caseProClear) caseProClear.onclick = () => {
+      clearCasePro(current.id);
+      casePro.answers = Array(CASE_PRO_STEPS.length).fill('');
+      casePro.step = 0;
+      renderWorkspace();
+      document.getElementById('caseProPanel')?.setAttribute('open', '');
+      document.getElementById('caseProAnswer')?.focus();
+    };
 
     const hintBtn = document.getElementById('toggleHintBtn');
     if (hintBtn) {
