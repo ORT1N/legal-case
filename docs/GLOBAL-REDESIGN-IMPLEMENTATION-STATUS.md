@@ -1,8 +1,8 @@
-## Homepage adaptive density and 24-block dashboard — PR #327 checks passed
+## Homepage adaptive density and 24-block dashboard — deployed 4 December 2026
 
 The public KZ/RU and EN homepages now expose the same 24 individually customizable blocks: 12 module paths and 12 dashboard sections. The primary four learning paths remain visible; secondary module cards and the lower-priority information panels are collapsed into keyboard-accessible disclosure groups. Narrow layouts reduce the cards to two columns and then one. Existing `lc_home_layout_v1` settings migrate in memory to the version-two 24-block format; old hidden/order choices are mapped to the corresponding new blocks without clearing local data. Layout preferences and homepage feedback remain device-local.
 
-The news block explicitly states that no live legal news feed is connected and points to LEGAL INDEX. The certificate block reports that issuance is unavailable. Feedback is not sent to the team. New routes, accounts, learner records, Supabase tables, and paid services are not introduced. All 341 repository tests, 30 Next.js tests, typecheck, and production build passed locally; all four PR workflows passed. Main publication and the live Pages check are pending merge.
+The news block explicitly states that no live legal news feed is connected and points to LEGAL INDEX. The certificate block reports that issuance is unavailable. Feedback is not sent to the team. New routes, accounts, learner records, Supabase tables, and paid services are not introduced. All 341 repository tests, 30 Next.js tests, typecheck, and production build passed locally; all four PR workflows and both post-merge workflows passed. PR #327 merged as `974a410ac488dfee030aded42de2463b0894a605`. GitHub Pages `build-info.json` reports that revision; the KZ/RU homepage, English homepage, updated layout controller, and local feedback asset all return HTTP 200. The deployed KZ/RU homepage contains all 24 blocks. Physical-device checks remain outstanding.
 
 ## ACCESS CENTER release and production verification — 4 December 2026
 
