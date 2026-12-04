@@ -1,14 +1,14 @@
 /* Offline shell for the public learning experience. Auth/admin are always network-only. */
 'use strict';
 
-const CACHE_NAME = 'legal-case-learning-shell-v107';
+const CACHE_NAME = 'legal-case-learning-shell-v108';
 const SHELL = [
   './', './index.html', './en.html', './cases.html', './goals.html', './methodology.html', './accessibility.html',
   './faq.html', './team.html', './project.html', './updates.html', './updates.css?v=updates-1', './updates.js?v=updates-16', './legal-code.html',
   './legal-shield.html', './legal-shield.css?v=legal-shield-1', './legal-shield.js?v=legal-shield-1', './legal-shield-core.mjs',
   './legal-index.html', './legal-index.css?v=legal-index-1', './legal-index.js?v=legal-index-1', './legal-index-core.mjs',
   './legal-ai-kk.html', './legal-ai-ru.html', './legal-ai-en.html', './legal-ai.css?v=secure-ai-1', './legal-ai-client.js?v=secure-ai-1', './academy-preview.html',
-  './favicon.svg', './logo.png', './legal-icons.js?v=icons-1', './style.css?v=v1-design-3', './legal-help.css?v=2', './legal-help.js?v=3', './visual.css?v=global-redesign-6', './mobile-navigation.js?v=2', './site-footer.css?v=1', './site-footer.js?v=3', './home-question.css?v=1', './home-question-core.mjs', './home-question-of-day.mjs?v=1',
+  './favicon.svg', './logo.png', './legal-icons.js?v=icons-1', './style.css?v=v1-design-3', './legal-help.css?v=2', './legal-help.js?v=3', './visual.css?v=global-redesign-6', './mobile-navigation.js?v=2', './site-footer.css?v=1', './site-footer.js?v=4', './home-question.css?v=1', './home-question-core.mjs', './home-question-of-day.mjs?v=1',
   './ed-home.css?v=home-cloud-account-1', './home-recommendation-core.js?v=1', './global-design.css?v=phase9', './card-system.css?v=card-system-2', './breadcrumbs.css?v=breadcrumbs-1', './legal-help-data.js?v=1', './app.js?v=global-redesign-27',
   './cases.js?v=5.1.8', './case-translations.en.js?v=25', './case-language-filter.js?v=1', './glossary.js?v=6.0', './visual.js?v=design-system-7',
   './design-controls.js?v=2', './navigation-preferences.js?v=2', './navigation-preferences-core.mjs', './site-search.js?v=4', './ed-home.js?v=global-redesign-5', './home-cloud-session.js?v=1',
