@@ -5,7 +5,7 @@
     kk: {
       tagline: 'Заң. Білім. Әділет.', nav: 'Қосымша сілтемелер', home: 'Басты бет', cases: 'Кейстер', academy: 'Академия',
       primaryNav: 'Негізгі навигация', skip: 'Негізгі мазмұнға өту', language: 'Тіл',
-      legal: 'Құқықтық ұғымдар', shield: 'Цифрлық қауіпсіздік', about: 'Жоба туралы', help: 'Көмек', updates: 'Жаңартулар', privacy: 'Дербес деректер туралы ескерту',
+      legal: 'Құқықтық ұғымдар', shield: 'Цифрлық қауіпсіздік', index: 'Ресми құқықтық ресурстар', about: 'Жоба туралы', help: 'Көмек', updates: 'Жаңартулар', privacy: 'Дербес деректер туралы ескерту',
       accessibility: 'Қолжетімділік', region: 'Қазақстан Республикасы', version: 'Сайт нұсқасы', unavailable: 'Нұсқаны анықтау мүмкін болмады',
       accessibilityTitle: 'Қолжетімділік туралы', accessibilityIntro: 'LEGAL CASE негізгі оқу әрекеттерін әртүрлі құрылғыларда және пернетақтамен орындауға қолайлы етуге бағытталған.',
       accessibilityFeatures: 'Қолжетімділік мүмкіндіктері', accessibilityItems: [
@@ -19,7 +19,7 @@
     ru: {
       tagline: 'Закон. Знания. Справедливость.', nav: 'Разделы сайта', home: 'Главная', cases: 'Кейсы', academy: 'Академия',
       primaryNav: 'Основная навигация', skip: 'Перейти к основному содержимому', language: 'Язык',
-      legal: 'Правовые понятия', shield: 'Цифровая безопасность', about: 'О проекте', help: 'Помощь', updates: 'Обновления', privacy: 'Уведомление о персональных данных',
+      legal: 'Правовые понятия', shield: 'Цифровая безопасность', index: 'Официальные правовые ресурсы', about: 'О проекте', help: 'Помощь', updates: 'Обновления', privacy: 'Уведомление о персональных данных',
       accessibility: 'Доступность', region: 'Республика Казахстан', version: 'Версия сайта', unavailable: 'Версию определить не удалось',
       accessibilityTitle: 'Доступность сайта', accessibilityIntro: 'LEGAL CASE стремится сделать основные учебные действия удобными на разных устройствах и при работе с клавиатуры.',
       accessibilityFeatures: 'Доступные функции', accessibilityItems: [
@@ -33,7 +33,7 @@
     en: {
       tagline: 'Law. Knowledge. Justice.', nav: 'Site sections', home: 'Home', cases: 'Cases', academy: 'Academy',
       primaryNav: 'Primary navigation', skip: 'Skip to main content', language: 'Language',
-      legal: 'Legal concepts', shield: 'Digital safety', about: 'About the project', help: 'Help', updates: 'Updates', privacy: 'Personal data notice',
+      legal: 'Legal concepts', shield: 'Digital safety', index: 'Official legal resources', about: 'About the project', help: 'Help', updates: 'Updates', privacy: 'Personal data notice',
       accessibility: 'Accessibility', region: 'Republic of Kazakhstan', version: 'Site version', unavailable: 'Version could not be verified',
       accessibilityTitle: 'Accessibility', accessibilityIntro: 'LEGAL CASE aims to make core learning tasks usable across devices and with keyboard navigation.',
       accessibilityFeatures: 'Available features', accessibilityItems: [
@@ -103,7 +103,7 @@
     nav.setAttribute('aria-label', text('nav'));
     const paths = [
       ['home', langHome()], ['cases', linkHref('cases.html')], ['academy', linkHref('academy-preview.html')],
-      ['legal', linkHref('legal-code.html')], ['shield', linkHref('legal-shield.html')], ['about', linkHref('project.html')], ['help', linkHref('faq.html')],
+      ['legal', linkHref('legal-code.html')], ['shield', linkHref('legal-shield.html')], ['index', linkHref('legal-index.html')], ['about', linkHref('project.html')], ['help', linkHref('faq.html')],
       ['updates', linkHref('updates.html')], ['accessibility', linkHref('accessibility.html')]
     ];
     for (const [key, href] of paths) {

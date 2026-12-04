@@ -12,8 +12,9 @@ test('KZ/RU and EN home pages share the same core learning dashboard structure',
     assert.match(html, /class="ed-stats"/);
     assert.match(html, /class="ed-learning"/);
     assert.match(html, /class="ed-daily(?: ed-language-note)?(?: lc-card)?"/);
-    assert.equal([...html.matchAll(/class="ed-module lc-card"/g)].length, 7);
+    assert.equal([...html.matchAll(/class="ed-module lc-card"/g)].length, 8);
     assert.match(html, /href="legal-shield\.html" class="ed-module lc-card"/);
+    assert.match(html, /href="legal-index\.html" class="ed-module lc-card"/);
     assert.match(html, /href="legal-code\.html" class="ed-module lc-card"/);
     assert.match(html, /href="faq\.html" class="ed-module lc-card"/);
     assert.match(html, /id="edProfile"/);
