@@ -16,7 +16,7 @@ test('public pages load the shared institutional footer assets', () => {
   for (const page of htmlPages) {
     const html = read(`../${page}`);
     assert.match(html, /site-footer\.css\?v=1/, `${page} is missing footer styles`);
-    assert.match(html, /site-footer\.js\?v=5/, `${page} is missing the shared footer`);
+    assert.match(html, /site-footer\.js\?v=6/, `${page} is missing the shared footer`);
   }
   assert.match(footer, /Закон\. Знания\. Справедливость\./);
   assert.match(footer, /Law\. Knowledge\. Justice\./);
@@ -52,6 +52,14 @@ test('footer revision link only displays a verified published build hash', () =>
   assert.doesNotMatch(footer, /innerHTML|service[_-]?role|secret[_-]?key/i);
 });
 
+test('footer distinguishes a pending build lookup from an unavailable version in all languages', () => {
+  for (const message of ['Нұсқа тексерілуде…', 'Проверяем версию…', 'Checking version…']) assert.ok(footer.includes(message));
+  assert.match(footer, /versionChecking/);
+  assert.match(footer, /versionUnavailable/);
+  assert.match(footer, /catch\(\(\) => \{[\s\S]*version\.dataset\.footerCopy = 'versionUnavailable'/);
+  assert.match(sw, /site-footer\.js\?v=6/);
+});
+
 test('accessibility page is localized and reports current verification limits', () => {
   assert.match(accessibility, /id="accessibilityPage"/);
   assert.equal((footer.match(/accessibilityItems:/g) || []).length, 3);
@@ -70,6 +78,6 @@ test('privacy notice can be opened from footer links without changing stored lea
   assert.match(sw, /legal-case-learning-shell-v112/);
   assert.match(sw, /'\.\/accessibility\.html'/);
   assert.match(sw, /'\.\/site-footer\.css\?v=1'/);
-  assert.match(sw, /'\.\/site-footer\.js\?v=5'/);
+  assert.match(sw, /'\.\/site-footer\.js\?v=6'/);
   assert.doesNotMatch(sw, /localStorage|auth\.sessions|user_records/i);
 });
