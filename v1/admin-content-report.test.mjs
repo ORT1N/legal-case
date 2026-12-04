@@ -40,7 +40,7 @@ test('content report identifies duplicate IDs and incomplete public translations
 });
 
 test('report module is permission-gated, accessible and reads only public bundled content', () => {
-  const reportCode = script.slice(script.indexOf('let reportBackFocus'), script.indexOf('function openSystemHealth'));
+  const reportCode = script.slice(script.indexOf('let reportBackFocus'), script.indexOf('let legalCodeBackFocus'));
   assert.match(reportCode, /activeModules\.some\(module => module\.slug === 'report-center'\)/);
   assert.match(reportCode, /client\.rpc\('lc_my_admin_modules'\)/);
   assert.match(reportCode, /window\.INITIAL_CASES/);
