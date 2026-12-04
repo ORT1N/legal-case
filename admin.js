@@ -78,9 +78,12 @@
   Object.assign(copy.kk, { shieldReviewTitle:'LEGAL SHIELD мазмұнының шолуы',shieldReviewIntro:'Жарияланған қауіпсіздік парағының тілдерін, өзіндік тексеруін, сценарийлерін, ресми сілтемелерін және деректер шекарасын тексереді. Бұл сыртқы сайттарды немесе заңдық дұрыстықты тексермейді.',shieldReviewOpen:'LEGAL SHIELD шолу',shieldReviewClose:'Модульдерге оралу',shieldReviewRefresh:'Қайта тексеру',shieldReviewLoading:'LEGAL SHIELD ашық деректері тексерілуде…',shieldReviewReady:'LEGAL SHIELD бастапқы шолуы аяқталды.',shieldReviewIncomplete:'Кейбір ашық тексеру белгілері табылмады.',shieldReviewUnavailable:'Модуль құқығын немесе жария SHIELD деректерін тексеру мүмкін болмады.',shieldPageStructure:'Оқу бетінің құрылымы',shieldLocales:'KZ/RU/EN мәтіндерінің толықтығы',shieldChecklist:'Өзіндік тексеру тармақтары',shieldScenarios:'Күмәнді жағдай сценарийлері',shieldOfficialLinks:'Ресми дереккөз сілтемелері',shieldPrivacy:'Еркін мәтінсіз және дерек сақтамайтын шекара',shieldAccessibility:'Қолжетімді басқару және бейімделгіш стильдер',shieldScope:'Тек жария HTML, CSS және сценарий тексеріледі. Бұл нақты құрылғыдағы толық тексеру немесе құқықтық сараптама емес.' });
   Object.assign(copy.ru, { shieldReviewTitle:'Обзор содержания LEGAL SHIELD',shieldReviewIntro:'Проверяет языки опубликованной памятки, самопроверку, сценарии, официальные ссылки и границы работы с данными. Доступность внешних сайтов и юридическая точность здесь не проверяются.',shieldReviewOpen:'Проверить LEGAL SHIELD',shieldReviewClose:'К модулям',shieldReviewRefresh:'Проверить снова',shieldReviewLoading:'Проверяем открытые материалы LEGAL SHIELD…',shieldReviewReady:'Базовый обзор LEGAL SHIELD завершён.',shieldReviewIncomplete:'Некоторые признаки опубликованной памятки не найдены.',shieldReviewUnavailable:'Не удалось проверить право модуля или опубликованные материалы SHIELD.',shieldPageStructure:'Структура учебной страницы',shieldLocales:'Полнота текстов KZ/RU/EN',shieldChecklist:'Пункты самопроверки',shieldScenarios:'Сценарии подозрительных ситуаций',shieldOfficialLinks:'Ссылки на официальные источники',shieldPrivacy:'Нет свободного текста и сохранения данных',shieldAccessibility:'Доступные элементы и адаптивные стили',shieldScope:'Проверяется только опубликованный HTML, CSS и скрипт. Это не полный тест на устройстве и не юридическая экспертиза.' });
   Object.assign(copy.en, { shieldReviewTitle:'LEGAL SHIELD content review',shieldReviewIntro:'Checks the published guide’s languages, self-check, scenarios, official links, and data boundaries. External-site availability and legal accuracy are not checked.',shieldReviewOpen:'Review LEGAL SHIELD',shieldReviewClose:'Back to modules',shieldReviewRefresh:'Check again',shieldReviewLoading:'Checking public LEGAL SHIELD sources…',shieldReviewReady:'The LEGAL SHIELD baseline review is complete.',shieldReviewIncomplete:'Some published guide indicators were not found.',shieldReviewUnavailable:'Could not verify module access or published SHIELD sources.',shieldPageStructure:'Learning page structure',shieldLocales:'KZ/RU/EN text completeness',shieldChecklist:'Self-check items',shieldScenarios:'Suspicious-situation scenarios',shieldOfficialLinks:'Official source links',shieldPrivacy:'No free text or data storage',shieldAccessibility:'Accessible controls and responsive styles',shieldScope:'Only the published HTML, CSS, and script are checked. This is not a full device test or legal review.' });
-  Object.assign(copy.kk, { roleCatalogTitle:'Әкімші рөлдерінің анықтамалығы',roleCatalogIntro:'Тек бекітілген 12 рөлдің міндеттері көрсетілген. Бұл жерде құқық берілмейді немесе қайтарылмайды. Рөлдер мен модульдердің серверлік матрицасы бөлек бекітілуі керек.',roleCatalogOpen:'Рөлдер анықтамалығы',roleCatalogClose:'Модульдерге оралу',roleCatalogRefresh:'Қайта тексеру',roleCatalogLoading:'Рөлдер модуліне қолжетімділік тексерілуде…',roleCatalogReady:'12 бекітілген рөлдің анықтамалық сипаттамалары көрсетілді.',roleCatalogUnavailable:'Модуль құқығын немесе рөлдер анықтамалығын жүктеу мүмкін болмады.',roleOwnerScope:'Жоғары басқару; жоғары деңгейдегі әкімшілерді тағайындау; маңызды өзгерістерді бекіту.',roleSuperAdminScope:'Берілген өкілеттік шегінде күнделікті операцияларды басқару.',roleSystemAdminScope:'Техникалық баптаулар, диагностика, мониторинг және қызмет көрсету.',roleSecurityAdminScope:'Қолжетімділікті, аудитті және инциденттерді бақылау; күмәнді белсенділікті шектеу.',roleContentAdminScope:'Кейстер, курстар, құжаттар және жарияланымдар.',roleEducationAdminScope:'Оқу бағдарламалары, емтихандар, сертификаттар және іс-шаралар.',roleLegalExpertScope:'Құқықтық дұрыстықты тексеру және жарияланымдарды келісу.',roleAiAdminScope:'AI баптаулары, лимиттер, сапа және шығындар.',roleModeratorScope:'Шағымдар, өтініштер және пайдаланушы контенті.',roleSupportAdminScope:'Қажеттен тыс деректерге қол жеткізбей көмек көрсету.',roleAnalystScope:'Рұқсат етілген статистика және иесіздендірілген есептер.',roleAuditorScope:'Әрекет журналдарын өзгеріс енгізбей қарау.' });
-  Object.assign(copy.ru, { roleCatalogTitle:'Справочник административных ролей',roleCatalogIntro:'Показаны только обязанности 12 утверждённых ролей. Здесь нельзя назначать или отзывать права. Серверную матрицу ролей и модулей нужно утверждать отдельно.',roleCatalogOpen:'Справочник ролей',roleCatalogClose:'К модулям',roleCatalogRefresh:'Проверить снова',roleCatalogLoading:'Проверяем доступ к модулю ролей…',roleCatalogReady:'Показаны справочные описания 12 утверждённых ролей.',roleCatalogUnavailable:'Не удалось проверить право модуля или загрузить справочник ролей.',roleOwnerScope:'Высшее управление; назначение администраторов высшего уровня; утверждение критических изменений.',roleSuperAdminScope:'Операционная деятельность в пределах предоставленных полномочий.',roleSystemAdminScope:'Технические настройки, диагностика, мониторинг и обслуживание.',roleSecurityAdminScope:'Доступ, аудит и инциденты; ограничение подозрительной активности.',roleContentAdminScope:'Кейсы, курсы, документы и публикации.',roleEducationAdminScope:'Учебные программы, экзамены, сертификаты и мероприятия.',roleLegalExpertScope:'Проверка правовой достоверности и согласование публикаций.',roleAiAdminScope:'Настройки AI, лимиты, качество и расходы.',roleModeratorScope:'Жалобы, обращения и пользовательский контент.',roleSupportAdminScope:'Помощь без избыточного доступа к данным.',roleAnalystScope:'Разрешённая статистика и обезличенные отчёты.',roleAuditorScope:'Просмотр журналов действий без внесения изменений.' });
-  Object.assign(copy.en, { roleCatalogTitle:'Administrative role reference',roleCatalogIntro:'This reference describes the 12 approved roles. It cannot grant or revoke permissions. A server-side role-to-module matrix requires separate approval.',roleCatalogOpen:'View role reference',roleCatalogClose:'Back to modules',roleCatalogRefresh:'Check again',roleCatalogLoading:'Checking access to the role module…',roleCatalogReady:'The reference descriptions for all 12 approved roles are shown.',roleCatalogUnavailable:'Could not verify module access or load the role reference.',roleOwnerScope:'Highest-level governance; appointing senior administrators; approving critical changes.',roleSuperAdminScope:'Day-to-day operations within the authority granted.',roleSystemAdminScope:'Technical settings, diagnostics, monitoring, and maintenance.',roleSecurityAdminScope:'Access, audit, and incidents; restricting suspicious activity.',roleContentAdminScope:'Cases, courses, documents, and publications.',roleEducationAdminScope:'Education programs, exams, certificates, and events.',roleLegalExpertScope:'Reviewing legal accuracy and approving publications.',roleAiAdminScope:'AI configuration, quotas, quality, and costs.',roleModeratorScope:'Complaints, reports, and user-generated content.',roleSupportAdminScope:'Providing help without excessive access to data.',roleAnalystScope:'Permitted statistics and anonymized reports.',roleAuditorScope:'Reviewing activity logs without changing them.' });
+  Object.assign(copy.kk, { roleCatalogTitle:'Әкімші рөлдерінің анықтамалығы',roleCatalogIntro:'12 бекітілген рөлдің міндеттері. Қолжетімділік өзгерістері тәуелсіз OWNER тексеруінен кейін ғана күшіне енеді.',roleCatalogOpen:'Рөлдер анықтамалығы',roleCatalogClose:'Модульдерге оралу',roleCatalogRefresh:'Қайта тексеру',roleCatalogLoading:'Рөлдер модуліне қолжетімділік тексерілуде…',roleCatalogReady:'12 бекітілген рөлдің анықтамалық сипаттамалары көрсетілді.',roleCatalogUnavailable:'Модуль құқығын немесе рөлдер анықтамалығын жүктеу мүмкін болмады.',roleOwnerScope:'Жоғары басқару; жоғары деңгейдегі әкімшілерді тағайындау; маңызды өзгерістерді бекіту.',roleSuperAdminScope:'Берілген өкілеттік шегінде күнделікті операцияларды басқару.',roleSystemAdminScope:'Техникалық баптаулар, диагностика, мониторинг және қызмет көрсету.',roleSecurityAdminScope:'Қолжетімділікті, аудитті және инциденттерді бақылау; күмәнді белсенділікті шектеу.',roleContentAdminScope:'Кейстер, курстар, құжаттар және жарияланымдар.',roleEducationAdminScope:'Оқу бағдарламалары, емтихандар, сертификаттар және іс-шаралар.',roleLegalExpertScope:'Құқықтық дұрыстықты тексеру және жарияланымдарды келісу.',roleAiAdminScope:'AI баптаулары, лимиттер, сапа және шығындар.',roleModeratorScope:'Шағымдар, өтініштер және пайдаланушы контенті.',roleSupportAdminScope:'Қажеттен тыс деректерге қол жеткізбей көмек көрсету.',roleAnalystScope:'Рұқсат етілген статистика және иесіздендірілген есептер.',roleAuditorScope:'Әрекет журналдарын өзгеріс енгізбей қарау.' });
+  Object.assign(copy.ru, { roleCatalogTitle:'Справочник административных ролей',roleCatalogIntro:'Обязанности 12 утверждённых ролей. Изменения доступа вступают в силу только после независимого подтверждения OWNER.',roleCatalogOpen:'Справочник ролей',roleCatalogClose:'К модулям',roleCatalogRefresh:'Проверить снова',roleCatalogLoading:'Проверяем доступ к модулю ролей…',roleCatalogReady:'Показаны справочные описания 12 утверждённых ролей.',roleCatalogUnavailable:'Не удалось проверить право модуля или загрузить справочник ролей.',roleOwnerScope:'Высшее управление; назначение администраторов высшего уровня; утверждение критических изменений.',roleSuperAdminScope:'Операционная деятельность в пределах предоставленных полномочий.',roleSystemAdminScope:'Технические настройки, диагностика, мониторинг и обслуживание.',roleSecurityAdminScope:'Доступ, аудит и инциденты; ограничение подозрительной активности.',roleContentAdminScope:'Кейсы, курсы, документы и публикации.',roleEducationAdminScope:'Учебные программы, экзамены, сертификаты и мероприятия.',roleLegalExpertScope:'Проверка правовой достоверности и согласование публикаций.',roleAiAdminScope:'Настройки AI, лимиты, качество и расходы.',roleModeratorScope:'Жалобы, обращения и пользовательский контент.',roleSupportAdminScope:'Помощь без избыточного доступа к данным.',roleAnalystScope:'Разрешённая статистика и обезличенные отчёты.',roleAuditorScope:'Просмотр журналов действий без внесения изменений.' });
+  Object.assign(copy.en, { roleCatalogTitle:'Administrative role reference',roleCatalogIntro:'Responsibilities for the 12 approved roles. Access changes take effect only after an independent OWNER approval.',roleCatalogOpen:'View role reference',roleCatalogClose:'Back to modules',roleCatalogRefresh:'Check again',roleCatalogLoading:'Checking access to the role module…',roleCatalogReady:'The reference descriptions for all 12 approved roles are shown.',roleCatalogUnavailable:'Could not verify module access or load the role reference.',roleOwnerScope:'Highest-level governance; appointing senior administrators; approving critical changes.',roleSuperAdminScope:'Day-to-day operations within the authority granted.',roleSystemAdminScope:'Technical settings, diagnostics, monitoring, and maintenance.',roleSecurityAdminScope:'Access, audit, and incidents; restricting suspicious activity.',roleContentAdminScope:'Cases, courses, documents, and publications.',roleEducationAdminScope:'Education programs, exams, certificates, and events.',roleLegalExpertScope:'Reviewing legal accuracy and approving publications.',roleAiAdminScope:'AI configuration, quotas, quality, and costs.',roleModeratorScope:'Complaints, reports, and user-generated content.',roleSupportAdminScope:'Providing help without excessive access to data.',roleAnalystScope:'Permitted statistics and anonymized reports.',roleAuditorScope:'Reviewing activity logs without changing them.' });
+  Object.assign(copy.kk, { roleAccessTitle:'Қолжетімділікті өзгерту өтінімдері',roleAccessIntro:'Әр өзгерісті басқа OWNER тәуелсіз түрде бекітуі керек. Өтінім беруші өзіне құқық бере алмайды немесе өз өтінімін мақұлдай алмайды. Бұл бетте тек аккаунт UUID-і көрсетіледі; ЖСН мен email сұралмайды.',roleAccessTarget:'Аккаунт UUID-і',roleAccessAction:'Әрекет',roleAccessGrant:'Құқық беруді сұрау',roleAccessRevoke:'Құқықты қайтаруды сұрау',roleAccessRole:'Рөл',roleAccessModule:'Сіздің құқықтарыңыз шегіндегі модуль',roleAccessExpiry:'Қолжетімділік мерзімі',roleAccessReason:'Негіздеме',roleReasonDelegation:'Рөлді беру',roleReasonTemporary:'Уақытша қолжетімділік',roleReasonChange:'Қолжетімділікті өзгерту',roleAccessIdentityConfirm:'UUID-ді аккаунт иесімен бөлек тексергенімді растаймын. ЖСН пайдаланылмайды.',roleAccessSubmit:'Тәуелсіз тексеруге жіберу',roleAccessCurrent:'Қолданыстағы рұқсаттар',roleAccessRequestsTitle:'Өтінімдер',roleAccessAuditTitle:'Қолжетімділік журналы',roleAccessLoading:'Қолжетімділік деректері жүктелуде…',roleAccessReady:'Рөлдер мен қолжетімділік деректері жаңартылды.',roleAccessNoModules:'Сервер мақұлдаған модульдер табылмады.',roleAccessGrantRestricted:'Белсенді OWNER рұқсатынсыз ағымдағы рұқсаттар көрсетілмейді.',roleAccessAuditRestricted:'Журнал тек OWNER рөліне қолжетімді.',roleAccessEmptyGrants:'Белсенді рұқсаттар табылмады.',roleAccessEmptyRequests:'Өтінімдер жоқ.',roleAccessEmptyAudit:'Журналда жазбалар жоқ.',roleAccessExpires:'Дейін',roleAccessPending:'Күтуде',roleAccessApproved:'Мақұлданды',roleAccessRejected:'Қабылданбады',roleAccessCancelled:'Кері қайтарылды',roleAccessApprove:'Мақұлдау',roleAccessReject:'Қабылдамау',roleAccessCancel:'Өтінімді қайтару',roleAccessActionGrant:'Құқық беру',roleAccessActionRevoke:'Құқықты қайтару',roleAccessSubmitted:'Өтінім жіберіліп, тәуелсіз OWNER тексеруін күтуде.',roleAccessDecisionSaved:'Өтінім бойынша шешім сақталды.',roleAccessCancelledNotice:'Өтінім қайтарылды.',roleAccessError:'Қолжетімділік ақпаратын жүктеу немесе сақтау мүмкін болмады.',roleAccessConfirmDecision:'Бұл өтінім бойынша шешімді растаңыз.',roleAccessExpiryRequired:'Өтінім үшін болашақ күн мен уақытты көрсетіңіз.',roleAccessExpired:'Мерзімі аяқталды',roleAccessRequestedAt:'Сұралған уақыт',roleAccessDecidedAt:'Шешім уақыты' });
+  Object.assign(copy.ru, { roleAccessTitle:'Заявки на изменение доступа',roleAccessIntro:'Каждое изменение должен независимо подтвердить другой OWNER. Нельзя выдать права себе или подтвердить собственную заявку. На этой странице используется только UUID аккаунта; ИИН и email не запрашиваются.',roleAccessTarget:'UUID аккаунта',roleAccessAction:'Действие',roleAccessGrant:'Запросить выдачу',roleAccessRevoke:'Запросить отзыв',roleAccessRole:'Роль',roleAccessModule:'Модуль в пределах ваших прав',roleAccessExpiry:'Доступ до',roleAccessReason:'Основание',roleReasonDelegation:'Делегирование роли',roleReasonTemporary:'Временный доступ',roleReasonChange:'Изменение доступа',roleAccessIdentityConfirm:'Подтверждаю, что отдельно сверил(а) UUID с владельцем аккаунта. ИИН не используется.',roleAccessSubmit:'Отправить на независимое подтверждение',roleAccessCurrent:'Текущие разрешения',roleAccessRequestsTitle:'Заявки',roleAccessAuditTitle:'Журнал доступа',roleAccessLoading:'Загружаем сведения о доступе…',roleAccessReady:'Сведения о ролях и доступе обновлены.',roleAccessNoModules:'Сервер не вернул доступные модули.',roleAccessGrantRestricted:'Текущие разрешения доступны только OWNER.',roleAccessAuditRestricted:'Журнал доступен только OWNER.',roleAccessEmptyGrants:'Активные разрешения не найдены.',roleAccessEmptyRequests:'Заявок нет.',roleAccessEmptyAudit:'Записей в журнале нет.',roleAccessExpires:'До',roleAccessPending:'Ожидает',roleAccessApproved:'Подтверждена',roleAccessRejected:'Отклонена',roleAccessCancelled:'Отозвана',roleAccessApprove:'Подтвердить',roleAccessReject:'Отклонить',roleAccessCancel:'Отменить заявку',roleAccessActionGrant:'Выдача доступа',roleAccessActionRevoke:'Отзыв доступа',roleAccessSubmitted:'Заявка отправлена и ожидает независимой проверки OWNER.',roleAccessDecisionSaved:'Решение по заявке сохранено.',roleAccessCancelledNotice:'Заявка отменена.',roleAccessError:'Не удалось загрузить или сохранить сведения о доступе.',roleAccessConfirmDecision:'Подтвердите решение по этой заявке.',roleAccessExpiryRequired:'Укажите будущие дату и время для заявки.',roleAccessExpired:'Срок истёк',roleAccessRequestedAt:'Создана',roleAccessDecidedAt:'Решение' });
+  Object.assign(copy.en, { roleAccessTitle:'Access change requests',roleAccessIntro:'Another OWNER must independently approve every change. A requester cannot grant access to themself or approve their own request. This page uses account UUID only; it does not ask for an IIN or email.',roleAccessTarget:'Account UUID',roleAccessAction:'Action',roleAccessGrant:'Request a grant',roleAccessRevoke:'Request a revocation',roleAccessRole:'Role',roleAccessModule:'Module within your own access scope',roleAccessExpiry:'Access through',roleAccessReason:'Reason',roleReasonDelegation:'Role delegation',roleReasonTemporary:'Temporary access',roleReasonChange:'Access change',roleAccessIdentityConfirm:'I confirm that I separately checked this UUID with the account holder. No IIN is used.',roleAccessSubmit:'Send for independent approval',roleAccessCurrent:'Current permissions',roleAccessRequestsTitle:'Requests',roleAccessAuditTitle:'Access audit log',roleAccessLoading:'Loading access information…',roleAccessReady:'Role and access information refreshed.',roleAccessNoModules:'No server-approved modules were returned.',roleAccessGrantRestricted:'Only an active OWNER can view current permissions.',roleAccessAuditRestricted:'Only an OWNER can view this audit log.',roleAccessEmptyGrants:'No active permissions were found.',roleAccessEmptyRequests:'No requests found.',roleAccessEmptyAudit:'No audit records found.',roleAccessExpires:'Through',roleAccessPending:'Pending',roleAccessApproved:'Approved',roleAccessRejected:'Rejected',roleAccessCancelled:'Cancelled',roleAccessApprove:'Approve',roleAccessReject:'Reject',roleAccessCancel:'Cancel request',roleAccessActionGrant:'Grant access',roleAccessActionRevoke:'Revoke access',roleAccessSubmitted:'Request sent and waiting for independent OWNER review.',roleAccessDecisionSaved:'The request decision was saved.',roleAccessCancelledNotice:'The request was cancelled.',roleAccessError:'Could not load or save access information.',roleAccessConfirmDecision:'Confirm your decision for this request.',roleAccessExpiryRequired:'Choose a future date and time for this request.',roleAccessExpired:'Expired',roleAccessRequestedAt:'Requested',roleAccessDecidedAt:'Decided' });
   const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'academy-management', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management']);
   const groups = [
     ['groupOverview',['admin-dashboard']],
@@ -132,6 +135,7 @@
   let translationBackFocus = null;
   let translationBusy = false;
   let activeModules = [];
+  let adminUserId = '';
 
   try { const saved = localStorage.getItem('lc_lang'); if (saved === 'kk' || saved === 'ru' || saved === 'en') lang = saved; } catch {}
 
@@ -227,6 +231,7 @@
   function resetLogin() {
     factorId = '';
     userEmail = '';
+    adminUserId = '';
     clearEnrollmentMaterial();
     byId('loginForm').reset();
     byId('mfaForm').reset();
@@ -851,6 +856,10 @@
   async function loadRoleCatalog() {
     byId('roleCatalogStatus').textContent = t('roleCatalogLoading');
     byId('roleCatalogList').replaceChildren();
+    byId('roleAccessStatus').textContent = t('roleAccessLoading');
+    byId('roleAccessGrantList').replaceChildren();
+    byId('roleAccessRequestList').replaceChildren();
+    byId('roleAccessAuditList').replaceChildren();
     try {
       const { data, error } = await client.rpc('lc_my_admin_modules');
       if (error || !Array.isArray(data) || !data.some(module => module.slug === 'role-management')) throw new Error('permission');
@@ -866,8 +875,205 @@
       }
       byId('roleCatalogList').append(fragment);
       byId('roleCatalogStatus').textContent = t('roleCatalogReady');
+      configureRoleAccessForm(roles);
+      await loadRoleAccessData();
     } catch {
       byId('roleCatalogStatus').textContent = t('roleCatalogUnavailable');
+      byId('roleAccessStatus').textContent = t('roleAccessError');
+    }
+  }
+  function localDateTimeValue(date) {
+    const pad = value => String(value).padStart(2, '0');
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  }
+  function configureRoleAccessForm(roles) {
+    const roleSelect = byId('roleAccessRole');
+    roleSelect.replaceChildren();
+    for (const role of roles) {
+      const option = document.createElement('option');
+      option.value = role.id;
+      option.textContent = role.label;
+      roleSelect.append(option);
+    }
+    const moduleSelect = byId('roleAccessModule');
+    moduleSelect.replaceChildren();
+    for (const module of [...activeModules].sort((a, b) => String(a.title).localeCompare(String(b.title)))) {
+      const option = document.createElement('option');
+      option.value = module.slug;
+      option.textContent = module.title || module.slug;
+      moduleSelect.append(option);
+    }
+    const expiry = byId('roleAccessExpiry');
+    const defaultExpiry = new Date();
+    defaultExpiry.setFullYear(defaultExpiry.getFullYear() + 1);
+    expiry.value = localDateTimeValue(defaultExpiry);
+    const now = new Date();
+    expiry.min = localDateTimeValue(now);
+    updateRoleAccessActionFields();
+  }
+  function updateRoleAccessActionFields() {
+    const grant = byId('roleAccessAction').value === 'grant';
+    byId('roleAccessExpiryField').hidden = !grant;
+    byId('roleAccessExpiry').required = grant;
+  }
+  function accessDate(value) {
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? '—' : new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+  }
+  function accessListItem(title, details = []) {
+    const item = document.createElement('li');
+    item.className = 'health-item role-access-row';
+    const heading = document.createElement('strong');
+    heading.textContent = title;
+    item.append(heading);
+    for (const value of details) {
+      const line = document.createElement('span');
+      line.className = 'role-access-meta';
+      line.textContent = value;
+      item.append(line);
+    }
+    return item;
+  }
+  function accessActionButton(labelKey, action, requestId) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'button secondary';
+    button.textContent = t(labelKey);
+    button.dataset.roleAccessAction = action;
+    button.dataset.requestId = requestId;
+    return button;
+  }
+  async function loadRoleAccessData() {
+    const [grantsResult, requestsResult, auditResult] = await Promise.all([
+      client.rpc('lc_role_access_grants'),
+      client.rpc('lc_role_access_requests', { p_limit: 50 }),
+      client.rpc('lc_role_access_audit', { p_limit: 50 })
+    ]);
+    renderRoleAccessGrants(grantsResult);
+    renderRoleAccessRequests(requestsResult);
+    renderRoleAccessAudit(auditResult);
+    const requestsFailed = requestsResult.error;
+    byId('roleAccessStatus').textContent = requestsFailed ? t('roleAccessError') : t('roleAccessReady');
+  }
+  function renderRoleAccessGrants(result) {
+    const list = byId('roleAccessGrantList');
+    list.replaceChildren();
+    if (result.error || !Array.isArray(result.data)) {
+      list.append(accessListItem(t('roleAccessGrantRestricted')));
+      return;
+    }
+    if (!result.data.length) list.append(accessListItem(t('roleAccessEmptyGrants')));
+    for (const grant of result.data) {
+      const item = accessListItem(grant.role_name.toUpperCase(), [
+        `${grant.target_account_id} · ${grant.module_slug}`,
+        `${t('roleAccessExpires')}: ${accessDate(grant.expires_at)}${grant.is_active ? '' : ` · ${t('roleAccessExpired')}`}`
+      ]);
+      list.append(item);
+    }
+  }
+  function renderRoleAccessRequests(result) {
+    const list = byId('roleAccessRequestList');
+    list.replaceChildren();
+    if (result.error || !Array.isArray(result.data)) {
+      list.append(accessListItem(t('roleAccessError')));
+      return;
+    }
+    if (!result.data.length) list.append(accessListItem(t('roleAccessEmptyRequests')));
+    for (const request of result.data) {
+      const item = accessListItem(`${t(request.action === 'grant' ? 'roleAccessActionGrant' : 'roleAccessActionRevoke')}: ${request.role_name.toUpperCase()}`, [
+        `${request.target_account_id} · ${request.module_slug}`,
+        `${t('roleAccessRequestedAt')}: ${accessDate(request.requested_at)} · ${request.reason_code}`,
+        `${t('roleAccessExpires')}: ${request.expires_at ? accessDate(request.expires_at) : '—'} · ${t(`roleAccess${request.status[0].toUpperCase()}${request.status.slice(1)}`)}${request.decided_at ? ` · ${t('roleAccessDecidedAt')}: ${accessDate(request.decided_at)}` : ''}`
+      ]);
+      const actions = document.createElement('div');
+      actions.className = 'role-access-buttons';
+      if (request.can_approve && request.requested_by !== adminUserId && request.target_account_id !== adminUserId && request.status === 'pending') {
+        actions.append(accessActionButton('roleAccessApprove', 'approve', request.request_id));
+        actions.append(accessActionButton('roleAccessReject', 'reject', request.request_id));
+      }
+      if (request.requested_by === adminUserId && request.status === 'pending') {
+        actions.append(accessActionButton('roleAccessCancel', 'cancel', request.request_id));
+      }
+      if (actions.childElementCount) item.append(actions);
+      list.append(item);
+    }
+  }
+  function renderRoleAccessAudit(result) {
+    const list = byId('roleAccessAuditList');
+    list.replaceChildren();
+    if (result.error || !Array.isArray(result.data)) {
+      list.append(accessListItem(t('roleAccessAuditRestricted')));
+      return;
+    }
+    if (!result.data.length) list.append(accessListItem(t('roleAccessEmptyAudit')));
+    for (const event of result.data) {
+      list.append(accessListItem(event.event, [
+        `${accessDate(event.occurred_at)} · ${event.actor_id}`,
+        `${event.target_account_id} · ${event.role_name} · ${event.module_slug}`,
+        `${t('roleAccessExpires')}: ${event.expires_at ? accessDate(event.expires_at) : '—'} · ${event.reason_code}`
+      ]));
+    }
+  }
+  async function submitRoleAccessRequest(event) {
+    event.preventDefault();
+    const form = byId('roleAccessForm');
+    if (!form.reportValidity()) return;
+    const target = byId('roleAccessTarget').value.trim();
+    const action = byId('roleAccessAction').value;
+    let expiresAt = null;
+    if (action === 'grant') {
+      const date = new Date(byId('roleAccessExpiry').value);
+      if (Number.isNaN(date.getTime()) || date <= new Date()) {
+        byId('roleAccessStatus').textContent = t('roleAccessExpiryRequired');
+        byId('roleAccessExpiry').focus();
+        return;
+      }
+      expiresAt = date.toISOString();
+    }
+    const submit = form.querySelector('button[type="submit"]');
+    submit.disabled = true;
+    byId('roleAccessStatus').textContent = t('roleAccessLoading');
+    try {
+      const { error } = await client.rpc('lc_role_access_submit', {
+        p_target_account_id: target,
+        p_action: action,
+        p_role_name: byId('roleAccessRole').value,
+        p_module_slug: byId('roleAccessModule').value,
+        p_expires_at: expiresAt,
+        p_reason_code: byId('roleAccessReason').value,
+        p_identity_confirmed_by_admin: byId('roleAccessIdentityConfirmed').checked
+      });
+      if (error) throw error;
+      form.reset();
+      byId('roleAccessIdentityConfirmed').checked = false;
+      configureRoleAccessForm(await import('./admin-role-core.mjs').then(module => module.getAdminRoleCatalog()));
+      byId('roleAccessStatus').textContent = t('roleAccessSubmitted');
+      await loadRoleAccessData();
+    } catch {
+      byId('roleAccessStatus').textContent = t('roleAccessError');
+    } finally {
+      submit.disabled = false;
+    }
+  }
+  async function handleRoleAccessAction(event) {
+    const button = event.target.closest('button[data-role-access-action]');
+    if (!button) return;
+    const action = button.dataset.roleAccessAction;
+    if (action !== 'cancel' && !window.confirm(t('roleAccessConfirmDecision'))) return;
+    button.disabled = true;
+    try {
+      const rpc = action === 'cancel' ? 'lc_role_access_cancel' : 'lc_role_access_decide';
+      const args = action === 'cancel'
+        ? { p_request_id: button.dataset.requestId }
+        : { p_request_id: button.dataset.requestId, p_approve: action === 'approve' };
+      const { error } = await client.rpc(rpc, args);
+      if (error) throw error;
+      byId('roleAccessStatus').textContent = t(action === 'cancel' ? 'roleAccessCancelledNotice' : 'roleAccessDecisionSaved');
+      await loadRoleAccessData();
+    } catch {
+      byId('roleAccessStatus').textContent = t('roleAccessError');
+    } finally {
+      button.disabled = false;
     }
   }
   let roleCatalogBackFocus = null;
@@ -1770,6 +1976,7 @@
   async function beginAdminAccess(session) {
     status('');
     userEmail = session?.user?.email || '';
+    adminUserId = session?.user?.id || '';
     if (!userEmail) { resetLogin(); return; }
     const { data: factors, error } = await client.auth.mfa.listFactors();
     if (error) throw error;
@@ -2008,6 +2215,9 @@
     byId('shieldReviewRefresh').addEventListener('click', loadShieldReview);
     byId('closeRoleCatalog').addEventListener('click', closeRoleCatalog);
     byId('roleCatalogRefresh').addEventListener('click', loadRoleCatalog);
+    byId('roleAccessAction').addEventListener('change', updateRoleAccessActionFields);
+    byId('roleAccessForm').addEventListener('submit', submitRoleAccessRequest);
+    byId('roleAccessRequestList').addEventListener('click', handleRoleAccessAction);
     byId('closeCaseReview').addEventListener('click', closeCaseReview);
     byId('caseReviewRefresh').addEventListener('click', loadCaseReview);
     byId('caseReviewSearch').addEventListener('input', renderCaseReview);

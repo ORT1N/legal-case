@@ -43,7 +43,7 @@ test('role catalog is gated by the server permission and performs no grants or a
   assert.match(loader, /client\.rpc\('lc_my_admin_modules'\)/);
   assert.match(loader, /module\.slug === 'role-management'/);
   assert.doesNotMatch(loader, /\.from\(|\.insert\(|\.update\(|\.delete\(|fetch\(/);
-  assert.match(script, /roleCatalogIntro:'[^']*(?:нельзя назначать|cannot grant or revoke)/);
+  assert.match(script, /roleCatalogIntro:'[^']*(?:обязанности|Responsibilities)/);
 });
 
 test('role reference panel is localized, accessible, and clearly read-only', () => {
@@ -53,5 +53,5 @@ test('role reference panel is localized, accessible, and clearly read-only', () 
   assert.match(html, /id="roleCatalogList" class="health-list role-catalog-list"/);
   assert.match(html, /role="status" aria-live="polite"/);
   assert.match(script, /action\.dataset\.moduleAction = 'role-management'/);
-  assert.match(html, /admin\.js\?v=admin-role-catalog-1/);
+  assert.match(html, /admin\.js\?v=admin-role-access-1/);
 });
