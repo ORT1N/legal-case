@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Учебный сценарий о бережном и безопасном поведении в вымышленной ситуации в университете.">
+  <meta name="theme-color" content="#0B1528">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css?v=v1-design-3">
+  <link rel="stylesheet" href="visual.css?v=global-redesign-6">
+  <link rel="stylesheet" href="global-design.css?v=phase9">
+  <link rel="stylesheet" href="card-system.css?v=card-system-2">
+  <link rel="stylesheet" href="breadcrumbs.css?v=breadcrumbs-1">
+  <link rel="stylesheet" href="campus.css?v=campus-1">
+  <link rel="stylesheet" href="site-footer.css?v=1">
+  <title>LEGAL CAMPUS · Безопасный университет</title>
+  <script type="module" src="campus.js?v=campus-1"></script>
+</head>
+<body class="theme-navy campus-page">
+  <a class="skip-link" href="#mainContent" data-campus-copy="skip">Перейти к содержимому</a>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="LEGAL CASE" class="brand-logo" width="48" height="48">
+        <span class="brand-text"><span class="brand-title">LEGAL CASE</span><span class="brand-sub" data-campus-copy="brandSub">Правовой тренажёр</span></span>
+      </a>
+      <nav class="nav" id="mainNav" aria-label="Основная навигация" data-campus-aria="navLabel">
+        <a href="index.html" data-campus-copy="navHome">Главная</a>
+        <a href="cases.html" data-campus-copy="navCases">Кейсы</a>
+        <a href="academy-preview.html" data-campus-copy="navAcademy">Академия</a>
+        <a href="legal-code.html" data-campus-copy="navCode">Правовые понятия</a>
+        <a href="faq.html" data-campus-copy="navHelp">Помощь</a>
+      </nav>
+      <div class="header-actions">
+        <nav class="campus-languages" aria-label="Язык" data-campus-aria="langLabel">
+          <a class="campus-lang" href="campus.html?lang=kk" lang="kk" hreflang="kk">KZ</a>
+          <a class="campus-lang" href="campus.html?lang=ru" lang="ru" hreflang="ru">RU</a>
+          <a class="campus-lang" href="campus.html?lang=en" lang="en" hreflang="en">EN</a>
+        </nav>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Меню" aria-controls="mainNav" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main class="section campus-main" id="mainContent" tabindex="-1">
+    <div class="container campus-layout">
+      <header class="campus-hero">
+        <p class="campus-kicker" data-campus-copy="kicker">LEGAL CAMPUS · УЧЕБНЫЙ СЦЕНАРИЙ</p>
+        <h1 data-campus-copy="title">Попробуйте безопасно решить ситуацию в университете</h1>
+        <p class="campus-intro" data-campus-copy="intro">Это вымышленная ситуация только для обучения. Здесь нельзя отправить реальное обращение или описать личный случай.</p>
+      </header>
+
+      <section class="campus-panel" aria-labelledby="campusScenarioTitle">
+        <div class="campus-scenario-heading">
+          <div>
+            <p class="campus-fiction" data-campus-copy="scenarioDisclosure">Вымышленная ситуация</p>
+            <h2 id="campusScenarioTitle" data-campus-copy="scenarioTitle">Личные данные появились в групповом чате</h2>
+          </div>
+          <span class="campus-mark" aria-hidden="true">LC</span>
+        </div>
+        <p class="campus-context" data-campus-copy="context">В чате учебной группы появился скриншот с личной информацией студента. Несколько человек предлагают переслать его в другие группы. На скриншоте нет реального человека или настоящих данных.</p>
+        <h3 class="campus-question" data-campus-copy="question">Какой вариант лучше защищает приватность?</h3>
+        <div class="campus-choices" role="group" aria-label="Выберите учебное действие" data-campus-aria="choiceGroup">
+          <button class="campus-choice" type="button" data-choice="forward-again" aria-pressed="false" data-campus-choice="choiceForward">Переслать скриншот в другие группы, чтобы его увидели</button>
+          <button class="campus-choice" type="button" data-choice="publish-details" aria-pressed="false" data-campus-choice="choicePublic">Ответить в чате и опубликовать личные данные автора</button>
+          <button class="campus-choice" type="button" data-choice="privacy-first" aria-pressed="false" data-campus-choice="choicePrivate">Не распространять материал, попросить удалить его и самостоятельно проверить официальный канал университета</button>
+        </div>
+        <section id="campusFeedback" class="campus-feedback" aria-labelledby="campusFeedbackTitle" aria-live="polite" hidden>
+          <h3 id="campusFeedbackTitle" data-campus-copy="feedbackTitle">Ваш выбор</h3>
+          <p id="campusFeedbackText"></p>
+        </section>
+      </section>
+
+      <section class="campus-panel" aria-labelledby="campusSafetyTitle">
+        <h2 id="campusSafetyTitle" data-campus-copy="safetyTitle">Три полезных правила</h2>
+        <ol class="campus-principles">
+          <li data-campus-copy="safety1">Не копируйте личную информацию в открытый чат и не пересылайте её другим.</li>
+          <li data-campus-copy="safety2">Проверяйте сообщения от имени университета через контакты, найденные на его официальном сайте.</li>
+          <li data-campus-copy="safety3">При непосредственной опасности самостоятельно свяжитесь с местной экстренной службой или проверенным каналом учреждения.</li>
+        </ol>
+      </section>
+
+      <aside class="campus-privacy" aria-label="Конфиденциальность" data-campus-aria="privacyLabel" data-campus-copy="privacyNote">На странице нет формы обращения, загрузки файлов или полей для личных данных. Выбор не отправляется на сервер и не сохраняется в браузере.</aside>
+      <button id="campusReset" class="btn btn-outline campus-reset" type="button" data-campus-copy="reset">Начать сценарий заново</button>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>LEGAL CASE</strong> · <span data-campus-copy="footer">Учебный материал · Реальные обращения не принимаются</span></div>
+      <div class="footer-links"><a href="legal-shield.html">LEGAL SHIELD</a><a href="faq.html" data-campus-copy="navHelp">Помощь</a></div>
+    </div>
+  </footer>
+  <script defer src="breadcrumbs.js?v=breadcrumbs-1"></script>
+  <script defer src="pwa.js?v=3"></script>
+  <script defer src="legal-icons.js?v=icons-1"></script>
+  <script defer src="site-search.js?v=4"></script>
+  <script defer src="mobile-navigation.js?v=2"></script>
+  <script defer src="site-footer.js?v=6"></script>
+</body>
+</html>
