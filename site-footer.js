@@ -198,12 +198,19 @@
   function updateFooterLanguage() {
     const inner = document.querySelector('.lc-site-footer-inner');
     if (!inner) return;
+    const destinations = {
+      home: langHome(), cases: linkHref('cases.html'), academy: linkHref('academy-preview.html'),
+      legal: linkHref('legal-code.html'), shield: linkHref('legal-shield.html'), index: linkHref('legal-index.html'),
+      about: linkHref('project.html'), help: linkHref('faq.html'), updates: linkHref('updates.html'),
+      accessibility: linkHref('accessibility.html')
+    };
     const nav = inner.querySelector('.lc-site-footer-nav');
     if (nav) nav.setAttribute('aria-label', text('nav'));
     inner.querySelectorAll('[data-footer-copy]').forEach(node => {
       const key = node.dataset.footerCopy;
       if (key === 'versionUnavailable') node.textContent = `${text('version')}: ${text('unavailable')}`;
       else node.textContent = text(key);
+      if (Object.hasOwn(destinations, key)) node.href = destinations[key];
     });
     const brandLink = inner.querySelector('.lc-site-footer-brand a');
     if (brandLink) {

@@ -44,5 +44,5 @@ test('LEGAL INDEX is three-language, local-only, accessible, and clearly externa
   assert.match(breadcrumbs, /'legal-index\.html': 'index'/);
   assert.match(prefs, /'legal-index\.html', 'index'/);
   for (const asset of ['./legal-index.html', './legal-index.css?v=legal-index-1', './legal-index.js?v=legal-index-1', './legal-index-core.mjs']) assert.ok(worker.includes(asset));
-  assert.match(worker, /legal-case-learning-shell-v107/);
+  assert.match(worker, /legal-case-learning-shell-v108/);
 });
