@@ -65,7 +65,7 @@ test('Media Library opens only with the existing grant and cannot edit or upload
   assert.match(script, /response\.headers\.get\('content-type'\)/);
   assert.match(script, /admin-media-core\.mjs/);
   assert.match(html, /id="mediaLibraryPanel"[^>]*hidden/);
-  assert.match(html, /admin\.js\?v=admin-case-pro-review-3/);
+  assert.match(html, /admin\.js\?v=admin-user-management-1/);
   for (const locale of ['kk', 'ru', 'en']) assert.match(script, new RegExp(`Object\\.assign\\(copy\\.${locale}, \\{ mediaTitle:`));
   assert.match(css, /\.media-library-grid\s*\{[^}]*grid-template-columns/);
   assert.match(css, /\.media-library-card\s*\{[^}]*min-width:\s*0/);
