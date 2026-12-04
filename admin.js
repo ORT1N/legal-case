@@ -117,7 +117,7 @@
   Object.assign(copy.kk, { caseProReviewTitle:'CASE PRO қамтуын тексеру',caseProReviewIntro:'Жария кейстерге CASE PRO қолжетімділігін, үш тілді мәтіндерді, сақтау шекарасын және офлайн файлдарды тексереді. Бұл құрал материалды өзгертпейді және құқықтық дұрыстықты бағаламайды.',caseProReviewOpen:'CASE PRO шолуы',caseProReviewClose:'Модульдерге оралу',caseProReviewRefresh:'Қайта тексеру',caseProReviewLoading:'CASE PRO ашық файлдары тексерілуде…',caseProReviewReady:'CASE PRO қамтуын тексеру аяқталды.',caseProReviewIncomplete:'Кейбір CASE PRO қамту көрсеткіштері орындалмады.',caseProReviewUnavailable:'Модуль құқығын немесе CASE PRO ашық файлдарын тексеру мүмкін болмады.',caseProCatalog:'Жарияланған кейстер бумасы',caseProEnglish:'Ағылшын аудармалары',caseProHomepageCount:'Басты беттегі көрсеткіш пен бума',caseProGuided:'Кезеңдік талдау',caseProDocuments:'Құжат тапсырмасы',caseProBranches:'Тармақталған тапсырмалар',caseProPrivacy:'Жергілікті сақтау және шектеулер',caseProOffline:'Офлайн қабық файлдары',caseProSourceBounds:'Ашық файлдардың көлемі',caseProReviewScope:'Алдымен сервер модуль құқығын тексереді. Тек көлемі шектелген ашық сайт файлдары есептеледі; аккаунттар, ЖСН, оқу прогресі, жазбалар және Supabase кестелері оқылмайды.' });
   Object.assign(copy.ru, { caseProReviewTitle:'Проверка покрытия CASE PRO',caseProReviewIntro:'Проверяет, для скольких опубликованных кейсов доступны упражнения CASE PRO, а также языки, границы хранения и офлайн-файлы. Инструмент ничего не меняет и не оценивает юридическую точность.',caseProReviewOpen:'Обзор CASE PRO',caseProReviewClose:'К модулям',caseProReviewRefresh:'Проверить снова',caseProReviewLoading:'Проверяем открытые файлы CASE PRO…',caseProReviewReady:'Проверка покрытия CASE PRO завершена.',caseProReviewIncomplete:'Некоторые показатели покрытия CASE PRO не выполнены.',caseProReviewUnavailable:'Не удалось проверить право модуля или открытые файлы CASE PRO.',caseProCatalog:'Опубликованный каталог в сборке',caseProEnglish:'Английские переводы кейсов',caseProHomepageCount:'Счётчик главной и каталог',caseProGuided:'Пошаговый разбор',caseProDocuments:'Документная практика',caseProBranches:'Разветвлённые задания',caseProPrivacy:'Локальное хранение и ограничения',caseProOffline:'Файлы офлайн-оболочки',caseProSourceBounds:'Размер открытых файлов',caseProReviewScope:'Сначала сервер проверяет право на модуль. Затем анализируются только ограниченные открытые файлы сайта; аккаунты, ИИН, прогресс, заметки и таблицы Supabase не читаются.' });
   Object.assign(copy.en, { caseProReviewTitle:'CASE PRO coverage review',caseProReviewIntro:'Checks how many published cases have CASE PRO exercises, as well as locales, storage boundaries, and offline assets. It does not change content or assess legal accuracy.',caseProReviewOpen:'Review CASE PRO',caseProReviewClose:'Back to modules',caseProReviewRefresh:'Check again',caseProReviewLoading:'Checking public CASE PRO files…',caseProReviewReady:'CASE PRO coverage review is complete.',caseProReviewIncomplete:'Some CASE PRO coverage indicators did not pass.',caseProReviewUnavailable:'Could not verify module access or public CASE PRO files.',caseProCatalog:'Published cases in the bundle',caseProEnglish:'English case translations',caseProHomepageCount:'Homepage count vs. bundle',caseProGuided:'Step-by-step analysis',caseProDocuments:'Document exercise',caseProBranches:'Branching exercises',caseProPrivacy:'Local storage and limits',caseProOffline:'Offline-shell assets',caseProSourceBounds:'Public source size',caseProReviewScope:'The server checks the module grant first. Only bounded public site files are analyzed; accounts, IIN, progress, notes, and Supabase tables are not read.' });
-  const operationalModuleSlugs = new Set(['admin-dashboard', 'user-management', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'case-pro-management', 'academy-management', 'campus-management', 'university-management', 'exam-management', 'certificate-center', 'legal-ai-control', 'resource-control', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management', 'news-center', 'media-library', 'arena-management']);
+  const operationalModuleSlugs = new Set(['admin-dashboard', 'user-management', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'case-pro-management', 'academy-management', 'campus-management', 'university-management', 'exam-management', 'certificate-center', 'legal-ai-control', 'resource-control', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management', 'access-center', 'news-center', 'media-library', 'arena-management']);
   operationalModuleSlugs.add('analytics-center');
   const groups = [
     ['groupOverview',['admin-dashboard']],
@@ -143,6 +143,9 @@
   Object.assign(copy.kk, window.LEGAL_CASE_ADMIN_ANALYTICS_COPY.kk);
   Object.assign(copy.ru, window.LEGAL_CASE_ADMIN_ANALYTICS_COPY.ru);
   Object.assign(copy.en, window.LEGAL_CASE_ADMIN_ANALYTICS_COPY.en);
+  Object.assign(copy.kk, { accessCenterTitle:'Қолжетімділікті басқару орталығы',accessCenterIntro:'Қолжетімділік сұраулары, белсенді рұқсаттар және журнал. Өзгерісті басқа OWNER растауы керек; өз өтінішін өзі мақұлдауға болмайды. Тек аккаунт UUID-і қолданылады, ЖСН сұралмайды.',accessCenterOpen:'Қолжетімділікті басқару',accessCenterClose:'Модульдерге оралу',accessCenterRefresh:'Жаңарту',accessCenterLoading:'Қолжетімділік деректері жүктелуде…',accessCenterReady:'Қолжетімділік деректері жаңартылды.',accessCenterUnavailable:'ACCESS CENTER рұқсатын немесе деректерін тексеру мүмкін болмады.',roleCatalogIntro:'12 әкімшілік рөлдің міндеттері. Рөлдер анықтамалығы рұқсаттарды өздігінен өзгертпейді.' });
+  Object.assign(copy.ru, { accessCenterTitle:'Центр управления доступом',accessCenterIntro:'Заявки, активные права и журнал доступа. Изменение подтверждает другой OWNER; самосогласование запрещено. Используется только UUID аккаунта, ИИН не запрашивается.',accessCenterOpen:'Управление доступом',accessCenterClose:'К модулям',accessCenterRefresh:'Обновить',accessCenterLoading:'Загружаем данные доступа…',accessCenterReady:'Данные доступа обновлены.',accessCenterUnavailable:'Не удалось проверить право ACCESS CENTER или загрузить данные.',roleCatalogIntro:'Обязанности 12 административных ролей. Справочник не меняет права доступа.' });
+  Object.assign(copy.en, { accessCenterTitle:'Access Center',accessCenterIntro:'Access requests, active grants, and the audit log. Another OWNER must approve changes; self-approval is blocked. Only account UUIDs are used; national IDs are not requested.',accessCenterOpen:'Manage access',accessCenterClose:'Back to modules',accessCenterRefresh:'Refresh',accessCenterLoading:'Loading access data…',accessCenterReady:'Access data refreshed.',accessCenterUnavailable:'Could not verify ACCESS CENTER permission or load its data.',roleCatalogIntro:'Responsibilities of the 12 administrative roles. The catalog does not change access rights.' });
   const byId = id => document.getElementById(id);
   const ADMIN_THEME_KEY = 'lc_admin_theme_v1';
   const ADMIN_MOTION_KEY = 'lc_admin_motion_v1';
@@ -643,6 +646,15 @@
       action.textContent = t('roleCatalogOpen');
       action.dataset.moduleAction = 'role-management';
       action.addEventListener('click', () => openRoleCatalog(action));
+      card.append(action);
+    }
+    if (module.slug === 'access-center') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.textContent = t('accessCenterOpen');
+      action.dataset.moduleAction = 'access-center';
+      action.addEventListener('click', () => openAccessCenter(action));
       card.append(action);
     }
     if (module.slug === 'user-management') {
@@ -1639,10 +1651,27 @@
     roleCatalogBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
+    byId('accessCenterPanel').hidden = true;
     ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','roleCatalogPanel','caseProReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('roleCatalogPanel').hidden = false;
     byId('roleCatalogRefresh').focus();
     await loadRoleCatalog();
+  }
+  async function openAccessCenter(button) {
+    if (!activeModules.some(module => module.slug === 'access-center')) return;
+    accessCenterBackFocus = button;
+    byId('moduleGroups').hidden = true;
+    byId('moduleNotice').hidden = true;
+    byId('roleCatalogPanel').hidden = true;
+    byId('accessCenterPanel').hidden = false;
+    byId('accessCenterRefresh').focus();
+    await loadAccessCenter();
+  }
+  function closeAccessCenter() {
+    byId('accessCenterPanel').hidden = true;
+    byId('moduleGroups').hidden = false;
+    byId('moduleNotice').hidden = false;
+    (accessCenterBackFocus?.isConnected ? accessCenterBackFocus : byId('refreshModules')).focus();
   }
   async function openUserManagement(button) {
     if (!activeModules.some(module => module.slug === 'user-management')) return;
@@ -1716,10 +1745,6 @@
   async function loadRoleCatalog() {
     byId('roleCatalogStatus').textContent = t('roleCatalogLoading');
     byId('roleCatalogList').replaceChildren();
-    byId('roleAccessStatus').textContent = t('roleAccessLoading');
-    byId('roleAccessGrantList').replaceChildren();
-    byId('roleAccessRequestList').replaceChildren();
-    byId('roleAccessAuditList').replaceChildren();
     try {
       const { data, error } = await client.rpc('lc_my_admin_modules');
       if (error || !Array.isArray(data) || !data.some(module => module.slug === 'role-management')) throw new Error('permission');
@@ -1735,10 +1760,25 @@
       }
       byId('roleCatalogList').append(fragment);
       byId('roleCatalogStatus').textContent = t('roleCatalogReady');
-      configureRoleAccessForm(roles);
-      await loadRoleAccessData();
     } catch {
       byId('roleCatalogStatus').textContent = t('roleCatalogUnavailable');
+    }
+  }
+  async function loadAccessCenter() {
+    byId('accessCenterStatus').textContent = t('accessCenterLoading');
+    byId('roleAccessStatus').textContent = t('roleAccessLoading');
+    byId('roleAccessGrantList').replaceChildren();
+    byId('roleAccessRequestList').replaceChildren();
+    byId('roleAccessAuditList').replaceChildren();
+    try {
+      const { data, error } = await client.rpc('lc_my_admin_modules');
+      if (error || !Array.isArray(data) || !data.some(module => module.slug === 'access-center')) throw new Error('permission');
+      const { getAdminRoleCatalog } = await import('./admin-role-core.mjs');
+      configureRoleAccessForm(getAdminRoleCatalog());
+      await loadRoleAccessData();
+      byId('accessCenterStatus').textContent = t('accessCenterReady');
+    } catch {
+      byId('accessCenterStatus').textContent = t('accessCenterUnavailable');
       byId('roleAccessStatus').textContent = t('roleAccessError');
     }
   }
@@ -1937,6 +1977,7 @@
     }
   }
   let roleCatalogBackFocus = null;
+  let accessCenterBackFocus = null;
   let userManagementBackFocus = null;
   let securityReviewBackFocus = null;
   let summarizeSecurityReview = null;
@@ -3166,6 +3207,10 @@
         roleCatalogBackFocus = document.querySelector('[data-module-action="role-management"]');
         loadRoleCatalog();
       }
+      if (!byId('accessCenterPanel').hidden) {
+        accessCenterBackFocus = document.querySelector('[data-module-action="access-center"]');
+        loadAccessCenter();
+      }
       if (!byId('newsReviewPanel').hidden) {
         newsReviewBackFocus = document.querySelector('[data-module-action="news-center"]');
         loadNewsReview();
@@ -3277,6 +3322,8 @@
     byId('analyticsRefresh').addEventListener('click', loadAnalytics);
     byId('userLookupForm').addEventListener('submit', loadUserManagement);
     byId('roleCatalogRefresh').addEventListener('click', loadRoleCatalog);
+    byId('closeAccessCenter').addEventListener('click', closeAccessCenter);
+    byId('accessCenterRefresh').addEventListener('click', loadAccessCenter);
     byId('roleAccessAction').addEventListener('change', updateRoleAccessActionFields);
     byId('roleAccessForm').addEventListener('submit', submitRoleAccessRequest);
     byId('roleAccessRequestList').addEventListener('click', handleRoleAccessAction);
