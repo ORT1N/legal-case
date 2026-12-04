@@ -7,7 +7,7 @@ const read = (file) => readFileSync(new URL(file, root), 'utf8');
 
 test('offline learning shell is versioned and excludes authenticated routes', () => {
   const worker = read('sw.js');
-  assert.match(worker, /legal-case-learning-shell-v114/);
+  assert.match(worker, /legal-case-learning-shell-v115/);
   assert.ok(worker.includes('./ed-home.css?v=home-cloud-account-1'));
   assert.ok(worker.includes('./cases.js?v=5.1.8'));
   assert.ok(worker.includes('./case-translations.en.js?v=25'));
@@ -23,13 +23,14 @@ test('offline learning shell is versioned and excludes authenticated routes', ()
 
 test('service worker cache contains static learning pages and no user records', () => {
   const worker = read('sw.js');
-  for (const page of ['index.html', 'en.html', 'cases.html', 'academy-preview.html', 'legal-code.html', 'updates.html', 'campus.html']) {
+  for (const page of ['index.html', 'en.html', 'cases.html', 'academy-preview.html', 'university.html', 'legal-code.html', 'updates.html', 'campus.html']) {
     assert.ok(worker.includes(`./${page}`));
   }
   assert.doesNotMatch(worker, /localStorage|sessionStorage|service_role|SUPABASE_SERVICE_ROLE/);
   assert.doesNotMatch(worker, /'\.\/admin\.html'|'\.\/cloud-auth\.html'/);
   assert.match(worker, /pwa\.js\?v=3/);
   assert.ok(worker.includes('./mobile-navigation.js?v=2'));
+  assert.ok(worker.includes('./university.js?v=1'));
   assert.ok(worker.includes('./design-controls.js?v=2'));
   assert.match(worker, /site-search\.js\?v=4/);
   const shell = worker.match(/const SHELL = \[([\s\S]*?)\];/)?.[1] || '';

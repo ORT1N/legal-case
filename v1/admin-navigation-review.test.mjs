@@ -4,9 +4,9 @@ import { readFileSync } from 'node:fs';
 import { summarizePublicNavigation } from '../admin-navigation-core.mjs';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
-const routeNames = ['home','goals','method','cases','faq','team','academy','legal-code'];
-const keyNames = ['nav_home','nav_goals','nav_method','nav_cases','nav_faq','nav_team','nav_academy','nav_legal_code'];
-const files = ['index.html','goals.html','methodology.html','cases.html','faq.html','team.html','academy-preview.html','legal-code.html'];
+const routeNames = ['home','goals','method','cases','faq','team','academy','university','legal-code'];
+const keyNames = ['nav_home','nav_goals','nav_method','nav_cases','nav_faq','nav_team','nav_academy','nav_university','nav_legal_code'];
+const files = ['index.html','goals.html','methodology.html','cases.html','faq.html','team.html','academy-preview.html','university.html','legal-code.html'];
 const snapshot = (home, language) => ({
   links: files.map((file,index) => ({
     href: index === 0 ? home : file,
@@ -37,14 +37,14 @@ test('public KZ/RU and EN navigation share the eight published destinations and 
     englishPage: snapshot('en.html','en'),
     translations
   });
-  assert.equal(summary.local.count, 8);
-  assert.equal(summary.english.count, 8);
-  assert.equal(summary.sharedDestinationCount, 8);
+  assert.equal(summary.local.count, 9);
+  assert.equal(summary.english.count, 9);
+  assert.equal(summary.sharedDestinationCount, 9);
   assert.deepEqual(summary.local.missingRoutes, []);
   assert.deepEqual(summary.english.missingRoutes, []);
   assert.deepEqual(summary.missingMarkupKeys, []);
   assert.deepEqual(summary.missingTranslationKeys, { kk:[], ru:[] });
-  assert.equal(summary.englishLabelsPresent, 8);
+  assert.equal(summary.englishLabelsPresent, 9);
   assert.deepEqual(summary.localMissingLocales, []);
   assert.deepEqual(summary.englishMissingLocales, []);
 });
@@ -55,16 +55,16 @@ test('current published homepage source has matching route sets and complete KZ/
     englishPage: readHomeNavigation('en.html'),
     translations: read('app.js')
   });
-  assert.equal(summary.local.count, 8);
-  assert.equal(summary.english.count, 8);
-  assert.equal(summary.sharedDestinationCount, 8);
+  assert.equal(summary.local.count, 9);
+  assert.equal(summary.english.count, 9);
+  assert.equal(summary.sharedDestinationCount, 9);
   assert.deepEqual(summary.local.missingRoutes, []);
   assert.deepEqual(summary.english.missingRoutes, []);
   assert.deepEqual(summary.local.unrecognizedHrefs, []);
   assert.deepEqual(summary.english.unrecognizedHrefs, []);
   assert.deepEqual(summary.missingMarkupKeys, []);
   assert.deepEqual(summary.missingTranslationKeys, { kk:[], ru:[] });
-  assert.equal(summary.englishLabelsPresent, 8);
+  assert.equal(summary.englishLabelsPresent, 9);
   assert.deepEqual(summary.localMissingLocales, []);
   assert.deepEqual(summary.englishMissingLocales, []);
 });
@@ -84,7 +84,7 @@ test('navigation review reports missing, duplicate, external, and untranslated d
   assert.deepEqual(summary.local.unrecognizedHrefs, ['https://example.org/elsewhere']);
   assert.deepEqual(summary.english.duplicateRoutes, ['cases']);
   assert.ok(summary.missingMarkupKeys.length > 0);
-  assert.equal(summary.missingTranslationKeys.ru.length, 7);
+  assert.equal(summary.missingTranslationKeys.ru.length, 8);
 });
 
 test('navigation-control is localized, rechecks server permissions, and only reads public pages', () => {

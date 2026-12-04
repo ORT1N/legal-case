@@ -6,10 +6,11 @@ const NAV_ROUTES = Object.freeze([
   ['help', ['faq.html']],
   ['team', ['team.html']],
   ['academy', ['academy-preview.html']],
+  ['university', ['university.html']],
   ['legal-code', ['legal-code.html']]
 ]);
 
-const NAV_KEYS = Object.freeze(['nav_home', 'nav_goals', 'nav_method', 'nav_cases', 'nav_faq', 'nav_team', 'nav_academy', 'nav_legal_code']);
+const NAV_KEYS = Object.freeze(['nav_home', 'nav_goals', 'nav_method', 'nav_cases', 'nav_faq', 'nav_team', 'nav_academy', 'nav_university', 'nav_legal_code']);
 const LOCALES = Object.freeze(['kk', 'ru', 'en']);
 
 function routeName(href, page) {

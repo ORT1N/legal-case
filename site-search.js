@@ -13,6 +13,7 @@
     { paths: ['index.html', 'en.html'], hrefFor: (lang) => lang === 'en' ? 'en.html' : `index.html?lang=${lang}`, names: ['Басты бет', 'Главная', 'Home'], words: 'платформа үй басты бет learning platform home' },
     { paths: ['cases.html'], href: 'cases.html', names: ['Кейстер', 'Кейсы', 'Cases'], words: 'кейстер кейсы тренажёр cases practice trainer' },
     { paths: ['academy-preview.html'], href: 'academy-preview.html', names: ['Академия', 'Академия', 'Academy'], words: 'академия сабақтар емтихан academy lessons exams' },
+    { paths: ['university.html'], hrefFor: (lang) => `university.html?lang=${lang}`, names: ['Оқу бағыттары', 'Учебные направления', 'Learning paths'], words: 'оқу бағыттары учебные маршруты learning paths university курсы courses' },
     { paths: ['legal-code.html'], href: 'legal-code.html', names: ['Құқықтық ұғымдар', 'Правовые понятия', 'Legal concepts'], words: 'кодекс заң сөздік құқық legal code glossary law' },
     { paths: ['legal-shield.html'], href: 'legal-shield.html', names: ['Цифрлық қауіпсіздік', 'Цифровая безопасность', 'Digital safety'], words: 'қауіпсіздік фишинг алаяқтық кибербезопасность фишинг мошенники digital safety phishing scam account security' },
     { paths: ['campus.html'], hrefFor: (lang) => `campus.html?lang=${lang}`, names: ['Қауіпсіз кампус', 'Безопасный кампус', 'Safer campus'], words: 'кампус университет оқу орны құпиялылық қауіпсіздік кампус университет студент приватность безопасность campus university student privacy safety' },
