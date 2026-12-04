@@ -62,14 +62,16 @@ body.theme-navy:not(.site-light) {
   content: "";
   position: absolute;
   z-index: -1;
-  width: clamp(180px, 26vw, 330px);
+  width: clamp(150px, 18vw, 240px);
   aspect-ratio: 1;
   inset-inline-end: clamp(20px, 5vw, 64px);
   top: 50%;
   transform: translateY(-50%);
-  border: 1px solid color-mix(in srgb, var(--gold), transparent 75%);
-  border-radius: 50%;
-  box-shadow: 0 0 0 24px color-mix(in srgb, var(--gold), transparent 94%), 0 0 0 48px color-mix(in srgb, var(--gold), transparent 97%);
+  border: 0;
+  border-radius: 0;
+  background: url("logo.png") center / contain no-repeat;
+  opacity: .46;
+  filter: drop-shadow(0 8px 24px color-mix(in srgb, var(--gold), transparent 72%));
   pointer-events: none;
 }
 .ed-home .ed-welcome > * { max-width: min(100%, 70ch); }
@@ -94,7 +96,7 @@ body.theme-navy:not(.site-light) {
 }
 @media (max-width: 700px) {
   .theme-navy .ed-welcome { min-height: 0; }
-  .theme-navy .ed-welcome::after { width: 120px; inset-inline-end: -34px; top: auto; bottom: -56px; transform: none; }
+  .theme-navy .ed-welcome::after { display: none; }
   .ed-home .ed-stats > span { flex: 1 1 145px; min-width: 0; }
   .ed-home .ed-module { min-height: 112px; }
 }

@@ -64,4 +64,7 @@ test('home settings remain local-only and work responsively', () => {
   assert.match(css, /@media\(max-width:620px\)/);
   assert.match(css, /min-height:44px/);
   assert.match(css, /\[data-home-block\]\[hidden\]\{display:none!important\}/);
+  const design = read('global-design.css');
+  assert.match(design, /\.theme-navy \.ed-welcome::after[\s\S]*background: url\("logo\.png"\)/);
+  assert.match(design, /@media \(max-width: 700px\)[\s\S]*?\.theme-navy \.ed-welcome::after \{ display: none; \}/);
 });

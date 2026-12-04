@@ -75,7 +75,10 @@ jobs:
             const html = readFileSync(path, 'utf8');
             const styleVersion = path === 'faq.html' ? 'style.css?v=v1-design-3' : 'style.css?v=v1-design-2';
             if (!html.includes(styleVersion)) throw new Error('Missing v1 styles in ' + path);
-            if (!html.includes('global-design.css?v=phase9')) throw new Error('Missing current global design in ' + path);
+            const globalVersion = path === 'index.html' || path === 'en.html'
+              ? 'global-design.css?v=phase10'
+              : 'global-design.css?v=phase9';
+            if (!html.includes(globalVersion)) throw new Error('Missing current global design in ' + path);
             for (const [, raw] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
               if (/^(?:https?:|#|mailto:|tel:)/i.test(raw)) continue;
               const asset = raw.split(/[?#]/, 1)[0];
