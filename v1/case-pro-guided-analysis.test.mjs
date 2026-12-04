@@ -14,13 +14,15 @@ test('CASE PRO provides a localized five-step analysis without replacing learner
   assert.equal((app.match(/key: '(?:facts|issue|rule|apply|conclusion)'/g) || []).length, 5);
   for (const language of ['ru:', 'kk:', 'en:']) assert.ok(app.includes(language));
   assert.match(workspace, /CASE PRO/);
+  assert.match(workspace, /casePro\.step \+= 1; persistCasePro\(\); renderWorkspace\(\)/);
+  assert.match(workspace, /casePro\.step -= 1; persistCasePro\(\); renderWorkspace\(\)/);
   assert.match(app, /lc_case_pro_v1:/);
   assert.match(app, /CASE_PRO_MAX_LENGTH = 1500/);
   assert.match(workspace, /escapeHtml\(casePro\.answers\[index\]\)/);
   assert.match(workspace, /Не вводите ИИН или конфиденциальные сведения/);
   assert.doesNotMatch(workspace.slice(workspace.indexOf('const caseProInput'), workspace.indexOf('const hintBtn')), /fetch\(|supabase|saveProgress\(|saveCaseStats\(/i);
-  assert.match(page, /app\.js\?v=global-redesign-31-casepro/);
-  assert.match(worker, /app\.js\?v=global-redesign-31-casepro/);
+  assert.match(page, /app\.js\?v=global-redesign-31-casepro2/);
+  assert.match(worker, /app\.js\?v=global-redesign-31-casepro2/);
   assert.match(page, /case-pro-panel/);
 });
 
