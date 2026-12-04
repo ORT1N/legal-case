@@ -11,7 +11,7 @@ const icons = read('../legal-icons.js');
 test('admin module groups and cards use the shared decorative SVG icon set', () => {
   assert.match(html, /legal-icons\.js\?v=icons-1/);
   assert.match(html, /admin\.css\?v=admin-media-library-1/);
-  assert.match(html, /admin\.js\?v=admin-case-pro-review-2/);
+  assert.match(html, /admin\.js\?v=admin-case-pro-review-3/);
   assert.match(script, /const ADMIN_GROUP_ICONS = Object\.freeze\(/);
   assert.match(script, /window\.LEGAL_CASE_ICONS/);
   assert.match(script, /if \(groupIcon\) heading\.append\(groupIcon\)/);
