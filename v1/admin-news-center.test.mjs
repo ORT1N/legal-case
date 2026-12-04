@@ -37,7 +37,7 @@ test('News Center is a protected read-only review of only the published update p
   assert.match(script, /credentials:'omit'/);
   assert.match(script, /admin-news-core\.mjs/);
   assert.match(html, /id="newsReviewPanel"[^>]*hidden/);
-  assert.match(html, /admin\.js\?v=admin-case-pro-review-3/);
+  assert.match(html, /admin\.js\?v=admin-user-management-1/);
   const start = script.indexOf('async function loadNewsReview');
   const end = script.indexOf('\n  let roleCatalogBackFocus', start);
   assert.ok(start >= 0 && end > start);

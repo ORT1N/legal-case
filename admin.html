@@ -25,7 +25,7 @@
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
-  <script defer src="admin.js?v=admin-case-pro-review-3"></script>
+  <script defer src="admin.js?v=admin-user-management-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -414,6 +414,15 @@
         <ul id="mediaLibraryMetrics" class="health-list" aria-live="polite"></ul>
         <div id="mediaLibraryGrid" class="media-library-grid" role="list" aria-label="Публичные медиа-ресурсы"></div>
         <p class="muted small" data-copy="mediaScope">Используются только файлы сайта и встроенные SVG-символы. Каталог не загружает файлы и не обращается к данным аккаунта.</p>
+      </section>
+      <section id="userManagementPanel" class="panel health-panel" hidden aria-labelledby="userManagementTitle">
+        <div class="translation-heading">
+          <div><h2 id="userManagementTitle" data-copy="userManagementTitle">Управление аккаунтами</h2><p class="muted" data-copy="userManagementIntro">Защищённая сводка без списка аккаунтов, адресов электронной почты, ИИН или учебных записей.</p></div>
+          <button id="closeUserManagement" class="button secondary" type="button" data-copy="userManagementClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="userManagementStatus" class="muted" role="status" aria-live="polite"></p><button id="userManagementRefresh" class="button secondary" type="button" data-copy="userManagementRefresh">Обновить сводку</button></div>
+        <ul id="userManagementMetrics" class="health-list" aria-live="polite"></ul>
+        <p class="muted small" data-copy="userManagementScope">Показаны только агрегированные числа. Поиск, блокировка и изменение аккаунтов здесь не выполняются.</p>
       </section>
       <section id="roleCatalogPanel" class="panel health-panel" hidden aria-labelledby="roleCatalogTitle">
         <div class="translation-heading">
