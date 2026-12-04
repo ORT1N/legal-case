@@ -84,7 +84,10 @@
   Object.assign(copy.kk, { roleAccessTitle:'Қолжетімділікті өзгерту өтінімдері',roleAccessIntro:'Әр өзгерісті басқа OWNER тәуелсіз түрде бекітуі керек. Өтінім беруші өзіне құқық бере алмайды немесе өз өтінімін мақұлдай алмайды. Бұл бетте тек аккаунт UUID-і көрсетіледі; ЖСН мен email сұралмайды.',roleAccessTarget:'Аккаунт UUID-і',roleAccessAction:'Әрекет',roleAccessGrant:'Құқық беруді сұрау',roleAccessRevoke:'Құқықты қайтаруды сұрау',roleAccessRole:'Рөл',roleAccessModule:'Сіздің құқықтарыңыз шегіндегі модуль',roleAccessExpiry:'Қолжетімділік мерзімі',roleAccessReason:'Негіздеме',roleReasonDelegation:'Рөлді беру',roleReasonTemporary:'Уақытша қолжетімділік',roleReasonChange:'Қолжетімділікті өзгерту',roleAccessIdentityConfirm:'UUID-ді аккаунт иесімен бөлек тексергенімді растаймын. ЖСН пайдаланылмайды.',roleAccessSubmit:'Тәуелсіз тексеруге жіберу',roleAccessCurrent:'Қолданыстағы рұқсаттар',roleAccessRequestsTitle:'Өтінімдер',roleAccessAuditTitle:'Қолжетімділік журналы',roleAccessLoading:'Қолжетімділік деректері жүктелуде…',roleAccessReady:'Рөлдер мен қолжетімділік деректері жаңартылды.',roleAccessNoModules:'Сервер мақұлдаған модульдер табылмады.',roleAccessGrantRestricted:'Белсенді OWNER рұқсатынсыз ағымдағы рұқсаттар көрсетілмейді.',roleAccessAuditRestricted:'Журнал тек OWNER рөліне қолжетімді.',roleAccessEmptyGrants:'Белсенді рұқсаттар табылмады.',roleAccessEmptyRequests:'Өтінімдер жоқ.',roleAccessEmptyAudit:'Журналда жазбалар жоқ.',roleAccessExpires:'Дейін',roleAccessPending:'Күтуде',roleAccessApproved:'Мақұлданды',roleAccessRejected:'Қабылданбады',roleAccessCancelled:'Кері қайтарылды',roleAccessApprove:'Мақұлдау',roleAccessReject:'Қабылдамау',roleAccessCancel:'Өтінімді қайтару',roleAccessActionGrant:'Құқық беру',roleAccessActionRevoke:'Құқықты қайтару',roleAccessSubmitted:'Өтінім жіберіліп, тәуелсіз OWNER тексеруін күтуде.',roleAccessDecisionSaved:'Өтінім бойынша шешім сақталды.',roleAccessCancelledNotice:'Өтінім қайтарылды.',roleAccessError:'Қолжетімділік ақпаратын жүктеу немесе сақтау мүмкін болмады.',roleAccessConfirmDecision:'Бұл өтінім бойынша шешімді растаңыз.',roleAccessExpiryRequired:'Өтінім үшін болашақ күн мен уақытты көрсетіңіз.',roleAccessExpired:'Мерзімі аяқталды',roleAccessRequestedAt:'Сұралған уақыт',roleAccessDecidedAt:'Шешім уақыты' });
   Object.assign(copy.ru, { roleAccessTitle:'Заявки на изменение доступа',roleAccessIntro:'Каждое изменение должен независимо подтвердить другой OWNER. Нельзя выдать права себе или подтвердить собственную заявку. На этой странице используется только UUID аккаунта; ИИН и email не запрашиваются.',roleAccessTarget:'UUID аккаунта',roleAccessAction:'Действие',roleAccessGrant:'Запросить выдачу',roleAccessRevoke:'Запросить отзыв',roleAccessRole:'Роль',roleAccessModule:'Модуль в пределах ваших прав',roleAccessExpiry:'Доступ до',roleAccessReason:'Основание',roleReasonDelegation:'Делегирование роли',roleReasonTemporary:'Временный доступ',roleReasonChange:'Изменение доступа',roleAccessIdentityConfirm:'Подтверждаю, что отдельно сверил(а) UUID с владельцем аккаунта. ИИН не используется.',roleAccessSubmit:'Отправить на независимое подтверждение',roleAccessCurrent:'Текущие разрешения',roleAccessRequestsTitle:'Заявки',roleAccessAuditTitle:'Журнал доступа',roleAccessLoading:'Загружаем сведения о доступе…',roleAccessReady:'Сведения о ролях и доступе обновлены.',roleAccessNoModules:'Сервер не вернул доступные модули.',roleAccessGrantRestricted:'Текущие разрешения доступны только OWNER.',roleAccessAuditRestricted:'Журнал доступен только OWNER.',roleAccessEmptyGrants:'Активные разрешения не найдены.',roleAccessEmptyRequests:'Заявок нет.',roleAccessEmptyAudit:'Записей в журнале нет.',roleAccessExpires:'До',roleAccessPending:'Ожидает',roleAccessApproved:'Подтверждена',roleAccessRejected:'Отклонена',roleAccessCancelled:'Отозвана',roleAccessApprove:'Подтвердить',roleAccessReject:'Отклонить',roleAccessCancel:'Отменить заявку',roleAccessActionGrant:'Выдача доступа',roleAccessActionRevoke:'Отзыв доступа',roleAccessSubmitted:'Заявка отправлена и ожидает независимой проверки OWNER.',roleAccessDecisionSaved:'Решение по заявке сохранено.',roleAccessCancelledNotice:'Заявка отменена.',roleAccessError:'Не удалось загрузить или сохранить сведения о доступе.',roleAccessConfirmDecision:'Подтвердите решение по этой заявке.',roleAccessExpiryRequired:'Укажите будущие дату и время для заявки.',roleAccessExpired:'Срок истёк',roleAccessRequestedAt:'Создана',roleAccessDecidedAt:'Решение' });
   Object.assign(copy.en, { roleAccessTitle:'Access change requests',roleAccessIntro:'Another OWNER must independently approve every change. A requester cannot grant access to themself or approve their own request. This page uses account UUID only; it does not ask for an IIN or email.',roleAccessTarget:'Account UUID',roleAccessAction:'Action',roleAccessGrant:'Request a grant',roleAccessRevoke:'Request a revocation',roleAccessRole:'Role',roleAccessModule:'Module within your own access scope',roleAccessExpiry:'Access through',roleAccessReason:'Reason',roleReasonDelegation:'Role delegation',roleReasonTemporary:'Temporary access',roleReasonChange:'Access change',roleAccessIdentityConfirm:'I confirm that I separately checked this UUID with the account holder. No IIN is used.',roleAccessSubmit:'Send for independent approval',roleAccessCurrent:'Current permissions',roleAccessRequestsTitle:'Requests',roleAccessAuditTitle:'Access audit log',roleAccessLoading:'Loading access information…',roleAccessReady:'Role and access information refreshed.',roleAccessNoModules:'No server-approved modules were returned.',roleAccessGrantRestricted:'Only an active OWNER can view current permissions.',roleAccessAuditRestricted:'Only an OWNER can view this audit log.',roleAccessEmptyGrants:'No active permissions were found.',roleAccessEmptyRequests:'No requests found.',roleAccessEmptyAudit:'No audit records found.',roleAccessExpires:'Through',roleAccessPending:'Pending',roleAccessApproved:'Approved',roleAccessRejected:'Rejected',roleAccessCancelled:'Cancelled',roleAccessApprove:'Approve',roleAccessReject:'Reject',roleAccessCancel:'Cancel request',roleAccessActionGrant:'Grant access',roleAccessActionRevoke:'Revoke access',roleAccessSubmitted:'Request sent and waiting for independent OWNER review.',roleAccessDecisionSaved:'The request decision was saved.',roleAccessCancelledNotice:'The request was cancelled.',roleAccessError:'Could not load or save access information.',roleAccessConfirmDecision:'Confirm your decision for this request.',roleAccessExpiryRequired:'Choose a future date and time for this request.',roleAccessExpired:'Expired',roleAccessRequestedAt:'Requested',roleAccessDecidedAt:'Decided' });
-  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'academy-management', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management']);
+  Object.assign(copy.kk, { campusReviewTitle:'LEGAL CAMPUS оқу сценарийін шолу',campusReviewIntro:'Жарияланған ойдан шығарылған сценарийдің тілдерін, жауап таңдауларын, кері байланысын және дерек шекарасын тексереді. Нақты өтініштер қабылданбайды.',campusReviewOpen:'LEGAL CAMPUS шолу',campusReviewClose:'Модульдерге оралу',campusReviewRefresh:'Қайта тексеру',campusReviewLoading:'LEGAL CAMPUS ашық материалдары тексерілуде…',campusReviewReady:'LEGAL CAMPUS бастапқы шолуы аяқталды.',campusReviewIncomplete:'Кейбір оқу сценарийінің белгілері табылмады.',campusReviewUnavailable:'Модуль құқығын немесе жария LEGAL CAMPUS деректерін тексеру мүмкін болмады.',campusPageStructure:'Оқу бетінің құрылымы',campusLocales:'KZ/RU/EN мазмұнының толықтығы',campusChoices:'Жауап таңдаулары',campusFeedback:'Таңдауларға кері байланыс',campusPrivacy:'Нақты өтініш, дерек жинау немесе сақтау жоқ',campusAccessibility:'Қолжетімді басқару',campusResponsive:'Адаптивті стильдер',campusScope:'Тек бекітілген жария файлдар оқылады. Бұл нақты өтініштерді қабылдамайды немесе дерекқорды тексермейді.' });
+  Object.assign(copy.ru, { campusReviewTitle:'Проверка учебного сценария LEGAL CAMPUS',campusReviewIntro:'Проверяет языки опубликованного вымышленного сценария, варианты ответов, обратную связь и границы работы с данными. Реальные обращения не принимаются.',campusReviewOpen:'Проверить LEGAL CAMPUS',campusReviewClose:'К модулям',campusReviewRefresh:'Проверить снова',campusReviewLoading:'Проверяем открытые материалы LEGAL CAMPUS…',campusReviewReady:'Базовая проверка LEGAL CAMPUS завершена.',campusReviewIncomplete:'Некоторые признаки учебного сценария не найдены.',campusReviewUnavailable:'Не удалось проверить право модуля или опубликованные материалы LEGAL CAMPUS.',campusPageStructure:'Структура учебной страницы',campusLocales:'Полнота KZ/RU/EN',campusChoices:'Варианты ответа',campusFeedback:'Обратная связь по вариантам',campusPrivacy:'Нет реальных обращений, сбора или хранения данных',campusAccessibility:'Доступные элементы управления',campusResponsive:'Адаптивные стили',campusScope:'Читается только утверждённый набор опубликованных файлов. Это не приём реальных обращений и не проверка базы данных.' });
+  Object.assign(copy.en, { campusReviewTitle:'LEGAL CAMPUS learning-scenario review',campusReviewIntro:'Checks the published fictional scenario’s languages, choices, feedback, and data boundaries. Real reports are not accepted.',campusReviewOpen:'Review LEGAL CAMPUS',campusReviewClose:'Back to modules',campusReviewRefresh:'Check again',campusReviewLoading:'Checking public LEGAL CAMPUS sources…',campusReviewReady:'The LEGAL CAMPUS baseline review is complete.',campusReviewIncomplete:'Some learning-scenario indicators were not found.',campusReviewUnavailable:'Could not verify module access or published LEGAL CAMPUS sources.',campusPageStructure:'Learning-page structure',campusLocales:'KZ/RU/EN completeness',campusChoices:'Answer choices',campusFeedback:'Choice feedback',campusPrivacy:'No real intake, data collection, or storage',campusAccessibility:'Accessible controls',campusResponsive:'Responsive styles',campusScope:'Only the fixed set of published files is read. This does not accept real reports or inspect the database.' });
+  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'academy-management', 'campus-management', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management']);
   const groups = [
     ['groupOverview',['admin-dashboard']],
     ['groupUsers',['user-management','role-management','access-center']],
@@ -185,6 +188,7 @@
     byId('legalIndexReviewPanel').hidden = true;
     byId('securityReviewPanel').hidden = true;
     byId('shieldReviewPanel').hidden = true;
+    byId('campusReviewPanel').hidden = true;
     byId('roleCatalogPanel').hidden = true;
     for (const view of views) byId(view).hidden = view !== id;
   }
@@ -489,6 +493,15 @@
       action.addEventListener('click', () => openShieldReview(action));
       card.append(action);
     }
+    if (module.slug === 'campus-management') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.textContent = t('campusReviewOpen');
+      action.dataset.moduleAction = 'campus-management';
+      action.addEventListener('click', () => openCampusReview(action));
+      card.append(action);
+    }
     if (module.slug === 'role-management') {
       const action = document.createElement('button');
       action.type = 'button';
@@ -784,6 +797,19 @@
 
   let shieldReviewBackFocus = null;
   let summarizeLegalShield = null;
+  let campusReviewBackFocus = null;
+  let summarizeCampus = null;
+  const campusReviewSourceNames = new Set(['campus.html', 'campus.js', 'campus-core.mjs', 'campus.css']);
+  async function fetchCampusReviewSource(path) {
+    if (!campusReviewSourceNames.has(path)) throw new Error('path');
+    const url = new URL(path, location.href);
+    if (url.origin !== location.origin) throw new Error('origin');
+    const response = await fetch(url, { cache:'no-store', credentials:'omit' });
+    if (!response.ok) throw new Error('source');
+    const source = await response.text();
+    if (source.length > 1_000_000) throw new Error('source size');
+    return source;
+  }
   const shieldReviewSourceNames = new Set(['legal-shield.html', 'legal-shield.js', 'legal-shield.css']);
   async function fetchShieldReviewSource(path) {
     if (!shieldReviewSourceNames.has(path)) throw new Error('path');
@@ -800,7 +826,7 @@
     shieldReviewBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','campusReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('shieldReviewPanel').hidden = false;
     byId('shieldReviewRefresh').focus();
     await loadShieldReview();
@@ -834,6 +860,48 @@
       byId('shieldReviewStatus').textContent = t(summary.ready ? 'shieldReviewReady' : 'shieldReviewIncomplete');
     } catch {
       byId('shieldReviewStatus').textContent = t('shieldReviewUnavailable');
+    }
+  }
+
+  async function openCampusReview(button) {
+    if (!activeModules.some(module => module.slug === 'campus-management')) return;
+    campusReviewBackFocus = button;
+    byId('moduleGroups').hidden = true;
+    byId('moduleNotice').hidden = true;
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','roleCatalogPanel','campusReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    byId('campusReviewPanel').hidden = false;
+    byId('campusReviewRefresh').focus();
+    await loadCampusReview();
+  }
+  function closeCampusReview() {
+    byId('campusReviewPanel').hidden = true;
+    byId('moduleGroups').hidden = false;
+    byId('moduleNotice').hidden = false;
+    (campusReviewBackFocus?.isConnected ? campusReviewBackFocus : byId('refreshModules')).focus();
+  }
+  async function loadCampusReview() {
+    byId('campusReviewStatus').textContent = t('campusReviewLoading');
+    byId('campusReviewMetrics').replaceChildren();
+    try {
+      const { data, error } = await client.rpc('lc_my_admin_modules');
+      if (error || !Array.isArray(data) || !data.some(module => module.slug === 'campus-management')) throw new Error('permission');
+      const [page, behavior, content, stylesheet] = await Promise.all(['campus.html','campus.js','campus-core.mjs','campus.css'].map(fetchCampusReviewSource));
+      if (!summarizeCampus) summarizeCampus = (await import('./admin-campus-core.mjs')).summarizeCampus;
+      const summary = summarizeCampus({ page, script:behavior, content, stylesheet });
+      const labels = { page:'campusPageStructure', locales:'campusLocales', choices:'campusChoices', feedback:'campusFeedback', privacyBoundary:'campusPrivacy', accessibleControls:'campusAccessibility', responsiveStyles:'campusResponsive' };
+      const fragment = document.createDocumentFragment();
+      for (const check of summary.checks) {
+        const item = document.createElement('li'); item.className = 'health-item report-metric';
+        const label = document.createElement('strong'); label.textContent = t(labels[check.id]);
+        const detail = document.createElement('span');
+        const count = /^\d+\/\d+$/.test(check.value) ? ` · ${check.value}` : '';
+        detail.textContent = `${t(check.passed ? 'designReviewYes' : 'designReviewNo')}${count}`;
+        item.append(label, detail); fragment.append(item);
+      }
+      byId('campusReviewMetrics').append(fragment);
+      byId('campusReviewStatus').textContent = t(summary.ready ? 'campusReviewReady' : 'campusReviewIncomplete');
+    } catch {
+      byId('campusReviewStatus').textContent = t('campusReviewUnavailable');
     }
   }
 
@@ -2131,6 +2199,10 @@
         shieldReviewBackFocus = document.querySelector('[data-module-action="legal-shield-control"]');
         loadShieldReview();
       }
+      if (!byId('campusReviewPanel').hidden) {
+        campusReviewBackFocus = document.querySelector('[data-module-action="campus-management"]');
+        loadCampusReview();
+      }
       if (!byId('roleCatalogPanel').hidden) {
         roleCatalogBackFocus = document.querySelector('[data-module-action="role-management"]');
         loadRoleCatalog();
@@ -2213,6 +2285,8 @@
     byId('securityReviewRefresh').addEventListener('click', loadSecurityReview);
     byId('closeShieldReview').addEventListener('click', closeShieldReview);
     byId('shieldReviewRefresh').addEventListener('click', loadShieldReview);
+    byId('closeCampusReview').addEventListener('click', closeCampusReview);
+    byId('campusReviewRefresh').addEventListener('click', loadCampusReview);
     byId('closeRoleCatalog').addEventListener('click', closeRoleCatalog);
     byId('roleCatalogRefresh').addEventListener('click', loadRoleCatalog);
     byId('roleAccessAction').addEventListener('change', updateRoleAccessActionFields);

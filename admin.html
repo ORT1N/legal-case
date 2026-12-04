@@ -25,7 +25,7 @@
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
-  <script defer src="admin.js?v=admin-role-access-1"></script>
+  <script defer src="admin.js?v=admin-campus-review-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -321,6 +321,15 @@
         <div class="health-toolbar"><p id="shieldReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="shieldReviewRefresh" class="button secondary" type="button" data-copy="shieldReviewRefresh">Проверить снова</button></div>
         <ul id="shieldReviewMetrics" class="health-list" aria-live="polite"></ul>
         <p class="muted small" data-copy="shieldScope">Проверяется только опубликованный HTML, CSS и скрипт. Это не полный тест на устройстве и не юридическая экспертиза.</p>
+      </section>
+      <section id="campusReviewPanel" class="panel health-panel" hidden aria-labelledby="campusReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="campusReviewTitle" data-copy="campusReviewTitle">Проверка учебного сценария LEGAL CAMPUS</h2><p class="muted" data-copy="campusReviewIntro">Проверяет языки опубликованного вымышленного сценария, варианты ответов, обратную связь и границы работы с данными. Реальные обращения не принимаются.</p></div>
+          <button id="closeCampusReview" class="button secondary" type="button" data-copy="campusReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="campusReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="campusReviewRefresh" class="button secondary" type="button" data-copy="campusReviewRefresh">Проверить снова</button></div>
+        <ul id="campusReviewMetrics" class="health-list" aria-live="polite"></ul>
+        <p class="muted small" data-copy="campusScope">Читается только утверждённый набор опубликованных файлов. Это не приём реальных обращений и не проверка базы данных.</p>
       </section>
       <section id="roleCatalogPanel" class="panel health-panel" hidden aria-labelledby="roleCatalogTitle">
         <div class="translation-heading">
