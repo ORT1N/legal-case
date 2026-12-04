@@ -51,7 +51,7 @@ test('both homepages expose the localized, customizable recommendation card and 
     assert.match(html, /home-recommendation-core\.js\?v=1/);
   }
   const worker = read('sw.js');
-  assert.match(worker, /legal-case-learning-shell-v109/);
+  assert.match(worker, /legal-case-learning-shell-v110/);
   assert.match(worker, /home-recommendation-core\.js\?v=1/);
   assert.match(read('home-layout-core.mjs'), /'favorites', 'recommendations', 'daily'/);
 });
@@ -64,7 +64,8 @@ test('recommendation renders published data as text and does not upload progress
   assert.match(render, /title\.textContent = itemTitle/);
   assert.match(render, /getCategoryLabel\(item\.category\)/);
   assert.match(render, /encodeURIComponent\(item\.id\)/);
-  assert.match(render, /Case content is in Kazakh and Russian/);
+  assert.match(render, /state\.lang === 'en' && !window\.hasCompleteLegalCaseEnglishTranslation\?\.\(item\)/);
+  assert.doesNotMatch(render, /'This suggestion uses answers saved in this browser\. Case content is in Kazakh and Russian\.'/);
   assert.doesNotMatch(render, /fetch\(|supabase|iin|email|localStorage|sessionStorage/i);
 });
 

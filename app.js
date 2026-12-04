@@ -1115,7 +1115,7 @@
         ? L('Кейс из отрасли, где раньше возникали ошибки.', 'Бұрын қате жіберілген сала бойынша кейс.', `A new case from an area where earlier answers were incorrect.${state.lang === 'en' && !window.hasCompleteLegalCaseEnglishTranslation?.(item) ? ' Case content is in Kazakh and Russian.' : ''}`)
         : recommendation.kind === 'review'
           ? L('Неразобранных кейсов не осталось — повторите кейс с ошибкой.', 'Жаңа кейстер қалмады — қате кеткен кейсті қайталаңыз.', `No new cases remain. Review a case you answered incorrectly.${state.lang === 'en' && !window.hasCompleteLegalCaseEnglishTranslation?.(item) ? ' Case content is in Kazakh and Russian.' : ''}`)
-          : L('Подбор использует ответы, сохранённые в этом браузере.', 'Ұсыныс осы браузерде сақталған жауаптарды пайдаланады.', 'This suggestion uses answers saved in this browser. Case content is in Kazakh and Russian.');
+          : L('Подбор использует ответы, сохранённые в этом браузере.', 'Ұсыныс осы браузерде сақталған жауаптарды пайдаланады.', `This suggestion uses answers saved in this browser.${state.lang === 'en' && !window.hasCompleteLegalCaseEnglishTranslation?.(item) ? ' Case content is in Kazakh and Russian.' : ''}`);
       return;
     }
 
