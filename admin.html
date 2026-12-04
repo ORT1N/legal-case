@@ -25,7 +25,7 @@
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
-  <script defer src="admin.js?v=admin-media-library-1"></script>
+  <script defer src="admin.js?v=admin-university-review-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -330,6 +330,15 @@
         <div class="health-toolbar"><p id="campusReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="campusReviewRefresh" class="button secondary" type="button" data-copy="campusReviewRefresh">Проверить снова</button></div>
         <ul id="campusReviewMetrics" class="health-list" aria-live="polite"></ul>
         <p class="muted small" data-copy="campusScope">Читается только утверждённый набор опубликованных файлов. Это не приём реальных обращений и не проверка базы данных.</p>
+      </section>
+      <section id="universityReviewPanel" class="panel health-panel" hidden aria-labelledby="universityReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="universityReviewTitle" data-copy="universityReviewTitle">Проверка учебных направлений LEGAL UNIVERSITY</h2><p class="muted" data-copy="universityReviewIntro">Проверяет три языка, расчёт только по опубликованным кейсам, ссылки на обучение, доступность и границы работы с данными. Это не правовая экспертиза содержания.</p></div>
+          <button id="closeUniversityReview" class="button secondary" type="button" data-copy="universityReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="universityReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="universityReviewRefresh" class="button secondary" type="button" data-copy="universityReviewRefresh">Проверить снова</button></div>
+        <ul id="universityReviewMetrics" class="health-list" aria-live="polite"></ul>
+        <p class="muted small" data-copy="universityScope">Читаются только фиксированные публичные HTML, JS, CSS и исходные данные обучения. Это не полная проверка мобильных устройств, правовой точности или содержания уроков.</p>
       </section>
       <section id="resourceReviewPanel" class="panel health-panel" hidden aria-labelledby="resourceReviewTitle">
         <div class="translation-heading">
