@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="manifest" href="manifest.webmanifest">
-  <title>Legal Case — FAQ / Вопросы и ответы</title>
+  <title>LEGAL CASE · Жоба туралы</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="style.css?v=v1-design-2" />
@@ -32,7 +32,7 @@
         <a href="goals.html" data-i18n="nav_goals">Мақсаттар</a>
         <a href="methodology.html" data-i18n="nav_method">Әдістеме</a>
         <a href="cases.html" data-i18n="nav_cases">Кейстер</a>
-        <a href="faq.html" class="active" data-i18n="nav_faq">FAQ</a>
+        <a href="project.html" class="active" aria-current="page">О проекте</a>
         <a href="team.html" data-i18n="nav_team">Команда</a>
       </nav>
 
@@ -40,6 +40,7 @@
         <div class="lang-switch" role="group" aria-label="Language switch">
           <button type="button" class="lang-btn active" data-lang="kk">KZ</button>
           <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
         </div>
         <div id="userStatusArea" class="user-area"></div>
         <button type="button" class="burger" id="burgerBtn" aria-label="Menu">
@@ -51,7 +52,7 @@
 <div class="container v5-tools" id="v5Tools"></div>
   <aside id="demoNotice" class="lc-demo" role="note">Учебная версия. Не вводите реальные персональные данные.</aside>
 
-  <main class="container v5-project" id="mainContent" tabindex="-1"><h1>Жоба паспорты / Паспорт проекта</h1><p id="v5Passport"></p><p>150 практических кейсов • KZ / RU</p>
+  <main class="container v5-project" id="mainContent" tabindex="-1"><h1 id="projectTitle">Жоба паспорты</h1><p id="v5Passport"></p><p id="projectStats">150 жарияланған оқу кейсі • 16 құқық саласы • KZ / RU / EN</p>
   <p class="project-credit"><span id="developerCreditLabel">Сайт әзірлеушісі</span><strong>Оспанов Әділет</strong></p>
   <script>
     (() => {
@@ -63,7 +64,7 @@
       update();
       new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     })();
-  </script><h2>Құқықтық сөздік / Юридический словарь</h2><input id="v5Search" placeholder="Іздеу / Поиск" aria-label="Поиск / Іздеу"><div id="v5Glossary"></div><p><a href="https://adilet.zan.kz/">Әділет — официальный источник / ресми дереккөз</a></p></main><div id="sharedModalsRoot"></div>
+  </script><h2 id="projectGlossaryTitle">Құқықтық ұғымдар</h2><label for="v5Search" id="projectGlossarySearchLabel">Сөздіктен іздеу</label><input id="v5Search" placeholder="Терминді іздеңіз" aria-label="Сөздіктен іздеу"><div id="v5Glossary"></div><p><a id="projectOfficialSource" href="https://adilet.zan.kz/">Әділет — ресми құқықтық дереккөз</a></p></main><div id="sharedModalsRoot"></div>
 
   <footer class="footer">
     <div class="container footer-inner">
@@ -86,5 +87,51 @@
   <script defer src="mobile-navigation.js?v=2"></script>
   <script type="module" src="navigation-preferences.js?v=2"></script>
   <script defer src="site-footer.js?v=6"></script>
+  <script>
+    (() => {
+      const copy = {
+        kk: { title:'LEGAL CASE · Жоба туралы',heading:'Жоба паспорты',stats:'150 жарияланған оқу кейсі · 16 құқық саласы · KZ / RU / EN',developer:'Сайт әзірлеушісі',glossary:'Құқықтық ұғымдар',searchLabel:'Сөздіктен іздеу',searchPlaceholder:'Терминді іздеңіз',official:'Әділет — ресми құқықтық дереккөз',nav:'Жоба туралы' },
+        ru: { title:'LEGAL CASE · О проекте',heading:'Паспорт проекта',stats:'150 опубликованных учебных кейсов · 16 отраслей права · KZ / RU / EN',developer:'Разработчик сайта',glossary:'Правовые понятия',searchLabel:'Поиск по словарю',searchPlaceholder:'Введите термин',official:'Әділет — официальный источник права',nav:'О проекте' },
+        en: { title:'LEGAL CASE · About the project',heading:'Project profile',stats:'150 published practice cases · 16 areas of law · KZ / RU / EN',developer:'Website developer',glossary:'Legal concepts',searchLabel:'Search the glossary',searchPlaceholder:'Enter a term',official:'Adilet — official legal source',nav:'About the project' }
+      };
+      const elements = {
+        heading: document.getElementById('projectTitle'), stats: document.getElementById('projectStats'),
+        developer: document.getElementById('developerCreditLabel'), glossary: document.getElementById('projectGlossaryTitle'),
+        searchLabel: document.getElementById('projectGlossarySearchLabel'), official: document.getElementById('projectOfficialSource'),
+        nav: document.querySelector('.nav a[aria-current="page"]')
+      };
+      const input = document.getElementById('v5Search');
+      const glossary = document.getElementById('v5Glossary');
+      const renderGlossary = () => {
+        const locale = document.documentElement.lang;
+        const region = locale === 'kk' ? 'kk-KZ' : locale === 'en' ? 'en-US' : 'ru-RU';
+        const query = input.value.trim().toLocaleLowerCase(region);
+        const entries = (window.LEGAL_CASE_GLOSSARY || []).filter(item => [item.ru, item.kk, item.en, item.desc?.ru, item.desc?.kk, item.desc?.en]
+          .filter(Boolean).join(' ').toLocaleLowerCase(region).includes(query));
+        const fragment = document.createDocumentFragment();
+        for (const entry of entries) {
+          const article = document.createElement('article');
+          const heading = document.createElement('h3');
+          const description = document.createElement('p');
+          heading.textContent = entry[locale] || entry.ru;
+          description.textContent = entry.desc?.[locale] || entry.desc?.ru || '';
+          article.append(heading, description);
+          fragment.append(article);
+        }
+        glossary.replaceChildren(fragment);
+      };
+      const update = () => {
+        const text = copy[document.documentElement.lang] || copy.kk;
+        document.title = text.title;
+        for (const [key, element] of Object.entries(elements)) if (element) element.textContent = text[key];
+        input.placeholder = text.searchPlaceholder;
+        input.setAttribute('aria-label', text.searchLabel);
+        input.oninput = renderGlossary;
+        renderGlossary();
+      };
+      update();
+      new MutationObserver(update).observe(document.documentElement, { attributes:true, attributeFilter:['lang'] });
+    })();
+  </script>
 </body>
 </html>
