@@ -39,6 +39,15 @@
 .case-pro-document-source{margin:12px 0;color:var(--ink-muted)}
 .case-pro-document textarea{box-sizing:border-box;width:100%;min-height:150px;resize:vertical;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg-dark);color:var(--ink);font:inherit;line-height:1.55}
 .case-pro-document button[hidden]{display:none}
+.case-pro-branch{margin:16px 0;padding:16px;border:1px solid #a58a50;border-radius:14px;background:linear-gradient(145deg,rgba(196,157,63,.07),var(--surface))}
+.case-pro-branch>summary{cursor:pointer;font-weight:750;color:var(--ink);padding:4px 0}
+.case-pro-branch>p,.case-pro-branch-reply,.case-pro-branch-feedback{color:var(--ink-muted);font-size:13px;line-height:1.6}
+.case-pro-branch-paths,.case-pro-branch-options{display:grid;gap:9px;margin:12px 0}
+.case-pro-branch-path,.case-pro-branch-option{width:100%;min-height:48px;padding:11px 13px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--bg-dark);color:var(--ink);font:inherit;line-height:1.5;cursor:pointer}
+.case-pro-branch-path.is-selected{border-color:#c49d3f;box-shadow:inset 0 0 0 1px #c49d3f}
+.case-pro-branch-option.is-correct{border-color:#198754;background:rgba(25,135,84,.12)}
+.case-pro-branch-option.is-wrong{border-color:#b42318;background:rgba(180,35,24,.1)}
+.case-pro-branch button:focus-visible{outline:3px solid #e7bc56;outline-offset:2px}
 .exam-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .exam-actions button{min-height:44px}
 .clean-light .case-draft-panel{background:#fff;color:#17263b}
@@ -198,7 +207,7 @@
   <script src="case-translations.en.js?v=25"></script>
   <script src="case-language-filter.js?v=1"></script>
   <script src="glossary.js?v=5.0"></script>
-<script src="app.js?v=global-redesign-31-casepro4"></script>
+<script src="app.js?v=global-redesign-31-casepro5"></script>
 <script>
 (()=>{const b=document.body;try{b.classList.toggle('clean-light',localStorage.getItem('lc_clean_theme')==='light')}catch(e){}document.getElementById('cleanTheme').onclick=()=>{b.classList.toggle('clean-light');try{localStorage.setItem('lc_clean_theme',b.classList.contains('clean-light')?'light':'dark')}catch(e){}};document.getElementById('cleanFull').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await b.requestFullscreen()}catch(e){}}})();
 </script><script src="legal-icons.js?v=icons-1"></script>

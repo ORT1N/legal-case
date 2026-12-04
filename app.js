@@ -15,6 +15,32 @@
     { key: 'apply', ru: 'Применение нормы', kk: 'Норманы қолдану', en: 'Apply the rule', hintRu: 'Свяжите правило с фактами. Отметьте, чего пока не хватает для вывода.', hintKk: 'Норманы фактілермен байланыстырыңыз. Қорытындыға не жетіспейтінін белгілеңіз.', hintEn: 'Connect the rule to the facts. Note what is still missing for a conclusion.' },
     { key: 'conclusion', ru: 'Вывод и следующий шаг', kk: 'Қорытынды және келесі қадам', en: 'Conclusion and next step', hintRu: 'Дайте краткий вывод и безопасный практический следующий шаг.', hintKk: 'Қысқаша қорытынды жасап, қауіпсіз практикалық келесі қадамды көрсетіңіз.', hintEn: 'Give a concise conclusion and a safe, practical next step.' }
   ];
+  const CASE_PRO_BRANCHES = [
+    {
+      id: 'payment-claimed',
+      title: { ru: 'Работодатель говорит, что перевод отправлен', kk: 'Жұмыс беруші аударым жіберілгенін айтады', en: 'Employer says a transfer was sent' },
+      reply: { ru: 'Вымышленное уточнение: в сообщении работодателя не указаны дата и сумма перевода.', kk: 'Ойдан шығарылған нақтылау: жұмыс берушінің хабарламасында аударым күні мен сомасы көрсетілмеген.', en: 'Fictional update: the employer’s message does not state the transfer date or amount.' },
+      question: { ru: 'Что логичнее проверить в первую очередь?', kk: 'Ең алдымен нені тексерген дұрыс?', en: 'What is the most useful first check?' },
+      options: [
+        { ru: 'Попросить подтверждение перевода и сверить дату и сумму с банковской выпиской.', kk: 'Аударым растамасын сұрап, күн мен соманы банк көшірмесімен салыстыру.', en: 'Ask for transfer confirmation and compare its date and amount with the bank statement.' },
+        { ru: 'Считать вопрос закрытым по одному сообщению.', kk: 'Бір хабарлама бойынша мәселе шешілді деп есептеу.', en: 'Treat the matter as resolved based on one message.' },
+        { ru: 'Публично обвинить работодателя, не проверяя документы.', kk: 'Құжаттарды тексермей жұмыс берушіні жария түрде айыптау.', en: 'Publicly accuse the employer without checking records.' }
+      ],
+      feedback: { ru: 'Сначала сопоставьте проверяемые сведения. Само сообщение не подтверждает дату и сумму фактического зачисления.', kk: 'Алдымен тексерілетін мәліметтерді салыстырыңыз. Хабарламаның өзі ақшаның нақты түскен күні мен сомасын растамайды.', en: 'Start by comparing verifiable records. The message alone does not establish when or how much was actually credited.' }
+    },
+    {
+      id: 'period-disputed',
+      title: { ru: 'Работодатель оспаривает период задержки', kk: 'Жұмыс беруші кешігу кезеңімен келіспейді', en: 'Employer disputes the delayed period' },
+      reply: { ru: 'Вымышленное уточнение: работодатель просит подтвердить даты, за которые, по мнению работника, не выплачена зарплата.', kk: 'Ойдан шығарылған нақтылау: жұмыс беруші қызметкер жалақы төленбеді деп есептейтін күндерді растауды сұрайды.', en: 'Fictional update: the employer asks the worker to support the dates for which wages are said to be unpaid.' },
+      question: { ru: 'Как подготовить проверяемую хронологию?', kk: 'Тексеруге болатын хронологияны қалай дайындауға болады?', en: 'How can you prepare a verifiable timeline?' },
+      options: [
+        { ru: 'Сопоставить условия договора, расчётные сведения и банковские выписки, затем письменно уточнить спорные даты.', kk: 'Шарт талаптарын, есеп айырысу мәліметтері мен банк көшірмелерін салыстырып, даулы күндерді жазбаша нақтылау.', en: 'Compare contract terms, payroll records, and bank statements, then ask in writing about the disputed dates.' },
+        { ru: 'Опираясь только на память, сразу утверждать точные даты.', kk: 'Тек есте сақтауға сүйеніп, нақты күндерді бірден мәлімдеу.', en: 'State exact dates from memory alone.' },
+        { ru: 'Удалить копии документов, чтобы сократить переписку.', kk: 'Хат алмасуды азайту үшін құжат көшірмелерін жою.', en: 'Delete document copies to shorten the correspondence.' }
+      ],
+      feedback: { ru: 'Хронология надёжнее, когда её можно сопоставить с документами. Уточнение фактов не предрешает правовой результат.', kk: 'Хронологияны құжаттармен салыстыруға болса, ол сенімдірек. Фактілерді нақтылау құқықтық нәтижені алдын ала шешпейді.', en: 'A timeline is stronger when it can be checked against records. Clarifying facts does not predetermine the legal outcome.' }
+    }
+  ];
   const EXAM_SESSION_KEY = 'lc_exam_attempt_v1';
   const EXAM_DURATION_MS = 10 * 60 * 1000;
   let catalogScrollSaveTimer = null;
@@ -887,13 +913,17 @@
     try {
       const key = caseProStorageKey(caseId);
       const saved = key ? safeParse(localStorage.getItem(key), null) : null;
-      if (!saved || saved.version !== 1 || !Array.isArray(saved.answers)) return { step: 0, answers: Array(CASE_PRO_STEPS.length).fill(''), documentDraft: '' };
+      if (!saved || saved.version !== 1 || !Array.isArray(saved.answers)) return { step: 0, answers: Array(CASE_PRO_STEPS.length).fill(''), documentDraft: '', branchPath: '', branchChoice: null };
+      const validBranch = CASE_PRO_BRANCHES.some((branch) => branch.id === saved.branchPath);
+      const choiceCount = CASE_PRO_BRANCHES.find((branch) => branch.id === saved.branchPath)?.options.length || 0;
       return {
         step: Number.isInteger(saved.step) ? Math.max(0, Math.min(CASE_PRO_STEPS.length - 1, saved.step)) : 0,
         answers: CASE_PRO_STEPS.map((_, index) => typeof saved.answers[index] === 'string' ? saved.answers[index].slice(0, CASE_PRO_MAX_LENGTH) : ''),
-        documentDraft: typeof saved.documentDraft === 'string' ? saved.documentDraft.slice(0, CASE_PRO_DOC_MAX_LENGTH) : ''
+        documentDraft: typeof saved.documentDraft === 'string' ? saved.documentDraft.slice(0, CASE_PRO_DOC_MAX_LENGTH) : '',
+        branchPath: validBranch ? saved.branchPath : '',
+        branchChoice: Number.isInteger(saved.branchChoice) && saved.branchChoice >= 0 && saved.branchChoice < choiceCount ? saved.branchChoice : null
       };
-    } catch (_) { return { step: 0, answers: Array(CASE_PRO_STEPS.length).fill(''), documentDraft: '' }; }
+    } catch (_) { return { step: 0, answers: Array(CASE_PRO_STEPS.length).fill(''), documentDraft: '', branchPath: '', branchChoice: null }; }
   }
   function writeCasePro(caseId, value) {
     try {
@@ -903,9 +933,11 @@
         version: 1,
         step: Math.max(0, Math.min(CASE_PRO_STEPS.length - 1, Number(value.step) || 0)),
         answers: CASE_PRO_STEPS.map((_, index) => String(value.answers?.[index] || '').slice(0, CASE_PRO_MAX_LENGTH)),
-        documentDraft: String(value.documentDraft || '').slice(0, CASE_PRO_DOC_MAX_LENGTH)
+        documentDraft: String(value.documentDraft || '').slice(0, CASE_PRO_DOC_MAX_LENGTH),
+        branchPath: CASE_PRO_BRANCHES.some((branch) => branch.id === value.branchPath) ? value.branchPath : '',
+        branchChoice: Number.isInteger(value.branchChoice) && value.branchChoice >= 0 && value.branchChoice < (CASE_PRO_BRANCHES.find((branch) => branch.id === value.branchPath)?.options.length || 0) ? value.branchChoice : null
       };
-      if (data.answers.some((answer) => answer.trim()) || data.documentDraft.trim()) localStorage.setItem(key, JSON.stringify(data));
+      if (data.answers.some((answer) => answer.trim()) || data.documentDraft.trim() || data.branchPath) localStorage.setItem(key, JSON.stringify(data));
       else localStorage.removeItem(key);
       return true;
     } catch (_) { return false; }
@@ -1710,6 +1742,26 @@
         <p id="caseProDocumentStatus" class="case-pro-status" role="status" aria-live="polite">${L('Черновик сохраняется только в этом браузере.','Черновик тек осы браузерде сақталады.','Draft is saved only in this browser.')}</p>
         <button type="button" class="btn btn-outline btn-sm" id="caseProDocumentClear" ${casePro.documentDraft ? '' : 'hidden'}>${L('Очистить документный черновик','Құжат черновигін тазарту','Clear document draft')}</button>
       </details>` : ''}
+      ${current.id === 'lc-1' ? `
+      <details class="case-pro-branch" id="caseProBranchPanel" ${casePro.branchPath ? 'open' : ''}>
+        <summary><strong>${L('Разветвлённый кейс','Тармақталған кейс','Branching case')}</strong> · ${L('Выберите продолжение ситуации','Жағдайдың жалғасын таңдаңыз','Choose how the scenario continues')}</summary>
+        <p>${L('Оба продолжения вымышлены и добавлены только для учебной практики. Они не меняют исходные факты кейса и не предрешают юридический результат. Ответ остаётся в этом браузере.','Екі жалғасы да оқу мақсаты үшін ойдан шығарылған. Олар кейстің бастапқы фактілерін өзгертпейді және құқықтық нәтижені алдын ала анықтамайды. Жауап осы браузерде қалады.','Both follow-ups are fictional learning prompts. They do not change the original case facts or determine a legal outcome. Your response stays in this browser.')}</p>
+        <div class="case-pro-branch-paths" role="group" aria-label="${L('Варианты продолжения','Жалғастыру нұсқалары','Scenario branches')}">
+          ${CASE_PRO_BRANCHES.map((branch) => `<button type="button" class="case-pro-branch-path ${casePro.branchPath === branch.id ? 'is-selected' : ''}" data-case-pro-branch="${branch.id}" aria-pressed="${casePro.branchPath === branch.id}">${state.lang === 'kk' ? branch.title.kk : state.lang === 'en' ? branch.title.en : branch.title.ru}</button>`).join('')}
+        </div>
+        ${casePro.branchPath ? (() => {
+          const branch = CASE_PRO_BRANCHES.find((item) => item.id === casePro.branchPath);
+          if (!branch) return '';
+          const localized = (entry) => state.lang === 'kk' ? entry.kk : state.lang === 'en' ? entry.en : entry.ru;
+          return `<section class="case-pro-branch-followup" aria-labelledby="caseProBranchQuestion">
+            <p class="case-pro-branch-reply">${localized(branch.reply)}</p>
+            <h4 id="caseProBranchQuestion" tabindex="-1">${localized(branch.question)}</h4>
+            <div class="case-pro-branch-options">${branch.options.map((option, index) => `<button type="button" class="case-pro-branch-option ${casePro.branchChoice === index ? (index === 0 ? 'is-correct' : 'is-wrong') : ''}" data-case-pro-choice="${index}" aria-pressed="${casePro.branchChoice === index}">${escapeHtml(localized(option))}</button>`).join('')}</div>
+            ${casePro.branchChoice !== null ? `<p class="case-pro-branch-feedback" role="status" aria-live="polite">${casePro.branchChoice === 0 ? localized(branch.feedback) : L('Попробуйте выбрать проверяемые сведения и не делать вывод только по неподтверждённому утверждению.', 'Тексерілетін мәліметтерді таңдаңыз және расталмаған мәлімдемеге ғана сүйеніп қорытынды жасамаңыз.', 'Choose verifiable information and avoid relying only on an unconfirmed statement.')}</p>` : ''}
+          </section>`;
+        })() : ''}
+        <button type="button" class="btn btn-outline btn-sm" id="caseProBranchClear" ${casePro.branchPath ? '' : 'hidden'}>${L('Сбросить ветку','Тармақты тазарту','Reset branch')}</button>
+      </details>` : ''}
       ${hintHtml}
       <div class="options-stack">${optionsHtml}</div>
       ${explanationHtml}
@@ -1783,6 +1835,8 @@
       casePro.answers = Array(CASE_PRO_STEPS.length).fill('');
       casePro.step = 0;
       casePro.documentDraft = '';
+      casePro.branchPath = '';
+      casePro.branchChoice = null;
       renderWorkspace();
       document.getElementById('caseProPanel')?.setAttribute('open', '');
       document.getElementById('caseProAnswer')?.focus();
@@ -1805,6 +1859,40 @@
       documentDraftStatus.textContent = saved
         ? L('Черновик очищен.','Черновик тазартылды.','Draft cleared.')
         : L('Не удалось сохранить изменение.','Өзгерісті сақтау мүмкін болмады.','Could not save the change.');
+    };
+    const caseProBranchPanel = document.getElementById('caseProBranchPanel');
+    if (caseProBranchPanel) caseProBranchPanel.querySelectorAll('[data-case-pro-branch]').forEach((button) => {
+      button.onclick = () => {
+        casePro.branchPath = CASE_PRO_BRANCHES.some((branch) => branch.id === button.dataset.caseProBranch) ? button.dataset.caseProBranch : '';
+        casePro.branchChoice = null;
+        persistCasePro();
+        renderWorkspace();
+        const panel = document.getElementById('caseProBranchPanel');
+        if (panel) panel.open = true;
+        document.getElementById('caseProBranchQuestion')?.focus();
+      };
+    });
+    if (caseProBranchPanel) caseProBranchPanel.querySelectorAll('[data-case-pro-choice]').forEach((button) => {
+      button.onclick = () => {
+        const selected = Number(button.dataset.caseProChoice);
+        const branch = CASE_PRO_BRANCHES.find((item) => item.id === casePro.branchPath);
+        casePro.branchChoice = branch && Number.isInteger(selected) && selected >= 0 && selected < branch.options.length ? selected : null;
+        persistCasePro();
+        renderWorkspace();
+        const panel = document.getElementById('caseProBranchPanel');
+        if (panel) panel.open = true;
+        document.querySelector(`[data-case-pro-choice="${casePro.branchChoice}"]`)?.focus();
+      };
+    });
+    const caseProBranchClear = document.getElementById('caseProBranchClear');
+    if (caseProBranchClear) caseProBranchClear.onclick = () => {
+      casePro.branchPath = '';
+      casePro.branchChoice = null;
+      persistCasePro();
+      renderWorkspace();
+      const panel = document.getElementById('caseProBranchPanel');
+      if (panel) panel.open = true;
+      panel?.querySelector('[data-case-pro-branch]')?.focus();
     };
 
     const hintBtn = document.getElementById('toggleHintBtn');

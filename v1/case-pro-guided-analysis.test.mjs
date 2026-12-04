@@ -21,9 +21,9 @@ test('CASE PRO provides a localized five-step analysis without replacing learner
   assert.match(workspace, /escapeHtml\(casePro\.answers\[index\]\)/);
   assert.match(workspace, /Не вводите ИИН или конфиденциальные сведения/);
   assert.doesNotMatch(workspace.slice(workspace.indexOf('const caseProInput'), workspace.indexOf('const hintBtn')), /fetch\(|supabase|saveProgress\(|saveCaseStats\(/i);
-  assert.match(page, /app\.js\?v=global-redesign-31-casepro4/);
-  assert.match(worker, /app\.js\?v=global-redesign-31-casepro4/);
-  assert.match(worker, /legal-case-learning-shell-v117-casepro4/);
+  assert.match(page, /app\.js\?v=global-redesign-31-casepro5/);
+  assert.match(worker, /app\.js\?v=global-redesign-31-casepro5/);
+  assert.match(worker, /legal-case-learning-shell-v117-casepro5/);
   assert.match(page, /case-pro-panel/);
 });
 
@@ -59,4 +59,27 @@ test('the wage-delay document exercise is localized and keeps its draft in the e
   assert.match(app, /url\.hostname !== 'adilet\.zan\.kz'/);
   assert.match(app, /Официальный текст кодекса \(англ\.\)/);
   assert.match(page, /\.case-pro-document/);
+});
+
+test('the branching wage-delay exercise keeps fictional paths and choices local without changing official progress', () => {
+  const app = read('app.js');
+  const page = read('cases.html');
+  const workspace = app.slice(app.indexOf('function renderWorkspace()'), app.indexOf('function updateScoreDisplay()'));
+  const handlers = workspace.slice(workspace.indexOf('const caseProBranchPanel'), workspace.indexOf('const hintBtn'));
+  const storage = app.slice(app.indexOf('function readCasePro(caseId)'), app.indexOf('function clearCasePro(caseId)'));
+
+  assert.equal((app.match(/id: '(?:payment-claimed|period-disputed)'/g) || []).length, 2);
+  assert.match(workspace, /Оба продолжения вымышлены/);
+  assert.match(workspace, /id="caseProBranchPanel"/);
+  assert.match(workspace, /data-case-pro-branch/);
+  assert.match(workspace, /data-case-pro-choice/);
+  assert.match(workspace, /casePro\.branchChoice === 0 \? localized\(branch\.feedback\)/);
+  assert.match(handlers, /casePro\.branchPath = CASE_PRO_BRANCHES\.some/);
+  assert.match(handlers, /casePro\.branchChoice = null/);
+  assert.match(handlers, /data-case-pro-choice/);
+  assert.doesNotMatch(handlers, /fetch\(|supabase|saveProgress\(|saveCaseStats\(/i);
+  assert.match(storage, /branchPath: validBranch \? saved\.branchPath/);
+  assert.match(storage, /branchChoice: Number\.isInteger\(saved\.branchChoice\)/);
+  assert.match(storage, /\|\| data\.branchPath/);
+  assert.match(page, /\.case-pro-branch-options/);
 });
