@@ -27,7 +27,7 @@ test('CASE PRO coverage reviewer reports complete fixture and its format boundar
   assert.equal(result.checks.find(check => check.id === 'branchingExercise').value, '2 branches · lc-1 only');
 });
 
-test('CASE PRO coverage reviewer detects the current mismatch with the 150-case claim', () => {
+test('CASE PRO coverage reviewer counts every published data batch and verified English translation', () => {
   const homepage = read('index.html');
   const result = summarizeCaseProSources({
     homepage,
@@ -40,12 +40,23 @@ test('CASE PRO coverage reviewer detects the current mismatch with the 150-case 
   const catalog = result.checks.find(check => check.id === 'catalogCoverage');
   const english = result.checks.find(check => check.id === 'englishCoverage');
   const homepageCount = result.checks.find(check => check.id === 'homepageCount');
-  assert.equal(catalog.passed, false);
-  assert.equal(catalog.value, '16/150');
-  assert.equal(english.passed, false);
-  assert.equal(english.value, '16/150');
-  assert.equal(homepageCount.passed, false);
-  assert.match(homepageCount.value, /150 displayed · 16 bundled/);
+  assert.equal(catalog.passed, true);
+  assert.equal(catalog.value, '150/150');
+  assert.equal(english.passed, true);
+  assert.equal(english.value, '150/150');
+  assert.equal(homepageCount.passed, true);
+  assert.equal(homepageCount.value, '150 displayed · 150 bundled');
+});
+
+test('CASE PRO coverage reviewer rejects incomplete JSON catalog batches', () => {
+  const fixture = fullCoverageFixture();
+  fixture.catalog = `const INITIAL_CASES = []; INITIAL_CASES.push(...[{"id":"v5-1","status":"published"},{"id":"v5-2","status":"draft"}]);`;
+  fixture.translations = "'v5-1': Object.freeze({})";
+  fixture.homepage = '<strong id="statCasesCount">1</strong>';
+  const result = summarizeCaseProSources(fixture);
+  assert.equal(result.checks.find(check => check.id === 'catalogCoverage').value, '1/150');
+  assert.equal(result.checks.find(check => check.id === 'englishCoverage').value, '1/150');
+  assert.equal(result.checks.find(check => check.id === 'homepageCount').passed, false);
 });
 
 test('CASE PRO admin management is permission gated and reads only bounded public same-origin source', () => {

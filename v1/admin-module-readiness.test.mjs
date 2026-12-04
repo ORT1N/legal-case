@@ -53,7 +53,7 @@ test('admin cards distinguish working tools from modules that are not connected 
     assert.match(script, new RegExp(`Object\\.assign\\(copy\\.${language}, \\{ moduleStatusReady:`));
   }
   assert.match(html, /admin\.css\?v=admin-media-library-1/);
-  assert.match(html, /admin\.js\?v=admin-case-pro-review-1/);
+  assert.match(html, /admin\.js\?v=admin-case-pro-review-2/);
   assert.match(html, /id="caseProReviewPanel"/);
   assert.match(html, /caseProReviewMetrics/);
   assert.match(css, /\.module-status\[data-module-status="ready"\]/);
