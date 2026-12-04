@@ -50,11 +50,12 @@
     const params = new URLSearchParams(location.search);
     const query = params.get('lang');
     if (['kk', 'ru', 'en'].includes(query)) return query;
+    const pageLanguage = document.documentElement.lang.toLowerCase().slice(0, 2);
+    if (pageLanguage === 'en') return 'en';
     try {
       const stored = localStorage.getItem('lc_lang');
       if (['kk', 'ru', 'en'].includes(stored)) return stored;
     } catch { /* Use the page language when local storage is unavailable. */ }
-    const pageLanguage = document.documentElement.lang.toLowerCase().slice(0, 2);
     return ['kk', 'ru', 'en'].includes(pageLanguage) ? pageLanguage : 'kk';
   }
 

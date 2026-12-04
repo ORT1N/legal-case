@@ -39,6 +39,6 @@ test('personal hero resumes only the last published case and uses versioned offl
   assert.match(read('en.html'), /ed-home\.css\?v=home-cloud-account-1/);
   assert.match(read('index.html'), /ed-home\.js\?v=global-redesign-5/);
   assert.match(read('en.html'), /ed-home\.js\?v=global-redesign-5/);
-  assert.match(read('sw.js'), /legal-case-learning-shell-v101/);
+  assert.match(read('sw.js'), /legal-case-learning-shell-v102/);
   assert.match(read('sw.js'), /app\.js\?v=global-redesign-27/);
 });
