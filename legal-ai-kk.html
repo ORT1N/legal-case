@@ -13,6 +13,10 @@
   <link rel="stylesheet" href="card-system.css?v=card-system-2">
   <link rel="stylesheet" href="breadcrumbs.css?v=breadcrumbs-1">
   <link rel="stylesheet" href="site-footer.css?v=1">
+  <link rel="stylesheet" href="legal-ai.css?v=secure-ai-1">
+  <script defer src="vendor/supabase-js-2.120.0.js"></script>
+  <script defer src="cloud-config.js?v=production-1"></script>
+  <script defer src="legal-ai-client.js?v=secure-ai-1"></script>
 </head>
 <body class="theme-navy">
   <a class="skip-link" href="#mainContent">Мазмұнға өту</a>
@@ -40,13 +44,26 @@
   <main class="container section" id="mainContent" tabindex="-1">
     <div class="section-head">
       <p>LEGAL AI</p>
-      <h1>Құқықтық дереккөздер</h1>
-      <p>ЖИ көмекшісі әзірге өшірулі. Құқық нормасын ресми дереккөзден тексеріңіз.</p>
+      <h1>Құқықтық дереккөздер және оқу көмекшісі</h1>
+      <p>Заң нормасын ресми дереккөзден тексеріңіз. LEGAL AI іске қосылмаса, бұл жерде де көрсетіледі.</p>
     </div>
     <ul>
       <li><a href="https://adilet.zan.kz/kaz/" rel="noopener noreferrer">Қазақстан заңнамасы · Әділет</a></li>
       <li><a href="https://egov.kz/cms/kk" rel="noopener noreferrer">Мемлекеттік қызметтер · eGov</a></li>
     </ul>
+    <section class="legal-ai-panel" aria-labelledby="legalAiTitle">
+      <h2 id="legalAiTitle" data-ai="title">LEGAL AI — оқу көмекшісі</h2>
+      <p data-ai="notice">Бұл — оқу құралы, заңгердің кеңесі емес. Нақты жағдай, құпия мәлімет, құпиясөз немесе ЖСН жібермеңіз. Сұрақ жібергенде оның мәтіні жауап жасау үшін OpenAI қызметіне беріледі. Сайт чат тарихын сақтамайды. Жауапты ресми дереккөзден тексеріңіз.</p>
+      <p id="legalAiStatus" class="legal-ai-status" role="status" aria-live="polite" data-ai="checking">Қауіпсіз AI қызметінің күйі тексерілуде…</p>
+      <a id="legalAiLogin" class="btn btn-outline" href="cloud-auth.html" data-ai="login" hidden>Жалғастыру үшін аккаунтқа кіріңіз</a>
+      <form id="legalAiForm" class="legal-ai-form" hidden>
+        <label for="legalAiQuestion" data-ai="questionLabel">Гипотетикалық сұрақ</label>
+        <textarea id="legalAiQuestion" name="question" maxlength="1400" rows="5" required data-ai-placeholder="questionPlaceholder" placeholder="Жеке деректерсіз жалпы сұрақ қойыңыз"></textarea>
+        <label class="legal-ai-consent"><input id="legalAiConsent" type="checkbox" required><span data-ai="consent">Жауап дайындау үшін тек осы сұрақ мәтінін OpenAI қызметіне жіберуге келісемін.</span></label>
+        <button id="legalAiSubmit" class="btn btn-gold" type="submit" data-ai="send">Сұрақты жіберу</button>
+      </form>
+      <ol id="legalAiMessages" class="legal-ai-messages" aria-live="polite"></ol>
+    </section>
     <a class="btn btn-outline" href="index.html?lang=kk">Басты бетке оралу</a>
   </main>
   <script src="legal-icons.js?v=icons-1"></script>
