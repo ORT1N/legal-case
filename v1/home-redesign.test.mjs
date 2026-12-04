@@ -20,7 +20,7 @@ test('Kazakh/Russian and English homepages share the redesign assets', () => {
 
 test('all public content pages load the shared global design tokens', () => {
   const publicPages = [
-    'academy-preview.html', 'cases.html', 'cloud-auth.html', 'en.html', 'faq.html',
+    'academy-preview.html', 'cases.html', 'cloud-auth.html', 'en.html', 'faq.html', 'legal-shield.html',
     'goals.html', 'index.html', 'legal-code.html', 'methodology.html', 'project.html', 'team.html',
   ];
 
