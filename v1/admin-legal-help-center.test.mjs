@@ -34,7 +34,7 @@ test('admin review rechecks the existing server permission and renders only as t
   assert.match(html, /id="legalHelpLocale"/);
   assert.match(html, /id="legalHelpTopic"/);
   assert.match(html, /id="legalHelpAdminSearch"/);
-  assert.ok(html.indexOf('legal-help-data.js?v=1') < html.indexOf('admin.js?v=admin-certificate-review-1'));
+  assert.ok(html.indexOf('legal-help-data.js?v=1') < html.indexOf('admin.js?v=admin-legal-ai-review-1'));
   assert.match(data, /Never send an IIN to LEGAL AI/);
   assert.match(css, /\.legal-help-entry h3/);
   assert.match(css, /\.legal-help-toolbar \{ grid-template-columns: minmax\(0, 1fr\); \}/);

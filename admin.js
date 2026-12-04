@@ -105,7 +105,10 @@
   Object.assign(copy.kk, { certificateReviewTitle:'Сертификат қауіпсіздігіне шолу',certificateReviewIntro:'Шынайылығы тексерілмейтін сертификаттардың берілмеуін, ескі жергілікті жазбалардың сақталуын және құпия өрістердің маскалануын тексереді.',certificateReviewOpen:'Сертификат қауіпсіздігін тексеру',certificateReviewClose:'Модульдерге оралу',certificateReviewRefresh:'Қайта тексеру',certificateReviewLoading:'Сертификат қауіпсіздігі тексерілуде…',certificateReviewReady:'Сертификат қауіпсіздігінің бастапқы шолуы аяқталды.',certificateReviewIncomplete:'Қауіпсіздік бастапқы белгілерінің кейбірі табылмады.',certificateReviewUnavailable:'Модуль құқығын немесе сертификат кодын тексеру мүмкін болмады.',certificateIssueDisabled:'Тексерілмейтін құжат беру өшірілген',certificateLegacy:'Ескі оқу жазбалары сақталып, ресми емес деп белгіленген',certificateTruth:'Құжаттың мәртебесі анық көрсетілген',certificateMask:'ЖСН тек соңғы төрт таңбамен көрсетіледі',certificateEscape:'Жеке өрістер қауіпсіз өңделеді',certificateReadOnly:'Қаралатын код жазбаларды өзгертпейді',certificateScope:'Тек app.js ашық бастапқы коды оқылады; пайдаланушы профилі, ИИН/ЖСН мәндері, оқу нәтижелері мен дерекқор қаралмайды.' });
   Object.assign(copy.ru, { certificateReviewTitle:'Проверка безопасности сертификатов',certificateReviewIntro:'Проверяет, что неподтверждённые сертификаты не выдаются, старые локальные записи сохраняются и конфиденциальные поля маскируются.',certificateReviewOpen:'Проверить безопасность сертификатов',certificateReviewClose:'К модулям',certificateReviewRefresh:'Проверить снова',certificateReviewLoading:'Проверяем безопасность сертификатов…',certificateReviewReady:'Базовая проверка безопасности сертификатов завершена.',certificateReviewIncomplete:'Некоторые признаки безопасной работы с сертификатами не найдены.',certificateReviewUnavailable:'Не удалось проверить право модуля или код сертификатов.',certificateIssueDisabled:'Выдача неподтверждённых документов отключена',certificateLegacy:'Старые учебные записи сохраняются как неподтверждённые',certificateTruth:'Статус документа раскрыт явно',certificateMask:'ИИН показывается только последними четырьмя цифрами',certificateEscape:'Личные поля экранируются при выводе',certificateReadOnly:'Проверка не изменяет записи',certificateScope:'Читается только публичный исходный код app.js; профили, значения ИИН, результаты обучения и база данных не читаются.' });
   Object.assign(copy.en, { certificateReviewTitle:'Certificate safety review',certificateReviewIntro:'Checks that unverifiable certificates cannot be issued, legacy local records are preserved, and sensitive fields are masked.',certificateReviewOpen:'Review certificate safety',certificateReviewClose:'Back to modules',certificateReviewRefresh:'Check again',certificateReviewLoading:'Checking certificate safety…',certificateReviewReady:'The certificate-safety baseline review is complete.',certificateReviewIncomplete:'Some certificate-safety indicators were not found.',certificateReviewUnavailable:'Could not verify module access or certificate source.',certificateIssueDisabled:'Unverified document issuance is disabled',certificateLegacy:'Legacy learning records are preserved as unverified',certificateTruth:'Document status is clearly disclosed',certificateMask:'IIN is limited to its last four digits',certificateEscape:'Personal fields are safely escaped',certificateReadOnly:'The reviewed code does not change records',certificateScope:'Only the public app.js source is read; user profiles, IIN values, learning results, and the database are not accessed.' });
-  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'academy-management', 'campus-management', 'university-management', 'exam-management', 'certificate-center', 'resource-control', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management', 'news-center', 'media-library']);
+  Object.assign(copy.kk, { aiReviewTitle:'LEGAL AI қауіпсіздігіне шолу',aiReviewIntro:'Жария ескертулерді, сұрақ алдындағы келісімді, ЖСН-ді сүзуді, аккаунт тексеруін және серверлік құпия кілтті тексереді. API кілтінің мәні оқылмайды және AI сұрағы жіберілмейді.',aiReviewOpen:'LEGAL AI тексеру',aiReviewClose:'Модульдерге оралу',aiReviewRefresh:'Қайта тексеру',aiReviewLoading:'LEGAL AI жария коды тексерілуде…',aiReviewReady:'LEGAL AI бастапқы қауіпсіздік шолуы аяқталды.',aiReviewIncomplete:'LEGAL AI қауіпсіздік бастапқы белгілерінің кейбірі табылмады.',aiReviewUnavailable:'Модуль құқығын немесе жария LEGAL AI бастапқы кодын тексеру мүмкін болмады.',aiNotices:'KZ/RU/EN қауіпсіздік ескертулері',aiConsent:'Сұрақ жіберуге айқын келісім',aiIin:'ЖСН-ге ұқсас нөмір сұрақты жібермей тоқтатады',aiAuth:'Сұраққа дейін аккаунт тексеріледі',aiClientSafety:'Клиентте құпия кілт не сұхбат сақтау жоқ',aiServerAuth:'Сервер қолданушыны тексереді',aiInputBounds:'Сервердегі кіріс шегі мен валидация',aiSecretGate:'API кілті сервер құпиясында және өшіру жалаушасымен қорғалған',aiNoStorage:'Жауап сақталмайды, шектеу RPC арқылы',aiBudget:'Жауап пен уақыт шектері',aiScope:'Тек үш жарияланған бет, клиент скрипті және ашық сервер handler коды тексеріледі. Бұл API кілтінің бар-жоғын/мәнін, Supabase ортасын немесе нақты API қолжетімділігін тексермейді.' });
+  Object.assign(copy.ru, { aiReviewTitle:'Проверка безопасности LEGAL AI',aiReviewIntro:'Проверяет публичные предупреждения, согласие перед отправкой вопроса, фильтр ИИН, проверку аккаунта и секретный ключ на сервере. Значение API-ключа не читается, запрос к AI не отправляется.',aiReviewOpen:'Проверить LEGAL AI',aiReviewClose:'К модулям',aiReviewRefresh:'Проверить снова',aiReviewLoading:'Проверяем публичный код LEGAL AI…',aiReviewReady:'Базовая проверка безопасности LEGAL AI завершена.',aiReviewIncomplete:'Некоторые признаки безопасности LEGAL AI не найдены.',aiReviewUnavailable:'Не удалось проверить право модуля или опубликованный код LEGAL AI.',aiNotices:'Предупреждения KZ/RU/EN',aiConsent:'Явное согласие перед отправкой вопроса',aiIin:'ИИН-похожий номер останавливает отправку',aiAuth:'Аккаунт проверяется до вопроса',aiClientSafety:'В клиенте нет ключа и сохранения переписки',aiServerAuth:'Сервер проверяет пользователя',aiInputBounds:'Ограничение и проверка входных данных',aiSecretGate:'API-ключ хранится на сервере и закрыт флагом выключения',aiNoStorage:'Ответ не сохраняется; лимит через RPC',aiBudget:'Ограничения времени и объёма ответа',aiScope:'Проверяются только три публичные страницы, клиентский скрипт и доступный исходный код обработчика. Значение/наличие API-ключа, среда Supabase и фактическая доступность API не проверяются.' });
+  Object.assign(copy.en, { aiReviewTitle:'LEGAL AI security review',aiReviewIntro:'Checks public notices, consent before question submission, IIN filtering, account verification, and server-side secret handling. The API key value is never read and no AI request is sent.',aiReviewOpen:'Review LEGAL AI',aiReviewClose:'Back to modules',aiReviewRefresh:'Check again',aiReviewLoading:'Checking public LEGAL AI source…',aiReviewReady:'The LEGAL AI security baseline review is complete.',aiReviewIncomplete:'Some LEGAL AI security indicators were not found.',aiReviewUnavailable:'Could not verify module access or published LEGAL AI source.',aiNotices:'KZ/RU/EN safety notices',aiConsent:'Explicit question-submission consent',aiIin:'IIN-like numbers stop submission',aiAuth:'Account checked before asking',aiClientSafety:'No client key or stored conversations',aiServerAuth:'Server verifies the user',aiInputBounds:'Server input bounds and validation',aiSecretGate:'Server-only API key with an explicit off switch',aiNoStorage:'Answers are not stored; quota uses RPC',aiBudget:'Response and time limits',aiScope:'Only three published pages, the client script, and the publicly served function entrypoint are checked. API-key value/existence, Supabase runtime configuration, and live API availability are not checked.' });
+  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'academy-management', 'campus-management', 'university-management', 'exam-management', 'certificate-center', 'legal-ai-control', 'resource-control', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management', 'news-center', 'media-library']);
   const groups = [
     ['groupOverview',['admin-dashboard']],
     ['groupUsers',['user-management','role-management','access-center']],
@@ -210,6 +213,7 @@
     byId('universityReviewPanel').hidden = true;
     byId('examReviewPanel').hidden = true;
     byId('certificateReviewPanel').hidden = true;
+    byId('legalAiReviewPanel').hidden = true;
     byId('resourceReviewPanel').hidden = true;
     byId('roleCatalogPanel').hidden = true;
     for (const view of views) byId(view).hidden = view !== id;
@@ -549,6 +553,15 @@
       action.textContent = t('certificateReviewOpen');
       action.dataset.moduleAction = 'certificate-center';
       action.addEventListener('click', () => openCertificateReview(action));
+      card.append(action);
+    }
+    if (module.slug === 'legal-ai-control') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.textContent = t('aiReviewOpen');
+      action.dataset.moduleAction = 'legal-ai-control';
+      action.addEventListener('click', () => openLegalAiReview(action));
       card.append(action);
     }
     if (module.slug === 'resource-control') {
@@ -902,7 +915,7 @@
     shieldReviewBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','campusReviewPanel','universityReviewPanel','examReviewPanel','certificateReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','campusReviewPanel','universityReviewPanel','examReviewPanel','certificateReviewPanel','legalAiReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('shieldReviewPanel').hidden = false;
     byId('shieldReviewRefresh').focus();
     await loadShieldReview();
@@ -944,7 +957,7 @@
     campusReviewBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','roleCatalogPanel','campusReviewPanel','universityReviewPanel','examReviewPanel','certificateReviewPanel','resourceReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','roleCatalogPanel','campusReviewPanel','universityReviewPanel','examReviewPanel','certificateReviewPanel','legalAiReviewPanel','resourceReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('campusReviewPanel').hidden = false;
     byId('campusReviewRefresh').focus();
     await loadCampusReview();
@@ -999,7 +1012,7 @@
     universityReviewBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','roleCatalogPanel','campusReviewPanel','universityReviewPanel','examReviewPanel','certificateReviewPanel','resourceReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','roleCatalogPanel','campusReviewPanel','universityReviewPanel','examReviewPanel','certificateReviewPanel','legalAiReviewPanel','resourceReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('universityReviewPanel').hidden = false;
     byId('universityReviewRefresh').focus();
     await loadUniversityReview();
@@ -1008,6 +1021,7 @@
     byId('universityReviewPanel').hidden = true;
     byId('examReviewPanel').hidden = true;
     byId('certificateReviewPanel').hidden = true;
+    byId('legalAiReviewPanel').hidden = true;
     byId('moduleGroups').hidden = false;
     byId('moduleNotice').hidden = false;
     (universityReviewBackFocus?.isConnected ? universityReviewBackFocus : byId('refreshModules')).focus();
@@ -1056,7 +1070,7 @@
     examReviewBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','roleCatalogPanel','campusReviewPanel','universityReviewPanel','examReviewPanel','certificateReviewPanel','resourceReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','roleCatalogPanel','campusReviewPanel','universityReviewPanel','examReviewPanel','certificateReviewPanel','legalAiReviewPanel','resourceReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('examReviewPanel').hidden = false;
     byId('examReviewRefresh').focus();
     await loadExamReview();
@@ -1064,6 +1078,7 @@
   function closeExamReview() {
     byId('examReviewPanel').hidden = true;
     byId('certificateReviewPanel').hidden = true;
+    byId('legalAiReviewPanel').hidden = true;
     byId('moduleGroups').hidden = false;
     byId('moduleNotice').hidden = false;
     (examReviewBackFocus?.isConnected ? examReviewBackFocus : byId('refreshModules')).focus();
@@ -1112,13 +1127,14 @@
     certificateReviewBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','roleCatalogPanel','campusReviewPanel','universityReviewPanel','examReviewPanel','certificateReviewPanel','resourceReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','roleCatalogPanel','campusReviewPanel','universityReviewPanel','examReviewPanel','certificateReviewPanel','legalAiReviewPanel','resourceReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('certificateReviewPanel').hidden = false;
     byId('certificateReviewRefresh').focus();
     await loadCertificateReview();
   }
   function closeCertificateReview() {
     byId('certificateReviewPanel').hidden = true;
+    byId('legalAiReviewPanel').hidden = true;
     byId('moduleGroups').hidden = false;
     byId('moduleNotice').hidden = false;
     (certificateReviewBackFocus?.isConnected ? certificateReviewBackFocus : byId('refreshModules')).focus();
@@ -1148,6 +1164,61 @@
     }
   }
 
+  let legalAiReviewBackFocus = null;
+  let summarizeLegalAiControl = null;
+  const legalAiReviewSourceNames = new Set(['legal-ai-kk.html','legal-ai-ru.html','legal-ai-en.html','legal-ai-client.js','supabase/functions/legal-ai/index.ts']);
+  async function fetchLegalAiReviewSource(path) {
+    if (!legalAiReviewSourceNames.has(path)) throw new Error('path');
+    const url = new URL(path, location.href);
+    if (url.origin !== location.origin) throw new Error('origin');
+    const response = await fetch(url, { cache:'no-store', credentials:'omit', redirect:'error' });
+    if (!response.ok) throw new Error('source');
+    const source = await response.text();
+    if (source.length > 1_000_000) throw new Error('source size');
+    return source;
+  }
+  async function openLegalAiReview(button) {
+    if (!activeModules.some(module => module.slug === 'legal-ai-control')) return;
+    legalAiReviewBackFocus = button;
+    byId('moduleGroups').hidden = true;
+    byId('moduleNotice').hidden = true;
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','roleCatalogPanel','campusReviewPanel','universityReviewPanel','examReviewPanel','certificateReviewPanel','legalAiReviewPanel','resourceReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    byId('legalAiReviewPanel').hidden = false;
+    byId('legalAiReviewRefresh').focus();
+    await loadLegalAiReview();
+  }
+  function closeLegalAiReview() {
+    byId('legalAiReviewPanel').hidden = true;
+    byId('moduleGroups').hidden = false;
+    byId('moduleNotice').hidden = false;
+    (legalAiReviewBackFocus?.isConnected ? legalAiReviewBackFocus : byId('refreshModules')).focus();
+  }
+  async function loadLegalAiReview() {
+    byId('legalAiReviewStatus').textContent = t('aiReviewLoading');
+    byId('legalAiReviewMetrics').replaceChildren();
+    try {
+      const { data, error } = await client.rpc('lc_my_admin_modules');
+      if (error || !Array.isArray(data) || !data.some(module => module.slug === 'legal-ai-control')) throw new Error('permission');
+      const [kk, ru, en, clientSource, server] = await Promise.all(['legal-ai-kk.html','legal-ai-ru.html','legal-ai-en.html','legal-ai-client.js','supabase/functions/legal-ai/index.ts'].map(fetchLegalAiReviewSource));
+      if (!summarizeLegalAiControl) summarizeLegalAiControl = (await import('./admin-legal-ai-core.mjs')).summarizeLegalAiControl;
+      const summary = summarizeLegalAiControl({ pages:{ kk,ru,en }, client:clientSource, server });
+      const labels = { notices:'aiNotices', consent:'aiConsent', clientIin:'aiIin', clientAuth:'aiAuth', noBrowserKeyOrStorage:'aiClientSafety', userAuth:'aiServerAuth', boundedAndGuarded:'aiInputBounds', serverConfigured:'aiSecretGate', noAnswerStorage:'aiNoStorage', boundedOutput:'aiBudget' };
+      const fragment = document.createDocumentFragment();
+      for (const check of summary.checks) {
+        const item = document.createElement('li'); item.className = 'health-item report-metric';
+        const label = document.createElement('strong'); label.textContent = t(labels[check.id]);
+        const detail = document.createElement('span');
+        const count = /^\d+\/\d+$/.test(check.value) ? ` · ${check.value}` : '';
+        detail.textContent = `${t(check.passed ? 'designReviewYes' : 'designReviewNo')}${count}`;
+        item.append(label, detail); fragment.append(item);
+      }
+      byId('legalAiReviewMetrics').append(fragment);
+      byId('legalAiReviewStatus').textContent = t(summary.ready ? 'aiReviewReady' : 'aiReviewIncomplete');
+    } catch {
+      byId('legalAiReviewStatus').textContent = t('aiReviewUnavailable');
+    }
+  }
+
   let resourceReviewBackFocus = null;
   let summarizeResources = null;
   const resourceReviewSourceNames = new Set(['sw.js', 'manifest.webmanifest']);
@@ -1166,7 +1237,7 @@
     resourceReviewBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','campusReviewPanel','universityReviewPanel','examReviewPanel','certificateReviewPanel','roleCatalogPanel','resourceReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','campusReviewPanel','universityReviewPanel','examReviewPanel','certificateReviewPanel','legalAiReviewPanel','roleCatalogPanel','resourceReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('resourceReviewPanel').hidden = false;
     byId('resourceReviewRefresh').focus();
     await loadResourceReview();
@@ -1229,7 +1300,7 @@
     newsReviewBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','campusReviewPanel','universityReviewPanel','examReviewPanel','certificateReviewPanel','resourceReviewPanel','roleCatalogPanel','newsReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','campusReviewPanel','universityReviewPanel','examReviewPanel','certificateReviewPanel','legalAiReviewPanel','resourceReviewPanel','roleCatalogPanel','newsReviewPanel'].forEach(id => { byId(id).hidden = true; });
     byId('newsReviewPanel').hidden = false;
     byId('newsReviewRefresh').focus();
     await loadNewsReview();
@@ -1406,7 +1477,7 @@
     mediaLibraryBackFocus = button;
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
-    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','campusReviewPanel','universityReviewPanel','examReviewPanel','certificateReviewPanel','resourceReviewPanel','roleCatalogPanel','newsReviewPanel','mediaLibraryPanel'].forEach(id => { byId(id).hidden = true; });
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','campusReviewPanel','universityReviewPanel','examReviewPanel','certificateReviewPanel','legalAiReviewPanel','resourceReviewPanel','roleCatalogPanel','newsReviewPanel','mediaLibraryPanel'].forEach(id => { byId(id).hidden = true; });
     byId('mediaLibraryPanel').hidden = false;
     byId('mediaLibraryRefresh').focus();
     await loadMediaLibrary();
@@ -2760,6 +2831,10 @@
         certificateReviewBackFocus = document.querySelector('[data-module-action="certificate-center"]');
         loadCertificateReview();
       }
+      if (!byId('legalAiReviewPanel').hidden) {
+        legalAiReviewBackFocus = document.querySelector('[data-module-action="legal-ai-control"]');
+        loadLegalAiReview();
+      }
       if (!byId('resourceReviewPanel').hidden) {
         resourceReviewBackFocus = document.querySelector('[data-module-action="resource-control"]');
         loadResourceReview();
@@ -2862,6 +2937,8 @@
     byId('examReviewRefresh').addEventListener('click', loadExamReview);
     byId('closeCertificateReview').addEventListener('click', closeCertificateReview);
     byId('certificateReviewRefresh').addEventListener('click', loadCertificateReview);
+    byId('closeLegalAiReview').addEventListener('click', closeLegalAiReview);
+    byId('legalAiReviewRefresh').addEventListener('click', loadLegalAiReview);
     byId('closeResourceReview').addEventListener('click', closeResourceReview);
     byId('resourceReviewRefresh').addEventListener('click', loadResourceReview);
     byId('closeNewsReview').addEventListener('click', closeNewsReview);
