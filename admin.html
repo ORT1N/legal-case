@@ -25,7 +25,7 @@
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
-  <script defer src="admin.js?v=admin-certificate-review-1"></script>
+  <script defer src="admin.js?v=admin-legal-ai-review-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -357,6 +357,15 @@
         <div class="health-toolbar"><p id="certificateReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="certificateReviewRefresh" class="button secondary" type="button" data-copy="certificateReviewRefresh">Проверить снова</button></div>
         <ul id="certificateReviewMetrics" class="health-list" aria-live="polite"></ul>
         <p class="muted small" data-copy="certificateScope">Читается только публичный исходный код app.js; профили, значения ИИН, результаты обучения и база данных не читаются.</p>
+      </section>
+      <section id="legalAiReviewPanel" class="panel health-panel" hidden aria-labelledby="aiReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="aiReviewTitle" data-copy="aiReviewTitle">Проверка безопасности LEGAL AI</h2><p class="muted" data-copy="aiReviewIntro">Проверяет публичные предупреждения, согласие перед отправкой вопроса, фильтр ИИН, проверку аккаунта и секретный ключ на сервере. Значение API-ключа не читается, запрос к AI не отправляется.</p></div>
+          <button id="closeLegalAiReview" class="button secondary" type="button" data-copy="aiReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="legalAiReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="legalAiReviewRefresh" class="button secondary" type="button" data-copy="aiReviewRefresh">Проверить снова</button></div>
+        <ul id="legalAiReviewMetrics" class="health-list" aria-live="polite"></ul>
+        <p class="muted small" data-copy="aiScope">Проверяются только три публичные страницы, клиентский скрипт и доступный исходный код обработчика. Значение/наличие API-ключа, среда Supabase и фактическая доступность API не проверяются.</p>
       </section>
       <section id="resourceReviewPanel" class="panel health-panel" hidden aria-labelledby="resourceReviewTitle">
         <div class="translation-heading">

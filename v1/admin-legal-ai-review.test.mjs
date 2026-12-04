@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { summarizeLegalAiControl } from '../admin-legal-ai-core.mjs';
+
+const read=path=>readFileSync(new URL(`../${path}`,import.meta.url),'utf8');
+const sources=()=>({
+  pages:{kk:read('legal-ai-kk.html'),ru:read('legal-ai-ru.html'),en:read('legal-ai-en.html')},
+  client:read('legal-ai-client.js'),
+  server:read('supabase/functions/legal-ai/index.ts')
+});
+
+test('LEGAL AI control review confirms consent, IIN filtering, account checks, and server-only key handling',()=>{
+  const result=summarizeLegalAiControl(sources());
+  assert.equal(result.ready,true);
+  assert.equal(result.passedCount,10);
+  assert.deepEqual(result.noticeLocales,{kk:true,ru:true,en:true});
+  assert.deepEqual(result.consentLocales,{kk:true,ru:true,en:true});
+  assert.equal(result.clientIin,true);
+  assert.equal(result.clientAuth,true);
+  assert.equal(result.userAuth,true);
+  assert.equal(result.boundedAndGuarded,true);
+  assert.equal(result.serverConfigured,true);
+  assert.equal(result.noAnswerStorage,true);
+});
+
+test('LEGAL AI review fails closed if consent, IIN blocking, verified auth, no-store, or backend gate regresses',()=>{
+  const input=sources();
+  input.pages.en=input.pages.en.replace('id="legalAiConsent" type="checkbox" required','id="legalAiConsent" type="checkbox"');
+  input.client=input.client.replace("setStatus('iin', 'error')", "setStatus('ready', 'ready')");
+  input.server=input.server.replace('store: false','store: true');
+  input.server=input.server.replace('withSupabase({ auth: "user" }','withSupabase({ auth: "none" }');
+  const result=summarizeLegalAiControl(input);
+  assert.equal(result.ready,false);
+  assert.equal(result.consentLocales.en,false);
+  assert.equal(result.clientIin,false);
+  assert.equal(result.userAuth,false);
+  assert.equal(result.noAnswerStorage,false);
+});
+
+test('LEGAL AI CONTROL rechecks its grant and reads only fixed public source files',()=>{
+  const migration=read('supabase/migrations/20261202140000_admin_module_access.sql');
+  const script=read('admin.js');
+  const html=read('admin.html');
+  assert.match(migration,/\('legal-ai-control', 'LEGAL AI CONTROL'\)/);
+  assert.match(script,/module\.slug === 'legal-ai-control'/);
+  assert.match(script,/data\.some\(module => module\.slug === 'legal-ai-control'\)/);
+  assert.match(script,/const legalAiReviewSourceNames = new Set\(\['legal-ai-kk\.html','legal-ai-ru\.html','legal-ai-en\.html','legal-ai-client\.js','supabase\/functions\/legal-ai\/index\.ts'\]\)/);
+  assert.match(html,/id="legalAiReviewPanel"[^>]*hidden/);
+  assert.match(html,/admin\.js\?v=admin-legal-ai-review-1/);
+  assert.match(script,/admin-legal-ai-core\.mjs/);
+  const start=script.indexOf('async function loadLegalAiReview');
+  const end=script.indexOf('\n  let resourceReviewBackFocus',start);
+  assert.ok(start>=0&&end>start);
+  assert.match(script.slice(start,end),/client\.rpc\('lc_my_admin_modules'\)/);
+  const sourceStart=script.indexOf('async function fetchLegalAiReviewSource');
+  const sourceEnd=script.indexOf('\n  async function openLegalAiReview',sourceStart);
+  assert.ok(sourceStart>=0&&sourceEnd>sourceStart);
+  assert.match(script.slice(sourceStart,sourceEnd),/credentials:'omit'/);
+  assert.match(script.slice(sourceStart,sourceEnd),/redirect:'error'/);
+  assert.doesNotMatch(script.slice(start,end),/api\.openai\.com|functions\.invoke|OPENAI_API_KEY|\.from\(|localStorage|sessionStorage|\.insert\(/i);
+  for(const locale of ['kk','ru','en']) assert.match(script,new RegExp(`Object\\.assign\\(copy\\.${locale}, \\{ aiReviewTitle:`));
+});
