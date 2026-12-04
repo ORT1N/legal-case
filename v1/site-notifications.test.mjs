@@ -22,9 +22,9 @@ test('public settings show a localized badge for a new verified site release', (
   assert.match(css, /\.lc-site-notice/);
   assert.match(css, /\.lc-site-notice a:focus-visible/);
   assert.match(css, /\.lc-site-notice-dot/);
-  assert.match(worker, /legal-case-learning-shell-v123/);
+  assert.match(worker, /legal-case-learning-shell-v124/);
   assert.match(worker, /visual\.js\?v=design-system-8/);
-  assert.match(worker, /visual\.css\?v=global-redesign-6/);
+  assert.match(worker, /visual\.css\?v=global-redesign-7/);
 });
 
 test('all public pages load the versioned notification-capable settings and styles', () => {
@@ -32,6 +32,6 @@ test('all public pages load the versioned notification-capable settings and styl
   for (const page of pages) {
     const html = read(page);
     assert.match(html, /visual\.js\?v=design-system-8/, `${page} is missing updated settings`);
-    assert.match(html, /visual\.css\?v=global-redesign-6/, `${page} is missing notification styles`);
+    assert.match(html, /visual\.css\?v=global-redesign-7/, `${page} is missing notification styles`);
   }
 });
