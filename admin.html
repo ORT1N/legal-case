@@ -25,7 +25,7 @@
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
-  <script defer src="admin.js?v=admin-case-review-1"></script>
+  <script defer src="admin.js?v=admin-responsibility-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -286,6 +286,15 @@
         </div>
         <div class="health-toolbar"><p id="privacyReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="privacyReviewRefresh" class="button secondary" type="button" data-copy="privacyReviewRefresh">Проверить снова</button></div>
         <ul id="privacyReviewMetrics" class="health-list" aria-live="polite"></ul>
+      </section>
+      <section id="responsibilityReviewPanel" class="panel health-panel" hidden aria-labelledby="responsibilityReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="responsibilityReviewTitle" data-copy="responsibilityReviewTitle">Обзор ответственного использования</h2><p class="muted" data-copy="responsibilityReviewIntro">Проверяются основные публичные предупреждения об AI, SHIELD и приватности. Это не юридическая экспертиза и не чтение аккаунтов или учебных записей.</p></div>
+          <button id="closeResponsibilityReview" class="button secondary" type="button" data-copy="responsibilityReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="responsibilityReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="responsibilityReviewRefresh" class="button secondary" type="button" data-copy="responsibilityReviewRefresh">Проверить снова</button></div>
+        <ul id="responsibilityReviewMetrics" class="health-list" aria-live="polite"></ul>
+        <p class="muted small" data-copy="responsibilityScope">Проверяется только опубликованный код и текст; это не проверка всего поведения, внешнего провайдера или юридического соответствия.</p>
       </section>
     </section>
 
