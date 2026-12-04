@@ -33,6 +33,12 @@
 .case-pro-review{margin-top:16px;padding:14px;border-radius:10px;background:rgba(196,157,63,.1)}
 .case-pro-review li{margin:10px 0;line-height:1.5}.case-pro-review li p{white-space:pre-wrap;overflow-wrap:anywhere}
 .case-pro-review[hidden]{display:none}
+.case-pro-document{margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.case-pro-document>summary{cursor:pointer;font-weight:750;color:var(--ink);padding:4px 0}
+.case-pro-document>p,.case-pro-document-outline{color:var(--ink-muted);font-size:13px;line-height:1.6}
+.case-pro-document-source{margin:12px 0;color:var(--ink-muted)}
+.case-pro-document textarea{box-sizing:border-box;width:100%;min-height:150px;resize:vertical;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg-dark);color:var(--ink);font:inherit;line-height:1.55}
+.case-pro-document button[hidden]{display:none}
 .exam-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .exam-actions button{min-height:44px}
 .clean-light .case-draft-panel{background:#fff;color:#17263b}
@@ -192,7 +198,7 @@
   <script src="case-translations.en.js?v=25"></script>
   <script src="case-language-filter.js?v=1"></script>
   <script src="glossary.js?v=5.0"></script>
-<script src="app.js?v=global-redesign-31-casepro2"></script>
+<script src="app.js?v=global-redesign-31-casepro3"></script>
 <script>
 (()=>{const b=document.body;try{b.classList.toggle('clean-light',localStorage.getItem('lc_clean_theme')==='light')}catch(e){}document.getElementById('cleanTheme').onclick=()=>{b.classList.toggle('clean-light');try{localStorage.setItem('lc_clean_theme',b.classList.contains('clean-light')?'light':'dark')}catch(e){}};document.getElementById('cleanFull').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await b.requestFullscreen()}catch(e){}}})();
 </script><script src="legal-icons.js?v=icons-1"></script>
