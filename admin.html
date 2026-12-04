@@ -20,12 +20,12 @@
       } catch { document.documentElement.dataset.theme = 'system'; }
     })();
   </script>
-  <link rel="stylesheet" href="admin.css?v=admin-case-review-1">
+  <link rel="stylesheet" href="admin.css?v=admin-role-access-1">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
-  <script defer src="admin.js?v=admin-role-catalog-1"></script>
+  <script defer src="admin.js?v=admin-role-access-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -324,11 +324,32 @@
       </section>
       <section id="roleCatalogPanel" class="panel health-panel" hidden aria-labelledby="roleCatalogTitle">
         <div class="translation-heading">
-          <div><h2 id="roleCatalogTitle" data-copy="roleCatalogTitle">Справочник административных ролей</h2><p class="muted" data-copy="roleCatalogIntro">Показаны только обязанности 12 утверждённых ролей. Здесь нельзя назначать или отзывать права. Серверную матрицу ролей и модулей нужно утверждать отдельно.</p></div>
+          <div><h2 id="roleCatalogTitle" data-copy="roleCatalogTitle">Справочник административных ролей</h2><p class="muted" data-copy="roleCatalogIntro">Обязанности 12 утверждённых ролей. Изменения доступа вступают в силу только после независимого подтверждения OWNER.</p></div>
           <button id="closeRoleCatalog" class="button secondary" type="button" data-copy="roleCatalogClose">К модулям</button>
         </div>
         <div class="health-toolbar"><p id="roleCatalogStatus" class="muted" role="status" aria-live="polite"></p><button id="roleCatalogRefresh" class="button secondary" type="button" data-copy="roleCatalogRefresh">Проверить снова</button></div>
         <ul id="roleCatalogList" class="health-list role-catalog-list"></ul>
+        <section class="role-access-section" aria-labelledby="roleAccessTitle">
+          <h3 id="roleAccessTitle" data-copy="roleAccessTitle">Заявки на изменение доступа</h3>
+          <p class="muted" data-copy="roleAccessIntro">Каждое изменение должен независимо подтвердить другой OWNER. Нельзя выдать права себе или подтвердить собственную заявку. Здесь используется только UUID аккаунта; ИИН и email не запрашиваются.</p>
+          <form id="roleAccessForm" class="role-access-form">
+            <div><label for="roleAccessTarget" data-copy="roleAccessTarget">UUID аккаунта</label><input id="roleAccessTarget" name="targetAccountId" type="text" inputmode="text" autocomplete="off" maxlength="36" pattern="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}" required></div>
+            <div><label for="roleAccessAction" data-copy="roleAccessAction">Действие</label><select id="roleAccessAction" name="action"><option value="grant" data-copy="roleAccessGrant">Запросить выдачу</option><option value="revoke" data-copy="roleAccessRevoke">Запросить отзыв</option></select></div>
+            <div><label for="roleAccessRole" data-copy="roleAccessRole">Роль</label><select id="roleAccessRole" name="roleName" required></select></div>
+            <div><label for="roleAccessModule" data-copy="roleAccessModule">Модуль в пределах ваших прав</label><select id="roleAccessModule" name="moduleSlug" required></select></div>
+            <div id="roleAccessExpiryField"><label for="roleAccessExpiry" data-copy="roleAccessExpiry">Доступ до</label><input id="roleAccessExpiry" name="expiresAt" type="datetime-local" required></div>
+            <div><label for="roleAccessReason" data-copy="roleAccessReason">Основание</label><select id="roleAccessReason" name="reasonCode" required><option value="role_delegation" data-copy="roleReasonDelegation">Делегирование роли</option><option value="temporary_access" data-copy="roleReasonTemporary">Временный доступ</option><option value="role_change" data-copy="roleReasonChange">Изменение доступа</option></select></div>
+            <label class="role-access-confirm"><input id="roleAccessIdentityConfirmed" type="checkbox" required><span data-copy="roleAccessIdentityConfirm">Я отдельно сверил(а) UUID с нужным аккаунтом. ИИН для этого не используется.</span></label>
+            <button class="button primary" type="submit" data-copy="roleAccessSubmit">Отправить на независимое подтверждение</button>
+          </form>
+          <p id="roleAccessStatus" class="muted" role="status" aria-live="polite"></p>
+          <h3 data-copy="roleAccessCurrent">Текущие разрешения</h3>
+          <ul id="roleAccessGrantList" class="health-list"></ul>
+          <h3 data-copy="roleAccessRequestsTitle">Заявки</h3>
+          <ul id="roleAccessRequestList" class="health-list"></ul>
+          <h3 data-copy="roleAccessAuditTitle">Журнал доступа</h3>
+          <ul id="roleAccessAuditList" class="health-list"></ul>
+        </section>
       </section>
     </section>
 
