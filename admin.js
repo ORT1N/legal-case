@@ -93,7 +93,10 @@
   Object.assign(copy.kk, { newsReviewTitle:'Сайт жаңартуларының шолуы',newsReviewIntro:'Жарияланған жаңарту тарихының құрылымын, үш тілдегі сәйкестігін және құқықтық жаңалықтардан айырмасын тексереді. Бұл редактор немесе жариялау құралы емес.',newsReviewOpen:'Жаңарту тарихын тексеру',newsReviewClose:'Модульдерге оралу',newsReviewRefresh:'Қайта тексеру',newsReviewLoading:'Жария жаңарту тарихы тексерілуде…',newsReviewReady:'Жария жаңарту тарихының бастапқы шолуы аяқталды.',newsReviewIncomplete:'Кейбір жаңарту тарихы белгілері табылмады.',newsReviewUnavailable:'Модуль құқығын немесе жария жаңарту тарихын тексеру мүмкін болмады.',newsReviewPage:'Жаңарту бетінің құрылымы',newsReviewLocales:'KZ/RU/EN нұсқалары',newsReviewParity:'Әр тілдегі жазбалар саны',newsReviewBoundary:'Құқықтық жаңалықтардан нақты айырмасы',newsReviewRendering:'Қауіпсіз мәтіндік көрсету',newsReviewData:'Жергілікті дерек шегі',newsReviewScope:'Тек жария updates.html және updates.js оқылады. Ешбір мазмұн өзгермейді, дерекқорға немесе аудиторияға қатынамайды.' });
   Object.assign(copy.ru, { newsReviewTitle:'Проверка истории обновлений сайта',newsReviewIntro:'Проверяет структуру опубликованной истории, совпадение записей на трёх языках и отличие от юридических новостей. Это не редактор и не публикация.',newsReviewOpen:'Проверить историю обновлений',newsReviewClose:'К модулям',newsReviewRefresh:'Проверить снова',newsReviewLoading:'Проверяем опубликованную историю обновлений…',newsReviewReady:'Базовая проверка опубликованной истории завершена.',newsReviewIncomplete:'Некоторые признаки истории обновлений не найдены.',newsReviewUnavailable:'Не удалось проверить право модуля или опубликованную историю обновлений.',newsReviewPage:'Структура страницы обновлений',newsReviewLocales:'Версии KZ/RU/EN',newsReviewParity:'Число записей по языкам',newsReviewBoundary:'Ясное отличие от юридических новостей',newsReviewRendering:'Безопасный вывод текста',newsReviewData:'Граница локальных данных',newsReviewScope:'Читаются только публичные updates.html и updates.js. Контент не меняется, данные пользователей и база не затрагиваются.' });
   Object.assign(copy.en, { newsReviewTitle:'Website update history review',newsReviewIntro:'Checks the published history structure, matching entries in all three languages, and its distinction from legal news. This is not an editor or publishing tool.',newsReviewOpen:'Review update history',newsReviewClose:'Back to modules',newsReviewRefresh:'Check again',newsReviewLoading:'Checking the published update history…',newsReviewReady:'The published update-history baseline review is complete.',newsReviewIncomplete:'Some update-history indicators were not found.',newsReviewUnavailable:'Could not verify module access or the published update history.',newsReviewPage:'Update page structure',newsReviewLocales:'KZ/RU/EN versions',newsReviewParity:'Entry count per language',newsReviewBoundary:'Clear distinction from legal news',newsReviewRendering:'Safe text rendering',newsReviewData:'Local data boundary',newsReviewScope:'Only public updates.html and updates.js are read. Nothing is edited, and no learner data or database is accessed.' });
-  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'academy-management', 'campus-management', 'resource-control', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management', 'news-center']);
+  Object.assign(copy.kk, { mediaTitle:'Медиа кітапханасы',mediaIntro:'Сайтта қолданылатын жария логотипті, белгішені және бастапқы SVG таңбаларын қарап, сілтемесін немесе таңбасын көшіруге болады. Бұл каталог тек оқуға арналған: файл жүктелмейді, өзгертілмейді немесе жарияланбайды.',mediaOpen:'Медиа кітапханасын ашу',mediaClose:'Модульдерге оралу',mediaRefresh:'Қайта тексеру',mediaLoading:'Жария медиа ресурстары тексерілуде…',mediaReady:'Медиа ресурстар кітапханасы дайын.',mediaIncomplete:'Кейбір жария медиа ресурстары қолжетімсіз немесе жарамсыз.',mediaUnavailable:'Модуль құқығын не жария медиа ресурстарын тексеру мүмкін болмады.',mediaSearch:'Медиа ресурстарынан іздеу',mediaSearchPlaceholder:'Логотип, белгіше немесе SVG таңбасы',mediaFiles:'Жария файлдар',mediaIconSet:'Түпнұсқа вектор таңбалары',mediaLogo:'LEGAL CASE логотипі',mediaFavicon:'Сайт белгішесі',mediaIcons:'Белгішелер жиыны',mediaCopy:'Атауын көшіру',mediaCopyFile:'Файл сілтемесін көшіру',mediaCopied:'Алмасу буферіне көшірілді.',mediaCopyError:'Көшіру мүмкін болмады. Мәнді қолмен таңдаңыз.',mediaShowing:'{shown} / {total}',mediaEmpty:'Сәйкес медиа табылмады.',mediaScope:'Тек осы сайттағы бір домендегі logo.png, favicon.svg және 45 бекітілген таңба қолданылады. Каталог файлдарды жүктемейді және аккаунт деректеріне қатынамайды.' });
+  Object.assign(copy.ru, { mediaTitle:'Медиатека',mediaIntro:'Просматривайте опубликованные логотип, значок сайта и встроенные SVG-символы, копируйте путь к файлу или имя символа. Каталог только для просмотра: файлы нельзя загрузить, изменить или опубликовать.',mediaOpen:'Открыть медиатеку',mediaClose:'К модулям',mediaRefresh:'Проверить снова',mediaLoading:'Проверяем публичные медиа-ресурсы…',mediaReady:'Медиатека публичных ресурсов готова.',mediaIncomplete:'Некоторые публичные медиа-ресурсы недоступны или некорректны.',mediaUnavailable:'Не удалось проверить право модуля или публичные медиа-ресурсы.',mediaSearch:'Поиск по медиатеке',mediaSearchPlaceholder:'Логотип, значок или SVG-символ',mediaFiles:'Публичные файлы',mediaIconSet:'Оригинальные векторные символы',mediaLogo:'Логотип LEGAL CASE',mediaFavicon:'Значок сайта',mediaIcons:'Набор значков',mediaCopy:'Копировать имя',mediaCopyFile:'Копировать путь к файлу',mediaCopied:'Скопировано в буфер обмена.',mediaCopyError:'Не удалось скопировать. Выберите значение вручную.',mediaShowing:'{shown} из {total}',mediaEmpty:'Медиа по этому запросу не найдено.',mediaScope:'Используются только файлы с того же домена: logo.png, favicon.svg и 45 встроенных символов. Каталог не загружает файлы и не обращается к данным аккаунта.' });
+  Object.assign(copy.en, { mediaTitle:'Media library',mediaIntro:'Browse the published logo, site icon, and built-in SVG symbols; copy a file path or symbol name. This is a read-only catalog: files cannot be uploaded, changed, or published here.',mediaOpen:'Open media library',mediaClose:'Back to modules',mediaRefresh:'Check again',mediaLoading:'Checking public media assets…',mediaReady:'The public media catalog is ready.',mediaIncomplete:'Some public media assets are unavailable or invalid.',mediaUnavailable:'Could not verify module access or public media assets.',mediaSearch:'Search media',mediaSearchPlaceholder:'Logo, favicon, or SVG symbol',mediaFiles:'Public files',mediaIconSet:'Original vector symbols',mediaLogo:'LEGAL CASE logo',mediaFavicon:'Site icon',mediaIcons:'Icon set',mediaCopy:'Copy name',mediaCopyFile:'Copy file path',mediaCopied:'Copied to clipboard.',mediaCopyError:'Could not copy. Select the value manually.',mediaShowing:'{shown} of {total}',mediaEmpty:'No media matches this search.',mediaScope:'Only same-origin logo.png, favicon.svg, and 45 built-in symbols are included. The catalog does not upload files or access account data.' });
+  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'academy-management', 'campus-management', 'resource-control', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management', 'news-center', 'media-library']);
   const groups = [
     ['groupOverview',['admin-dashboard']],
     ['groupUsers',['user-management','role-management','access-center']],
@@ -525,6 +528,15 @@
       action.textContent = t('newsReviewOpen');
       action.dataset.moduleAction = 'news-center';
       action.addEventListener('click', () => openNewsReview(action));
+      card.append(action);
+    }
+    if (module.slug === 'media-library') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.textContent = t('mediaOpen');
+      action.dataset.moduleAction = 'media-library';
+      action.addEventListener('click', () => openMediaLibrary(action));
       card.append(action);
     }
     if (module.slug === 'role-management') {
@@ -1045,6 +1057,190 @@
       byId('newsReviewStatus').textContent = t(summary.ready ? 'newsReviewReady' : 'newsReviewIncomplete');
     } catch {
       byId('newsReviewStatus').textContent = t('newsReviewUnavailable');
+    }
+  }
+
+  const mediaSourceNames = new Set(['logo.png', 'favicon.svg']);
+  let mediaLibraryBackFocus = null;
+  let mediaLibraryCatalog = [];
+  let mediaLibrarySummary = null;
+  let createMediaCatalog = null;
+  let searchMediaCatalog = null;
+  let summarizeMediaLibrary = null;
+  async function readMediaText(response, maximumBytes) {
+    if (!response.body?.getReader) {
+      const text = await response.text();
+      const bytes = new TextEncoder().encode(text).byteLength;
+      if (bytes > maximumBytes) throw new Error('asset size');
+      return { text, bytes };
+    }
+    const reader = response.body.getReader();
+    const chunks = [];
+    let bytes = 0;
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        bytes += value.byteLength;
+        if (bytes > maximumBytes) {
+          await reader.cancel();
+          throw new Error('asset size');
+        }
+        chunks.push(value);
+      }
+    } finally {
+      reader.releaseLock();
+    }
+    const body = new Uint8Array(bytes);
+    let offset = 0;
+    for (const chunk of chunks) { body.set(chunk, offset); offset += chunk.byteLength; }
+    return { text:new TextDecoder().decode(body), bytes };
+  }
+  async function fetchMediaMetadata(path) {
+    if (!mediaSourceNames.has(path)) throw new Error('source');
+    const url = new URL(path, window.location.href);
+    if (url.origin !== window.location.origin) throw new Error('origin');
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 6000);
+    try {
+      const response = await fetch(url, { method:'HEAD', cache:'no-store', credentials:'omit', redirect:'error', signal:controller.signal });
+      if (!response.ok) throw new Error('source');
+      const type = response.headers.get('content-type') || '';
+      let bytes = Number(response.headers.get('content-length') || 0);
+      let source = '';
+      if (path === 'favicon.svg') {
+        if (bytes > 100_000) throw new Error('asset size');
+        const svgResponse = await fetch(url, { cache:'no-store', credentials:'omit', redirect:'error', signal:controller.signal });
+        if (!svgResponse.ok || !(svgResponse.headers.get('content-type') || '').toLowerCase().includes('image/svg+xml')) throw new Error('asset type');
+        const result = await readMediaText(svgResponse, 100_000);
+        bytes = result.bytes;
+        source = result.text;
+      }
+      if (!Number.isSafeInteger(bytes) || bytes <= 0 || bytes > (path === 'favicon.svg' ? 100_000 : 2_000_000)) throw new Error('asset size');
+      return { ok:true, type, bytes, source };
+    } finally {
+      window.clearTimeout(timer);
+    }
+  }
+  function loadMediaImageDimensions(path) {
+    return new Promise((resolve, reject) => {
+      const image = new Image();
+      image.decoding = 'async';
+      image.onload = () => resolve({ width:image.naturalWidth, height:image.naturalHeight });
+      image.onerror = () => reject(new Error('image'));
+      image.src = new URL(path, window.location.href).href;
+    });
+  }
+  function renderMediaLibraryMetrics() {
+    const list = byId('mediaLibraryMetrics');
+    list.replaceChildren();
+    if (!mediaLibrarySummary) return;
+    const labels = { logo:'mediaLogo', favicon:'mediaFavicon', icons:'mediaIcons' };
+    const fragment = document.createDocumentFragment();
+    for (const check of mediaLibrarySummary.checks) {
+      const item = document.createElement('li'); item.className = 'health-item report-metric';
+      const label = document.createElement('strong'); label.textContent = t(labels[check.id]);
+      const detail = document.createElement('span');
+      detail.textContent = `${t(check.passed ? 'designReviewYes' : 'designReviewNo')} · ${check.value}`;
+      item.append(label, detail); fragment.append(item);
+    }
+    list.append(fragment);
+  }
+  function renderMediaLibraryCatalog() {
+    if (!searchMediaCatalog) return;
+    renderMediaLibraryMetrics();
+    const grid = byId('mediaLibraryGrid');
+    grid.setAttribute('aria-label', t('mediaFiles'));
+    grid.replaceChildren();
+    const visible = searchMediaCatalog(mediaLibraryCatalog, byId('mediaLibrarySearch').value);
+    byId('mediaLibraryStatus').textContent = visible.length
+      ? t('mediaShowing').replace('{shown}', String(visible.length)).replace('{total}', String(mediaLibraryCatalog.length))
+      : t('mediaEmpty');
+    const fragment = document.createDocumentFragment();
+    for (const entry of visible) {
+      const card = document.createElement('article');
+      card.className = 'media-library-card';
+      card.setAttribute('role', 'listitem');
+      const preview = document.createElement('div');
+      preview.className = 'media-library-preview';
+      if (entry.kind === 'image') {
+        const image = document.createElement('img');
+        image.src = entry.src;
+        image.alt = t(entry.id === 'logo' ? 'mediaLogo' : 'mediaFavicon');
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        preview.append(image);
+      } else if (window.LEGAL_CASE_ICONS?.has(entry.icon)) {
+        preview.append(window.LEGAL_CASE_ICONS.createIcon(entry.icon, { size:32, label:entry.label }));
+      }
+      const title = document.createElement('strong');
+      title.textContent = entry.kind === 'icon' ? entry.icon : t(entry.id === 'logo' ? 'mediaLogo' : 'mediaFavicon');
+      const value = document.createElement('code');
+      value.textContent = entry.copyValue;
+      const copy = document.createElement('button');
+      copy.type = 'button';
+      copy.className = 'button secondary media-library-copy';
+      copy.textContent = t(entry.kind === 'icon' ? 'mediaCopy' : 'mediaCopyFile');
+      copy.addEventListener('click', async () => {
+        try {
+          if (!navigator.clipboard?.writeText) throw new Error('clipboard');
+          await navigator.clipboard.writeText(entry.copyValue);
+          byId('mediaLibraryStatus').textContent = t('mediaCopied');
+        } catch {
+          byId('mediaLibraryStatus').textContent = t('mediaCopyError');
+        }
+      });
+      card.append(preview, title, value, copy);
+      fragment.append(card);
+    }
+    grid.append(fragment);
+  }
+  async function openMediaLibrary(button) {
+    if (!activeModules.some(module => module.slug === 'media-library')) return;
+    mediaLibraryBackFocus = button;
+    byId('moduleGroups').hidden = true;
+    byId('moduleNotice').hidden = true;
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','campusReviewPanel','resourceReviewPanel','roleCatalogPanel','newsReviewPanel','mediaLibraryPanel'].forEach(id => { byId(id).hidden = true; });
+    byId('mediaLibraryPanel').hidden = false;
+    byId('mediaLibraryRefresh').focus();
+    await loadMediaLibrary();
+  }
+  function closeMediaLibrary() {
+    byId('mediaLibraryPanel').hidden = true;
+    byId('moduleGroups').hidden = false;
+    byId('moduleNotice').hidden = false;
+    (mediaLibraryBackFocus?.isConnected ? mediaLibraryBackFocus : byId('refreshModules')).focus();
+  }
+  async function loadMediaLibrary() {
+    byId('mediaLibraryStatus').textContent = t('mediaLoading');
+    byId('mediaLibraryGrid').replaceChildren();
+    byId('mediaLibraryMetrics').replaceChildren();
+    try {
+      const { data, error } = await client.rpc('lc_my_admin_modules');
+      if (error || !Array.isArray(data) || !data.some(module => module.slug === 'media-library')) throw new Error('permission');
+      if (!window.LEGAL_CASE_ICONS || typeof window.LEGAL_CASE_ICONS.createIcon !== 'function' || !Array.isArray(window.LEGAL_CASE_ICONS.names)) throw new Error('icons');
+      if (!createMediaCatalog) {
+        const core = await import('./admin-media-core.mjs');
+        createMediaCatalog = core.createMediaCatalog;
+        searchMediaCatalog = core.searchMediaCatalog;
+        summarizeMediaLibrary = core.summarizeMediaLibrary;
+      }
+      const [logo, favicon, dimensions] = await Promise.all([
+        fetchMediaMetadata('logo.png'),
+        fetchMediaMetadata('favicon.svg'),
+        loadMediaImageDimensions('logo.png')
+      ]);
+      mediaLibraryCatalog = createMediaCatalog(window.LEGAL_CASE_ICONS.names);
+      mediaLibrarySummary = summarizeMediaLibrary({
+        iconNames:window.LEGAL_CASE_ICONS.names,
+        logo:{ ...logo, ...dimensions },
+        favicon
+      });
+      renderMediaLibraryCatalog();
+      byId('mediaLibraryStatus').textContent = t(mediaLibrarySummary.ready ? 'mediaReady' : 'mediaIncomplete');
+    } catch {
+      mediaLibrarySummary = null;
+      byId('mediaLibraryStatus').textContent = t('mediaUnavailable');
     }
   }
 
@@ -2358,6 +2554,10 @@
         newsReviewBackFocus = document.querySelector('[data-module-action="news-center"]');
         loadNewsReview();
       }
+      if (!byId('mediaLibraryPanel').hidden) {
+        mediaLibraryBackFocus = document.querySelector('[data-module-action="media-library"]');
+        renderMediaLibraryCatalog();
+      }
       }
     }));
     byId('adminThemeSelect').addEventListener('change', event => applyAdminTheme(event.currentTarget.value, { persist: true }));
@@ -2442,6 +2642,9 @@
     byId('resourceReviewRefresh').addEventListener('click', loadResourceReview);
     byId('closeNewsReview').addEventListener('click', closeNewsReview);
     byId('newsReviewRefresh').addEventListener('click', loadNewsReview);
+    byId('closeMediaLibrary').addEventListener('click', closeMediaLibrary);
+    byId('mediaLibraryRefresh').addEventListener('click', loadMediaLibrary);
+    byId('mediaLibrarySearch').addEventListener('input', renderMediaLibraryCatalog);
     byId('closeRoleCatalog').addEventListener('click', closeRoleCatalog);
     byId('roleCatalogRefresh').addEventListener('click', loadRoleCatalog);
     byId('roleAccessAction').addEventListener('change', updateRoleAccessActionFields);
