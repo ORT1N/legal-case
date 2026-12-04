@@ -25,7 +25,7 @@
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
-  <script defer src="admin.js?v=admin-resource-review-1"></script>
+  <script defer src="admin.js?v=admin-news-review-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -339,6 +339,15 @@
         <div class="health-toolbar"><p id="resourceReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="resourceReviewRefresh" class="button secondary" type="button" data-copy="resourceReviewRefresh">Проверить снова</button></div>
         <ul id="resourceReviewMetrics" class="health-list" aria-live="polite"></ul>
         <p class="muted small" data-copy="resourceScope">Читается только публичное содержимое sw.js и webmanifest. Реальный офлайн-режим на устройстве отдельно не проверяется.</p>
+      </section>
+      <section id="newsReviewPanel" class="panel health-panel" hidden aria-labelledby="newsReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="newsReviewTitle" data-copy="newsReviewTitle">Проверка истории обновлений сайта</h2><p class="muted" data-copy="newsReviewIntro">Проверяет структуру опубликованной истории, совпадение записей на трёх языках и отличие от юридических новостей. Это не редактор и не публикация.</p></div>
+          <button id="closeNewsReview" class="button secondary" type="button" data-copy="newsReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="newsReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="newsReviewRefresh" class="button secondary" type="button" data-copy="newsReviewRefresh">Проверить снова</button></div>
+        <ul id="newsReviewMetrics" class="health-list" aria-live="polite"></ul>
+        <p class="muted small" data-copy="newsReviewScope">Читаются только публичные updates.html и updates.js. Контент не меняется, данные пользователей и база не затрагиваются.</p>
       </section>
       <section id="roleCatalogPanel" class="panel health-panel" hidden aria-labelledby="roleCatalogTitle">
         <div class="translation-heading">
