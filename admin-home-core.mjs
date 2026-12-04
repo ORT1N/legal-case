@@ -1,7 +1,5 @@
-const HOME_BLOCKS = Object.freeze([
-  'stats', 'learning', 'continue', 'favorites', 'recommendations',
-  'daily', 'question', 'recent', 'about', 'updates'
-]);
+import { HOME_BLOCK_IDS } from './home-layout-core.mjs';
+const HOME_BLOCKS = HOME_BLOCK_IDS;
 
 function countDuplicates(values) {
   const seen = new Set();

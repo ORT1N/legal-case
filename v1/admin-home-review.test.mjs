@@ -13,11 +13,11 @@ function homeSnapshot(path) {
   };
 }
 
-test('published KZ/RU and English homepages have the same ten customizable sections in the same order', () => {
+test('published KZ/RU and English homepages have the same 24 customizable blocks in the same order', () => {
   const summary = summarizePublicHome({ localPage:homeSnapshot('index.html'), englishPage:homeSnapshot('en.html') });
-  assert.equal(summary.local.blockCount, 10);
-  assert.equal(summary.english.blockCount, 10);
-  assert.equal(summary.sharedBlockCount, 10);
+  assert.equal(summary.local.blockCount, 24);
+  assert.equal(summary.english.blockCount, 24);
+  assert.equal(summary.sharedBlockCount, 24);
   assert.equal(summary.sameOrder, true);
   assert.deepEqual(summary.local.missing, []);
   assert.deepEqual(summary.english.missing, []);
@@ -30,11 +30,11 @@ test('published KZ/RU and English homepages have the same ten customizable secti
 });
 
 test('homepage report identifies missing, repeated, unknown, and reordered blocks', () => {
-  const local = { blocks:['stats','learning','daily','daily','made-up'], customize:false };
-  const english = { blocks:['learning','stats'], customize:true };
+  const local = { blocks:['stats','quick-actions','case-day','case-day','made-up'], customize:false };
+  const english = { blocks:['quick-actions','stats'], customize:true };
   const summary = summarizePublicHome({ localPage:local, englishPage:english });
-  assert.ok(summary.local.missing.includes('continue'));
-  assert.deepEqual(summary.local.duplicates, ['daily']);
+  assert.ok(summary.local.missing.includes('legal-ai'));
+  assert.deepEqual(summary.local.duplicates, ['case-day']);
   assert.deepEqual(summary.local.unknown, ['made-up']);
   assert.equal(summary.sameOrder, false);
   assert.equal(summary.local.customize, false);

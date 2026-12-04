@@ -1153,6 +1153,8 @@
     const panel = document.getElementById('edPersonalHome');
     if (!panel) return;
     panel.hidden = !localMember;
+    panel.dataset.homeMember = localMember ? 'true' : 'false';
+    window.dispatchEvent(new Event('lc:home-personal-state-changed'));
     const cloudNote = document.getElementById('edCloudHomeNote');
     if (cloudNote) cloudNote.hidden = !cloudOnlyMember;
     const cloudAccountAction = document.getElementById('homePersonalProgress');

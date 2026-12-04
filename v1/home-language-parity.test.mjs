@@ -12,18 +12,17 @@ test('KZ/RU and EN home pages share the same core learning dashboard structure',
     assert.match(html, /class="ed-stats"/);
     assert.match(html, /class="ed-learning"/);
     assert.match(html, /class="ed-daily(?: ed-language-note)?(?: lc-card)?"/);
-    assert.equal([...html.matchAll(/class="ed-module lc-card"/g)].length, 10);
-    assert.match(html, /href="university\.html\?lang=(?:kk|en)" class="ed-module lc-card"/);
-    assert.match(html, /href="legal-shield\.html" class="ed-module lc-card"/);
-    assert.match(html, /href="legal-index\.html" class="ed-module lc-card"/);
-    assert.match(html, /href="legal-code\.html" class="ed-module lc-card"/);
-    assert.match(html, /href="faq\.html" class="ed-module lc-card"/);
-    assert.match(html, /id="edProfile"/);
+    assert.equal([...html.matchAll(/data-home-block="(?:legal-case|legal-ai|academy|legal-code|legal-shield|legal-help|campus|case-pro|legal-index|arena|university|responsibility)"/g)].length, 12);
+    assert.match(html, /data-home-block="university"[^>]*href="university\.html\?lang=(?:kk|en)"/);
+    assert.match(html, /data-home-block="legal-shield"[^>]*href="legal-shield\.html"/);
+    assert.match(html, /data-home-block="legal-index"[^>]*href="legal-index\.html"/);
+    assert.match(html, /data-home-block="legal-code"[^>]*href="legal-code\.html"/);
+    assert.match(html, /data-home-block="legal-help"[^>]*href="faq\.html"/);
     assert.match(html, /id="statCasesCount"/);
     assert.match(html, /id="statBranches"/);
     assert.match(html, /ed-home\.css\?v=home-cloud-account-1/);
     assert.match(html, /glossary\.js\?v=6\.0/);
-    assert.match(html, /id="edPersonalHome" class="ed-personal-home"/);
+    assert.match(html, /id="edPersonalHome" class="ed-personal-home" data-home-block="progress"/);
     for (const page of ['goals.html', 'methodology.html', 'cases.html', 'faq.html', 'team.html']) {
       assert.ok(html.includes(`href="${page}"`), `${page} is reachable from both home headers`);
     }
@@ -49,7 +48,7 @@ test('KZ/RU and EN home pages share the same core learning dashboard structure',
   assert.match(english, /data-home-en="CASE OF THE DAY"/);
   assert.doesNotMatch(english, /English case translations are being prepared|currently available in Kazakh and Russian/);
   const homeScript = read('ed-home.js');
-  assert.ok(english.indexOf('case-translations.en.js?v=25') < english.indexOf('ed-home.js?v=global-redesign-5'));
+  assert.ok(english.indexOf('case-translations.en.js?v=25') < english.indexOf('ed-home.js?v=global-redesign-6'));
   assert.match(homeScript, /window\.getLegalCaseEnglishTranslation\?\.\(caseOfTheDay\)/);
   assert.match(homeScript, /English translations are available for all 150 published cases/);
 });

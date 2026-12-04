@@ -38,12 +38,12 @@ test('home question is a configurable, localized, privacy-preserving home block'
   for (const page of ['index.html', 'en.html']) {
     const html = read(page);
     assert.match(html, /id="homeQuestionOfDay"/);
-    assert.match(html, /data-home-block="question"/);
+    assert.match(html, /data-home-block="question-day"/);
     assert.match(html, /home-question-of-day\.mjs\?v=1/);
     assert.match(html, /home-question\.css\?v=1/);
   }
   const layout = read('home-layout-core.mjs');
-  assert.match(layout, /'daily', 'question', 'recent'/);
+  assert.match(layout, /'case-day', 'question-day'/);
   const controls = read('home-layout-controls.mjs');
   for (const label of ['Күн сұрағы', 'Вопрос дня', 'Question of the day']) assert.ok(controls.includes(label));
   assert.match(read('glossary.js'), /window\.LEGAL_CASE_GLOSSARY = LC_GLOSSARY/);
@@ -55,7 +55,7 @@ test('home question is a configurable, localized, privacy-preserving home block'
 
 test('question assets are cached with the current offline shell and main tests stay versioned', () => {
   const sw = read('sw.js');
-  assert.match(sw, /legal-case-learning-shell-v117/);
+  assert.match(sw, /legal-case-learning-shell-v118/);
   for (const asset of ['home-question.css?v=1', 'home-question-core.mjs', 'home-question-of-day.mjs?v=1']) {
     assert.ok(sw.includes(asset), `offline shell is missing ${asset}`);
   }

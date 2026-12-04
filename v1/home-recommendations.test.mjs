@@ -51,9 +51,9 @@ test('both homepages expose the localized, customizable recommendation card and 
     assert.match(html, /home-recommendation-core\.js\?v=1/);
   }
   const worker = read('sw.js');
-  assert.match(worker, /legal-case-learning-shell-v117/);
+  assert.match(worker, /legal-case-learning-shell-v118/);
   assert.match(worker, /home-recommendation-core\.js\?v=1/);
-  assert.match(read('home-layout-core.mjs'), /'favorites', 'recommendations', 'daily'/);
+  assert.match(read('home-layout-core.mjs'), /'favorites', 'recommendations', 'case-day'/);
 });
 
 test('recommendation renders published data as text and does not upload progress or use identifiers', () => {

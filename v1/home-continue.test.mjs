@@ -8,7 +8,7 @@ const read = (file) => readFileSync(new URL(file, root), 'utf8');
 test('both homepages expose one customizable, localized continue-learning card', () => {
   for (const file of ['index.html', 'en.html']) {
     const html = read(file);
-    assert.match(html, /id="homeContinueLink"[^>]*data-home-block="continue"/);
+    assert.match(html, /data-home-block="quick-actions"[\s\S]*id="homeContinueLink"/);
     assert.match(html, /id="homeContinueTitle"/);
     assert.match(html, /id="homeContinueDescription"/);
     const accountSummary = html.match(/<section id="edPersonalHome"[\s\S]*?<\/section>/)?.[0] || '';
@@ -16,7 +16,7 @@ test('both homepages expose one customizable, localized continue-learning card',
   }
 
   const layout = read('home-layout-core.mjs');
-  assert.match(layout, /'stats', 'learning', 'continue', 'favorites', 'recommendations', 'daily', 'question', 'recent', 'about'/);
+  assert.match(layout, /'quick-actions', 'favorites', 'recommendations', 'case-day', 'question-day'/);
   const controller = read('home-layout-controls.mjs');
   assert.match(controller, /continue: 'Оқуды жалғастыру'/);
   assert.match(controller, /continue: 'Продолжить обучение'/);
@@ -54,6 +54,6 @@ test('continue card is responsive, keyboard visible, and uses all three language
   assert.match(home, /'Последний открытый кейс'/);
   assert.match(home, /'Соңғы ашылған кейс'/);
   assert.match(home, /'Your recent practice'/);
-  assert.match(read('sw.js'), /legal-case-learning-shell-v117/);
-  assert.match(read('sw.js'), /home-layout-controls\.mjs\?v=8/);
+  assert.match(read('sw.js'), /legal-case-learning-shell-v118/);
+  assert.match(read('sw.js'), /home-layout-controls\.mjs\?v=9/);
 });

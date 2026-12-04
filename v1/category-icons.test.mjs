@@ -80,6 +80,7 @@ test('Kazakh/Russian and English home learning cards use named legal SVG icons',
   for (const file of ['index.html', 'en.html']) {
     const html = read(file);
     for (const key of keys) assert.match(html, new RegExp(`data-icon="${key}"`), `${file} is missing ${key}`);
+    assert.match(html, /data-home-block="certificates"[^>]*data-icon="certificate"|data-icon="certificate"[^>]*data-home-block="certificates"|data-icon="certificate"/);
   }
   const library = read('legal-icons.js');
   for (const key of keys) assert.match(library, new RegExp(`^    ${key}: 'M`, 'm'));
