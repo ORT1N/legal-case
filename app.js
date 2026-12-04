@@ -129,7 +129,8 @@
       label_login: 'Логин',
       label_pass: 'Құпиясөз',
       btn_admin_enter: 'Кіру',
-      privacy_title: 'Дербес деректерді жинауға және өңдеуге келісім',
+      privacy_title: 'Дербес деректер туралы ескерту',
+      privacy_notice: 'Бұл оқу платформасы. Жаттығуларда ойдан шығарылған деректерді пайдаланыңыз; ЖСН мен құпия мәліметтерді кейстерге немесе жазбаларға енгізбеңіз. Бұрын жасалған жергілікті профильде ЖСН болуы мүмкін; ол осы браузерде қалады және автоматты түрде өшірілмейді не көшірілмейді. Кейс жауаптары мен жазбалары әдепкіде осы браузерде сақталады. Қолдау көрсетілетін оқу прогресін бұлтқа бөлек синхрондау әрекетін таңдағанда жіберуге болады. Бұлттық аккаунт Supabase Auth арқылы электрондық поштамен кіруді пайдаланады; кейбір сыртқы түр баптаулары кіргеннен кейін синхрондалуы мүмкін. Бұл хабарлама заңдық қорытынды емес.',
       btn_understand: 'Таныстым',
       btn_logout: 'Шығу',
       tab_cases: 'Кейстер',
@@ -252,7 +253,8 @@
       label_login: 'Логин',
       label_pass: 'Пароль',
       btn_admin_enter: 'Войти',
-      privacy_title: 'Согласие на сбор и обработку персональных данных',
+      privacy_title: 'Уведомление о данных и приватности',
+      privacy_notice: 'Это учебная платформа. Для упражнений используйте вымышленные данные; не вводите ИИН и конфиденциальные сведения в кейсы или заметки. В ранее созданном локальном профиле может храниться ИИН: он остаётся в этом браузере и не удаляется или переносится автоматически. Ответы и заметки по кейсам по умолчанию хранятся в этом браузере. Поддерживаемый учебный прогресс можно отправить в облако только отдельным действием синхронизации. Для входа в облачный аккаунт используется Supabase Auth с электронной почтой; некоторые настройки оформления могут синхронизироваться после входа. Это информационное уведомление, а не юридическое заключение.',
       btn_understand: 'Ознакомлен(а)',
       btn_logout: 'Выйти',
       tab_cases: 'Кейсы',
@@ -284,7 +286,8 @@
       score_label: 'Correct answers:', btn_reset: 'Reset progress', btn_claim_cert: 'Certificate (>95%)',
       case_list_title: 'Case list', st_all: 'All cases', st_unsolved: 'Unanswered', st_wrong: 'Review mistakes',
       st_bookmarked: 'Bookmarks', footer_rights: 'All rights reserved. Republic of Kazakhstan.',
-      privacy_link: 'Personal data notice (Kazakh/Russian)', privacy_title: 'Personal data notice (Kazakh/Russian)',
+      privacy_link: 'Privacy and data notice', privacy_title: 'Privacy and data notice',
+      privacy_notice: 'This is a learning platform. Use fictional details in exercises; do not enter IIN or confidential information in cases or notes. An older local profile may contain an IIN; it stays in this browser and is not automatically deleted or transferred. Case answers and notes are stored in this browser by default. Supported learning progress can be sent to the cloud only through a separate sync action. Cloud sign-in uses Supabase Auth with an email address; some appearance preferences may sync after sign-in. This is an informational notice, not a legal opinion.',
       btn_understand: 'Understood', ws_prev: '← Previous case', ws_next: 'Next case →',
       ws_basis: 'Legal reference:', ws_hint_btn: 'Show legal reference', ws_bookmark_btn: '★ Save bookmark',
       case_search_placeholder: 'Search case text or legal reference…', sort_default: 'Default order',
@@ -352,31 +355,6 @@
   };
 
   const FAQ_DATA = window.LEGAL_CASE_FAQ_DATA || [];
-  const PRIVACY_TEXT = {
-    kk: `
-      <p><strong>Қазақстан Республикасының 2013 жылғы 21 мамырдағы № 94-V «Дербес деректер және оларды қорғау туралы» Заңына сәйкес:</strong></p>
-      <p>Мен, осы веб-платформада (<strong>Legal Case</strong>) тіркелу нысанын толтыра отырып, жоба әкімшілігіне менің келесі дербес деректерімді жинауға, жүйелеуге, сақтауға, нақтылауға және пайдалануға өз еркіммен және саналы түрде келісім беремін:</p>
-      <ul>
-        <li>Тегі, аты, әкесінің аты (ТАӘ) және оқу орны/ұйымы;</li>
-        <li>Жеке сәйкестендіру нөмірі (ЖСН / ИИН);</li>
-        <li>Байланыс телефон нөмірі мен электрондық поштасы;</li>
-        <li>Құқықтық кейстерді шешу нәтижелері және берілген сертификат деректері.</li>
-      </ul>
-      <p><strong>Деректерді өңдеу мақсаты:</strong> білім беру тренажерінде пайдаланушыны сәйкестендіру, жеке прогресті есепке алу және сертификат қалыптастыру.</p>
-    `,
-    ru: `
-      <p><strong>В соответствии с Законом Республики Казахстан от 21 мая 2013 года № 94-V «О персональных данных и их защите»:</strong></p>
-      <p>Я, заполняя регистрационную форму на веб-платформе <strong>Legal Case</strong>, свободно, своей волей и в своём интересе даю согласие администрации проекта на сбор, систематизацию, хранение, уточнение и использование следующих моих персональных данных:</p>
-      <ul>
-        <li>Фамилия, имя, отчество (ФИО) и учебное заведение/организация;</li>
-        <li>Индивидуальный идентификационный номер (ИИН);</li>
-        <li>Контактный номер телефона и электронная почта;</li>
-        <li>Статистика прохождения кейсов и сведения о выданных сертификатах.</li>
-      </ul>
-      <p><strong>Цель обработки данных:</strong> идентификация пользователя на образовательной платформе, учёт прогресса обучения и формирование именного сертификата.</p>
-    `
-  };
-
   let state = {
     lang: (() => {
       const saved = localStorage.getItem(STORAGE_KEYS.LANG);
@@ -975,7 +953,7 @@
     const privacyEl = document.getElementById('privacyContent');
     const pageTitle = document.querySelector('title[data-i18n]');
     if (pageTitle && I18N[state.lang][pageTitle.dataset.i18n]) document.title = I18N[state.lang][pageTitle.dataset.i18n];
-    if (privacyEl) privacyEl.textContent = L('Учебная версия: используйте вымышленные данные. Хранилище браузера доступно владельцу устройства; серверная обработка персональных данных не настроена.','Оқу нұсқасы: тек ойдан шығарылған деректерді пайдаланыңыз. Браузер қоймасына құрылғы иесі қол жеткізе алады; дербес деректерді серверде өңдеу бапталмаған.','Learning demo: use fictional data. Browser storage is accessible to the device owner; server-side personal-data processing is not configured.');
+    if (privacyEl) privacyEl.textContent = I18N[state.lang].privacy_notice;
 
     const pubCases = getPublishedCases();
     const statCases = document.getElementById('statCasesCount');
