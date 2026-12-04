@@ -47,7 +47,7 @@ test('LEGAL AI CONTROL rechecks its grant and reads only fixed public source fil
   assert.match(script,/data\.some\(module => module\.slug === 'legal-ai-control'\)/);
   assert.match(script,/const legalAiReviewSourceNames = new Set\(\['legal-ai-kk\.html','legal-ai-ru\.html','legal-ai-en\.html','legal-ai-client\.js','supabase\/functions\/legal-ai\/index\.ts'\]\)/);
   assert.match(html,/id="legalAiReviewPanel"[^>]*hidden/);
-  assert.match(html,/admin\.js\?v=admin-user-management-1/);
+  assert.match(html,/admin\.js\?v=admin-user-management-2/);
   assert.match(script,/admin-legal-ai-core\.mjs/);
   const start=script.indexOf('async function loadLegalAiReview');
   const end=script.indexOf('\n  let resourceReviewBackFocus',start);
