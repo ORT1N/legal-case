@@ -1037,6 +1037,10 @@ if (typeof window !== 'undefined') {
   };
   for (const [name, value] of Object.entries(publicExports)) {
     if (Object.prototype.hasOwnProperty.call(window, name)) continue;
-    Object.defineProperty(window, name, { value, enumerable: false });
+    try {
+      Object.defineProperty(window, name, { value, enumerable: false });
+    } catch {
+      // Another script realm may have already published this non-configurable window export.
+    }
   }
 }

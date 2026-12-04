@@ -20,6 +20,17 @@ test('public catalog exports tolerate the same bundle loading in isolated script
   const original = sharedWindow.INITIAL_CASES;
   assert.equal(original.length, 150);
   assert.doesNotThrow(() => vm.runInNewContext(script, { window: sharedWindow }));
+  const windowLike = new Proxy({}, {
+    getOwnPropertyDescriptor(target, property) {
+      return property === 'migrateKnownBundledCaseContent' ? undefined : Reflect.getOwnPropertyDescriptor(target, property);
+    },
+    defineProperty(target, property, descriptor) {
+      if (property === 'migrateKnownBundledCaseContent') throw new TypeError(`Cannot redefine property: ${String(property)}`);
+      return Reflect.defineProperty(target, property, descriptor);
+    }
+  });
+  vm.runInNewContext(script, { window: windowLike });
+  assert.doesNotThrow(() => vm.runInNewContext(script, { window: windowLike }));
   assert.equal(sharedWindow.INITIAL_CASES, original);
   assert.equal(sharedWindow.LEGAL_CASE_PUBLIC_CATEGORIES.length, 16);
   assert.equal(typeof sharedWindow.migrateKnownBundledCaseContent, 'function');
