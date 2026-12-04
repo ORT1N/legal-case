@@ -64,7 +64,7 @@ export function summarizeCaseProSources({ homepage = '', page = '', catalog = ''
     indicator('documentExercise', proWorkspace.includes('id="caseProDocumentDraft"') && proWorkspace.includes("current.id === 'lc-1'") && persistence.includes('documentDraft'), 'lc-1 only'),
     indicator('branchingExercise', branchIds.length === 2 && new Set(branchIds).size === 2 && proWorkspace.includes('id="caseProBranchPanel"') && proWorkspace.includes("current.id === 'lc-1'"), `${new Set(branchIds).size} branches · lc-1 only`),
     indicator('localPrivacyBoundary', persistence.includes('localStorage.setItem(key, JSON.stringify(data))') && persistence.includes('CASE_PRO_MAX_LENGTH') && persistence.includes('CASE_PRO_DOC_MAX_LENGTH') && !/fetch\(|supabase|sendBeacon|saveProgress\(|saveCaseStats\(/i.test(persistence), 'local-only · bounded · no IIN field'),
-    indicator('offlineAssets', /cases\.html/.test(worker) && /cases\.js/.test(worker) && /case-translations\.en\.js/.test(worker) && /app\.js\?v=[^'"\s]*casepro5/.test(worker), 'case assets in offline shell'),
+    indicator('offlineAssets', /cases\.html/.test(worker) && /cases\.js/.test(worker) && /case-translations\.en\.js/.test(worker) && /case-explorer-metadata\.js/.test(worker) && /app\.js\?v=[^'"\s]*casepro6/.test(worker), 'case assets in offline shell'),
     indicator('boundedSources', sourceSizes.every(size => size <= MAX_SOURCE_SIZE), `${Math.max(...sourceSizes)} bytes max`)
   ];
   return Object.freeze({ checks: Object.freeze(checks), ready: checks.every(check => check.passed), passedCount: checks.filter(check => check.passed).length });

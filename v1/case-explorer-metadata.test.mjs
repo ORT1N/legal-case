@@ -1,0 +1,59 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import vm from 'node:vm';
+
+const root = new URL('../', import.meta.url);
+const read = file => readFileSync(new URL(file, root), 'utf8');
+
+function loadMetadata(catalog = false) {
+  const context = { window: {} };
+  if (catalog) vm.runInNewContext(read('cases.js'), context);
+  vm.runInNewContext(read('case-explorer-metadata.js'), context);
+  return context.window.LegalCaseExplorerMetadata;
+}
+
+test('case catalog metadata labels only declared difficulty and supported exercise formats', () => {
+  const metadata = loadMetadata(true);
+  const context = { window: {} };
+  vm.runInNewContext(read('cases.js'), context);
+  vm.runInNewContext(read('case-explorer-metadata.js'), context);
+  const catalog = context.window.INITIAL_CASES;
+  assert.equal(catalog.length, 150);
+  assert.equal(catalog.filter(item => metadata.getDifficulty(item) === 'intermediate').length, 14);
+  assert.equal(catalog.filter(item => metadata.getDifficulty(item) === 'unrated').length, 136);
+  const expanded = catalog.find(item => item.id === 'lc-1');
+  assert.deepEqual([...metadata.getFormats(expanded)], ['multiple-choice', 'guided-analysis', 'document', 'branching']);
+  assert.equal(catalog.filter(item => metadata.getFormats(item).includes('multiple-choice') && !metadata.getFormats(item).some(format => format !== 'multiple-choice')).length, 149);
+  assert.equal(catalog.filter(item => metadata.getFormats(item).some(format => format !== 'multiple-choice')).length, 1);
+  assert.equal(metadata.getDifficulty({ difficulty: 'invented' }), 'unrated');
+});
+
+test('estimated exercise time uses the longest supported language and separates extended practice', () => {
+  const metadata = loadMetadata();
+  const item = { title: { kk: 'Short', ru: 'Short text' }, desc: { kk: 'Оқиға', ru: 'Длинное описание правовой ситуации' }, options: { kk: ['Иә', 'Жоқ'], ru: ['Да', 'Нет'] } };
+  const standard = metadata.estimateMinutes(item);
+  const extended = metadata.estimateMinutes({ ...item, formats: ['document'] });
+  assert.ok(standard >= 2);
+  assert.equal(extended, standard + 6);
+  assert.equal(metadata.getTimeBand(3), 'short');
+  assert.equal(metadata.getTimeBand(4), 'long');
+  assert.equal(metadata.getTimeBand(7), 'long');
+  assert.equal(metadata.getTimeBand(Number.NaN), 'unknown');
+});
+
+test('case explorer metadata filters remain localized, URL-addressable, resettable, and offline-cached', () => {
+  const page = read('cases.html');
+  const app = read('app.js');
+  const worker = read('sw.js');
+  for (const control of ['caseDifficultyFilter', 'caseFormatFilter', 'caseTimeFilter']) assert.ok(page.includes(`id="${control}"`));
+  for (const key of ['case_difficulty_label', 'case_format_label', 'case_time_label', 'case_metadata_note']) assert.equal((app.match(new RegExp(`${key}:`, 'g')) || []).length, 3);
+  assert.match(app, /params\.get\('difficulty'\)/);
+  assert.match(app, /params\.get\('format'\)/);
+  assert.match(app, /params\.get\('time'\)/);
+  assert.match(app, /difficulty: state\.difficultyFilter/);
+  assert.match(app, /format: state\.formatFilter/);
+  assert.match(app, /time: state\.timeFilter/);
+  assert.ok(worker.includes('./case-explorer-metadata.js?v=1'));
+  assert.match(worker, /legal-case-learning-shell-v120/);
+});

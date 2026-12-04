@@ -7,9 +7,9 @@ const read = (file) => readFileSync(new URL(file, root), 'utf8');
 
 test('offline learning shell is versioned and excludes authenticated routes', () => {
   const worker = read('sw.js');
-  assert.match(worker, /legal-case-learning-shell-v119/);
+  assert.match(worker, /legal-case-learning-shell-v120/);
   assert.ok(worker.includes('./ed-home.css?v=home-24-redesign-1'));
-  assert.ok(worker.includes('./cases.js?v=5.1.8'));
+  assert.ok(worker.includes('./cases.js?v=5.1.9'));
   assert.ok(worker.includes('./case-translations.en.js?v=25'));
   assert.ok(worker.includes('./home-layout-controls.mjs?v=9'));
   assert.ok(worker.includes('./home-layout-core.mjs'));

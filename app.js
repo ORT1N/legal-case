@@ -134,6 +134,10 @@
       case_search_placeholder: 'Мәтіннен немесе баптан іздеу…', sort_default: 'Әдепкі рет',
       sort_title_asc: 'Атауы: A–Я', sort_title_desc: 'Атауы: Я–A', sort_label: 'Сұрыптау',
       case_content_language: 'Кейс тілі', case_language_all: 'Барлық тілдер', case_language_kk: 'Қазақша', case_language_ru: 'Орысша', case_language_en: 'Ағылшынша',
+      case_difficulty_label: 'Күрделілігі', case_filter_all: 'Барлық кейс', case_difficulty_beginner: 'Бастапқы деңгей', case_difficulty_intermediate: 'Орташа деңгей', case_difficulty_advanced: 'Жоғары деңгей', case_difficulty_unrated: 'Бағаланбаған',
+      case_format_label: 'Тапсырма форматы', case_format_standard: 'Жауапты таңдау', case_format_extended: 'Кеңейтілген практикум',
+      case_time_label: 'Шамамен уақыт', case_time_short: '3 минутқа дейін', case_time_medium: '4–6 минут', case_time_long: '3 минуттан көп',
+      case_metadata_note: 'Уақыт — мәтін көлемі мен тапсырма форматына негізделген бағдар. Күрделілік тек материалда белгіленген кейстерге қойылады.',
       catalog_view_label: 'Карточка көрінісі', catalog_view_grid: 'Тор', catalog_view_list: 'Тізім',
       catalog_density_label: 'Карточка тығыздығы', density_comfortable: 'Кең', density_standard: 'Қалыпты', density_compact: 'Ықшам',
       faq_title: 'Жиі қойылатын сұрақтар (FAQ)',
@@ -259,6 +263,10 @@
       case_search_placeholder: 'Поиск по тексту или статье…', sort_default: 'По умолчанию',
       sort_title_asc: 'Название: А–Я', sort_title_desc: 'Название: Я–А', sort_label: 'Сортировка',
       case_content_language: 'Язык кейса', case_language_all: 'Все языки', case_language_kk: 'Казахский', case_language_ru: 'Русский', case_language_en: 'Английский',
+      case_difficulty_label: 'Сложность', case_filter_all: 'Все кейсы', case_difficulty_beginner: 'Начальный уровень', case_difficulty_intermediate: 'Средний уровень', case_difficulty_advanced: 'Высокий уровень', case_difficulty_unrated: 'Не оценена',
+      case_format_label: 'Формат задания', case_format_standard: 'Выбор ответа', case_format_extended: 'Расширенная практика',
+      case_time_label: 'Примерное время', case_time_short: 'До 3 минут', case_time_medium: '4–6 минут', case_time_long: 'Более 3 минут',
+      case_metadata_note: 'Время — ориентир по объёму текста и формату задания. Сложность указана только там, где она задана в материалах.',
       catalog_view_label: 'Вид карточек', catalog_view_grid: 'Сетка', catalog_view_list: 'Список',
       catalog_density_label: 'Плотность карточек', density_comfortable: 'Свободная', density_standard: 'Обычная', density_compact: 'Компактная',
       faq_title: 'Часто задаваемые вопросы (FAQ)',
@@ -330,6 +338,10 @@
       case_search_placeholder: 'Search case text or legal reference…', sort_default: 'Default order',
       sort_title_asc: 'Title: A–Z', sort_title_desc: 'Title: Z–A', sort_label: 'Sort',
       case_content_language: 'Case language', case_language_all: 'All languages', case_language_kk: 'Kazakh', case_language_ru: 'Russian', case_language_en: 'English',
+      case_difficulty_label: 'Difficulty', case_filter_all: 'All cases', case_difficulty_beginner: 'Beginner', case_difficulty_intermediate: 'Intermediate', case_difficulty_advanced: 'Advanced', case_difficulty_unrated: 'Not rated',
+      case_format_label: 'Exercise format', case_format_standard: 'Multiple choice', case_format_extended: 'Extended practice',
+      case_time_label: 'Estimated time', case_time_short: 'Up to 3 minutes', case_time_medium: '4–6 minutes', case_time_long: 'Over 3 minutes',
+      case_metadata_note: 'Time is estimated from text length and exercise format. Difficulty appears only where it is specified in the material.',
       catalog_view_label: 'Card view', catalog_view_grid: 'Grid', catalog_view_list: 'List',
       catalog_density_label: 'Card density', density_comfortable: 'Comfortable', density_standard: 'Standard', density_compact: 'Compact',
       cases_page_title: 'Legal Case — Case library',
@@ -409,6 +421,9 @@
     selectedCategory: 'all',
     statusFilter: 'all',
     contentLanguage: 'all',
+    difficultyFilter: 'all',
+    formatFilter: 'all',
+    timeFilter: 'all',
     caseSort: 'default',
     explorerPage: 1,
     catalogView: 'catalog',
@@ -1283,6 +1298,16 @@
     if (state.contentLanguage !== 'all') {
       list = list.filter((item) => window.hasCaseContentLanguage?.(item, state.contentLanguage) === true);
     }
+    const metadata = window.LegalCaseExplorerMetadata;
+    if (metadata) {
+      if (state.difficultyFilter !== 'all') list = list.filter((item) => metadata.getDifficulty(item) === state.difficultyFilter);
+      if (state.formatFilter !== 'all') list = list.filter((item) => {
+        const formats = metadata.getFormats(item);
+        const hasExtended = formats.some((format) => format !== 'multiple-choice');
+        return state.formatFilter === 'extended' ? hasExtended : formats.includes('multiple-choice') && !hasExtended;
+      });
+      if (state.timeFilter !== 'all') list = list.filter((item) => metadata.getTimeBand(metadata.estimateMinutes(item, window.getLegalCaseEnglishTranslation?.(item))) === state.timeFilter);
+    }
     if (state.selectedCategory !== 'all') {
       list = list.filter((c) => c.category === state.selectedCategory);
     }
@@ -1319,9 +1344,15 @@
     const category = params.get('category');
     const status = params.get('status');
     const contentLanguage = params.get('caseLanguage');
+    const difficulty = params.get('difficulty');
+    const format = params.get('format');
+    const time = params.get('time');
     state.selectedCategory = LEGAL_CATEGORIES.some((item) => item.id === category) ? category : 'all';
     state.statusFilter = ['all', 'unsolved', 'wrong', 'bookmarked'].includes(status) ? status : 'all';
     state.contentLanguage = ['all', 'kk', 'ru', 'en'].includes(contentLanguage) ? contentLanguage : 'all';
+    state.difficultyFilter = ['all', 'intermediate', 'unrated'].includes(difficulty) ? difficulty : 'all';
+    state.formatFilter = ['all', 'standard', 'extended'].includes(format) ? format : 'all';
+    state.timeFilter = ['all', 'short', 'long'].includes(time) ? time : 'all';
     const sort = params.get('sort');
     state.caseSort = ['default', 'title-asc', 'title-desc'].includes(sort) ? sort : 'default';
     state.publicSearch = (params.get('q') || '').slice(0, 120);
@@ -1341,6 +1372,12 @@
     if (sortControl) sortControl.value = state.caseSort;
     const contentLanguageControl = document.getElementById('caseContentLanguage');
     if (contentLanguageControl) contentLanguageControl.value = state.contentLanguage;
+    const difficultyControl = document.getElementById('caseDifficultyFilter');
+    if (difficultyControl) difficultyControl.value = state.difficultyFilter;
+    const formatControl = document.getElementById('caseFormatFilter');
+    if (formatControl) formatControl.value = state.formatFilter;
+    const timeControl = document.getElementById('caseTimeFilter');
+    if (timeControl) timeControl.value = state.timeFilter;
     document.querySelectorAll('[data-stfilter]').forEach((button) => {
       button.classList.toggle('active', button.dataset.stfilter === state.statusFilter);
     });
@@ -1353,6 +1390,9 @@
       category: state.selectedCategory === 'all' ? '' : state.selectedCategory,
       status: state.statusFilter === 'all' ? '' : state.statusFilter,
       caseLanguage: state.contentLanguage === 'all' ? '' : state.contentLanguage,
+      difficulty: state.difficultyFilter === 'all' ? '' : state.difficultyFilter,
+      format: state.formatFilter === 'all' ? '' : state.formatFilter,
+      time: state.timeFilter === 'all' ? '' : state.timeFilter,
       sort: state.caseSort === 'default' ? '' : state.caseSort,
       q: state.publicSearch.trim().slice(0, 120),
       page: state.explorerPage > 1 ? String(state.explorerPage) : '',
@@ -1450,6 +1490,9 @@
         state.selectedCategory = 'all';
         state.statusFilter = 'all';
         state.contentLanguage = 'all';
+        state.difficultyFilter = 'all';
+        state.formatFilter = 'all';
+        state.timeFilter = 'all';
         state.caseSort = 'default';
         state.publicSearch = '';
         state.explorerPage = 1;
@@ -1459,6 +1502,9 @@
         if (sortControl) sortControl.value = 'default';
         const contentLanguageControl = document.getElementById('caseContentLanguage');
         if (contentLanguageControl) contentLanguageControl.value = 'all';
+        document.getElementById('caseDifficultyFilter').value = 'all';
+        document.getElementById('caseFormatFilter').value = 'all';
+        document.getElementById('caseTimeFilter').value = 'all';
         document.querySelectorAll('[data-stfilter]').forEach((button) => {
           button.classList.toggle('active', button.dataset.stfilter === 'all');
         });
@@ -1563,9 +1609,15 @@
       grid.querySelector('[data-explorer-reset]').onclick = () => {
         state.selectedCategory = 'all'; state.statusFilter = 'all'; state.caseSort = 'default'; state.publicSearch = ''; state.explorerPage = 1;
         state.contentLanguage = 'all';
+        state.difficultyFilter = 'all';
+        state.formatFilter = 'all';
+        state.timeFilter = 'all';
         const search = document.getElementById('publicCaseSearch'); if (search) search.value = '';
         const sort = document.getElementById('caseSortSelect'); if (sort) sort.value = 'default';
         const contentLanguage = document.getElementById('caseContentLanguage'); if (contentLanguage) contentLanguage.value = 'all';
+        document.getElementById('caseDifficultyFilter').value = 'all';
+        document.getElementById('caseFormatFilter').value = 'all';
+        document.getElementById('caseTimeFilter').value = 'all';
         document.querySelectorAll('[data-stfilter]').forEach((button) => button.classList.toggle('active', button.dataset.stfilter === 'all'));
         syncCatalogLocation('push'); renderCategoryFilters(); renderCaseList();
       };
@@ -1581,12 +1633,26 @@
       const title = escapeHtml(localizeCase(item.title, item, 'title'));
       const description = escapeHtml(localizeCase(item.desc, item, 'desc'));
       const caseLaw = localizeCase(item.law, item, 'law');
+      const metadata = window.LegalCaseExplorerMetadata;
+      const difficulty = metadata?.getDifficulty(item) || 'unrated';
+      const difficultyLabel = difficulty === 'beginner' ? L('Начальный уровень', 'Бастапқы деңгей', 'Beginner')
+        : difficulty === 'intermediate' ? L('Средний уровень', 'Орта деңгей', 'Intermediate')
+          : difficulty === 'advanced' ? L('Высокий уровень', 'Жоғары деңгей', 'Advanced')
+            : L('Сложность не оценена', 'Күрделілігі бағаланбаған', 'Difficulty not rated');
+      const formats = metadata?.getFormats(item) || [];
+      const formatLabel = formats.some((format) => format !== 'multiple-choice')
+        ? L('Расширенная практика', 'Кеңейтілген практикум', 'Extended practice')
+        : L('Выбор ответа', 'Жауапты таңдау', 'Multiple choice');
+      const estimatedMinutes = metadata?.estimateMinutes(item, window.getLegalCaseEnglishTranslation?.(item));
+      const metadataHtml = Number.isFinite(estimatedMinutes)
+        ? `<div class="case-explorer-metadata"><span>${difficultyLabel}</span><span>${formatLabel}</span><span>${L(`≈ ${estimatedMinutes} мин`, `≈ ${estimatedMinutes} мин`, `≈ ${estimatedMinutes} min`)}</span></div>`
+        : '';
       const sourceLink = officialCaseSourceLink(item);
       const law = caseLaw ? `<p class="case-explorer-law"><strong>${L('Норма:', 'Норма:', 'Legal reference:')}</strong> ${escapeHtml(caseLaw)} ${sourceLink}</p>` : '';
       const bookmarkLabel = bookmarked
         ? L('Убрать из избранного', 'Таңдаулылардан алып тастау', 'Remove bookmark')
         : L('Добавить в избранное', 'Таңдаулыларға қосу', 'Add bookmark');
-      return `<article class="case-explorer-card lc-card" data-lc-card-kind="case"><div class="case-explorer-card-top"><span class="case-explorer-category">${escapeHtml(getCategoryLabel(item.category))}</span><span class="case-explorer-status" data-state="${answered ? (isRight ? 'done' : 'review') : 'new'}">${status}</span><button type="button" class="case-explorer-bookmark" data-explorer-bookmark="${escapeHtml(item.id)}" aria-pressed="${bookmarked}" aria-label="${bookmarkLabel}" title="${bookmarkLabel}">${bookmarked ? '★' : '☆'}</button></div><h2>${title}</h2><p class="case-explorer-description">${description}</p>${law}<button type="button" class="btn btn-gold case-explorer-start" data-explorer-case="${escapeHtml(item.id)}">${L('Открыть кейс', 'Кейсті ашу', 'Open case')} <span aria-hidden="true">→</span></button></article>`;
+      return `<article class="case-explorer-card lc-card" data-lc-card-kind="case"><div class="case-explorer-card-top"><span class="case-explorer-category">${escapeHtml(getCategoryLabel(item.category))}</span><span class="case-explorer-status" data-state="${answered ? (isRight ? 'done' : 'review') : 'new'}">${status}</span><button type="button" class="case-explorer-bookmark" data-explorer-bookmark="${escapeHtml(item.id)}" aria-pressed="${bookmarked}" aria-label="${bookmarkLabel}" title="${bookmarkLabel}">${bookmarked ? '★' : '☆'}</button></div><h2>${title}</h2><p class="case-explorer-description">${description}</p>${metadataHtml}${law}<button type="button" class="btn btn-gold case-explorer-start" data-explorer-case="${escapeHtml(item.id)}">${L('Открыть кейс', 'Кейсті ашу', 'Open case')} <span aria-hidden="true">→</span></button></article>`;
     }).join('');
 
     grid.querySelectorAll('[data-explorer-bookmark]').forEach((button) => {
@@ -3222,6 +3288,24 @@
     if (contentLanguageControl) {
       contentLanguageControl.onchange = () => {
         state.contentLanguage = ['all', 'kk', 'ru', 'en'].includes(contentLanguageControl.value) ? contentLanguageControl.value : 'all';
+        state.explorerPage = 1;
+        const filtered = getFilteredCases();
+        if (!filtered.some((item) => item.id === state.selectedCaseId)) state.selectedCaseId = filtered[0]?.id || null;
+        syncCatalogLocation('push');
+        renderCaseList();
+        renderWorkspace();
+      };
+    }
+
+    for (const filter of [
+      { id: 'caseDifficultyFilter', stateKey: 'difficultyFilter', values: ['all', 'intermediate', 'unrated'] },
+      { id: 'caseFormatFilter', stateKey: 'formatFilter', values: ['all', 'standard', 'extended'] },
+      { id: 'caseTimeFilter', stateKey: 'timeFilter', values: ['all', 'short', 'long'] }
+    ]) {
+      const control = document.getElementById(filter.id);
+      if (!control) continue;
+      control.onchange = () => {
+        state[filter.stateKey] = filter.values.includes(control.value) ? control.value : 'all';
         state.explorerPage = 1;
         const filtered = getFilteredCases();
         if (!filtered.some((item) => item.id === state.selectedCaseId)) state.selectedCaseId = filtered[0]?.id || null;
