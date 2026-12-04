@@ -118,6 +118,7 @@
   Object.assign(copy.ru, { caseProReviewTitle:'Проверка покрытия CASE PRO',caseProReviewIntro:'Проверяет, для скольких опубликованных кейсов доступны упражнения CASE PRO, а также языки, границы хранения и офлайн-файлы. Инструмент ничего не меняет и не оценивает юридическую точность.',caseProReviewOpen:'Обзор CASE PRO',caseProReviewClose:'К модулям',caseProReviewRefresh:'Проверить снова',caseProReviewLoading:'Проверяем открытые файлы CASE PRO…',caseProReviewReady:'Проверка покрытия CASE PRO завершена.',caseProReviewIncomplete:'Некоторые показатели покрытия CASE PRO не выполнены.',caseProReviewUnavailable:'Не удалось проверить право модуля или открытые файлы CASE PRO.',caseProCatalog:'Опубликованный каталог в сборке',caseProEnglish:'Английские переводы кейсов',caseProHomepageCount:'Счётчик главной и каталог',caseProGuided:'Пошаговый разбор',caseProDocuments:'Документная практика',caseProBranches:'Разветвлённые задания',caseProPrivacy:'Локальное хранение и ограничения',caseProOffline:'Файлы офлайн-оболочки',caseProSourceBounds:'Размер открытых файлов',caseProReviewScope:'Сначала сервер проверяет право на модуль. Затем анализируются только ограниченные открытые файлы сайта; аккаунты, ИИН, прогресс, заметки и таблицы Supabase не читаются.' });
   Object.assign(copy.en, { caseProReviewTitle:'CASE PRO coverage review',caseProReviewIntro:'Checks how many published cases have CASE PRO exercises, as well as locales, storage boundaries, and offline assets. It does not change content or assess legal accuracy.',caseProReviewOpen:'Review CASE PRO',caseProReviewClose:'Back to modules',caseProReviewRefresh:'Check again',caseProReviewLoading:'Checking public CASE PRO files…',caseProReviewReady:'CASE PRO coverage review is complete.',caseProReviewIncomplete:'Some CASE PRO coverage indicators did not pass.',caseProReviewUnavailable:'Could not verify module access or public CASE PRO files.',caseProCatalog:'Published cases in the bundle',caseProEnglish:'English case translations',caseProHomepageCount:'Homepage count vs. bundle',caseProGuided:'Step-by-step analysis',caseProDocuments:'Document exercise',caseProBranches:'Branching exercises',caseProPrivacy:'Local storage and limits',caseProOffline:'Offline-shell assets',caseProSourceBounds:'Public source size',caseProReviewScope:'The server checks the module grant first. Only bounded public site files are analyzed; accounts, IIN, progress, notes, and Supabase tables are not read.' });
   const operationalModuleSlugs = new Set(['admin-dashboard', 'user-management', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'case-pro-management', 'academy-management', 'campus-management', 'university-management', 'exam-management', 'certificate-center', 'legal-ai-control', 'resource-control', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management', 'news-center', 'media-library', 'arena-management']);
+  operationalModuleSlugs.add('analytics-center');
   const groups = [
     ['groupOverview',['admin-dashboard']],
     ['groupUsers',['user-management','role-management','access-center']],
@@ -139,6 +140,9 @@
     ru: { pendingFactor: 'Предыдущая настройка MFA не завершена. В целях безопасности сбросить её здесь нельзя. Удалите неподтверждённый фактор в Supabase Auth и войдите снова.' },
     en: { pendingFactor: 'A previous MFA setup was not completed. For security, it cannot be reset here. Remove the unverified factor in Supabase Auth, then sign in again.' }
   };
+  Object.assign(copy.kk, window.LEGAL_CASE_ADMIN_ANALYTICS_COPY.kk);
+  Object.assign(copy.ru, window.LEGAL_CASE_ADMIN_ANALYTICS_COPY.ru);
+  Object.assign(copy.en, window.LEGAL_CASE_ADMIN_ANALYTICS_COPY.en);
   const byId = id => document.getElementById(id);
   const ADMIN_THEME_KEY = 'lc_admin_theme_v1';
   const ADMIN_MOTION_KEY = 'lc_admin_motion_v1';
@@ -169,6 +173,7 @@
   let translationBusy = false;
   let activeModules = [];
   let adminUserId = '';
+  let analyticsSnapshot = null;
 
   try { const saved = localStorage.getItem('lc_lang'); if (saved === 'kk' || saved === 'ru' || saved === 'en') lang = saved; } catch {}
 
@@ -214,6 +219,7 @@
     }
   }
   function setView(id) {
+    byId('analyticsPanel').hidden = true;
     byId('userManagementPanel').hidden = true;
     byId('responsibilityReviewPanel').hidden = true;
     byId('legalIndexReviewPanel').hidden = true;
@@ -251,6 +257,7 @@
       byId('status').textContent = t(activeStatus);
       byId('status').dataset.error = String(activeStatusError);
     }
+    if (analyticsSnapshot) renderAnalyticsSnapshot(analyticsSnapshot);
   }
   function setBusy(value) {
     busy = value;
@@ -378,6 +385,15 @@
     status.textContent = t(operational ? 'moduleStatusReady' : 'moduleStatusPending');
     description.append(status);
     card.append(mark, description);
+    if (module.slug === 'analytics-center') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.textContent = t('analyticsOpen');
+      action.dataset.moduleAction = 'analytics-center';
+      action.addEventListener('click', () => openAnalytics(action));
+      card.append(action);
+    }
     if (module.slug === 'translation-center') {
       const action = document.createElement('button');
       action.type = 'button';
@@ -2337,6 +2353,90 @@
     }
   }
 
+  let analyticsBackFocus = null;
+  let normalizeAnalytics = null;
+  async function openAnalytics(button) {
+    if (!activeModules.some(module => module.slug === 'analytics-center')) return;
+    analyticsBackFocus = button;
+    byId('moduleGroups').hidden = true;
+    byId('moduleNotice').hidden = true;
+    byId('analyticsPanel').hidden = false;
+    byId('analyticsRefresh').focus();
+    await loadAnalytics();
+  }
+  function closeAnalytics() {
+    byId('analyticsPanel').hidden = true;
+    byId('moduleGroups').hidden = false;
+    byId('moduleNotice').hidden = false;
+    (analyticsBackFocus?.isConnected ? analyticsBackFocus : byId('refreshModules')).focus();
+  }
+  function analyticsItem(labelKey, value) {
+    const item = document.createElement('li');
+    item.className = 'health-item';
+    const label = document.createElement('strong');
+    label.textContent = t(labelKey);
+    const detail = document.createElement('span');
+    detail.textContent = value === null ? t('analyticsSuppressed') : typeof value === 'number' ? new Intl.NumberFormat(lang).format(value) : String(value);
+    item.append(label, detail);
+    return item;
+  }
+  function renderAnalyticsSnapshot(snapshot) {
+    if (!byId('analyticsMetrics')) return;
+    const values = [
+      ['analyticsRegistered', snapshot.registrations.confirmedTotal],
+      ['analyticsNew7', snapshot.registrations.new7Days],
+      ['analyticsNew30', snapshot.registrations.new30Days],
+      ['analyticsActive7', snapshot.learning.accounts7Days],
+      ['analyticsActive30', snapshot.learning.accounts30Days],
+      ['analyticsCaseRecords', snapshot.learning.caseAnswerRecords],
+      ['analyticsExamAttempts', snapshot.learning.examAttempts],
+      ['analyticsExamAverage', snapshot.learning.averageExamScore === null ? null : `${new Intl.NumberFormat(lang, { maximumFractionDigits:1 }).format(snapshot.learning.averageExamScore)} / 100`],
+      ['analyticsAiRequests', snapshot.ai.requestsToday]
+    ];
+    const metrics = document.createDocumentFragment();
+    for (const [key, value] of values) {
+      const item = analyticsItem(key, value);
+      if (key === 'analyticsExamAverage' && value !== null) item.lastChild.textContent = value;
+      metrics.append(item);
+    }
+    byId('analyticsMetrics').replaceChildren(metrics);
+    const cases = document.createDocumentFragment();
+    if (snapshot.popularCases === null) {
+      const item = document.createElement('li'); item.className = 'health-item'; item.textContent = t('analyticsCasesHidden'); cases.append(item);
+    } else if (!snapshot.popularCases.length) {
+      const item = document.createElement('li'); item.className = 'health-item'; item.textContent = t('analyticsCasesEmpty'); cases.append(item);
+    } else {
+      for (const entry of snapshot.popularCases) {
+        const item = document.createElement('li'); item.className = 'health-item';
+        const label = document.createElement('strong'); label.textContent = entry.caseId;
+        const detail = document.createElement('span'); detail.textContent = new Intl.NumberFormat(lang).format(entry.learners);
+        item.append(label, detail); cases.append(item);
+      }
+    }
+    byId('analyticsCases').replaceChildren(cases);
+    const date = new Date(snapshot.asOf);
+    byId('analyticsUpdated').textContent = `${t('analyticsUpdated')}: ${new Intl.DateTimeFormat(lang, { dateStyle:'medium', timeStyle:'short' }).format(date)}`;
+  }
+  async function loadAnalytics() {
+    if (!client || !activeModules.some(module => module.slug === 'analytics-center')) return;
+    byId('analyticsStatus').textContent = t('analyticsLoading');
+    byId('analyticsMetrics').replaceChildren();
+    byId('analyticsCases').replaceChildren();
+    byId('analyticsRefresh').disabled = true;
+    try {
+      const { data, error } = await client.functions.invoke('admin-analytics', { body:{} });
+      if (error || !data?.analytics) throw new Error('unavailable');
+      if (!normalizeAnalytics) ({ normalizeAnalyticsSnapshot:normalizeAnalytics } = await import('./admin-analytics-core.mjs'));
+      analyticsSnapshot = normalizeAnalytics(data.analytics);
+      renderAnalyticsSnapshot(analyticsSnapshot);
+      byId('analyticsStatus').textContent = t('analyticsReady');
+    } catch {
+      analyticsSnapshot = null;
+      byId('analyticsUpdated').textContent = '';
+      byId('analyticsStatus').textContent = t('analyticsUnavailable');
+    } finally { byId('analyticsRefresh').disabled = false; }
+  }
+
   let caseReviewBackFocus = null;
   async function openCaseReview(button) {
     if (!activeModules.some(module => module.slug === 'case-management')) return;
@@ -3173,6 +3273,8 @@
     byId('mediaLibrarySearch').addEventListener('input', renderMediaLibraryCatalog);
     byId('closeRoleCatalog').addEventListener('click', closeRoleCatalog);
     byId('closeUserManagement').addEventListener('click', closeUserManagement);
+    byId('closeAnalytics').addEventListener('click', closeAnalytics);
+    byId('analyticsRefresh').addEventListener('click', loadAnalytics);
     byId('userLookupForm').addEventListener('submit', loadUserManagement);
     byId('roleCatalogRefresh').addEventListener('click', loadRoleCatalog);
     byId('roleAccessAction').addEventListener('change', updateRoleAccessActionFields);

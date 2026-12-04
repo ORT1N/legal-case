@@ -40,7 +40,7 @@ test('ARENA MANAGEMENT is a protected, bounded, fixed-source review and never re
   assert.match(script, /setTimeout\(\(\) => controller\.abort\(\), 7_000\)/);
   assert.match(script, /admin-arena-core\.mjs/);
   assert.match(html, /id="arenaReviewPanel"/);
-  assert.match(html, /admin\.js\?v=admin-user-management-2/);
+  assert.match(html, /admin\.js\?v=admin-analytics-1/);
   assert.match(loader, /client\.rpc\('lc_my_admin_modules'\)/);
   assert.doesNotMatch(loader, /\.from\(|\.update\(|\.insert\(|\.delete\(/);
 });
