@@ -9,7 +9,7 @@ test('role access writes use dedicated localized UI controls and delegated handl
   const script = read('admin.js');
   assert.match(html, /id="roleAccessForm"/);
   assert.match(html, /id="roleAccessIdentityConfirmed" type="checkbox" required/);
-  assert.match(html, /admin\.js\?v=admin-case-pro-review-1/);
+  assert.match(html, /admin\.js\?v=admin-case-pro-review-2/);
   assert.match(script, /roleAccessAction'\)\.addEventListener\('change', updateRoleAccessActionFields\)/);
   assert.match(script, /roleAccessForm'\)\.addEventListener\('submit', submitRoleAccessRequest\)/);
   assert.match(script, /roleAccessRequestList'\)\.addEventListener\('click', handleRoleAccessAction\)/);
