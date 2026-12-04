@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { evaluateArenaAnswers, getArenaQuestions } from '../arena-core.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = file => readFileSync(new URL(file, root), 'utf8');
@@ -18,6 +19,16 @@ test('LEGAL ARENA demo is localized, responsive, and clearly not a real competit
   assert.match(js, /textContent =/);
   assert.doesNotMatch(js, /fetch\s*\(|XMLHttpRequest|\.submit\s*\(/);
   assert.doesNotMatch(js, /localStorage\.setItem\((?!'lc_lang')/);
+  assert.match(html, /id="arenaRoundStart"/);
+  assert.match(html, /id="arenaRoundChoices"/);
+  assert.match(html, /id="arenaRoundFeedback"[^>]*aria-live="polite"/);
+  assert.match(html, /id="arenaRoundResultTitle" tabindex="-1"/);
+  assert.match(js, /document\.getElementById\('arenaRoundStart'\)\?\.addEventListener\('click', startRound\)/);
+  assert.match(js, /document\.getElementById\('arenaRoundNext'\)\?\.addEventListener\('click', advanceRound\)/);
+  assert.match(js, /choices\.replaceChildren\(\.\.\.question\.choices\.map/);
+  assert.match(js, /button\.textContent = label/);
+  assert.match(js, /arenaRoundResultTitle'\)\.focus\(\)/);
+  assert.doesNotMatch(js, /fetch\s*\(|XMLHttpRequest|\.submit\s*\(|sessionStorage|localStorage\.setItem\('lc_arena/);
 });
 
 test('LEGAL ARENA is available from search, site navigation preferences, footer, and offline shell', () => {
@@ -28,5 +39,17 @@ test('LEGAL ARENA is available from search, site navigation preferences, footer,
   assert.match(read('visual.js'), /arenaLink\.href = `arena\.html\?lang=\$\{language\}`/);
   assert.match(read('visual.js'), /if \(!hasNavPath\('arena\.html'\) && !arenaLink\.isConnected\) nav\.append\(arenaLink\)/);
   const sw = read('sw.js');
-  for (const resource of ['arena.html', 'arena.css?v=1', 'arena.js?v=1', 'visual.js?v=design-system-8', 'v117']) assert.ok(sw.includes(resource));
+  for (const resource of ['arena.html', 'arena.css?v=2', 'arena.js?v=2', 'arena-core.mjs', 'visual.js?v=design-system-8', 'v117']) assert.ok(sw.includes(resource));
+});
+
+test('practice questions have complete KZ/RU/EN content and scoring stays in memory', () => {
+  for (const locale of ['kk', 'ru', 'en']) {
+    const questions = getArenaQuestions(locale);
+    assert.equal(questions.length, 3);
+    assert.ok(questions.every(question => question.prompt && question.explanation && question.choices.length === 3));
+    assert.deepEqual(evaluateArenaAnswers(questions.map(question => question.correct), locale), { correct: 3, total: 3, percent: 100 });
+    assert.deepEqual(evaluateArenaAnswers([], locale), { correct: 0, total: 3, percent: 0 });
+  }
+  assert.equal(getArenaQuestions('invalid').length, 3);
+  assert.deepEqual(evaluateArenaAnswers([0, 0, 0], 'ru'), { correct: 1, total: 3, percent: 33 });
 });

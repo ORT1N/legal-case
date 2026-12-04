@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="card-system.css?v=card-system-2">
   <link rel="stylesheet" href="breadcrumbs.css?v=breadcrumbs-1">
   <link rel="stylesheet" href="university.css?v=1">
-  <link rel="stylesheet" href="arena.css?v=1">
+  <link rel="stylesheet" href="arena.css?v=2">
   <link rel="stylesheet" href="site-footer.css?v=1">
   <title>LEGAL ARENA · LEGAL CASE</title>
 </head>
@@ -25,7 +25,7 @@
       <a href="index.html?lang=ru" data-arena-copy="home">Главная</a><a href="cases.html" data-arena-copy="cases">Кейсы</a><a href="academy-preview.html" data-arena-copy="academy">Академия</a><a href="university.html" data-arena-copy="university">Учебные направления</a><a href="arena.html" aria-current="page">LEGAL ARENA</a>
     </nav>
     <div class="academy-actions header-actions">
-      <div class="academy-languages" role="group" aria-label="Язык"><button type="button" data-lang="kk" aria-pressed="false">KZ</button><button type="button" data-lang="ru" aria-pressed="true">RU</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+      <div class="academy-languages" role="group" aria-label="Язык" data-arena-copy="language"><button type="button" data-lang="kk" aria-pressed="false">KZ</button><button type="button" data-lang="ru" aria-pressed="true">RU</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
       <a class="btn btn-gold btn-sm" href="cloud-auth.html?lang=ru" data-arena-copy="account">Войти / регистрация</a>
     </div>
   </header>
@@ -41,6 +41,22 @@
       <div class="arena-section-heading"><div><p class="ed-kicker" data-arena-copy="formatsKicker">ФОРМАТЫ</p><h2 id="formatsTitle" data-arena-copy="formatsTitle">Выберите учебный раунд</h2></div><p data-arena-copy="formatsIntro">Карточки показывают возможные сценарии; они не создают заявки и не сохраняют ответы.</p></div>
       <div class="arena-format-grid" id="arenaFormats"></div>
     </section>
+    <section class="arena-round" aria-labelledby="roundTitle">
+      <div class="arena-round-intro"><p class="ed-kicker" data-arena-copy="roundKicker">ПРАКТИКА</p><h2 id="roundTitle" data-arena-copy="roundTitle">Попробуйте учебный раунд</h2><p data-arena-copy="roundIntro">Ответьте на три коротких вопроса и получите пояснения. Это личная тренировка, не конкурсный результат.</p></div>
+      <div class="arena-round-panel">
+        <button id="arenaRoundStart" class="btn btn-gold" type="button" data-arena-copy="roundStart">Начать пример раунда</button>
+        <div id="arenaRoundPlay" hidden>
+          <p id="arenaRoundProgress" class="arena-round-progress" aria-live="polite"></p>
+          <h3 id="arenaRoundQuestion" tabindex="-1"></h3>
+          <div id="arenaRoundChoices" class="arena-round-choices"></div>
+          <p id="arenaRoundFeedback" class="arena-round-feedback" role="status" aria-live="polite" hidden></p>
+          <button id="arenaRoundNext" class="btn btn-outline" type="button" hidden></button>
+        </div>
+        <div id="arenaRoundResult" class="arena-round-result" role="status" aria-live="polite" hidden>
+          <h3 id="arenaRoundResultTitle" tabindex="-1"></h3><p id="arenaRoundResultText"></p><button id="arenaRoundRestart" class="btn btn-outline" type="button" data-arena-copy="roundRestart">Пройти ещё раз</button>
+        </div>
+      </div>
+    </section>
     <section class="arena-score" aria-labelledby="scoreTitle">
       <div><p class="ed-kicker" data-arena-copy="scoreKicker">ПРИМЕР РАСЧЁТА</p><h2 id="scoreTitle" data-arena-copy="scoreTitle">Как читается результат</h2><p data-arena-copy="scoreIntro">Используйте ползунок, чтобы посмотреть вымышленный пример. Значение остаётся только на этой странице и не отправляется.</p></div>
       <div class="arena-score-panel"><label for="arenaScoreInput"><span data-arena-copy="scoreLabel">Учебный балл</span><output id="arenaScoreOutput" for="arenaScoreInput">70</output></label><input id="arenaScoreInput" type="range" min="0" max="100" value="70"><div class="arena-score-meter" aria-hidden="true"><span id="arenaScoreMeter"></span></div><p id="arenaScoreStatus" role="status" aria-live="polite"></p></div>
@@ -49,7 +65,7 @@
   </main>
   <footer class="academy-footer"><div><strong>LEGAL CASE</strong> · <span>LEGAL ARENA</span></div><div><a href="project.html" data-arena-copy="about">О проекте</a><span aria-hidden="true"> · </span><a href="faq.html" data-arena-copy="help">Помощь</a></div></footer>
   <script src="legal-icons.js?v=icons-1"></script>
-  <script defer src="arena.js?v=1"></script>
+  <script type="module" src="arena.js?v=2"></script>
   <script defer src="breadcrumbs.js?v=breadcrumbs-1"></script>
   <script defer src="pwa.js?v=3"></script>
   <script defer src="site-search.js?v=4"></script>
