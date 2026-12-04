@@ -20,12 +20,12 @@
       } catch { document.documentElement.dataset.theme = 'system'; }
     })();
   </script>
-  <link rel="stylesheet" href="admin.css?v=admin-home-review-1">
+  <link rel="stylesheet" href="admin.css?v=admin-privacy-review-1">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
-  <script defer src="admin.js?v=admin-home-review-1"></script>
+  <script defer src="admin.js?v=admin-privacy-review-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -265,6 +265,14 @@
         </div>
         <div class="health-toolbar"><p id="homeReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="homeReviewRefresh" class="button secondary" type="button" data-copy="homeReviewRefresh">Проверить снова</button></div>
         <ul id="homeReviewMetrics" class="health-list" aria-live="polite"></ul>
+      </section>
+      <section id="privacyReviewPanel" class="panel health-panel" hidden aria-labelledby="privacyReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="privacyReviewTitle" data-copy="privacyReviewTitle">Обзор уведомления о приватности</h2><p class="muted" data-copy="privacyReviewIntro">Проверяются переход к уведомлению на опубликованных страницах и наличие текстов KZ/RU/EN. Проверка не читает базу, аккаунты и учебные данные, а также не оценивает юридическое соответствие.</p></div>
+          <button id="closePrivacyReview" class="button secondary" type="button" data-copy="privacyReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="privacyReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="privacyReviewRefresh" class="button secondary" type="button" data-copy="privacyReviewRefresh">Проверить снова</button></div>
+        <ul id="privacyReviewMetrics" class="health-list" aria-live="polite"></ul>
       </section>
     </section>
 

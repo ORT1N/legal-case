@@ -60,7 +60,10 @@
   Object.assign(copy.kk, { navigationReviewDetails:'Меню құрамының бастапқы шолуы; беттердің нақты ашылуы тексерілмейді.' });
   Object.assign(copy.ru, { navigationReviewDetails:'Сверка состава меню; фактическое открытие страниц не проверяется.' });
   Object.assign(copy.en, { navigationReviewDetails:'Source-level menu comparison; pages are not opened.' });
-  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'academy-management', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control']);
+  Object.assign(copy.kk, { privacyReviewTitle:'Құпиялық туралы хабарламаны шолу',privacyReviewIntro:'Жария беттердегі құпиялық хабарламасына өту жолы мен KZ/RU/EN мәтіндерінің бар-жоғы тексеріледі. Бұл дерекқорды, аккаунттарды немесе оқу деректерін оқымайды және заңдық сәйкестікті бағаламайды.',privacyReviewOpen:'Құпиялық хабарламасын тексеру',privacyReviewClose:'Модульдерге оралу',privacyReviewRefresh:'Қайта тексеру',privacyReviewLoading:'Жария құпиялық хабарламасы тексерілуде…',privacyReviewReady:'Жария хабарламаның бастапқы құрылымы тексерілді.',privacyReviewUnavailable:'Модуль құқығын немесе жария хабарламаны тексеру мүмкін болмады.',privacyReviewEntryPages:'Хабарлама сілтемесі бар беттер',privacyReviewLocales:'Табылған тіл нұсқалары',privacyReviewModal:'Хабарламаны ашу және көрсету',privacyReviewScope:'Шолу шектеуі' });
+  Object.assign(copy.ru, { privacyReviewTitle:'Обзор уведомления о приватности',privacyReviewIntro:'Проверяются переход к уведомлению на опубликованных страницах и наличие текстов KZ/RU/EN. Проверка не читает базу, аккаунты и учебные данные, а также не оценивает юридическое соответствие.',privacyReviewOpen:'Проверить уведомление',privacyReviewClose:'К модулям',privacyReviewRefresh:'Проверить снова',privacyReviewLoading:'Проверяем опубликованное уведомление…',privacyReviewReady:'Структура опубликованного уведомления проверена.',privacyReviewUnavailable:'Не удалось проверить права модуля или опубликованное уведомление.',privacyReviewEntryPages:'Страницы со ссылкой на уведомление',privacyReviewLocales:'Найденные языковые версии',privacyReviewModal:'Открытие и показ уведомления',privacyReviewScope:'Ограничение проверки' });
+  Object.assign(copy.en, { privacyReviewTitle:'Privacy notice review',privacyReviewIntro:'Checks links to the published privacy notice and the presence of KZ/RU/EN copy. It does not read the database, accounts, or learning records and does not assess legal compliance.',privacyReviewOpen:'Review privacy notice',privacyReviewClose:'Back to modules',privacyReviewRefresh:'Check again',privacyReviewLoading:'Checking the published notice…',privacyReviewReady:'The published notice structure was checked.',privacyReviewUnavailable:'Could not verify module access or the published notice.',privacyReviewEntryPages:'Pages linking to the notice',privacyReviewLocales:'Language versions found',privacyReviewModal:'Notice open and display wiring',privacyReviewScope:'Review scope' });
+  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'academy-management', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center']);
   const groups = [
     ['groupOverview',['admin-dashboard']],
     ['groupUsers',['user-management','role-management','access-center']],
@@ -404,6 +407,15 @@
       action.addEventListener('click', () => openHomeReview(action));
       card.append(action);
     }
+    if (module.slug === 'privacy-center') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.textContent = t('privacyReviewOpen');
+      action.dataset.moduleAction = 'privacy-center';
+      action.addEventListener('click', () => openPrivacyReview(action));
+      card.append(action);
+    }
     return card;
   }
 
@@ -565,6 +577,64 @@
       byId('homeReviewStatus').textContent = t('homeReviewReady');
     } catch {
       byId('homeReviewStatus').textContent = t('homeReviewUnavailable');
+    }
+  }
+
+  let privacyReviewBackFocus = null;
+  let summarizePrivacyNotice = null;
+  async function fetchPrivacySource(path) {
+    if (!['index.html', 'en.html', 'cases.html', 'app.js'].includes(path)) throw new Error('path');
+    const url = new URL(path, location.href);
+    if (url.origin !== location.origin) throw new Error('origin');
+    const response = await fetch(url, { cache:'no-store', credentials:'omit' });
+    if (!response.ok) throw new Error('source');
+    const source = await response.text();
+    if (source.length > 2_000_000) throw new Error('source size');
+    return source;
+  }
+  async function openPrivacyReview(button) {
+    if (!activeModules.some(module => module.slug === 'privacy-center')) return;
+    privacyReviewBackFocus = button;
+    byId('moduleGroups').hidden = true;
+    byId('moduleNotice').hidden = true;
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    byId('privacyReviewPanel').hidden = false;
+    byId('privacyReviewRefresh').focus();
+    await loadPrivacyReview();
+  }
+  function closePrivacyReview() {
+    byId('privacyReviewPanel').hidden = true;
+    byId('moduleGroups').hidden = false;
+    byId('moduleNotice').hidden = false;
+    (privacyReviewBackFocus?.isConnected ? privacyReviewBackFocus : byId('refreshModules')).focus();
+  }
+  async function loadPrivacyReview() {
+    byId('privacyReviewStatus').textContent = t('privacyReviewLoading');
+    byId('privacyReviewMetrics').replaceChildren();
+    try {
+      const { data, error } = await client.rpc('lc_my_admin_modules');
+      if (error || !Array.isArray(data) || !data.some(module => module.slug === 'privacy-center')) throw new Error('permission');
+      const [indexHtml, englishHtml, casesHtml, app] = await Promise.all([
+        fetchPrivacySource('index.html'), fetchPrivacySource('en.html'), fetchPrivacySource('cases.html'), fetchPrivacySource('app.js')
+      ]);
+      if (!summarizePrivacyNotice) summarizePrivacyNotice = (await import('./admin-privacy-core.mjs')).summarizePrivacyNotice;
+      const summary = summarizePrivacyNotice({ pages:{ 'index.html':indexHtml, 'en.html':englishHtml, 'cases.html':casesHtml }, app });
+      const metrics = [
+        ['privacyReviewEntryPages', `${summary.entryPageCount} / ${summary.expectedEntryPageCount}`],
+        ['privacyReviewLocales', `${Object.values(summary.localeNotices).filter(Boolean).length} / ${summary.expectedLocaleCount}`],
+        ['privacyReviewModal', summary.modalWired ? t('designReviewYes') : t('designReviewNo')]
+      ];
+      const fragment = document.createDocumentFragment();
+      for (const [key, value] of metrics) {
+        const item = document.createElement('li'); item.className = 'health-item report-metric';
+        const label = document.createElement('strong'); label.textContent = t(key);
+        const detail = document.createElement('span'); detail.textContent = value;
+        item.append(label, detail); fragment.append(item);
+      }
+      byId('privacyReviewMetrics').append(fragment);
+      byId('privacyReviewStatus').textContent = t(summary.ready ? 'privacyReviewReady' : 'privacyReviewUnavailable');
+    } catch {
+      byId('privacyReviewStatus').textContent = t('privacyReviewUnavailable');
     }
   }
 
@@ -1404,6 +1474,10 @@
         homeReviewBackFocus = document.querySelector('[data-module-action="homepage-control"]');
         loadHomeReview();
       }
+      if (!byId('privacyReviewPanel').hidden) {
+        privacyReviewBackFocus = document.querySelector('[data-module-action="privacy-center"]');
+        loadPrivacyReview();
+      }
       }
     }));
     byId('adminThemeSelect').addEventListener('change', event => applyAdminTheme(event.currentTarget.value, { persist: true }));
@@ -1472,6 +1546,8 @@
     byId('navigationReviewRefresh').addEventListener('click', loadNavigationReview);
     byId('closeHomeReview').addEventListener('click', closeHomeReview);
     byId('homeReviewRefresh').addEventListener('click', loadHomeReview);
+    byId('closePrivacyReview').addEventListener('click', closePrivacyReview);
+    byId('privacyReviewRefresh').addEventListener('click', loadPrivacyReview);
     byId('translationKey').addEventListener('input', updateTranslationSaveState);
     byId('translationLocale').addEventListener('change', updateTranslationSaveState);
     byId('copySecret').addEventListener('click', async () => {
