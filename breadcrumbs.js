@@ -6,6 +6,7 @@
     'academy-preview.html': 'academy',
     'legal-code.html': 'concepts',
     'legal-shield.html': 'shield',
+    'legal-index.html': 'index',
     'faq.html': 'help',
     'goals.html': 'goals',
     'methodology.html': 'methodology',
@@ -17,9 +18,9 @@
     'legal-ai-en.html': 'ai'
   };
   const labels = {
-    kk: { home: 'Басты бет', cases: 'Кейстер', academy: 'Академия', concepts: 'Құқықтық ұғымдар', shield: 'Цифрлық қауіпсіздік', help: 'Көмек', goals: 'Мақсаттар', methodology: 'Әдістеме', team: 'Команда', project: 'Жоба туралы', updates: 'Жаңартулар', ai: 'LEGAL AI', trail: 'Навигациялық жол' },
-    ru: { home: 'Главная', cases: 'Кейсы', academy: 'Академия права', concepts: 'Правовые понятия', shield: 'Цифровая безопасность', help: 'Помощь', goals: 'Цели', methodology: 'Методика', team: 'Команда', project: 'О проекте', updates: 'Обновления', ai: 'LEGAL AI', trail: 'Навигационная цепочка' },
-    en: { home: 'Home', cases: 'Cases', academy: 'Academy', concepts: 'Legal concepts', shield: 'Digital safety', help: 'Help', goals: 'Goals', methodology: 'Methodology', team: 'Team', project: 'About', updates: 'Updates', ai: 'LEGAL AI', trail: 'Breadcrumb' }
+    kk: { home: 'Басты бет', cases: 'Кейстер', academy: 'Академия', concepts: 'Құқықтық ұғымдар', shield: 'Цифрлық қауіпсіздік', index: 'Ресми құқықтық ресурстар', help: 'Көмек', goals: 'Мақсаттар', methodology: 'Әдістеме', team: 'Команда', project: 'Жоба туралы', updates: 'Жаңартулар', ai: 'LEGAL AI', trail: 'Навигациялық жол' },
+    ru: { home: 'Главная', cases: 'Кейсы', academy: 'Академия права', concepts: 'Правовые понятия', shield: 'Цифровая безопасность', index: 'Официальные правовые ресурсы', help: 'Помощь', goals: 'Цели', methodology: 'Методика', team: 'Команда', project: 'О проекте', updates: 'Обновления', ai: 'LEGAL AI', trail: 'Навигационная цепочка' },
+    en: { home: 'Home', cases: 'Cases', academy: 'Academy', concepts: 'Legal concepts', shield: 'Digital safety', index: 'Official legal resources', help: 'Help', goals: 'Goals', methodology: 'Methodology', team: 'Team', project: 'About', updates: 'Updates', ai: 'LEGAL AI', trail: 'Breadcrumb' }
   };
 
   const file = window.location.pathname.split('/').pop() || 'index.html';
