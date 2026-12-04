@@ -7,6 +7,7 @@
   const CATALOG_DISPLAY_KEY = 'lc_case_catalog_display_v1';
   const CASE_DRAFT_MAX_LENGTH = 4000;
   const CASE_PRO_MAX_LENGTH = 1500;
+  const CASE_PRO_DOC_MAX_LENGTH = 3000;
   const CASE_PRO_STEPS = [
     { key: 'facts', ru: 'Факты и доказательства', kk: 'Фактілер мен дәлелдер', en: 'Facts and evidence', hintRu: 'Что достоверно известно из условия? Какие факты нужно подтвердить?', hintKk: 'Шарттан қандай деректер белгілі? Қай фактілерді растау керек?', hintEn: 'What is established by the scenario? Which facts still need evidence?' },
     { key: 'issue', ru: 'Правовой вопрос', kk: 'Құқықтық мәселе', en: 'Legal issue', hintRu: 'Сформулируйте конкретный вопрос, который нужно решить.', hintKk: 'Шешілуі тиіс нақты сұрақты тұжырымдаңыз.', hintEn: 'State the specific question that needs to be resolved.' },
@@ -886,12 +887,13 @@
     try {
       const key = caseProStorageKey(caseId);
       const saved = key ? safeParse(localStorage.getItem(key), null) : null;
-      if (!saved || saved.version !== 1 || !Array.isArray(saved.answers)) return { step: 0, answers: Array(CASE_PRO_STEPS.length).fill('') };
+      if (!saved || saved.version !== 1 || !Array.isArray(saved.answers)) return { step: 0, answers: Array(CASE_PRO_STEPS.length).fill(''), documentDraft: '' };
       return {
         step: Number.isInteger(saved.step) ? Math.max(0, Math.min(CASE_PRO_STEPS.length - 1, saved.step)) : 0,
-        answers: CASE_PRO_STEPS.map((_, index) => typeof saved.answers[index] === 'string' ? saved.answers[index].slice(0, CASE_PRO_MAX_LENGTH) : '')
+        answers: CASE_PRO_STEPS.map((_, index) => typeof saved.answers[index] === 'string' ? saved.answers[index].slice(0, CASE_PRO_MAX_LENGTH) : ''),
+        documentDraft: typeof saved.documentDraft === 'string' ? saved.documentDraft.slice(0, CASE_PRO_DOC_MAX_LENGTH) : ''
       };
-    } catch (_) { return { step: 0, answers: Array(CASE_PRO_STEPS.length).fill('') }; }
+    } catch (_) { return { step: 0, answers: Array(CASE_PRO_STEPS.length).fill(''), documentDraft: '' }; }
   }
   function writeCasePro(caseId, value) {
     try {
@@ -900,9 +902,10 @@
       const data = {
         version: 1,
         step: Math.max(0, Math.min(CASE_PRO_STEPS.length - 1, Number(value.step) || 0)),
-        answers: CASE_PRO_STEPS.map((_, index) => String(value.answers?.[index] || '').slice(0, CASE_PRO_MAX_LENGTH))
+        answers: CASE_PRO_STEPS.map((_, index) => String(value.answers?.[index] || '').slice(0, CASE_PRO_MAX_LENGTH)),
+        documentDraft: String(value.documentDraft || '').slice(0, CASE_PRO_DOC_MAX_LENGTH)
       };
-      if (data.answers.some((answer) => answer.trim())) localStorage.setItem(key, JSON.stringify(data));
+      if (data.answers.some((answer) => answer.trim()) || data.documentDraft.trim()) localStorage.setItem(key, JSON.stringify(data));
       else localStorage.removeItem(key);
       return true;
     } catch (_) { return false; }
@@ -1682,6 +1685,22 @@
           <p>${L('Теперь выберите учебный ответ ниже и сравните рассуждение с объяснением и ссылкой на источник.','Енді төмендегі оқу жауабын таңдап, талдауыңызды түсіндірме және дереккөзбен салыстырыңыз.','Now choose an answer below and compare your reasoning with the explanation and source.')}</p>
         </section>
       </details>
+      ${current.id === 'lc-1' ? `
+      <details class="case-pro-document" id="caseProDocumentPanel" ${casePro.documentDraft ? 'open' : ''}>
+        <summary><strong>${L('Документная практика','Құжатпен жұмыс','Document exercise')}</strong> · ${L('Письменный запрос работодателю','Жұмыс берушіге жазбаша сұрау','Written request to an employer')}</summary>
+        <p>${L('Учебное задание по фабуле этого кейса. Шаблон не является официальной формой и ничего не отправляет. Не указывайте настоящие ФИО, ИИН, контакты или конфиденциальные сведения.','Осы кейстің оқу фабуласына арналған тапсырма. Үлгі ресми нысан емес және ешқайда жіберілмейді. Нақты аты-жөнді, ЖСН-ды, байланыс деректерін немесе құпия мәліметтерді жазбаңыз.','A study task based on this case. This template is not an official form and submits nothing. Do not enter real names, IIN, contact details, or confidential information.')}</p>
+        <ol class="case-pro-document-outline">
+          <li>${L('Кому адресован запрос (используйте условное обозначение организации).','Сұрау кімге жолданады (ұйымның шартты атауын қолданыңыз).','Recipient (use a fictional organization label).')}</li>
+          <li>${L('Какие факты из условия вы можете изложить без предположений?','Шарттағы қандай фактілерді болжамсыз көрсетуге болады?','Which facts from the scenario can you state without assumptions?')}</li>
+          <li>${L('Что именно просите проверить или разъяснить?','Нені тексеруді немесе түсіндіруді сұрайсыз?','What exactly are you asking the employer to check or explain?')}</li>
+          <li>${L('Какие подтверждающие материалы могли бы иметь значение? Не прикладывайте реальные документы.','Қандай растаушы материалдар маңызды болуы мүмкін? Нақты құжаттарды тіркемеңіз.','Which supporting materials could matter? Do not attach real documents.')}</li>
+        </ol>
+        <div class="case-pro-document-source">${sourceLink || L('Нормативный ориентир указан в подсказке к кейсу.','Нормативтік бағдар кейс нұсқауында көрсетілген.','The legal reference appears in the case hint.')}</div>
+        <label class="case-pro-label" for="caseProDocumentDraft">${L('Ваш учебный черновик','Оқу черновигіңіз','Your study draft')}</label>
+        <textarea id="caseProDocumentDraft" maxlength="${CASE_PRO_DOC_MAX_LENGTH}" rows="8" aria-describedby="caseProDocumentStatus" placeholder="${L('Кому: [учебное обозначение]\nТема: запрос о выплате заработной платы\n\nФакты:\nПрошу проверить / разъяснить:\n\nМатериалы для проверки:','Кімге: [шартты атау]\nТақырыбы: жалақы төлемі туралы сұрау\n\nФактілер:\nТексеруді / түсіндіруді сұраймын:\n\nТексеруге арналған материалдар:','To: [fictional label]\nSubject: wage payment inquiry\n\nFacts:\nPlease check / explain:\n\nMaterials for review:')}">${escapeHtml(casePro.documentDraft)}</textarea>
+        <p id="caseProDocumentStatus" class="case-pro-status" role="status" aria-live="polite">${L('Черновик сохраняется только в этом браузере.','Черновик тек осы браузерде сақталады.','Draft is saved only in this browser.')}</p>
+        <button type="button" class="btn btn-outline btn-sm" id="caseProDocumentClear" ${casePro.documentDraft ? '' : 'hidden'}>${L('Очистить документный черновик','Құжат черновигін тазарту','Clear document draft')}</button>
+      </details>` : ''}
       ${hintHtml}
       <div class="options-stack">${optionsHtml}</div>
       ${explanationHtml}
@@ -1754,9 +1773,29 @@
       clearCasePro(current.id);
       casePro.answers = Array(CASE_PRO_STEPS.length).fill('');
       casePro.step = 0;
+      casePro.documentDraft = '';
       renderWorkspace();
       document.getElementById('caseProPanel')?.setAttribute('open', '');
       document.getElementById('caseProAnswer')?.focus();
+    };
+    const documentDraftInput = document.getElementById('caseProDocumentDraft');
+    const documentDraftStatus = document.getElementById('caseProDocumentStatus');
+    const documentDraftClear = document.getElementById('caseProDocumentClear');
+    if (documentDraftInput && documentDraftStatus) documentDraftInput.addEventListener('input', () => {
+      casePro.documentDraft = documentDraftInput.value.slice(0, CASE_PRO_DOC_MAX_LENGTH);
+      documentDraftStatus.textContent = persistCasePro()
+        ? L('Черновик сохранён только в этом браузере.','Черновик тек осы браузерде сақталды.','Draft saved only in this browser.')
+        : L('Не удалось сохранить. Скопируйте текст, чтобы не потерять его.','Сақтау мүмкін болмады. Мәтінді көшіріп алыңыз.','Could not save. Copy the text to avoid losing it.');
+      if (documentDraftClear) documentDraftClear.hidden = !casePro.documentDraft.trim();
+    });
+    if (documentDraftClear && documentDraftInput) documentDraftClear.onclick = () => {
+      casePro.documentDraft = '';
+      const saved = persistCasePro();
+      documentDraftInput.value = '';
+      documentDraftClear.hidden = true;
+      documentDraftStatus.textContent = saved
+        ? L('Черновик очищен.','Черновик тазартылды.','Draft cleared.')
+        : L('Не удалось сохранить изменение.','Өзгерісті сақтау мүмкін болмады.','Could not save the change.');
     };
 
     const hintBtn = document.getElementById('toggleHintBtn');

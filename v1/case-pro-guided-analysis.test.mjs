@@ -21,9 +21,9 @@ test('CASE PRO provides a localized five-step analysis without replacing learner
   assert.match(workspace, /escapeHtml\(casePro\.answers\[index\]\)/);
   assert.match(workspace, /Не вводите ИИН или конфиденциальные сведения/);
   assert.doesNotMatch(workspace.slice(workspace.indexOf('const caseProInput'), workspace.indexOf('const hintBtn')), /fetch\(|supabase|saveProgress\(|saveCaseStats\(/i);
-  assert.match(page, /app\.js\?v=global-redesign-31-casepro2/);
-  assert.match(worker, /app\.js\?v=global-redesign-31-casepro2/);
-  assert.match(worker, /legal-case-learning-shell-v117-casepro2/);
+  assert.match(page, /app\.js\?v=global-redesign-31-casepro3/);
+  assert.match(worker, /app\.js\?v=global-redesign-31-casepro3/);
+  assert.match(worker, /legal-case-learning-shell-v117-casepro3/);
   assert.match(page, /case-pro-panel/);
 });
 
@@ -35,4 +35,24 @@ test('CASE PRO drafts are stored separately from the existing case reasoning dra
   assert.match(helpers, /version: 1/);
   assert.match(helpers, /localStorage\.removeItem\(key\)/);
   assert.match(helpers, /slice\(0, CASE_PRO_MAX_LENGTH\)/);
+});
+
+test('the wage-delay document exercise is localized and keeps its draft in the existing local CASE PRO record', () => {
+  const app = read('app.js');
+  const page = read('cases.html');
+  const workspace = app.slice(app.indexOf('function renderWorkspace()'), app.indexOf('function updateScoreDisplay()'));
+  const handlers = workspace.slice(workspace.indexOf('const documentDraftInput'), workspace.indexOf('const hintBtn'));
+  const storage = app.slice(app.indexOf('function readCasePro(caseId)'), app.indexOf('function clearCasePro(caseId)'));
+
+  assert.match(workspace, /current\.id === 'lc-1'/);
+  assert.match(workspace, /id="caseProDocumentDraft"/);
+  assert.match(workspace, /Кому: \[учебное обозначение\]/);
+  assert.match(workspace, /Оқу тапсырмасы|A study task/);
+  assert.match(workspace, /Не указывайте настоящие ФИО, ИИН, контакты или конфиденциальные сведения/);
+  assert.match(handlers, /documentDraftInput\.addEventListener\('input'/);
+  assert.match(handlers, /casePro\.documentDraft = ''/);
+  assert.doesNotMatch(handlers, /fetch\(|supabase|sendBeacon/i);
+  assert.match(storage, /documentDraft: typeof saved\.documentDraft === 'string'/);
+  assert.match(storage, /CASE_PRO_DOC_MAX_LENGTH/);
+  assert.match(page, /\.case-pro-document/);
 });
