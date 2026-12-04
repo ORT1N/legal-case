@@ -25,7 +25,7 @@
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
-  <script defer src="admin.js?v=admin-legal-ai-review-1"></script>
+  <script defer src="admin.js?v=admin-arena-review-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -330,6 +330,15 @@
         <div class="health-toolbar"><p id="campusReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="campusReviewRefresh" class="button secondary" type="button" data-copy="campusReviewRefresh">Проверить снова</button></div>
         <ul id="campusReviewMetrics" class="health-list" aria-live="polite"></ul>
         <p class="muted small" data-copy="campusScope">Читается только утверждённый набор опубликованных файлов. Это не приём реальных обращений и не проверка базы данных.</p>
+      </section>
+      <section id="arenaReviewPanel" class="panel health-panel" hidden aria-labelledby="arenaReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="arenaReviewTitle" data-copy="arenaReviewTitle">LEGAL ARENA оқу раундын шолу</h2><p class="muted" data-copy="arenaReviewIntro">Жария оқу раундының үш тілдегі мазмұнын, есептеу тәртібін және деректер шекараларын тексереді. Бұл нақты жарысты басқармайды.</p></div>
+          <button id="closeArenaReview" class="button secondary" type="button" data-copy="arenaReviewClose">Модульдерге оралу</button>
+        </div>
+        <div class="health-toolbar"><p id="arenaReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="arenaReviewRefresh" class="button secondary" type="button" data-copy="arenaReviewRefresh">Қайта тексеру</button></div>
+        <ul id="arenaReviewMetrics" class="health-list" aria-live="polite"></ul>
+        <p class="muted small" data-copy="arenaReviewScope">Оқылатындар — бекітілген тізімдегі ашық сайт файлдары. Қатысушылар, өтінімдер, Supabase деректері немесе конкурс нәтижелері қаралмайды.</p>
       </section>
       <section id="universityReviewPanel" class="panel health-panel" hidden aria-labelledby="universityReviewTitle">
         <div class="translation-heading">

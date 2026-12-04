@@ -108,7 +108,10 @@
   Object.assign(copy.kk, { aiReviewTitle:'LEGAL AI қауіпсіздігіне шолу',aiReviewIntro:'Жария ескертулерді, сұрақ алдындағы келісімді, ЖСН-ді сүзуді, аккаунт тексеруін және серверлік құпия кілтті тексереді. API кілтінің мәні оқылмайды және AI сұрағы жіберілмейді.',aiReviewOpen:'LEGAL AI тексеру',aiReviewClose:'Модульдерге оралу',aiReviewRefresh:'Қайта тексеру',aiReviewLoading:'LEGAL AI жария коды тексерілуде…',aiReviewReady:'LEGAL AI бастапқы қауіпсіздік шолуы аяқталды.',aiReviewIncomplete:'LEGAL AI қауіпсіздік бастапқы белгілерінің кейбірі табылмады.',aiReviewUnavailable:'Модуль құқығын немесе жария LEGAL AI бастапқы кодын тексеру мүмкін болмады.',aiNotices:'KZ/RU/EN қауіпсіздік ескертулері',aiConsent:'Сұрақ жіберуге айқын келісім',aiIin:'ЖСН-ге ұқсас нөмір сұрақты жібермей тоқтатады',aiAuth:'Сұраққа дейін аккаунт тексеріледі',aiClientSafety:'Клиентте құпия кілт не сұхбат сақтау жоқ',aiServerAuth:'Сервер қолданушыны тексереді',aiInputBounds:'Сервердегі кіріс шегі мен валидация',aiSecretGate:'API кілті сервер құпиясында және өшіру жалаушасымен қорғалған',aiNoStorage:'Жауап сақталмайды, шектеу RPC арқылы',aiBudget:'Жауап пен уақыт шектері',aiScope:'Тек үш жарияланған бет, клиент скрипті және ашық сервер handler коды тексеріледі. Бұл API кілтінің бар-жоғын/мәнін, Supabase ортасын немесе нақты API қолжетімділігін тексермейді.' });
   Object.assign(copy.ru, { aiReviewTitle:'Проверка безопасности LEGAL AI',aiReviewIntro:'Проверяет публичные предупреждения, согласие перед отправкой вопроса, фильтр ИИН, проверку аккаунта и секретный ключ на сервере. Значение API-ключа не читается, запрос к AI не отправляется.',aiReviewOpen:'Проверить LEGAL AI',aiReviewClose:'К модулям',aiReviewRefresh:'Проверить снова',aiReviewLoading:'Проверяем публичный код LEGAL AI…',aiReviewReady:'Базовая проверка безопасности LEGAL AI завершена.',aiReviewIncomplete:'Некоторые признаки безопасности LEGAL AI не найдены.',aiReviewUnavailable:'Не удалось проверить право модуля или опубликованный код LEGAL AI.',aiNotices:'Предупреждения KZ/RU/EN',aiConsent:'Явное согласие перед отправкой вопроса',aiIin:'ИИН-похожий номер останавливает отправку',aiAuth:'Аккаунт проверяется до вопроса',aiClientSafety:'В клиенте нет ключа и сохранения переписки',aiServerAuth:'Сервер проверяет пользователя',aiInputBounds:'Ограничение и проверка входных данных',aiSecretGate:'API-ключ хранится на сервере и закрыт флагом выключения',aiNoStorage:'Ответ не сохраняется; лимит через RPC',aiBudget:'Ограничения времени и объёма ответа',aiScope:'Проверяются только три публичные страницы, клиентский скрипт и доступный исходный код обработчика. Значение/наличие API-ключа, среда Supabase и фактическая доступность API не проверяются.' });
   Object.assign(copy.en, { aiReviewTitle:'LEGAL AI security review',aiReviewIntro:'Checks public notices, consent before question submission, IIN filtering, account verification, and server-side secret handling. The API key value is never read and no AI request is sent.',aiReviewOpen:'Review LEGAL AI',aiReviewClose:'Back to modules',aiReviewRefresh:'Check again',aiReviewLoading:'Checking public LEGAL AI source…',aiReviewReady:'The LEGAL AI security baseline review is complete.',aiReviewIncomplete:'Some LEGAL AI security indicators were not found.',aiReviewUnavailable:'Could not verify module access or published LEGAL AI source.',aiNotices:'KZ/RU/EN safety notices',aiConsent:'Explicit question-submission consent',aiIin:'IIN-like numbers stop submission',aiAuth:'Account checked before asking',aiClientSafety:'No client key or stored conversations',aiServerAuth:'Server verifies the user',aiInputBounds:'Server input bounds and validation',aiSecretGate:'Server-only API key with an explicit off switch',aiNoStorage:'Answers are not stored; quota uses RPC',aiBudget:'Response and time limits',aiScope:'Only three published pages, the client script, and the publicly served function entrypoint are checked. API-key value/existence, Supabase runtime configuration, and live API availability are not checked.' });
-  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'academy-management', 'campus-management', 'university-management', 'exam-management', 'certificate-center', 'legal-ai-control', 'resource-control', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management', 'news-center', 'media-library']);
+  Object.assign(copy.kk, { arenaReviewTitle:'LEGAL ARENA оқу раундын шолу',arenaReviewIntro:'Жария оқу раундының үш тілдегі мазмұнын, есептеу тәртібін және деректер шекараларын тексереді. Бұл нақты жарысты басқармайды.',arenaReviewOpen:'LEGAL ARENA шолу',arenaReviewClose:'Модульдерге оралу',arenaReviewRefresh:'Қайта тексеру',arenaReviewLoading:'LEGAL ARENA ашық файлдары тексерілуде…',arenaReviewReady:'LEGAL ARENA қауіпсіздік шолуы аяқталды.',arenaReviewIncomplete:'Кейбір жарияланған оқу раунды көрсеткіштері табылмады.',arenaReviewUnavailable:'Модуль құқығын немесе ашық ARENA файлдарын тексеру мүмкін болмады.',arenaPage:'Қолжетімді оқу раунды',arenaLocales:'KZ/RU/EN мазмұны',arenaScoring:'Үш сұрақтың есептелуі',arenaRendering:'Қауіпсіз мәтін ретінде көрсету',arenaNoNetwork:'Желі, аккаунт немесе Supabase шақыруы жоқ',arenaNoStorage:'Жауаптар мен ұпайлар сақталмайды',arenaDisclosure:'Ойдан шығарылған оқу үлгісі туралы ескерту',arenaOffline:'Адаптивті бет офлайн қабыққа қосылған',arenaBounded:'Тек шектеулі көлемдегі ашық файлдар оқылады',arenaReviewScope:'Тек бекітілген тізімдегі ашық сайт файлдары оқылады. Қатысушылар, өтінімдер, Supabase деректері немесе конкурс нәтижелері қаралмайды.' });
+  Object.assign(copy.ru, { arenaReviewTitle:'Обзор учебного раунда LEGAL ARENA',arenaReviewIntro:'Проверяет опубликованный раунд на трёх языках, расчёт результата и границы работы с данными. Это не управление реальным конкурсом.',arenaReviewOpen:'Обзор LEGAL ARENA',arenaReviewClose:'К модулям',arenaReviewRefresh:'Проверить снова',arenaReviewLoading:'Проверяем открытые файлы LEGAL ARENA…',arenaReviewReady:'Проверка безопасности LEGAL ARENA завершена.',arenaReviewIncomplete:'Некоторые признаки опубликованной учебной тренировки не найдены.',arenaReviewUnavailable:'Не удалось проверить разрешение модуля или открытые файлы ARENA.',arenaPage:'Доступная учебная тренировка',arenaLocales:'Содержание KZ/RU/EN',arenaScoring:'Подсчёт трёх ответов',arenaRendering:'Безопасный вывод текста',arenaNoNetwork:'Нет сетевых, аккаунтных запросов или вызовов Supabase',arenaNoStorage:'Ответы и баллы не сохраняются',arenaDisclosure:'Честная маркировка вымышленной тренировки',arenaOffline:'Адаптивная страница входит в офлайн-оболочку',arenaBounded:'Читаются только ограниченные открытые файлы',arenaReviewScope:'Читаются только открытые файлы сайта из фиксированного списка. Участники, заявки, данные Supabase и результаты конкурса не просматриваются.' });
+  Object.assign(copy.en, { arenaReviewTitle:'LEGAL ARENA practice-round review',arenaReviewIntro:'Checks the published three-language practice round, scoring, and data boundaries. It does not manage a real competition.',arenaReviewOpen:'Review LEGAL ARENA',arenaReviewClose:'Back to modules',arenaReviewRefresh:'Check again',arenaReviewLoading:'Checking public LEGAL ARENA files…',arenaReviewReady:'The LEGAL ARENA safety review is complete.',arenaReviewIncomplete:'Some published practice-round indicators were not found.',arenaReviewUnavailable:'Could not verify module access or public ARENA files.',arenaPage:'Accessible practice round',arenaLocales:'KZ/RU/EN content',arenaScoring:'Three-question scoring',arenaRendering:'Safe text rendering',arenaNoNetwork:'No network, account, or Supabase calls',arenaNoStorage:'Answers and scores are not stored',arenaDisclosure:'Clear fictional-practice disclosure',arenaOffline:'Responsive page is in the offline shell',arenaBounded:'Only bounded public source files are read',arenaReviewScope:'Only fixed public site files are read. Participants, submissions, Supabase records, and competition results are not reviewed.' });
+  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'academy-management', 'campus-management', 'university-management', 'exam-management', 'certificate-center', 'legal-ai-control', 'resource-control', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management', 'news-center', 'media-library', 'arena-management']);
   const groups = [
     ['groupOverview',['admin-dashboard']],
     ['groupUsers',['user-management','role-management','access-center']],
@@ -526,6 +529,15 @@
       action.textContent = t('campusReviewOpen');
       action.dataset.moduleAction = 'campus-management';
       action.addEventListener('click', () => openCampusReview(action));
+      card.append(action);
+    }
+    if (module.slug === 'arena-management') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.textContent = t('arenaReviewOpen');
+      action.dataset.moduleAction = 'arena-management';
+      action.addEventListener('click', () => openArenaReview(action));
       card.append(action);
     }
     if (module.slug === 'university-management') {
@@ -991,6 +1003,65 @@
       byId('campusReviewStatus').textContent = t(summary.ready ? 'campusReviewReady' : 'campusReviewIncomplete');
     } catch {
       byId('campusReviewStatus').textContent = t('campusReviewUnavailable');
+    }
+  }
+
+  let arenaReviewBackFocus = null;
+  let summarizeArena = null;
+  const arenaReviewSourceNames = new Set(['arena.html', 'arena.css', 'arena.js', 'arena-core.mjs', 'sw.js']);
+  async function fetchArenaReviewSource(path) {
+    if (!arenaReviewSourceNames.has(path)) throw new Error('path');
+    const url = new URL(path, location.href);
+    if (url.origin !== location.origin) throw new Error('origin');
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 7_000);
+    try {
+      const response = await fetch(url, { cache:'no-store', credentials:'omit', redirect:'error', signal:controller.signal });
+      if (!response.ok) throw new Error('source');
+      const source = await response.text();
+      if (source.length > 1_000_000) throw new Error('source size');
+      return source;
+    } finally { clearTimeout(timer); }
+  }
+  async function openArenaReview(button) {
+    if (!activeModules.some(module => module.slug === 'arena-management')) return;
+    arenaReviewBackFocus = button;
+    byId('moduleGroups').hidden = true;
+    byId('moduleNotice').hidden = true;
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel','roleCatalogPanel','campusReviewPanel','arenaReviewPanel','universityReviewPanel','examReviewPanel','certificateReviewPanel','legalAiReviewPanel','resourceReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    byId('arenaReviewPanel').hidden = false;
+    byId('arenaReviewRefresh').focus();
+    await loadArenaReview();
+  }
+  function closeArenaReview() {
+    byId('arenaReviewPanel').hidden = true;
+    byId('moduleGroups').hidden = false;
+    byId('moduleNotice').hidden = false;
+    (arenaReviewBackFocus?.isConnected ? arenaReviewBackFocus : byId('refreshModules')).focus();
+  }
+  async function loadArenaReview() {
+    byId('arenaReviewStatus').textContent = t('arenaReviewLoading');
+    byId('arenaReviewMetrics').replaceChildren();
+    try {
+      const { data, error } = await client.rpc('lc_my_admin_modules');
+      if (error || !Array.isArray(data) || !data.some(module => module.slug === 'arena-management')) throw new Error('permission');
+      const [page, stylesheet, script, core, worker] = await Promise.all(['arena.html','arena.css','arena.js','arena-core.mjs','sw.js'].map(fetchArenaReviewSource));
+      if (!summarizeArena) summarizeArena = (await import('./admin-arena-core.mjs')).summarizeArenaSources;
+      const summary = summarizeArena({ page, stylesheet, script, core, worker });
+      const labels = { pageStructure:'arenaPage', locales:'arenaLocales', practiceRound:'arenaScoring', safeRendering:'arenaRendering', noNetworkOrAccounts:'arenaNoNetwork', noAnswerPersistence:'arenaNoStorage', honestDisclosure:'arenaDisclosure', responsiveOffline:'arenaOffline', boundedSources:'arenaBounded' };
+      const fragment = document.createDocumentFragment();
+      for (const check of summary.checks) {
+        const item = document.createElement('li'); item.className = 'health-item report-metric';
+        const label = document.createElement('strong'); label.textContent = t(labels[check.id]);
+        const detail = document.createElement('span');
+        const count = /^\d+\/\d+$/.test(check.value) ? ` · ${check.value}` : '';
+        detail.textContent = `${t(check.passed ? 'designReviewYes' : 'designReviewNo')}${count}`;
+        item.append(label, detail); fragment.append(item);
+      }
+      byId('arenaReviewMetrics').append(fragment);
+      byId('arenaReviewStatus').textContent = t(summary.ready ? 'arenaReviewReady' : 'arenaReviewIncomplete');
+    } catch {
+      byId('arenaReviewStatus').textContent = t('arenaReviewUnavailable');
     }
   }
 
@@ -2931,6 +3002,8 @@
     byId('shieldReviewRefresh').addEventListener('click', loadShieldReview);
     byId('closeCampusReview').addEventListener('click', closeCampusReview);
     byId('campusReviewRefresh').addEventListener('click', loadCampusReview);
+    byId('closeArenaReview').addEventListener('click', closeArenaReview);
+    byId('arenaReviewRefresh').addEventListener('click', loadArenaReview);
     byId('closeUniversityReview').addEventListener('click', closeUniversityReview);
     byId('universityReviewRefresh').addEventListener('click', loadUniversityReview);
     byId('closeExamReview').addEventListener('click', closeExamReview);
