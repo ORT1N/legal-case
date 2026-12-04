@@ -6,7 +6,7 @@
       tagline: 'Заң. Білім. Әділет.', nav: 'Қосымша сілтемелер', home: 'Басты бет', cases: 'Кейстер', academy: 'Академия',
       primaryNav: 'Негізгі навигация', skip: 'Негізгі мазмұнға өту', language: 'Тіл',
       legal: 'Құқықтық ұғымдар', shield: 'Цифрлық қауіпсіздік', index: 'Ресми құқықтық ресурстар', about: 'Жоба туралы', help: 'Көмек', updates: 'Жаңартулар', privacy: 'Дербес деректер туралы ескерту',
-      accessibility: 'Қолжетімділік', region: 'Қазақстан Республикасы', version: 'Сайт нұсқасы', unavailable: 'Нұсқаны анықтау мүмкін болмады',
+      accessibility: 'Қолжетімділік', region: 'Қазақстан Республикасы', version: 'Сайт нұсқасы', checking: 'Нұсқа тексерілуде…', unavailable: 'Нұсқаны анықтау мүмкін болмады',
       accessibilityTitle: 'Қолжетімділік туралы', accessibilityIntro: 'LEGAL CASE негізгі оқу әрекеттерін әртүрлі құрылғыларда және пернетақтамен орындауға қолайлы етуге бағытталған.',
       accessibilityFeatures: 'Қолжетімділік мүмкіндіктері', accessibilityItems: [
         'Мазмұн беттерінде қайталанатын навигацияны өткізіп, негізгі мазмұнға өту сілтемесі бар.',
@@ -20,7 +20,7 @@
       tagline: 'Закон. Знания. Справедливость.', nav: 'Разделы сайта', home: 'Главная', cases: 'Кейсы', academy: 'Академия',
       primaryNav: 'Основная навигация', skip: 'Перейти к основному содержимому', language: 'Язык',
       legal: 'Правовые понятия', shield: 'Цифровая безопасность', index: 'Официальные правовые ресурсы', about: 'О проекте', help: 'Помощь', updates: 'Обновления', privacy: 'Уведомление о персональных данных',
-      accessibility: 'Доступность', region: 'Республика Казахстан', version: 'Версия сайта', unavailable: 'Версию определить не удалось',
+      accessibility: 'Доступность', region: 'Республика Казахстан', version: 'Версия сайта', checking: 'Проверяем версию…', unavailable: 'Версию определить не удалось',
       accessibilityTitle: 'Доступность сайта', accessibilityIntro: 'LEGAL CASE стремится сделать основные учебные действия удобными на разных устройствах и при работе с клавиатуры.',
       accessibilityFeatures: 'Доступные функции', accessibilityItems: [
         'На страницах с содержимым есть ссылка для перехода к основному содержимому, минуя повторяющуюся навигацию.',
@@ -34,7 +34,7 @@
       tagline: 'Law. Knowledge. Justice.', nav: 'Site sections', home: 'Home', cases: 'Cases', academy: 'Academy',
       primaryNav: 'Primary navigation', skip: 'Skip to main content', language: 'Language',
       legal: 'Legal concepts', shield: 'Digital safety', index: 'Official legal resources', about: 'About the project', help: 'Help', updates: 'Updates', privacy: 'Personal data notice',
-      accessibility: 'Accessibility', region: 'Republic of Kazakhstan', version: 'Site version', unavailable: 'Version could not be verified',
+      accessibility: 'Accessibility', region: 'Republic of Kazakhstan', version: 'Site version', checking: 'Checking version…', unavailable: 'Version could not be verified',
       accessibilityTitle: 'Accessibility', accessibilityIntro: 'LEGAL CASE aims to make core learning tasks usable across devices and with keyboard navigation.',
       accessibilityFeatures: 'Available features', accessibilityItems: [
         'Content pages provide a skip link to bypass repeated navigation and reach the main content.',
@@ -126,8 +126,8 @@
     region.textContent = text('region');
     const version = document.createElement('span');
     version.className = 'lc-site-footer-version';
-    version.dataset.footerCopy = 'versionUnavailable';
-    version.textContent = `${text('version')}: ${text('unavailable')}`;
+    version.dataset.footerCopy = 'versionChecking';
+    version.textContent = `${text('version')}: ${text('checking')}`;
     const revision = document.createElement('a');
     revision.hidden = true;
     revision.target = '_blank';
@@ -148,7 +148,10 @@
       revision.setAttribute('aria-label', `${text('version')}: ${hash}`);
       revision.hidden = false;
       version.hidden = true;
-    }).catch(() => { /* The current page remains usable without build metadata. */ });
+    }).catch(() => {
+      version.dataset.footerCopy = 'versionUnavailable';
+      version.textContent = `${text('version')}: ${text('unavailable')}`;
+    });
     return footer;
   }
 
