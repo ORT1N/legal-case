@@ -35,6 +35,8 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){try{if(!sessionStora
   const academyLink = document.createElement('a');
   academyLink.href = 'academy-preview.html';
   academyLink.className = 'lc-academy-link';
+  const arenaLink = document.createElement('a');
+  arenaLink.className = 'lc-arena-link';
   const codeLink = document.createElement('a');
   codeLink.href = 'legal-code.html';
   codeLink.className = 'lc-code-link';
@@ -45,6 +47,9 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){try{if(!sessionStora
   });
   const updateLinks = () => {
     const language = root.lang;
+    arenaLink.href = `arena.html?lang=${language}`;
+    arenaLink.textContent = 'LEGAL ARENA';
+    if (!hasNavPath('arena.html') && !arenaLink.isConnected) nav.append(arenaLink);
     academyLink.textContent = language === 'en' ? 'Legal Academy' : language === 'kk' ? 'Академия · сынақ' : 'Академия · бета';
     codeLink.textContent = language === 'en' ? 'Legal concepts' : language === 'kk' ? 'Құқықтық ұғымдар' : 'Правовые понятия';
     if (language === 'en') {
