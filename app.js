@@ -1728,86 +1728,56 @@
     }
     if (meta) {
       meta.innerHTML = `
-        <span>Решено: ${metrics.totalSolved} из ${metrics.totalPublished} • Точность: <strong>${metrics.accuracy}%</strong></span>
-        <span>Условие сертификата: &gt;${CERT_MIN_ACCURACY}% при ≥${CERT_MIN_SOLVED} кейсах</span>
+        <span>${L(`Решено: ${metrics.totalSolved} из ${metrics.totalPublished} • Точность:`,`Шешілді: ${metrics.totalSolved}/${metrics.totalPublished} • Дәлдік:`,`Solved: ${metrics.totalSolved} of ${metrics.totalPublished} • Accuracy:`)} <strong>${metrics.accuracy}%</strong></span>
+        <span>${L('Результаты в этом браузере не подтверждают право на сертификат.','Бұл браузердегі нәтиже сертификат алу құқығын растамайды.','Results in this browser do not verify certificate eligibility.')}</span>
       `;
     }
     const dashboard = document.getElementById('learningDashboard');
     if (dashboard) {
       const kk = state.lang === 'kk';
       const pub = getPublishedCases();
-      dashboard.innerHTML = `<h3>${kk ? 'Жеке оқу нәтижелері' : 'Личная аналитика обучения'}</h3><div class="lc-metrics"><span>${kk ? 'Шешілді' : 'Решено'} <b>${metrics.totalSolved}/${metrics.totalPublished}</b></span><span>${kk ? 'Дұрыс' : 'Верно'} <b>${metrics.correctCount}</b></span><span>${kk ? 'Қате' : 'Ошибки'} <b>${metrics.totalSolved-metrics.correctCount}</b></span><span>${kk ? 'Дәлдік' : 'Точность'} <b>${metrics.accuracy}%</b></span></div><details><summary>${kk ? 'Құқық салалары бойынша' : 'Результаты по отраслям права'}</summary><div class="lc-branches">${LEGAL_CATEGORIES.filter(c=>c.id!=='all').map(c=>{const items=pub.filter(x=>x.category===c.id);const done=items.filter(x=>state.progress[x.id]!==undefined);const correct=done.filter(x=>state.progress[x.id]===x.correct).length;return `<div><span>${escapeHtml(c[state.lang])}</span><progress max="${items.length||1}" value="${correct}"></progress><small>${correct}/${items.length}</small></div>`}).join('')}</div></details><p class="lc-note">${!state.currentUser ? (kk ? 'Қонақ режимі: тіркелгенде жаңа оқу басталады.' : 'Гостевой режим: при регистрации обучение начинается заново.') : (metrics.eligible ? (kk ? 'Сертификат алуға болады.' : 'Условия получения сертификата выполнены.') : (kk ? 'Сертификат үшін кемінде 10 кейс және 95%-дан жоғары дәлдік қажет.' : 'Для сертификата: минимум 10 кейсов и точность выше 95%.'))}</p>`;
+      dashboard.innerHTML = `<h3>${L('Личная аналитика обучения','Жеке оқу нәтижелері','Learning results')}</h3><div class="lc-metrics"><span>${L('Решено','Шешілді','Solved')} <b>${metrics.totalSolved}/${metrics.totalPublished}</b></span><span>${L('Верно','Дұрыс','Correct')} <b>${metrics.correctCount}</b></span><span>${L('Ошибки','Қате','Incorrect')} <b>${metrics.totalSolved-metrics.correctCount}</b></span><span>${L('Точность','Дәлдік','Accuracy')} <b>${metrics.accuracy}%</b></span></div><details><summary>${L('Результаты по отраслям права','Құқық салалары бойынша','Results by area of law')}</summary><div class="lc-branches">${LEGAL_CATEGORIES.filter(c=>c.id!=='all').map(c=>{const items=pub.filter(x=>x.category===c.id);const done=items.filter(x=>state.progress[x.id]!==undefined);const correct=done.filter(x=>state.progress[x.id]===x.correct).length;return `<div><span>${escapeHtml(c[state.lang])}</span><progress max="${items.length||1}" value="${correct}"></progress><small>${correct}/${items.length}</small></div>`}).join('')}</div></details><p class="lc-note">${L('Это локальная учебная статистика, а не подтверждённая оценка. LEGAL CASE сейчас не выдаёт и не проверяет сертификаты.','Бұл — браузердегі оқу статистикасы, расталған бағалау емес. Қазір LEGAL CASE сертификат бермейді және тексермейді.','This is browser-local learning history, not a verified grade. LEGAL CASE does not currently issue or verify certificates.')}</p>`;
     }
     renderAchievements(metrics);
     if (claimBtn) {
-      claimBtn.style.display = (state.currentUser || sessionStorage.getItem('lc_demo5')) && metrics.eligible ? 'inline-flex' : 'none';
-      claimBtn.onclick = () => handleAutoCertificateClaim();
+      claimBtn.style.display = 'none';
+      claimBtn.onclick = null;
     }
   }
 
   function handleAutoCertificateClaim() {
-    if (!state.currentUser && sessionStorage.getItem('lc_demo5')) {
-      const m=computeProgressMetrics(state.progress);if(!m.eligible)return;
-      openCertificateModal({certId:'DEMO-'+Date.now(),iin:'000000000000',fio:L('Демо-участник','Демо-қатысушы'),org:'LEGAL CASE',accuracy:m.accuracy,reason:'DEMO',issuedAt:new Date().toISOString(),status:'active'});return;
-    }
-    if (!state.currentUser) {
-      alert('Для оформления именного сертификата по ИИН сначала зарегистрируйтесь или войдите в кабинет.');
-      openModal('registerModal');
-      return;
-    }
-    const metrics = computeProgressMetrics(state.progress);
-    if (!metrics.eligible) {
-      alert(`Для сертификата нужно решить минимум ${CERT_MIN_SOLVED} кейсов с точностью строго выше ${CERT_MIN_ACCURACY}%.`);
-      return;
-    }
-
-    let cert = state.certificates.find((c) => c.iin === state.currentUser.iin && c.status === 'active');
-    if (!cert) {
-      cert = {
-        certId: `LC-2026-${String(state.certificates.length + 101).padStart(4, '0')}`,
-        iin: state.currentUser.iin,
-        fio: state.currentUser.fio,
-        org: state.currentUser.org || 'Республика Казахстан',
-        accuracy: metrics.accuracy,
-        solved: metrics.totalSolved,
-        issueType: 'auto',
-        reason: `Автовыдача: ${metrics.correctCount}/${metrics.totalSolved} (${metrics.accuracy}%)`,
-        issuedAt: new Date().toISOString(),
-        status: 'active',
-        revokeReason: ''
-      };
-      state.certificates.unshift(cert);
-      saveCertificates();
-      logAudit('ISSUE_CERT_AUTO', `${cert.certId} для ИИН ${cert.iin} (${cert.accuracy}%)`);
-    }
-    openCertificateModal(cert);
+    alert(L('Сервис проверяемых сертификатов пока не подключён. Локальный прогресс не подтверждает личность или результат.','Тексерілетін сертификат қызметі әлі қосылмаған. Браузердегі прогресс тұлға мен нәтижені растамайды.','Verified certificates are not available yet. Browser-local progress does not verify identity or results.'));
   }
 
   function openCertificateModal(cert) {
     const body = document.getElementById('certViewBody');
     if (!body || !cert) return;
-    const dateStr = new Date(cert.issuedAt).toLocaleDateString('ru-RU');
+    const issuedDate = Date.parse(cert.issuedAt);
+    const locale = state.lang === 'kk' ? 'kk-KZ' : state.lang === 'en' ? 'en-US' : 'ru-RU';
+    const dateStr = Number.isFinite(issuedDate) ? new Date(issuedDate).toLocaleDateString(locale) : L('Не указана','Көрсетілмеген','Not recorded');
+    const storedIin = String(cert.iin || '');
+    const maskedIin = storedIin ? `${'•'.repeat(Math.max(0, storedIin.length - 4))}${storedIin.slice(-4)}` : L('Не указан','Көрсетілмеген','Not recorded');
     const revokedHtml = cert.status === 'revoked'
-      ? `<div class="cert-revoked-banner">СЕРТИФИКАТ АННУЛИРОВАН • Причина: ${escapeHtml(cert.revokeReason || 'Отозван администратором')}</div>`
+      ? `<div class="cert-revoked-banner">${L('В старой локальной записи указано «отозвано». Это не проверено сервером.','Ескі жергілікті жазбада «қайтарылды» деп көрсетілген. Сервер тексерген жоқ.','The old local record says “revoked”; this has not been verified by a server.')}</div>`
       : '';
+    const dialogTitle = document.querySelector('#certViewModal .modal-head h3');
+    if (dialogTitle) dialogTitle.textContent = L('Локальная учебная запись','Жергілікті оқу жазбасы','Local learning record');
+    const printButton = document.getElementById('printCertBtn');
+    if (printButton) printButton.textContent = L('Печать / PDF','Басып шығару / PDF','Print / PDF');
 
     body.innerHTML = `
       ${revokedHtml}
       <div class="cert-sheet" id="certPrintArea">
-        <div class="cert-demo-label">DEMO • ОҚУ ҮЛГІСІ / УЧЕБНЫЙ ОБРАЗЕЦ</div><div class="cert-kicker">РЕСПУБЛИКА КАЗАХСТАН • LEGAL CASE</div>
-        <h2 class="cert-title">СЕРТИФИКАТ / СЕРТИФИКАТ</h2>
-        <p style="font-size:13px;color:var(--ink-muted);margin:0;">Настоящим подтверждается, что участник</p>
-        <div class="cert-recipient">${escapeHtml(cert.fio)}</div>
-        <p style="font-size:13.5px;margin:10px auto;max-width:540px;">
-          успешно прошёл(а) интерактивный практикум по основам законодательства Республики Казахстан на платформе <strong>LEGAL CASE</strong>.
-        </p>
+        <div class="cert-demo-label">${L('УЧЕБНАЯ ЗАПИСЬ • НЕ ОФИЦИАЛЬНЫЙ СЕРТИФИКАТ','ОҚУ ЖАЗБАСЫ • РЕСМИ СЕРТИФИКАТ ЕМЕС','LEARNING RECORD • NOT AN OFFICIAL CERTIFICATE')}</div><div class="cert-kicker">LEGAL CASE</div>
+        <h2 class="cert-title">${L('Локальная запись обучения','Жергілікті оқу жазбасы','Local learning record')}</h2>
+        <p class="cert-verification-notice" role="note">${L('Сведения взяты из локального хранилища браузера. Личность и результат не проверялись сервером; подлинность этой записи нельзя проверить.','Мәліметтер браузердің жергілікті жадынан алынған. Тұлға мен нәтижені сервер тексермеген; жазбаның түпнұсқалығын растау мүмкін емес.','Details come from this browser’s local storage. Identity and results were not server-verified; this record cannot be authenticated.')}</p>
+        <div class="cert-recipient">${escapeHtml(String(cert.fio || L('Участник','Қатысушы','Learner')))}</div>
         <div class="cert-meta-grid">
-          <div><span style="color:var(--ink-muted);">Регистрационный номер:</span><br><strong>${escapeHtml(cert.certId)}</strong></div>
-          <div><span style="color:var(--ink-muted);">ИИН / ЖСН:</span><br><strong>${escapeHtml(cert.iin.slice(0,6)+'******')}</strong></div>
-          <div><span style="color:var(--ink-muted);">Учебное заведение / Поток:</span><br><strong>${escapeHtml(cert.org || '—')}</strong></div>
-          <div><span style="color:var(--ink-muted);">Результат / Основание:</span><br><strong>${cert.accuracy ? cert.accuracy + '% • ' : ''}${escapeHtml(cert.reason)}</strong></div>
-          <div><span style="color:var(--ink-muted);">Дата выдачи:</span><br><strong>${dateStr}</strong></div>
-          <div><span style="color:var(--ink-muted);">Команда разработчиков:</span><br><strong>ҚАЙРАТ (КазУМОиМЯ)</strong></div>
+          <div><span>${L('Идентификатор старой записи:','Ескі жазба идентификаторы:','Old record ID:')}</span><br><strong>${escapeHtml(String(cert.certId || '—'))}</strong></div>
+          <div><span>${L('ИИН (маскировано):','ЖСН (жасырылған):','IIN (masked):')}</span><br><strong>${escapeHtml(maskedIin)}</strong></div>
+          <div><span>${L('Контекст в старой записи:','Ескі жазбадағы контекст:','Context in old record:')}</span><br><strong>${escapeHtml(String(cert.org || '—'))}</strong></div>
+          <div><span>${L('Локальный результат:','Жергілікті нәтиже:','Local result:')}</span><br><strong>${cert.accuracy != null ? `${escapeHtml(String(cert.accuracy))}% · ` : ''}${escapeHtml(String(cert.reason || '—'))}</strong></div>
+          <div><span>${L('Дата в локальной записи:','Жергілікті жазбадағы күн:','Date in local record:')}</span><br><strong>${dateStr}</strong></div>
         </div>
       </div>
     `;
@@ -1845,7 +1815,8 @@
     if (!state.currentUser) return;
     const metrics = computeProgressMetrics(state.progress);
     document.getElementById('profFioDisplay').textContent = state.currentUser.fio;
-    document.getElementById('profIinDisplay').textContent = state.currentUser.iin;
+    const profileIin = String(state.currentUser.iin || '');
+    document.getElementById('profIinDisplay').textContent = profileIin ? `${'•'.repeat(Math.max(0, profileIin.length - 4))}${profileIin.slice(-4)}` : '—';
     document.getElementById('profOrgDisplay').textContent = state.currentUser.org || '—';
     document.getElementById('profStatsDisplay').textContent = `Решено ${metrics.totalSolved} из ${metrics.totalPublished} • Точность ${metrics.accuracy}%`;
     document.getElementById('profEmail').value = state.currentUser.email || '';
@@ -1859,14 +1830,15 @@
     if (userCerts.length > 0) {
       certBox.innerHTML = `
         <div class="locked-box">
-          <div style="font-weight:600;color:var(--gold);margin-bottom:8px;">Ваши сертификаты (${userCerts.length}):</div>
+          <div style="font-weight:600;color:var(--gold);margin-bottom:8px;">${L(`Старые локальные записи (${userCerts.length}) — не подтверждены`,`Ескі жергілікті жазбалар (${userCerts.length}) — расталмаған`,`Earlier local records (${userCerts.length}) — unverified`)}</div>
           ${userCerts.map((c) => `
             <div class="locked-row" style="align-items:center;">
-              <span><strong>${escapeHtml(c.certId)}</strong> (${c.status === 'active' ? 'Активен' : 'Отозван'})</span>
-              <button type="button" class="btn btn-gold btn-xs" data-open-user-cert="${escapeHtml(c.certId)}">Открыть / Печать</button>
+              <span><strong>${escapeHtml(String(c.certId || '—'))}</strong> · ${L('не проверено сервером','сервер тексермеген','not server-verified')}</span>
+              <button type="button" class="btn btn-gold btn-xs" data-open-user-cert="${escapeHtml(String(c.certId || ''))}">${L('Просмотреть / Печать','Қарау / Басып шығару','View / Print')}</button>
             </div>
           `).join('')}
         </div>
+        <p class="modal-note">${L('Это сохранённые в браузере записи, а не официальные сертификаты. Записи оставлены без изменений.','Бұлар браузерде сақталған жазбалар, ресми сертификаттар емес. Жазбалар өзгертілмеді.','These are browser-stored records, not official certificates. The records were left unchanged.')}</p>
       `;
       certBox.querySelectorAll('[data-open-user-cert]').forEach((btn) => {
         btn.onclick = () => {
@@ -1874,11 +1846,8 @@
           if (found) openCertificateModal(found);
         };
       });
-    } else if (metrics.eligible) {
-      certBox.innerHTML = `<button type="button" class="btn btn-gold btn-full" id="profClaimCertBtn">Сформировать именной сертификат (${metrics.accuracy}%)</button>`;
-      document.getElementById('profClaimCertBtn').onclick = () => handleAutoCertificateClaim();
     } else {
-      certBox.innerHTML = `<p class="modal-note">Для получения сертификата решите минимум ${CERT_MIN_SOLVED} кейсов с точностью выше ${CERT_MIN_ACCURACY}%.</p>`;
+      certBox.innerHTML = `<p class="modal-note">${L('Проверяемые сертификаты пока не выдаются. Локальный прогресс не подтверждает личность или результат.','Тексерілетін сертификаттар әзірге берілмейді. Жергілікті прогресс тұлға мен нәтижені растамайды.','Verified certificates are not available yet. Local progress does not verify identity or results.')}</p>`;
     }
 
     openModal('profileModal');
