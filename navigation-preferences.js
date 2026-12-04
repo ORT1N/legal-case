@@ -15,25 +15,25 @@ import {
     kk: {
       title: 'Навигация', description: 'Рет пен көрінуді осы құрылғыда баптаңыз.', reset: 'Әдепкіге қайтару',
       up: 'Жоғары жылжыту', down: 'Төмен жылжыту', show: 'Мәзірде көрсету', required: 'Міндетті бөлім',
-      home: 'Басты бет', cases: 'Кейстер', academy: 'Академия', legal: 'Құқықтық ұғымдар',
+      home: 'Басты бет', cases: 'Кейстер', academy: 'Академия', legal: 'Құқықтық ұғымдар', shield: 'Цифрлық қауіпсіздік',
       goals: 'Мақсаттар', methodology: 'Әдістеме', help: 'Көмек', team: 'Команда', updates: 'Жаңартулар'
     },
     ru: {
       title: 'Навигация', description: 'Порядок и видимость разделов сохраняются только на этом устройстве.', reset: 'Сбросить порядок',
       up: 'Переместить вверх', down: 'Переместить вниз', show: 'Показывать в меню', required: 'Обязательный раздел',
-      home: 'Главная', cases: 'Кейсы', academy: 'Академия', legal: 'Правовые понятия',
+      home: 'Главная', cases: 'Кейсы', academy: 'Академия', legal: 'Правовые понятия', shield: 'Цифровая безопасность',
       goals: 'Цели', methodology: 'Методика', help: 'Помощь', team: 'Команда', updates: 'Обновления'
     },
     en: {
       title: 'Navigation', description: 'Section order and visibility are saved on this device only.', reset: 'Reset order',
       up: 'Move up', down: 'Move down', show: 'Show in menu', required: 'Required section',
-      home: 'Home', cases: 'Cases', academy: 'Academy', legal: 'Legal concepts',
+      home: 'Home', cases: 'Cases', academy: 'Academy', legal: 'Legal concepts', shield: 'Digital safety',
       goals: 'Goals', methodology: 'Methodology', help: 'Help', team: 'Team', updates: 'Updates'
     }
   };
   const routeKeys = new Map([
     ['index.html', 'home'], ['en.html', 'home'], ['cases.html', 'cases'],
-    ['academy-preview.html', 'academy'], ['legal-code.html', 'legal'], ['goals.html', 'goals'],
+    ['academy-preview.html', 'academy'], ['legal-code.html', 'legal'], ['legal-shield.html', 'shield'], ['goals.html', 'goals'],
     ['methodology.html', 'methodology'], ['faq.html', 'help'], ['team.html', 'team'], ['updates.html', 'updates']
   ]);
 

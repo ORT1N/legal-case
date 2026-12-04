@@ -1,0 +1,24 @@
+.legal-shield-main { padding-block: clamp(24px, 4vw, 56px); }
+.shield-layout { width: min(100%, 920px); margin-inline: auto; display: grid; gap: 18px; }
+.shield-hero, .shield-panel { min-width: 0; padding: clamp(18px, 3vw, 30px); border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.shield-hero { background: linear-gradient(135deg, var(--surface), var(--surface-hover)); }
+.shield-kicker { margin: 0 0 8px; color: var(--gold); font-size: .78rem; font-weight: 800; letter-spacing: .08em; }
+.shield-hero h1 { max-width: 22ch; margin: 0 0 12px; color: var(--ink); font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.14; }
+.shield-hero p, .shield-panel p { max-width: 70ch; color: var(--ink-muted); }
+.shield-note { margin: 16px 0 0; padding: 12px 14px; border-inline-start: 3px solid var(--gold); border-radius: 8px; background: var(--surface-hover); }
+.shield-checklist { display: grid; gap: 10px; margin: 16px 0; padding: 0; border: 0; }
+.shield-check { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: start; gap: 12px; min-height: 48px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); cursor: pointer; }
+.shield-check input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--gold); }
+.shield-check:focus-within { outline: 2px solid var(--gold); outline-offset: 2px; }
+.shield-progress-row { display: grid; gap: 8px; }
+.shield-progress-row progress { width: 100%; height: 12px; accent-color: var(--gold); }
+.shield-status { min-height: 1.5em; margin: 0; color: var(--ink); }
+.shield-situation { display: grid; gap: 8px; max-width: 720px; margin: 16px 0; }
+.shield-situation select { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; }
+.shield-steps { display: grid; gap: 10px; padding-inline-start: 1.5rem; color: var(--ink); }
+.shield-steps li { padding-inline-start: 4px; line-height: 1.55; }
+.shield-sources { display: grid; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+.shield-sources a { display: flex; align-items: center; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); overflow-wrap: anywhere; }
+.shield-sources a:hover, .shield-sources a:focus-visible { border-color: var(--gold); background: var(--surface-hover); }
+.shield-privacy { margin: 0; font-size: .9rem; }
+@media (max-width: 600px) { .shield-layout { gap: 12px; } .shield-panel { padding: 16px; } .shield-check { gap: 9px; padding: 10px; } }

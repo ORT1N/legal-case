@@ -14,6 +14,7 @@
     { paths: ['cases.html'], href: 'cases.html', names: ['Кейстер', 'Кейсы', 'Cases'], words: 'кейстер кейсы тренажёр cases practice trainer' },
     { paths: ['academy-preview.html'], href: 'academy-preview.html', names: ['Академия', 'Академия', 'Academy'], words: 'академия сабақтар емтихан academy lessons exams' },
     { paths: ['legal-code.html'], href: 'legal-code.html', names: ['Құқықтық ұғымдар', 'Правовые понятия', 'Legal concepts'], words: 'кодекс заң сөздік құқық legal code glossary law' },
+    { paths: ['legal-shield.html'], href: 'legal-shield.html', names: ['Цифрлық қауіпсіздік', 'Цифровая безопасность', 'Digital safety'], words: 'қауіпсіздік фишинг алаяқтық кибербезопасность фишинг мошенники digital safety phishing scam account security' },
     { paths: ['goals.html'], href: 'goals.html', names: ['Мақсаттар', 'Цели', 'Goals'], words: 'мақсат жоба цели проекта project goals' },
     { paths: ['methodology.html'], href: 'methodology.html', names: ['Әдістеме', 'Методика', 'Methodology'], words: 'әдістеме методика как работает learning method' },
     { paths: ['faq.html'], href: 'faq.html', names: ['Жиі қойылатын сұрақтар', 'Частые вопросы', 'FAQ'], words: 'көмек сұрақ жауап помощь вопросы ответы help questions' },
