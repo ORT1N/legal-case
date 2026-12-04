@@ -25,7 +25,7 @@
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
-  <script defer src="admin.js?v=admin-exam-review-1"></script>
+  <script defer src="admin.js?v=admin-certificate-review-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -348,6 +348,15 @@
         <div class="health-toolbar"><p id="examReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="examReviewRefresh" class="button secondary" type="button" data-copy="examReviewRefresh">Проверить снова</button></div>
         <ul id="examReviewMetrics" class="health-list" aria-live="polite"></ul>
         <p class="muted small" data-copy="examScope">Проверяется только публичный HTML/JS/CSS экзамена. Это не проверка юридической точности вопросов, качества ответов или результатов в аккаунтах.</p>
+      </section>
+      <section id="certificateReviewPanel" class="panel health-panel" hidden aria-labelledby="certificateReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="certificateReviewTitle" data-copy="certificateReviewTitle">Проверка безопасности сертификатов</h2><p class="muted" data-copy="certificateReviewIntro">Проверяет, что неподтверждённые сертификаты не выдаются, старые локальные записи сохраняются и конфиденциальные поля маскируются.</p></div>
+          <button id="closeCertificateReview" class="button secondary" type="button" data-copy="certificateReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="certificateReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="certificateReviewRefresh" class="button secondary" type="button" data-copy="certificateReviewRefresh">Проверить снова</button></div>
+        <ul id="certificateReviewMetrics" class="health-list" aria-live="polite"></ul>
+        <p class="muted small" data-copy="certificateScope">Читается только публичный исходный код app.js; профили, значения ИИН, результаты обучения и база данных не читаются.</p>
       </section>
       <section id="resourceReviewPanel" class="panel health-panel" hidden aria-labelledby="resourceReviewTitle">
         <div class="translation-heading">
