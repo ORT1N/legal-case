@@ -6,7 +6,7 @@ const root = new URL('../', import.meta.url);
 const read = (file) => readFileSync(new URL(file, root), 'utf8');
 
 test('public learning pages load the client-side site search', () => {
-  const pages = ['academy-preview.html', 'university.html', 'cases.html', 'campus.html', 'en.html', 'faq.html', 'goals.html', 'index.html', 'legal-ai-en.html', 'legal-ai-kk.html', 'legal-ai-ru.html', 'legal-code.html', 'legal-index.html', 'legal-shield.html', 'methodology.html', 'project.html', 'team.html', 'updates.html'];
+  const pages = ['academy-preview.html', 'university.html', 'arena.html', 'cases.html', 'campus.html', 'en.html', 'faq.html', 'goals.html', 'index.html', 'legal-ai-en.html', 'legal-ai-kk.html', 'legal-ai-ru.html', 'legal-code.html', 'legal-index.html', 'legal-shield.html', 'methodology.html', 'project.html', 'team.html', 'updates.html'];
   for (const page of pages) assert.match(read(page), /site-search\.js\?v=4/, `${page} must load current site search`);
   assert.match(read('global-design.css'), /\.lc-search-dialog/);
   assert.match(read('global-design.css'), /\.lc-search-trigger/);
@@ -20,7 +20,7 @@ test('the academy navigation exposes the shared search trigger', () => {
 test('site search is local, keyboard accessible, translated, and covers public destinations', () => {
   const search = read('site-search.js');
   for (const lang of ['kk', 'ru', 'en']) assert.match(search, new RegExp(`\\b${lang}: \\{`));
-  for (const path of ['cases.html', 'academy-preview.html', 'university.html', 'legal-code.html', 'legal-index.html', 'legal-shield.html', 'campus.html', 'legal-ai-kk.html', 'legal-ai-ru.html', 'legal-ai-en.html', 'goals.html', 'methodology.html', 'faq.html', 'team.html', 'updates.html', 'cloud-auth.html']) {
+  for (const path of ['cases.html', 'academy-preview.html', 'university.html', 'arena.html', 'legal-code.html', 'legal-index.html', 'legal-shield.html', 'campus.html', 'legal-ai-kk.html', 'legal-ai-ru.html', 'legal-ai-en.html', 'goals.html', 'methodology.html', 'faq.html', 'team.html', 'updates.html', 'cloud-auth.html']) {
     assert.ok(search.includes(path), `${path} must be discoverable`);
   }
   assert.match(search, /Control\+K Meta\+K/);

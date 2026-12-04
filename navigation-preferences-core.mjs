@@ -1,7 +1,7 @@
 export const NAV_PREFERENCES_KEY = 'lc_navigation_preferences_v1';
 
 export const PUBLIC_NAV_ORDER = Object.freeze([
-  'home', 'cases', 'academy', 'university', 'legal', 'shield', 'index', 'goals', 'methodology', 'help', 'team', 'updates'
+  'home', 'cases', 'academy', 'university', 'arena', 'legal', 'shield', 'index', 'goals', 'methodology', 'help', 'team', 'updates'
 ]);
 
 const REQUIRED_NAV_ITEMS = new Set(['home', 'cases']);

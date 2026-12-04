@@ -3,7 +3,7 @@
 
   const copy = {
     kk: {
-      tagline: 'Заң. Білім. Әділет.', nav: 'Қосымша сілтемелер', home: 'Басты бет', cases: 'Кейстер', academy: 'Академия', university: 'Оқу бағыттары',
+      tagline: 'Заң. Білім. Әділет.', nav: 'Қосымша сілтемелер', home: 'Басты бет', cases: 'Кейстер', academy: 'Академия', university: 'Оқу бағыттары', arena: 'LEGAL ARENA',
       primaryNav: 'Негізгі навигация', skip: 'Негізгі мазмұнға өту', language: 'Тіл',
       legal: 'Құқықтық ұғымдар', shield: 'Цифрлық қауіпсіздік', index: 'Ресми құқықтық ресурстар', about: 'Жоба туралы', help: 'Көмек', updates: 'Жаңартулар', privacy: 'Дербес деректер туралы ескерту',
       accessibility: 'Қолжетімділік', region: 'Қазақстан Республикасы', version: 'Сайт нұсқасы', checking: 'Нұсқа тексерілуде…', unavailable: 'Нұсқаны анықтау мүмкін болмады',
@@ -17,7 +17,7 @@
       accessibilityHelp: 'Қолдану туралы сұрақтарға жауап алу үшін Көмек бетін ашыңыз.'
     },
     ru: {
-      tagline: 'Закон. Знания. Справедливость.', nav: 'Разделы сайта', home: 'Главная', cases: 'Кейсы', academy: 'Академия', university: 'Учебные направления',
+      tagline: 'Закон. Знания. Справедливость.', nav: 'Разделы сайта', home: 'Главная', cases: 'Кейсы', academy: 'Академия', university: 'Учебные направления', arena: 'LEGAL ARENA',
       primaryNav: 'Основная навигация', skip: 'Перейти к основному содержимому', language: 'Язык',
       legal: 'Правовые понятия', shield: 'Цифровая безопасность', index: 'Официальные правовые ресурсы', about: 'О проекте', help: 'Помощь', updates: 'Обновления', privacy: 'Уведомление о персональных данных',
       accessibility: 'Доступность', region: 'Республика Казахстан', version: 'Версия сайта', checking: 'Проверяем версию…', unavailable: 'Версию определить не удалось',
@@ -31,7 +31,7 @@
       accessibilityHelp: 'Вопросы об использовании сайта собраны на странице помощи.'
     },
     en: {
-      tagline: 'Law. Knowledge. Justice.', nav: 'Site sections', home: 'Home', cases: 'Cases', academy: 'Academy', university: 'Learning paths',
+      tagline: 'Law. Knowledge. Justice.', nav: 'Site sections', home: 'Home', cases: 'Cases', academy: 'Academy', university: 'Learning paths', arena: 'LEGAL ARENA',
       primaryNav: 'Primary navigation', skip: 'Skip to main content', language: 'Language',
       legal: 'Legal concepts', shield: 'Digital safety', index: 'Official legal resources', about: 'About the project', help: 'Help', updates: 'Updates', privacy: 'Personal data notice',
       accessibility: 'Accessibility', region: 'Republic of Kazakhstan', version: 'Site version', checking: 'Checking version…', unavailable: 'Version could not be verified',
@@ -102,7 +102,7 @@
     nav.className = 'lc-site-footer-nav';
     nav.setAttribute('aria-label', text('nav'));
     const paths = [
-      ['home', langHome()], ['cases', linkHref('cases.html')], ['academy', linkHref('academy-preview.html')], ['university', linkHref('university.html')],
+      ['home', langHome()], ['cases', linkHref('cases.html')], ['academy', linkHref('academy-preview.html')], ['university', linkHref('university.html')], ['arena', linkHref('arena.html')],
       ['legal', linkHref('legal-code.html')], ['shield', linkHref('legal-shield.html')], ['index', linkHref('legal-index.html')], ['about', linkHref('project.html')], ['help', linkHref('faq.html')],
       ['updates', linkHref('updates.html')], ['accessibility', linkHref('accessibility.html')]
     ];
@@ -202,7 +202,7 @@
     const inner = document.querySelector('.lc-site-footer-inner');
     if (!inner) return;
     const destinations = {
-      home: langHome(), cases: linkHref('cases.html'), academy: linkHref('academy-preview.html'), university: linkHref('university.html'),
+      home: langHome(), cases: linkHref('cases.html'), academy: linkHref('academy-preview.html'), university: linkHref('university.html'), arena: linkHref('arena.html'),
       legal: linkHref('legal-code.html'), shield: linkHref('legal-shield.html'), index: linkHref('legal-index.html'),
       about: linkHref('project.html'), help: linkHref('faq.html'), updates: linkHref('updates.html'),
       accessibility: linkHref('accessibility.html')
