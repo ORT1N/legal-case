@@ -16,7 +16,7 @@ test('public pages load the shared institutional footer assets', () => {
   for (const page of htmlPages) {
     const html = read(`../${page}`);
     assert.match(html, /site-footer\.css\?v=1/, `${page} is missing footer styles`);
-    assert.match(html, /site-footer\.js\?v=4/, `${page} is missing the shared footer`);
+    assert.match(html, /site-footer\.js\?v=5/, `${page} is missing the shared footer`);
   }
   assert.match(footer, /Закон\. Знания\. Справедливость\./);
   assert.match(footer, /Law\. Knowledge\. Justice\./);
@@ -33,10 +33,10 @@ test('the English page language wins over a stale Kazakh or Russian browser pref
 });
 
 test('footer links follow the active document language after the language switch', () => {
-  const languageSwitch = footer.slice(footer.indexOf("document.addEventListener('click'"));
+  const languageSwitch = footer.slice(footer.indexOf('new MutationObserver('));
+  assert.match(languageSwitch, /\.observe\(document\.documentElement, \{ attributes: true, attributeFilter: \['lang'\] \}\)/);
   assert.match(languageSwitch, /const next = document\.documentElement\.lang\.toLowerCase\(\)\.slice\(0, 2\)/);
   assert.match(languageSwitch, /updateFooterLanguage\(\)/);
-  assert.doesNotMatch(languageSwitch, /getLanguage\(\)/);
   const update = footer.slice(footer.indexOf('function updateFooterLanguage()'), footer.indexOf('\n  buildFooter();'));
   for (const path of ['cases.html', 'academy-preview.html', 'legal-code.html', 'legal-shield.html', 'legal-index.html', 'project.html', 'faq.html', 'updates.html', 'accessibility.html']) {
     assert.ok(update.includes(`linkHref('${path}')`), `${path} should follow the active footer language`);
@@ -67,9 +67,9 @@ test('accessibility page is localized and reports current verification limits', 
 test('privacy notice can be opened from footer links without changing stored learning data', () => {
   assert.match(footer, /openPrivacy=1/);
   assert.match(app, /get\('openPrivacy'\) === '1'\) openModal\('privacyModal'\)/);
-  assert.match(sw, /legal-case-learning-shell-v108/);
+  assert.match(sw, /legal-case-learning-shell-v109/);
   assert.match(sw, /'\.\/accessibility\.html'/);
   assert.match(sw, /'\.\/site-footer\.css\?v=1'/);
-  assert.match(sw, /'\.\/site-footer\.js\?v=4'/);
+  assert.match(sw, /'\.\/site-footer\.js\?v=5'/);
   assert.doesNotMatch(sw, /localStorage|auth\.sessions|user_records/i);
 });

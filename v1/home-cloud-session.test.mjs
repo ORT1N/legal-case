@@ -74,5 +74,5 @@ test('both home languages bind the session helper before app rendering and cache
     assert.ok(html.indexOf('cloud-config.js?v=production-1') < html.indexOf('home-cloud-session.js?v=1'));
   }
   assert.match(read('sw.js'), /home-cloud-session\.js\?v=1/);
-  assert.match(read('sw.js'), /legal-case-learning-shell-v108/);
+  assert.match(read('sw.js'), /legal-case-learning-shell-v109/);
 });
