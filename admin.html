@@ -25,7 +25,7 @@
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
-  <script defer src="admin.js?v=admin-responsibility-1"></script>
+  <script defer src="admin.js?v=admin-legal-index-control-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -295,6 +295,14 @@
         <div class="health-toolbar"><p id="responsibilityReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="responsibilityReviewRefresh" class="button secondary" type="button" data-copy="responsibilityReviewRefresh">Проверить снова</button></div>
         <ul id="responsibilityReviewMetrics" class="health-list" aria-live="polite"></ul>
         <p class="muted small" data-copy="responsibilityScope">Проверяется только опубликованный код и текст; это не проверка всего поведения, внешнего провайдера или юридического соответствия.</p>
+      </section>
+      <section id="legalIndexReviewPanel" class="panel health-panel" hidden aria-labelledby="legalIndexReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="legalIndexReviewTitle" data-copy="legalIndexReviewTitle">Проверка каталога официальных ресурсов</h2><p class="muted" data-copy="legalIndexReviewIntro">Проверяются опубликованные ссылки, их безопасное открытие, тексты KZ/RU/EN и уведомления о сторонних сервисах. Доступность внешних сайтов здесь не проверяется.</p></div>
+          <button id="closeLegalIndexReview" class="button secondary" type="button" data-copy="legalIndexReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="legalIndexReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="legalIndexReviewRefresh" class="button secondary" type="button" data-copy="legalIndexReviewRefresh">Проверить снова</button></div>
+        <ul id="legalIndexReviewMetrics" class="health-list" aria-live="polite"></ul>
       </section>
     </section>
 

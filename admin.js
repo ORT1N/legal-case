@@ -69,7 +69,10 @@
   Object.assign(copy.kk, { caseReviewTitle:'Жария кейстер каталогын тексеру',caseReviewIntro:'Тек жарияланған оқу кейстерінің KZ/RU/EN мәтіндерінің толықтығы, санаттары және қайталанатын ID-лері тексеріледі. Бұл шолу заңдық дұрыстықты бағаламайды және контентті өзгертпейді.',caseReviewOpen:'Кейстерді тексеру',caseReviewClose:'Модульдерге оралу',caseReviewRefresh:'Қайта есептеу',caseReviewSearch:'Санаттарды іздеу',caseReviewSearchPlaceholder:'Санат атауы',caseReviewLoading:'Жария кейстер тексерілуде…',caseReviewUnavailable:'Модуль құқығын немесе ашық кейстер каталогын тексеру мүмкін болмады.',caseReviewReady:'Жария кейстер: {total}; KZ толық: {kk}; RU толық: {ru}; EN расталған: {en}; қайталанатын ID: {duplicates}; ID-сіз: {missing}; санатсыз: {uncategorized}.',caseReviewEmpty:'Сәйкес санат жоқ.',caseReviewCases:'жария кейс',caseReviewKk:'KZ',caseReviewRu:'RU',caseReviewEn:'EN' });
   Object.assign(copy.ru, { caseReviewTitle:'Проверка каталога опубликованных кейсов',caseReviewIntro:'Проверяется полнота текстов KZ/RU/EN, категорий и повторяющихся ID только у опубликованных учебных кейсов. Проверка не оценивает юридическую точность и не меняет материалы.',caseReviewOpen:'Проверить кейсы',caseReviewClose:'К модулям',caseReviewRefresh:'Пересчитать',caseReviewSearch:'Поиск категории',caseReviewSearchPlaceholder:'Название категории',caseReviewLoading:'Проверяем опубликованные кейсы…',caseReviewUnavailable:'Не удалось проверить право модуля или открытый каталог кейсов.',caseReviewReady:'Опубликовано кейсов: {total}; KZ заполнено: {kk}; RU заполнено: {ru}; EN подтверждено: {en}; повторяющихся ID: {duplicates}; без ID: {missing}; без категории: {uncategorized}.',caseReviewEmpty:'Нет подходящих категорий.',caseReviewCases:'опубликованных кейсов',caseReviewKk:'KZ',caseReviewRu:'RU',caseReviewEn:'EN' });
   Object.assign(copy.en, { caseReviewTitle:'Published case catalog review',caseReviewIntro:'Checks KZ/RU/EN text completeness, categories, and duplicate IDs for published learning cases only. It does not assess legal accuracy or change content.',caseReviewOpen:'Review cases',caseReviewClose:'Back to modules',caseReviewRefresh:'Recalculate',caseReviewSearch:'Search categories',caseReviewSearchPlaceholder:'Category name',caseReviewLoading:'Checking published cases…',caseReviewUnavailable:'Could not verify module access or the public case catalog.',caseReviewReady:'Published cases: {total}; KZ complete: {kk}; RU complete: {ru}; EN verified: {en}; duplicate IDs: {duplicates}; missing IDs: {missing}; missing categories: {uncategorized}.',caseReviewEmpty:'No matching categories.',caseReviewCases:'published cases',caseReviewKk:'KZ',caseReviewRu:'RU',caseReviewEn:'EN' });
-  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'academy-management', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control']);
+  Object.assign(copy.kk, { legalIndexReviewTitle:'Ресми ресурстар каталогын шолу',legalIndexReviewIntro:'Жария сілтемелер, олардың қауіпсіз ашылуы, KZ/RU/EN мәтіндері және сыртқы қызметтер туралы хабарламалар тексеріледі. Сыртқы сайттардың қолжетімділігі тексерілмейді.',legalIndexReviewOpen:'Ресурстар каталогын тексеру',legalIndexReviewClose:'Модульдерге оралу',legalIndexReviewRefresh:'Қайта тексеру',legalIndexReviewLoading:'Жария ресурстар каталогы тексерілуде…',legalIndexReviewReady:'Жария каталогтың бастапқы тексеруі аяқталды.',legalIndexReviewIncomplete:'Каталогтың кейбір талаптары табылмады.',legalIndexReviewUnavailable:'Модуль құқығын немесе жария каталогты тексеру мүмкін болмады.',legalIndexCount:'Каталогтағы ресми ресурстар',legalIndexOfficial:'HTTPS және рұқсат етілген домендер',legalIndexLocales:'KZ/RU/EN атаулары мен сипаттамалары',legalIndexLinkSafety:'Сыртқы сілтемені қауіпсіз ашу',legalIndexNotice:'Сыртқы оператор туралы ескерту',legalIndexPrivacy:'Құпиялық шекарасы' });
+  Object.assign(copy.ru, { legalIndexReviewTitle:'Проверка каталога официальных ресурсов',legalIndexReviewIntro:'Проверяются опубликованные ссылки, безопасное открытие, тексты KZ/RU/EN и уведомления о сторонних сервисах. Доступность внешних сайтов не проверяется.',legalIndexReviewOpen:'Проверить каталог ресурсов',legalIndexReviewClose:'К модулям',legalIndexReviewRefresh:'Проверить снова',legalIndexReviewLoading:'Проверяем опубликованный каталог…',legalIndexReviewReady:'Базовая проверка опубликованного каталога завершена.',legalIndexReviewIncomplete:'Некоторые требования каталога не найдены.',legalIndexReviewUnavailable:'Не удалось проверить право модуля или опубликованный каталог.',legalIndexCount:'Ресурсов в каталоге',legalIndexOfficial:'HTTPS и разрешённые домены',legalIndexLocales:'Названия и описания KZ/RU/EN',legalIndexLinkSafety:'Безопасное открытие внешних ссылок',legalIndexNotice:'Уведомление о стороннем операторе',legalIndexPrivacy:'Граница приватности' });
+  Object.assign(copy.en, { legalIndexReviewTitle:'Official resources catalog review',legalIndexReviewIntro:'Checks published links, safe external opening, KZ/RU/EN copy, and third-party service notices. External site availability is not checked.',legalIndexReviewOpen:'Review resources catalog',legalIndexReviewClose:'Back to modules',legalIndexReviewRefresh:'Check again',legalIndexReviewLoading:'Checking the published catalog…',legalIndexReviewReady:'The baseline review of the published catalog is complete.',legalIndexReviewIncomplete:'Some catalog requirements were not found.',legalIndexReviewUnavailable:'Could not verify module access or the published catalog.',legalIndexCount:'Resources in catalog',legalIndexOfficial:'HTTPS and allowed domains',legalIndexLocales:'KZ/RU/EN titles and descriptions',legalIndexLinkSafety:'Safe external link opening',legalIndexNotice:'Third-party operator notice',legalIndexPrivacy:'Privacy boundary' });
+  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'academy-management', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control']);
   const groups = [
     ['groupOverview',['admin-dashboard']],
     ['groupUsers',['user-management','role-management','access-center']],
@@ -166,6 +169,7 @@
   }
   function setView(id) {
     byId('responsibilityReviewPanel').hidden = true;
+    byId('legalIndexReviewPanel').hidden = true;
     for (const view of views) byId(view).hidden = view !== id;
   }
   function status(key, isError = true) {
@@ -441,6 +445,15 @@
       action.addEventListener('click', () => openResponsibilityReview(action));
       card.append(action);
     }
+    if (module.slug === 'legal-index-control') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.textContent = t('legalIndexReviewOpen');
+      action.dataset.moduleAction = 'legal-index-control';
+      action.addEventListener('click', () => openLegalIndexReview(action));
+      card.append(action);
+    }
     return card;
   }
 
@@ -474,6 +487,7 @@
   async function openNavigationReview(button) {
     if (!activeModules.some(module => module.slug === 'navigation-control')) return;
     navigationReviewBackFocus = button;
+    byId('legalIndexReviewPanel').hidden = true;
     byId('moduleGroups').hidden = true;
     byId('responsibilityReviewPanel').hidden = true;
     byId('moduleNotice').hidden = true;
@@ -559,6 +573,7 @@
   async function openHomeReview(button) {
     if (!activeModules.some(module => module.slug === 'homepage-control')) return;
     homeReviewBackFocus = button;
+    byId('legalIndexReviewPanel').hidden = true;
     byId('moduleGroups').hidden = true;
     byId('responsibilityReviewPanel').hidden = true;
     byId('moduleNotice').hidden = true;
@@ -622,6 +637,7 @@
   async function openPrivacyReview(button) {
     if (!activeModules.some(module => module.slug === 'privacy-center')) return;
     privacyReviewBackFocus = button;
+    byId('legalIndexReviewPanel').hidden = true;
     byId('moduleGroups').hidden = true;
     byId('responsibilityReviewPanel').hidden = true;
     byId('moduleNotice').hidden = true;
@@ -666,6 +682,62 @@
     }
   }
 
+  let legalIndexReviewBackFocus = null;
+  let summarizeLegalIndexReview = null;
+  const legalIndexReviewSourceNames = new Set(['legal-index.html', 'legal-index.js']);
+  async function fetchLegalIndexReviewSource(path) {
+    if (!legalIndexReviewSourceNames.has(path)) throw new Error('path');
+    const url = new URL(path, location.href);
+    if (url.origin !== location.origin) throw new Error('origin');
+    const response = await fetch(url, { cache:'no-store', credentials:'omit' });
+    if (!response.ok) throw new Error('source');
+    const source = await response.text();
+    if (source.length > 1_000_000) throw new Error('source size');
+    return source;
+  }
+  async function openLegalIndexReview(button) {
+    if (!activeModules.some(module => module.slug === 'legal-index-control')) return;
+    legalIndexReviewBackFocus = button;
+    byId('legalIndexReviewPanel').hidden = true;
+    byId('moduleGroups').hidden = true;
+    byId('moduleNotice').hidden = true;
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    byId('legalIndexReviewPanel').hidden = false;
+    byId('legalIndexReviewRefresh').focus();
+    await loadLegalIndexReview();
+  }
+  function closeLegalIndexReview() {
+    byId('legalIndexReviewPanel').hidden = true;
+    byId('moduleGroups').hidden = false;
+    byId('moduleNotice').hidden = false;
+    (legalIndexReviewBackFocus?.isConnected ? legalIndexReviewBackFocus : byId('refreshModules')).focus();
+  }
+  async function loadLegalIndexReview() {
+    byId('legalIndexReviewStatus').textContent = t('legalIndexReviewLoading');
+    byId('legalIndexReviewMetrics').replaceChildren();
+    try {
+      const { data, error } = await client.rpc('lc_my_admin_modules');
+      if (error || !Array.isArray(data) || !data.some(module => module.slug === 'legal-index-control')) throw new Error('permission');
+      const [page, script] = await Promise.all(['legal-index.html','legal-index.js'].map(fetchLegalIndexReviewSource));
+      if (!summarizeLegalIndexReview) summarizeLegalIndexReview = (await import('./admin-legal-index-core.mjs')).summarizeLegalIndex;
+      const summary = summarizeLegalIndexReview({ page, script });
+      const labels = { sources:'legalIndexCount', officialUrls:'legalIndexOfficial', localizedContent:'legalIndexLocales', externalLinkSafety:'legalIndexLinkSafety', operatorNotice:'legalIndexNotice', privacyBoundary:'legalIndexPrivacy' };
+      const fragment = document.createDocumentFragment();
+      for (const check of summary.checks) {
+        const item = document.createElement('li'); item.className = 'health-item report-metric';
+        const label = document.createElement('strong'); label.textContent = t(labels[check.id]);
+        const detail = document.createElement('span');
+        const count = /^\d+\/\d+$/.test(check.value) ? ` · ${check.value}` : '';
+        detail.textContent = `${t(check.passed ? 'designReviewYes' : 'designReviewNo')}${count}`;
+        item.append(label, detail); fragment.append(item);
+      }
+      byId('legalIndexReviewMetrics').append(fragment);
+      byId('legalIndexReviewStatus').textContent = t(summary.ready ? 'legalIndexReviewReady' : 'legalIndexReviewIncomplete');
+    } catch {
+      byId('legalIndexReviewStatus').textContent = t('legalIndexReviewUnavailable');
+    }
+  }
+
   let responsibilityReviewBackFocus = null;
   let summarizeResponsibleUse = null;
   const responsibilitySourceNames = new Set([
@@ -685,6 +757,7 @@
   async function openResponsibilityReview(button) {
     if (!activeModules.some(module => module.slug === 'responsibility-control')) return;
     responsibilityReviewBackFocus = button;
+    byId('legalIndexReviewPanel').hidden = true;
     byId('moduleGroups').hidden = true;
     byId('responsibilityReviewPanel').hidden = true;
     byId('moduleNotice').hidden = true;
@@ -764,6 +837,7 @@
   async function openDesignReview(button) {
     if (!activeModules.some(module => module.slug === 'design-control')) return;
     designReviewBackFocus = button;
+    byId('legalIndexReviewPanel').hidden = true;
     byId('moduleGroups').hidden = true;
     byId('responsibilityReviewPanel').hidden = true;
     byId('moduleNotice').hidden = true;
@@ -838,6 +912,7 @@
   async function openContentReport(button) {
     if (!activeModules.some(module => module.slug === 'report-center')) return;
     reportBackFocus = button;
+    byId('legalIndexReviewPanel').hidden = true;
     byId('moduleGroups').hidden = true;
     byId('responsibilityReviewPanel').hidden = true;
     byId('moduleNotice').hidden = true;
@@ -919,6 +994,7 @@
   async function openLegalCodeCenter(button) {
     if (!activeModules.some(module => module.slug === 'legal-code-center')) return;
     legalCodeBackFocus = button;
+    byId('legalIndexReviewPanel').hidden = true;
     byId('moduleGroups').hidden = true;
     byId('responsibilityReviewPanel').hidden = true;
     byId('moduleNotice').hidden = true;
@@ -954,6 +1030,7 @@
   async function openAcademyReview(button) {
     if (!activeModules.some(module => module.slug === 'academy-management')) return;
     academyReviewBackFocus = button;
+    byId('legalIndexReviewPanel').hidden = true;
     byId('moduleGroups').hidden = true;
     byId('responsibilityReviewPanel').hidden = true;
     byId('moduleNotice').hidden = true;
@@ -1020,6 +1097,7 @@
   async function openCaseReview(button) {
     if (!activeModules.some(module => module.slug === 'case-management')) return;
     caseReviewBackFocus = button;
+    byId('legalIndexReviewPanel').hidden = true;
     byId('moduleGroups').hidden = true;
     byId('responsibilityReviewPanel').hidden = true;
     byId('moduleNotice').hidden = true;
@@ -1074,6 +1152,7 @@
   async function openLegalHelpCenter(button) {
     if (!activeModules.some(module => module.slug === 'legal-help-center')) return;
     legalHelpBackFocus = button;
+    byId('legalIndexReviewPanel').hidden = true;
     byId('moduleGroups').hidden = true;
     byId('responsibilityReviewPanel').hidden = true;
     byId('moduleNotice').hidden = true;
@@ -1134,6 +1213,7 @@
   function openSystemHealth(button) {
     if (!activeModules.some(module => module.slug === 'system-health')) return;
     healthBackFocus = button;
+    byId('legalIndexReviewPanel').hidden = true;
     byId('moduleGroups').hidden = true;
     byId('responsibilityReviewPanel').hidden = true;
     byId('moduleNotice').hidden = true;
@@ -1235,6 +1315,7 @@
   function openReleaseCenter(button) {
     if (!activeModules.some(module => module.slug === 'release-center')) return;
     releaseBackFocus = button;
+    byId('legalIndexReviewPanel').hidden = true;
     byId('moduleGroups').hidden = true;
     byId('responsibilityReviewPanel').hidden = true;
     byId('moduleNotice').hidden = true;
@@ -1332,6 +1413,7 @@
   }
   function openTranslationCenter(button) {
     translationBackFocus = button;
+    byId('legalIndexReviewPanel').hidden = true;
     byId('moduleGroups').hidden = true;
     byId('responsibilityReviewPanel').hidden = true;
     byId('moduleNotice').hidden = true;
@@ -1347,6 +1429,7 @@
   }
   function openAuditCenter(button) {
     auditBackFocus = button;
+    byId('legalIndexReviewPanel').hidden = true;
     byId('moduleGroups').hidden = true;
     byId('responsibilityReviewPanel').hidden = true;
     byId('moduleNotice').hidden = true;
@@ -1716,6 +1799,8 @@
     byId('privacyReviewRefresh').addEventListener('click', loadPrivacyReview);
     byId('closeResponsibilityReview').addEventListener('click', closeResponsibilityReview);
     byId('responsibilityReviewRefresh').addEventListener('click', loadResponsibilityReview);
+    byId('closeLegalIndexReview').addEventListener('click', closeLegalIndexReview);
+    byId('legalIndexReviewRefresh').addEventListener('click', loadLegalIndexReview);
     byId('closeCaseReview').addEventListener('click', closeCaseReview);
     byId('caseReviewRefresh').addEventListener('click', loadCaseReview);
     byId('caseReviewSearch').addEventListener('input', renderCaseReview);
