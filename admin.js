@@ -75,7 +75,10 @@
   Object.assign(copy.kk, { securityReviewTitle:'Жария қауіпсіздік бастапқы шолуы',securityReviewIntro:'Жария конфигурация, AI келісімі, ЖСН-ді жібермеу және әкімшілік беттің офлайн кэшке түспеуі тексеріледі. Бұл Supabase базасын немесе барлық іске қосылған ортаны аудиттен өткізбейді.',securityReviewOpen:'Қауіпсіздік бастапқы шолуы',securityReviewClose:'Модульдерге оралу',securityReviewRefresh:'Қайта тексеру',securityReviewLoading:'Жария қауіпсіздік белгілері тексерілуде…',securityReviewReady:'Жария бастапқы тексеру аяқталды.',securityReviewIncomplete:'Кейбір жария қауіпсіздік белгілері табылмады.',securityReviewUnavailable:'Модуль құқығын немесе жария файлдарды тексеру мүмкін болмады.',securityConfig:'Жария клиент конфигурациясы',securityKeys:'Құпия сервер кілттері клиентте жоқ',securityConsent:'Үш тілдегі AI келісімі',securityIin:'ЖСН-ге ұқсас нөмірді AI-ға жібермеу',securityOffline:'Әкімшілік және кіру беттері кэштен тыс',securityScope:'Тек шектелген жария бастапқы файлдар оқылды. Бұл дерекқор/RLS, Auth параметрлері, сервер функциялары, жауап тақырыптары немесе толық runtime пен сыртқы сервистер аудиті емес.' });
   Object.assign(copy.ru, { securityReviewTitle:'Проверка публичных признаков безопасности',securityReviewIntro:'Проверяются публичная конфигурация, согласие для AI, блокировка ИИН-подобных номеров и исключение админ-страницы из офлайн-кэша. Это не аудит базы Supabase или всех работающих сред.',securityReviewOpen:'Проверить основы безопасности',securityReviewClose:'К модулям',securityReviewRefresh:'Проверить снова',securityReviewLoading:'Проверяем публичные признаки безопасности…',securityReviewReady:'Публичная базовая проверка завершена.',securityReviewIncomplete:'Некоторые публичные признаки безопасности не найдены.',securityReviewUnavailable:'Не удалось проверить право модуля или публичные файлы.',securityConfig:'Публичная клиентская конфигурация',securityKeys:'Секретных серверных ключей нет в клиенте',securityConsent:'Согласие для AI на трёх языках',securityIin:'Блокировка отправки ИИН-подобного номера в AI',securityOffline:'Админ-страница и вход исключены из кэша',securityScope:'Читается только ограниченный набор публичных исходников. Это не аудит базы/RLS, настроек Auth, серверных функций, HTTP-заголовков, полного runtime или внешних сервисов.' });
   Object.assign(copy.en, { securityReviewTitle:'Public security baseline review',securityReviewIntro:'Checks public configuration, AI consent, the IIN-like number guard, and exclusion of the admin page from the offline cache. It does not audit the Supabase database or every running environment.',securityReviewOpen:'Review security baseline',securityReviewClose:'Back to modules',securityReviewRefresh:'Check again',securityReviewLoading:'Checking public security signals…',securityReviewReady:'The public baseline review is complete.',securityReviewIncomplete:'Some public security signals were not found.',securityReviewUnavailable:'Could not verify module access or public files.',securityConfig:'Public client configuration',securityKeys:'No privileged server key in the client',securityConsent:'AI consent in all three languages',securityIin:'Block IIN-like numbers before AI submission',securityOffline:'Admin and sign-in pages excluded from cache',securityScope:'Only a fixed set of public source files is read. This is not an audit of database/RLS, Auth settings, server functions, HTTP headers, full runtime, or external services.' });
-  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'academy-management', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center']);
+  Object.assign(copy.kk, { shieldReviewTitle:'LEGAL SHIELD мазмұнының шолуы',shieldReviewIntro:'Жарияланған қауіпсіздік парағының тілдерін, өзіндік тексеруін, сценарийлерін, ресми сілтемелерін және деректер шекарасын тексереді. Бұл сыртқы сайттарды немесе заңдық дұрыстықты тексермейді.',shieldReviewOpen:'LEGAL SHIELD шолу',shieldReviewClose:'Модульдерге оралу',shieldReviewRefresh:'Қайта тексеру',shieldReviewLoading:'LEGAL SHIELD ашық деректері тексерілуде…',shieldReviewReady:'LEGAL SHIELD бастапқы шолуы аяқталды.',shieldReviewIncomplete:'Кейбір ашық тексеру белгілері табылмады.',shieldReviewUnavailable:'Модуль құқығын немесе жария SHIELD деректерін тексеру мүмкін болмады.',shieldPageStructure:'Оқу бетінің құрылымы',shieldLocales:'KZ/RU/EN мәтіндерінің толықтығы',shieldChecklist:'Өзіндік тексеру тармақтары',shieldScenarios:'Күмәнді жағдай сценарийлері',shieldOfficialLinks:'Ресми дереккөз сілтемелері',shieldPrivacy:'Еркін мәтінсіз және дерек сақтамайтын шекара',shieldAccessibility:'Қолжетімді басқару және бейімделгіш стильдер',shieldScope:'Тек жария HTML, CSS және сценарий тексеріледі. Бұл нақты құрылғыдағы толық тексеру немесе құқықтық сараптама емес.' });
+  Object.assign(copy.ru, { shieldReviewTitle:'Обзор содержания LEGAL SHIELD',shieldReviewIntro:'Проверяет языки опубликованной памятки, самопроверку, сценарии, официальные ссылки и границы работы с данными. Доступность внешних сайтов и юридическая точность здесь не проверяются.',shieldReviewOpen:'Проверить LEGAL SHIELD',shieldReviewClose:'К модулям',shieldReviewRefresh:'Проверить снова',shieldReviewLoading:'Проверяем открытые материалы LEGAL SHIELD…',shieldReviewReady:'Базовый обзор LEGAL SHIELD завершён.',shieldReviewIncomplete:'Некоторые признаки опубликованной памятки не найдены.',shieldReviewUnavailable:'Не удалось проверить право модуля или опубликованные материалы SHIELD.',shieldPageStructure:'Структура учебной страницы',shieldLocales:'Полнота текстов KZ/RU/EN',shieldChecklist:'Пункты самопроверки',shieldScenarios:'Сценарии подозрительных ситуаций',shieldOfficialLinks:'Ссылки на официальные источники',shieldPrivacy:'Нет свободного текста и сохранения данных',shieldAccessibility:'Доступные элементы и адаптивные стили',shieldScope:'Проверяется только опубликованный HTML, CSS и скрипт. Это не полный тест на устройстве и не юридическая экспертиза.' });
+  Object.assign(copy.en, { shieldReviewTitle:'LEGAL SHIELD content review',shieldReviewIntro:'Checks the published guide’s languages, self-check, scenarios, official links, and data boundaries. External-site availability and legal accuracy are not checked.',shieldReviewOpen:'Review LEGAL SHIELD',shieldReviewClose:'Back to modules',shieldReviewRefresh:'Check again',shieldReviewLoading:'Checking public LEGAL SHIELD sources…',shieldReviewReady:'The LEGAL SHIELD baseline review is complete.',shieldReviewIncomplete:'Some published guide indicators were not found.',shieldReviewUnavailable:'Could not verify module access or published SHIELD sources.',shieldPageStructure:'Learning page structure',shieldLocales:'KZ/RU/EN text completeness',shieldChecklist:'Self-check items',shieldScenarios:'Suspicious-situation scenarios',shieldOfficialLinks:'Official source links',shieldPrivacy:'No free text or data storage',shieldAccessibility:'Accessible controls and responsive styles',shieldScope:'Only the published HTML, CSS, and script are checked. This is not a full device test or legal review.' });
+  const operationalModuleSlugs = new Set(['admin-dashboard', 'translation-center', 'audit-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'academy-management', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control']);
   const groups = [
     ['groupOverview',['admin-dashboard']],
     ['groupUsers',['user-management','role-management','access-center']],
@@ -174,6 +177,7 @@
     byId('responsibilityReviewPanel').hidden = true;
     byId('legalIndexReviewPanel').hidden = true;
     byId('securityReviewPanel').hidden = true;
+    byId('shieldReviewPanel').hidden = true;
     for (const view of views) byId(view).hidden = view !== id;
   }
   function status(key, isError = true) {
@@ -467,6 +471,15 @@
       action.addEventListener('click', () => openSecurityReview(action));
       card.append(action);
     }
+    if (module.slug === 'legal-shield-control') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.textContent = t('shieldReviewOpen');
+      action.dataset.moduleAction = 'legal-shield-control';
+      action.addEventListener('click', () => openShieldReview(action));
+      card.append(action);
+    }
     return card;
   }
 
@@ -748,6 +761,61 @@
       byId('legalIndexReviewStatus').textContent = t(summary.ready ? 'legalIndexReviewReady' : 'legalIndexReviewIncomplete');
     } catch {
       byId('legalIndexReviewStatus').textContent = t('legalIndexReviewUnavailable');
+    }
+  }
+
+  let shieldReviewBackFocus = null;
+  let summarizeLegalShield = null;
+  const shieldReviewSourceNames = new Set(['legal-shield.html', 'legal-shield.js', 'legal-shield.css']);
+  async function fetchShieldReviewSource(path) {
+    if (!shieldReviewSourceNames.has(path)) throw new Error('path');
+    const url = new URL(path, location.href);
+    if (url.origin !== location.origin) throw new Error('origin');
+    const response = await fetch(url, { cache:'no-store', credentials:'omit' });
+    if (!response.ok) throw new Error('source');
+    const source = await response.text();
+    if (source.length > 1_000_000) throw new Error('source size');
+    return source;
+  }
+  async function openShieldReview(button) {
+    if (!activeModules.some(module => module.slug === 'legal-shield-control')) return;
+    shieldReviewBackFocus = button;
+    byId('moduleGroups').hidden = true;
+    byId('moduleNotice').hidden = true;
+    ['translationPanel','auditPanel','systemHealthPanel','releasePanel','reportPanel','legalCodePanel','academyReviewPanel','legalHelpPanel','designReviewPanel','navigationReviewPanel','homeReviewPanel','privacyReviewPanel','caseReviewPanel','responsibilityReviewPanel','legalIndexReviewPanel','securityReviewPanel','shieldReviewPanel'].forEach(id => { byId(id).hidden = true; });
+    byId('shieldReviewPanel').hidden = false;
+    byId('shieldReviewRefresh').focus();
+    await loadShieldReview();
+  }
+  function closeShieldReview() {
+    byId('shieldReviewPanel').hidden = true;
+    byId('moduleGroups').hidden = false;
+    byId('moduleNotice').hidden = false;
+    (shieldReviewBackFocus?.isConnected ? shieldReviewBackFocus : byId('refreshModules')).focus();
+  }
+  async function loadShieldReview() {
+    byId('shieldReviewStatus').textContent = t('shieldReviewLoading');
+    byId('shieldReviewMetrics').replaceChildren();
+    try {
+      const { data, error } = await client.rpc('lc_my_admin_modules');
+      if (error || !Array.isArray(data) || !data.some(module => module.slug === 'legal-shield-control')) throw new Error('permission');
+      const [page, script, stylesheet] = await Promise.all(['legal-shield.html','legal-shield.js','legal-shield.css'].map(fetchShieldReviewSource));
+      if (!summarizeLegalShield) summarizeLegalShield = (await import('./admin-legal-shield-core.mjs')).summarizeLegalShield;
+      const summary = summarizeLegalShield({ page, script, stylesheet });
+      const labels = { page:'shieldPageStructure', locales:'shieldLocales', checklist:'shieldChecklist', scenarios:'shieldScenarios', sources:'shieldOfficialLinks', privacyBoundary:'shieldPrivacy', accessibility:'shieldAccessibility' };
+      const fragment = document.createDocumentFragment();
+      for (const check of summary.checks) {
+        const item = document.createElement('li'); item.className = 'health-item report-metric';
+        const label = document.createElement('strong'); label.textContent = t(labels[check.id]);
+        const detail = document.createElement('span');
+        const count = /^\d+\/\d+$/.test(check.value) ? ` · ${check.value}` : '';
+        detail.textContent = `${t(check.passed ? 'designReviewYes' : 'designReviewNo')}${count}`;
+        item.append(label, detail); fragment.append(item);
+      }
+      byId('shieldReviewMetrics').append(fragment);
+      byId('shieldReviewStatus').textContent = t(summary.ready ? 'shieldReviewReady' : 'shieldReviewIncomplete');
+    } catch {
+      byId('shieldReviewStatus').textContent = t('shieldReviewUnavailable');
     }
   }
 
@@ -1800,6 +1868,10 @@
         caseReviewBackFocus = document.querySelector('[data-module-action="case-management"]');
         loadCaseReview();
       }
+      if (!byId('shieldReviewPanel').hidden) {
+        shieldReviewBackFocus = document.querySelector('[data-module-action="legal-shield-control"]');
+        loadShieldReview();
+      }
       }
     }));
     byId('adminThemeSelect').addEventListener('change', event => applyAdminTheme(event.currentTarget.value, { persist: true }));
@@ -1876,6 +1948,8 @@
     byId('legalIndexReviewRefresh').addEventListener('click', loadLegalIndexReview);
     byId('closeSecurityReview').addEventListener('click', closeSecurityReview);
     byId('securityReviewRefresh').addEventListener('click', loadSecurityReview);
+    byId('closeShieldReview').addEventListener('click', closeShieldReview);
+    byId('shieldReviewRefresh').addEventListener('click', loadShieldReview);
     byId('closeCaseReview').addEventListener('click', closeCaseReview);
     byId('caseReviewRefresh').addEventListener('click', loadCaseReview);
     byId('caseReviewSearch').addEventListener('input', renderCaseReview);

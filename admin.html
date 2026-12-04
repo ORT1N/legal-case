@@ -25,7 +25,7 @@
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
-  <script defer src="admin.js?v=admin-security-review-1"></script>
+  <script defer src="admin.js?v=admin-shield-control-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -312,6 +312,15 @@
         <div class="health-toolbar"><p id="securityReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="securityReviewRefresh" class="button secondary" type="button" data-copy="securityReviewRefresh">Проверить снова</button></div>
         <ul id="securityReviewMetrics" class="health-list" aria-live="polite"></ul>
         <p class="muted small" data-copy="securityScope">Читается только ограниченный набор публичных исходников. Это не аудит базы/RLS, настроек Auth, серверных функций, HTTP-заголовков, полного runtime или внешних сервисов.</p>
+      </section>
+      <section id="shieldReviewPanel" class="panel health-panel" hidden aria-labelledby="shieldReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="shieldReviewTitle" data-copy="shieldReviewTitle">Обзор содержания LEGAL SHIELD</h2><p class="muted" data-copy="shieldReviewIntro">Проверяет языки опубликованной памятки, самопроверку, сценарии, официальные ссылки и границы работы с данными. Доступность внешних сайтов и юридическая точность здесь не проверяются.</p></div>
+          <button id="closeShieldReview" class="button secondary" type="button" data-copy="shieldReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="shieldReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="shieldReviewRefresh" class="button secondary" type="button" data-copy="shieldReviewRefresh">Проверить снова</button></div>
+        <ul id="shieldReviewMetrics" class="health-list" aria-live="polite"></ul>
+        <p class="muted small" data-copy="shieldScope">Проверяется только опубликованный HTML, CSS и скрипт. Это не полный тест на устройстве и не юридическая экспертиза.</p>
       </section>
     </section>
 
