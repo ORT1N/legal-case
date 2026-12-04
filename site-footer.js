@@ -232,14 +232,10 @@
   document.querySelectorAll('[data-accessibility-language]').forEach(button => {
     button.addEventListener('click', () => setLanguage(button.dataset.accessibilityLanguage));
   });
-  document.addEventListener('click', event => {
-    if (!event.target.closest('[data-lang], [data-language]')) return;
-    window.setTimeout(() => {
-      const next = document.documentElement.lang.toLowerCase().slice(0, 2);
-      if (['kk', 'ru', 'en'].includes(next) && next !== language) {
-        language = next;
-        updateFooterLanguage();
-      }
-    }, 0);
-  });
+  new MutationObserver(() => {
+    const next = document.documentElement.lang.toLowerCase().slice(0, 2);
+    if (!['kk', 'ru', 'en'].includes(next) || next === language) return;
+    language = next;
+    updateFooterLanguage();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
