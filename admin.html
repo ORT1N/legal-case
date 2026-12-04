@@ -20,12 +20,13 @@
       } catch { document.documentElement.dataset.theme = 'system'; }
     })();
   </script>
-  <link rel="stylesheet" href="admin.css?v=admin-media-library-1">
+  <link rel="stylesheet" href="admin.css?v=admin-analytics-1">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
-  <script defer src="admin.js?v=admin-user-management-2"></script>
+  <script defer src="admin-analytics-copy.js?v=1"></script>
+  <script defer src="admin.js?v=admin-analytics-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -414,6 +415,18 @@
         <ul id="mediaLibraryMetrics" class="health-list" aria-live="polite"></ul>
         <div id="mediaLibraryGrid" class="media-library-grid" role="list" aria-label="Публичные медиа-ресурсы"></div>
         <p class="muted small" data-copy="mediaScope">Используются только файлы сайта и встроенные SVG-символы. Каталог не загружает файлы и не обращается к данным аккаунта.</p>
+      </section>
+      <section id="analyticsPanel" class="panel health-panel" hidden aria-labelledby="analyticsTitle">
+        <div class="translation-heading">
+          <div><h2 id="analyticsTitle" data-copy="analyticsTitle">Обезличенная аналитика</h2><p class="muted" data-copy="analyticsIntro">Сводные показатели из защищённых источников. Группы менее пяти аккаунтов скрыты.</p></div>
+          <button id="closeAnalytics" class="button secondary" type="button" data-copy="analyticsClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="analyticsStatus" class="muted" role="status" aria-live="polite"></p><button id="analyticsRefresh" class="button secondary" type="button" data-copy="analyticsRefresh">Пересчитать</button></div>
+        <p id="analyticsUpdated" class="muted small"></p>
+        <ul id="analyticsMetrics" class="health-list analytics-metrics" aria-live="polite"></ul>
+        <h3 data-copy="analyticsCasesTitle">Кейсы с наибольшим числом участников</h3>
+        <ul id="analyticsCases" class="health-list analytics-cases" aria-live="polite"></ul>
+        <p class="muted small" data-copy="analyticsScope">Учитываются только подтверждённые облачные аккаунты и сохранённые учебные записи. UUID, email, ИИН, отдельные ответы и профили не передаются.</p>
       </section>
       <section id="userManagementPanel" class="panel health-panel" hidden aria-labelledby="userManagementTitle">
         <div class="translation-heading">

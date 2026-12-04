@@ -260,6 +260,8 @@ input::placeholder { color: var(--placeholder); }
 .media-library-card > strong { overflow-wrap: anywhere; }
 .media-library-card > code { color: var(--muted); font-size: .78rem; overflow-wrap: anywhere; }
 .media-library-copy { width: 100%; }
+.analytics-metrics .health-item, .analytics-cases .health-item { grid-template-columns: minmax(0, 1fr) auto; }
+.analytics-metrics .health-item > span:nth-child(2), .analytics-cases .health-item > span:nth-child(2) { color: var(--ink); font-weight: 700; text-align: end; }
 .health-state { font-weight: 700; font-size: .84rem; }
 .status { width: min(100%, 560px); margin: 20px auto 0; padding: 12px 14px; border-radius: 10px; background: var(--error-bg); color: var(--red); line-height: 1.5; }
 .status[data-error="false"] { background: var(--success-bg); color: var(--green); }
