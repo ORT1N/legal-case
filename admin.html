@@ -20,12 +20,12 @@
       } catch { document.documentElement.dataset.theme = 'system'; }
     })();
   </script>
-  <link rel="stylesheet" href="admin.css?v=admin-privacy-review-1">
+  <link rel="stylesheet" href="admin.css?v=admin-case-review-1">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
-  <script defer src="admin.js?v=admin-privacy-review-1"></script>
+  <script defer src="admin.js?v=admin-case-review-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -227,6 +227,19 @@
         </div>
         <p id="academyReviewStatus" class="muted" role="status" aria-live="polite"></p>
         <ul id="academyReviewTracks" class="academy-review-tracks" aria-live="polite"></ul>
+      </section>
+      <section id="caseReviewPanel" class="panel health-panel academy-review-panel" hidden aria-labelledby="caseReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="caseReviewTitle" data-copy="caseReviewTitle">Проверка каталога опубликованных кейсов</h2><p class="muted" data-copy="caseReviewIntro">Проверяется полнота текстов KZ/RU/EN, категорий и повторяющихся ID только у опубликованных учебных кейсов. Проверка не оценивает юридическую точность и не меняет материалы.</p></div>
+          <button id="closeCaseReview" class="button secondary" type="button" data-copy="caseReviewClose">К модулям</button>
+        </div>
+        <div class="academy-review-toolbar">
+          <label for="caseReviewSearch" data-copy="caseReviewSearch">Поиск категории</label>
+          <input id="caseReviewSearch" type="search" maxlength="100" autocomplete="off" data-copy-placeholder="caseReviewSearchPlaceholder" placeholder="Название категории">
+          <button id="caseReviewRefresh" class="button secondary" type="button" data-copy="caseReviewRefresh">Пересчитать</button>
+        </div>
+        <p id="caseReviewStatus" class="muted" role="status" aria-live="polite"></p>
+        <ul id="caseReviewTracks" class="academy-review-tracks" aria-live="polite"></ul>
       </section>
       <section id="legalHelpPanel" class="panel health-panel legal-help-panel" hidden aria-labelledby="legalHelpTitle">
         <div class="translation-heading">
