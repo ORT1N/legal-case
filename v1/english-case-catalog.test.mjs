@@ -16,9 +16,13 @@ test('case catalog provides an English UI and reports translation coverage accur
   assert.match(page, /data-i18n-placeholder="case_search_placeholder"/);
   assert.match(page, /case-translations\.en\.js\?v=25/);
   assert.match(app, /english_content_notice: 'English interface\.[^']*\{translated\} of \{total\}/);
+  assert.doesNotMatch(app, /Other case content remains available in Kazakh and Russian/);
   assert.match(app, /hasCompleteLegalCaseEnglishTranslation/);
   assert.match(app, /englishAvailable = Boolean\(document\.querySelector\('\.lang-btn\[data-lang="en"\]'\)\)/);
   assert.match(app, /englishDocument = document\.documentElement\.lang === 'en' && !englishAvailable/);
+  assert.match(app, /new URLSearchParams\(location\.search\)\.get\('lang'\)/);
+  assert.match(app, /requestedLocale \|\| englishDocument/);
+  assert.match(app, /url\.searchParams\.set\('lang', state\.lang\)/);
   assert.match(app, /currentOptions = localizeCase\(current\.options, current, 'options'\)/);
   assert.match(app, /currentExplanation = localizeCase\(current\.explanation, current, 'explanation'\)/);
   assert.match(cases, /id: 'consumer'.*en: 'Consumer rights'/);
