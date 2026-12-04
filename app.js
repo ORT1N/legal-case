@@ -1502,6 +1502,15 @@
     return links.join(' · ');
   }
 
+  function verifiedCaseDocumentSourceLink(item) {
+    const translation = window.getLegalCaseEnglishTranslation?.(item);
+    try {
+      const url = new URL(translation?.sourceUrl);
+      if (url.protocol !== 'https:' || url.hostname !== 'adilet.zan.kz' || url.username || url.password) return '';
+      return `<a href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">${L('Официальный текст кодекса (англ.)', 'Кодекстің ресми мәтіні (ағылш.)', 'Official Code text (English)')} ↗</a>`;
+    } catch (_) { return ''; }
+  }
+
   function renderCaseExplorer(filtered) {
     const grid = document.getElementById('caseExplorerGrid');
     const meta = document.getElementById('caseExplorerMeta');
@@ -1695,7 +1704,7 @@
           <li>${L('Что именно просите проверить или разъяснить?','Нені тексеруді немесе түсіндіруді сұрайсыз?','What exactly are you asking the employer to check or explain?')}</li>
           <li>${L('Какие подтверждающие материалы могли бы иметь значение? Не прикладывайте реальные документы.','Қандай растаушы материалдар маңызды болуы мүмкін? Нақты құжаттарды тіркемеңіз.','Which supporting materials could matter? Do not attach real documents.')}</li>
         </ol>
-        <div class="case-pro-document-source">${sourceLink || L('Нормативный ориентир указан в подсказке к кейсу.','Нормативтік бағдар кейс нұсқауында көрсетілген.','The legal reference appears in the case hint.')}</div>
+        <div class="case-pro-document-source">${verifiedCaseDocumentSourceLink(current) || L('Нормативный ориентир указан в подсказке к кейсу.','Нормативтік бағдар кейс нұсқауында көрсетілген.','The legal reference appears in the case hint.')}</div>
         <label class="case-pro-label" for="caseProDocumentDraft">${L('Ваш учебный черновик','Оқу черновигіңіз','Your study draft')}</label>
         <textarea id="caseProDocumentDraft" maxlength="${CASE_PRO_DOC_MAX_LENGTH}" rows="8" aria-describedby="caseProDocumentStatus" placeholder="${L('Кому: [учебное обозначение]\nТема: запрос о выплате заработной платы\n\nФакты:\nПрошу проверить / разъяснить:\n\nМатериалы для проверки:','Кімге: [шартты атау]\nТақырыбы: жалақы төлемі туралы сұрау\n\nФактілер:\nТексеруді / түсіндіруді сұраймын:\n\nТексеруге арналған материалдар:','To: [fictional label]\nSubject: wage payment inquiry\n\nFacts:\nPlease check / explain:\n\nMaterials for review:')}">${escapeHtml(casePro.documentDraft)}</textarea>
         <p id="caseProDocumentStatus" class="case-pro-status" role="status" aria-live="polite">${L('Черновик сохраняется только в этом браузере.','Черновик тек осы браузерде сақталады.','Draft is saved only in this browser.')}</p>

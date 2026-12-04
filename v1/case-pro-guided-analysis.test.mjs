@@ -21,9 +21,9 @@ test('CASE PRO provides a localized five-step analysis without replacing learner
   assert.match(workspace, /escapeHtml\(casePro\.answers\[index\]\)/);
   assert.match(workspace, /Не вводите ИИН или конфиденциальные сведения/);
   assert.doesNotMatch(workspace.slice(workspace.indexOf('const caseProInput'), workspace.indexOf('const hintBtn')), /fetch\(|supabase|saveProgress\(|saveCaseStats\(/i);
-  assert.match(page, /app\.js\?v=global-redesign-31-casepro3/);
-  assert.match(worker, /app\.js\?v=global-redesign-31-casepro3/);
-  assert.match(worker, /legal-case-learning-shell-v117-casepro3/);
+  assert.match(page, /app\.js\?v=global-redesign-31-casepro4/);
+  assert.match(worker, /app\.js\?v=global-redesign-31-casepro4/);
+  assert.match(worker, /legal-case-learning-shell-v117-casepro4/);
   assert.match(page, /case-pro-panel/);
 });
 
@@ -46,6 +46,7 @@ test('the wage-delay document exercise is localized and keeps its draft in the e
 
   assert.match(workspace, /current\.id === 'lc-1'/);
   assert.match(workspace, /id="caseProDocumentDraft"/);
+  assert.match(workspace, /verifiedCaseDocumentSourceLink\(current\)/);
   assert.match(workspace, /Кому: \[учебное обозначение\]/);
   assert.match(workspace, /Оқу тапсырмасы|A study task/);
   assert.match(workspace, /Не указывайте настоящие ФИО, ИИН, контакты или конфиденциальные сведения/);
@@ -54,5 +55,8 @@ test('the wage-delay document exercise is localized and keeps its draft in the e
   assert.doesNotMatch(handlers, /fetch\(|supabase|sendBeacon/i);
   assert.match(storage, /documentDraft: typeof saved\.documentDraft === 'string'/);
   assert.match(storage, /CASE_PRO_DOC_MAX_LENGTH/);
+  assert.match(app, /function verifiedCaseDocumentSourceLink\(item\)/);
+  assert.match(app, /url\.hostname !== 'adilet\.zan\.kz'/);
+  assert.match(app, /Официальный текст кодекса \(англ\.\)/);
   assert.match(page, /\.case-pro-document/);
 });
