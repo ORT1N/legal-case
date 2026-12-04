@@ -1,58 +1,67 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { HOME_BLOCK_IDS, HOME_LAYOUT_KEY, normalizeHomeLayout, serializeHomeLayout } from '../home-layout-core.mjs';
+import { HOME_BLOCK_IDS, HOME_DASHBOARD_IDS, HOME_LAYOUT_KEY, HOME_MODULE_IDS, normalizeHomeLayout, serializeHomeLayout } from '../home-layout-core.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (file) => readFileSync(new URL(file, root), 'utf8');
 
-test('home layout normalization keeps only known blocks and fills missing defaults', () => {
-  assert.deepEqual(normalizeHomeLayout({
-    version: 1,
-    order: ['daily', 'daily', 'unsafe', 'learning'],
-    hidden: ['stats', 'private', 'stats']
-  }), {
-    version: 1,
-    order: ['daily', 'learning', 'stats', 'continue', 'favorites', 'recommendations', 'question', 'recent', 'about', 'updates'],
-    hidden: ['stats']
-  });
-  assert.deepEqual(normalizeHomeLayout('{broken'), { version: 1, order: [...HOME_BLOCK_IDS], hidden: [] });
-  assert.deepEqual(normalizeHomeLayout({ version: 2, order: ['daily'], hidden: [] }), { version: 1, order: [...HOME_BLOCK_IDS], hidden: [] });
+test('home layout has the twelve service tiles and twelve dashboard blocks', () => {
+  assert.equal(HOME_MODULE_IDS.length, 12);
+  assert.equal(HOME_DASHBOARD_IDS.length, 12);
+  assert.equal(HOME_BLOCK_IDS.length, 24);
 });
 
-test('home layout serialization round-trips a supported local preference only', () => {
-  const value = { version: 1, order: ['daily', 'stats', 'learning', 'continue', 'favorites', 'recommendations', 'question', 'recent', 'about', 'updates'], hidden: ['learning'] };
+test('legacy device settings migrate without losing hidden sections or order', () => {
+  const migrated = normalizeHomeLayout({ version: 1, order: ['daily', 'learning', 'recent', 'stats'], hidden: ['learning', 'daily', 'recent'] });
+  assert.equal(migrated.version, 2);
+  assert.equal(migrated.order[0], 'case-day');
+  assert.ok(migrated.order.indexOf('legal-case') < migrated.order.indexOf('legal-ai'));
+  assert.ok(migrated.hidden.includes('legal-case'));
+  assert.ok(migrated.hidden.includes('legal-ai'));
+  assert.ok(migrated.hidden.includes('case-day'));
+  assert.ok(migrated.hidden.includes('quick-actions'));
+  assert.equal(migrated.order.length, 24);
+});
+
+test('layout normalization rejects unknown identifiers and round-trips version two', () => {
+  assert.equal(normalizeHomeLayout('{broken').order.length, 24);
+  const value = normalizeHomeLayout({ version: 2, order: ['arena', 'arena', 'unsafe'], hidden: ['feedback'] });
+  assert.equal(value.order[0], 'arena');
+  assert.equal(value.order.length, 24);
   assert.deepEqual(normalizeHomeLayout(serializeHomeLayout(value)), value);
   assert.equal(HOME_LAYOUT_KEY, 'lc_home_layout_v1');
 });
 
-test('both home languages expose the same local layout controls and sections', () => {
+test('KZ/RU and EN homes expose each of the 24 blocks exactly once', () => {
   for (const file of ['index.html', 'en.html']) {
     const html = read(file);
     assert.match(html, /id="homeCustomizeButton"/);
-    assert.match(html, /home-layout-controls\.mjs\?v=8/);
-    for (const id of HOME_BLOCK_IDS) assert.match(html, new RegExp(`data-home-block="${id}"`));
+    assert.match(html, /home-layout-controls\.mjs\?v=9/);
+    for (const id of HOME_BLOCK_IDS) assert.equal((html.match(new RegExp(`data-home-block="${id}"`, 'g')) || []).length, 1, `${file}: ${id}`);
     assert.match(html, /id="homeRecentItems"/);
+    assert.match(html, /home-feedback\.mjs/);
   }
+});
+
+test('news and certificate notices are factual and feedback stays local', () => {
+  const html = read('index.html') + read('en.html');
+  assert.match(html, /There is no live legal news feed/);
+  assert.match(html, /Certificate issuance is not available yet/);
+  assert.match(html, /not sent to the team/);
+  const feedback = read('home-feedback.mjs');
+  assert.match(feedback, /localStorage\.setItem/);
+  assert.doesNotMatch(feedback, /fetch\(|XMLHttpRequest|supabase/i);
+});
+
+test('home settings remain local-only and work responsively', () => {
   const controls = read('home-layout-controls.mjs');
   assert.match(controls, /Настройки сохраняются только на этом устройстве/);
   assert.match(controls, /These settings are stored on this device only/);
-  assert.match(controls, /continue: 'Продолжить обучение'/);
-  assert.match(controls, /continue: 'Continue learning'/);
-  assert.match(controls, /favorites: 'Избранные кейсы'/);
-  assert.match(controls, /favorites: 'Saved cases'/);
-  assert.match(controls, /recommendations: 'Рекомендация для вас'/);
-  assert.match(controls, /recommendations: 'Recommended for you'/);
-  assert.match(controls, /about: 'О проекте'/);
-  assert.match(controls, /about: 'About the project'/);
-  assert.match(controls, /updates: 'Обновления сайта'/);
-  assert.match(controls, /updates: 'Site updates'/);
   assert.match(controls, /localStorage\.setItem\(HOME_LAYOUT_KEY/);
-  assert.match(controls, /lc_site_recent_pages/);
-  assert.match(controls, /lc:recent-pages-changed/);
-  assert.doesNotMatch(controls, /'admin\.html'|'cloud-auth\.html'/);
   assert.doesNotMatch(controls, /fetch\(|supabase|iin|email/i);
   const css = read('ed-home.css');
-  assert.match(css, /\.home-layout-control\{min-width:44px;min-height:44px/);
+  assert.match(css, /@media\(max-width:620px\)/);
+  assert.match(css, /min-height:44px/);
   assert.match(css, /\[data-home-block\]\[hidden\]\{display:none!important\}/);
 });

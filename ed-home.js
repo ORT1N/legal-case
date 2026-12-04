@@ -119,15 +119,17 @@
   }
 
   function renderCaseOfTheDay() {
+    const language = root.lang === 'en' ? 'en' : root.lang === 'ru' ? 'ru' : 'kk';
     for (const element of document.querySelectorAll('[data-home-kk]')) {
       element.textContent = translate(element.dataset.homeKk, element.dataset.homeRu, element.dataset.homeEn || element.dataset.homeRu);
+      const localizedHref = element.dataset[`homeHref${language[0].toUpperCase()}${language.slice(1)}`];
+      if (localizedHref) element.closest('a')?.setAttribute('href', localizedHref);
     }
 
     syncAccountDialog();
     renderContinueLearning();
     if (!caseOfTheDay || !$('edDailyTitle')) return;
 
-    const language = root.lang === 'en' ? 'en' : root.lang === 'ru' ? 'ru' : 'kk';
     const englishTranslation = language === 'en'
       ? window.getLegalCaseEnglishTranslation?.(caseOfTheDay)
       : null;

@@ -21,8 +21,33 @@ const copy = {
   }
 };
 
-const names = { stats: 'stats', learning: 'learning', continue: 'continue', favorites: 'favorites', recommendations: 'recommendations', daily: 'daily', question: 'question', recent: 'recent', about: 'about', updates: 'updates' };
-const labels = (id, locale) => copy[locale][names[id]];
+const blockLabels = {
+  'legal-case': { kk: 'Кейстер каталогы', ru: 'Каталог кейсов', en: 'Case library' },
+  'legal-ai': { kk: 'LEGAL AI', ru: 'LEGAL AI', en: 'LEGAL AI' },
+  academy: { kk: 'LEGAL ACADEMY', ru: 'LEGAL ACADEMY', en: 'LEGAL ACADEMY' },
+  'legal-code': { kk: 'LEGAL CODE', ru: 'LEGAL CODE', en: 'LEGAL CODE' },
+  'legal-shield': { kk: 'LEGAL SHIELD', ru: 'LEGAL SHIELD', en: 'LEGAL SHIELD' },
+  'legal-help': { kk: 'LEGAL HELP', ru: 'LEGAL HELP', en: 'LEGAL HELP' },
+  campus: { kk: 'LEGAL CAMPUS', ru: 'LEGAL CAMPUS', en: 'LEGAL CAMPUS' },
+  'case-pro': { kk: 'CASE PRO', ru: 'CASE PRO', en: 'CASE PRO' },
+  'legal-index': { kk: 'LEGAL INDEX', ru: 'LEGAL INDEX', en: 'LEGAL INDEX' },
+  arena: { kk: 'LEGAL ARENA', ru: 'LEGAL ARENA', en: 'LEGAL ARENA' },
+  university: { kk: 'LEGAL UNIVERSITY', ru: 'LEGAL UNIVERSITY', en: 'LEGAL UNIVERSITY' },
+  responsibility: { kk: 'LEGAL RESPONSIBILITY', ru: 'LEGAL RESPONSIBILITY', en: 'LEGAL RESPONSIBILITY' },
+  'case-day': { kk: 'Күн кейсі', ru: 'Кейс дня', en: 'Case of the day' },
+  'question-day': { kk: 'Күн сұрағы', ru: 'Вопрос дня', en: 'Question of the day' },
+  news: { kk: 'Құқық жаңалықтары', ru: 'Правовые новости', en: 'Legal news' },
+  progress: { kk: 'Үлгерім', ru: 'Прогресс', en: 'Progress' },
+  certificates: { kk: 'Сертификаттар', ru: 'Сертификаты', en: 'Certificates' },
+  'quick-actions': { kk: 'Жылдам әрекеттер', ru: 'Быстрые действия', en: 'Quick actions' },
+  favorites: { kk: 'Таңдаулы кейстер', ru: 'Избранные кейсы', en: 'Saved cases' },
+  recommendations: { kk: 'Ұсынымдар', ru: 'Рекомендации', en: 'Recommendations' },
+  about: { kk: 'Жоба туралы', ru: 'О проекте', en: 'About the project' },
+  stats: { kk: 'Платформа статистикасы', ru: 'Статистика платформы', en: 'Platform statistics' },
+  feedback: { kk: 'Кері байланыс', ru: 'Обратная связь', en: 'Feedback' },
+  updates: { kk: 'Сайт жаңартулары', ru: 'Обновления сайта', en: 'Site updates' }
+};
+const labels = (id, locale) => blockLabels[id][locale];
 const RECENT_KEY = 'lc_site_recent_pages';
 const RECENT_PAGES = {
   'index.html': { kk: 'Басты бет', ru: 'Главная', en: 'Home', href: (lang) => lang === 'en' ? 'en.html' : `index.html?lang=${lang}` },
@@ -85,19 +110,28 @@ function start() {
   }
 
   function applyLayout() {
-    const first = document.getElementById(`home${HOME_BLOCK_IDS[0][0].toUpperCase()}${HOME_BLOCK_IDS[0].slice(1)}`);
-    if (!first?.parentElement) return;
-    const parent = first.parentElement;
-    const marker = document.createComment('home-layout-anchor');
-    parent.insertBefore(marker, first);
-    for (const id of layout.order) {
-      const block = document.querySelector(`[data-home-block="${id}"]`);
-      if (block?.parentElement === parent) parent.insertBefore(block, marker);
-    }
-    marker.remove();
+    const parents = new Map();
     for (const id of HOME_BLOCK_IDS) {
       const block = document.querySelector(`[data-home-block="${id}"]`);
-      if (block) block.hidden = layout.hidden.includes(id);
+      if (!block?.parentElement) continue;
+      const list = parents.get(block.parentElement) || [];
+      list.push(id);
+      parents.set(block.parentElement, list);
+    }
+    for (const [parent, ids] of parents) {
+      const marker = document.createComment('home-layout-anchor');
+      const first = parent.querySelector(`[data-home-block="${ids[0]}"]`);
+      parent.insertBefore(marker, first);
+      for (const id of layout.order) {
+        if (!ids.includes(id)) continue;
+        const block = parent.querySelector(`[data-home-block="${id}"]`);
+        if (block) parent.insertBefore(block, marker);
+      }
+      marker.remove();
+    }
+    for (const id of HOME_BLOCK_IDS) {
+      const block = document.querySelector(`[data-home-block="${id}"]`);
+      if (block) block.hidden = (id === 'progress' && block.dataset.homeMember !== 'true') || layout.hidden.includes(id);
     }
   }
 
@@ -139,7 +173,7 @@ function start() {
       item.append(link);
       list.append(item);
     }
-    section.hidden = layout.hidden.includes('recent') || (paths.length === 0 && !recentAnnouncement);
+    section.hidden = layout.hidden.includes('quick-actions') || (paths.length === 0 && !recentAnnouncement);
   }
 
   function button(text, label, onClick, disabled = false) {

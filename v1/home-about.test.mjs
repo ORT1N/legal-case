@@ -23,10 +23,10 @@ test('project block is keyboard visible, localizable, and part of the offline sh
   const controls = read('home-layout-controls.mjs');
   const sw = read('sw.js');
   assert.match(css, /\.ed-about-link:focus-visible/);
-  assert.match(controls, /about: 'Жоба туралы'/);
-  assert.match(controls, /about: 'О проекте'/);
-  assert.match(controls, /about: 'About the project'/);
-  assert.match(sw, /legal-case-learning-shell-v117/);
+  assert.match(controls, /about: \{ kk: 'Жоба туралы'/);
+  assert.match(controls, /ru: 'О проекте'/);
+  assert.match(controls, /en: 'About the project'/);
+  assert.match(sw, /legal-case-learning-shell-v118/);
   assert.match(sw, /ed-home\.css\?v=home-cloud-account-1/);
-  assert.match(sw, /home-layout-controls\.mjs\?v=8/);
+  assert.match(sw, /home-layout-controls\.mjs\?v=9/);
 });
