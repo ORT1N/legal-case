@@ -41,7 +41,7 @@ test('audit UI is only attached to the granted module and safely renders localiz
   assert.match(js, /auditActor:'[^']+'/);
   assert.match(js, /auditActor:'Account ID'/);
   assert.match(css, /\.audit-table-scroll\s*\{[^}]*overflow:\s*auto/s);
-  assert.match(html, /admin\.js\?v=admin-case-pro-review-2/);
+  assert.match(html, /admin\.js\?v=admin-case-pro-review-3/);
   assert.match(html, /admin\.css\?v=admin-media-library-1/);
 });
 
