@@ -1,0 +1,42 @@
+.legal-ai-panel {
+  margin: 2rem 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, .18);
+}
+
+.legal-ai-panel h2 { margin: 0 0 .5rem; }
+.legal-ai-panel > p { color: var(--ink-muted); }
+.legal-ai-status { min-height: 1.6em; }
+.legal-ai-status[data-state="error"] { color: var(--danger); }
+.legal-ai-status[data-state="ready"] { color: var(--success); }
+.legal-ai-form { display: grid; gap: .8rem; }
+.legal-ai-form[hidden], #legalAiLogin[hidden] { display: none; }
+.legal-ai-form textarea {
+  width: 100%;
+  min-height: 8rem;
+  padding: .8rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--bg-dark);
+  font: inherit;
+  resize: vertical;
+}
+.legal-ai-form textarea:focus-visible, .legal-ai-consent input:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+.legal-ai-consent { display: flex; gap: .65rem; align-items: flex-start; }
+.legal-ai-consent input { flex: 0 0 auto; width: 1.15rem; height: 1.15rem; margin-top: .25rem; accent-color: var(--gold); }
+.legal-ai-form button:disabled { cursor: wait; opacity: .65; }
+.legal-ai-messages { display: grid; gap: .75rem; padding: 0; list-style: none; }
+.legal-ai-message { padding: .9rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-dark); }
+.legal-ai-message strong { display: block; margin-bottom: .3rem; }
+.legal-ai-message p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .legal-ai-panel { margin-inline: -.25rem; }
+  .legal-ai-panel .btn { width: 100%; }
+}
