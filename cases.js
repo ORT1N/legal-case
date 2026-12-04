@@ -1022,9 +1022,16 @@ function migrateKnownBundledCaseContent(savedCases) {
   const cases = savedCases.map((saved) => {
     const current = currentById.get(saved?.id);
     const legacy = LEGACY_BUNDLED_CASE_FINGERPRINTS[saved?.id];
-    if (!current || !legacy?.includes(bundledCaseContentFingerprint(saved))) return saved;
+    if (!current) return saved;
+    const refreshText = legacy?.includes(bundledCaseContentFingerprint(saved)) === true;
+    const refreshFormats = Array.isArray(current.formats) && JSON.stringify(saved.formats) !== JSON.stringify(current.formats);
+    if (!refreshText && !refreshFormats) return saved;
     changed = true;
-    return { ...saved, law: current.law, title: current.title, desc: current.desc, options: current.options, correct: current.correct, explanation: current.explanation };
+    return {
+      ...saved,
+      ...(refreshFormats ? { formats: current.formats } : {}),
+      ...(refreshText ? { law: current.law, title: current.title, desc: current.desc, options: current.options, correct: current.correct, explanation: current.explanation } : {})
+    };
   });
   return { cases, changed };
 }

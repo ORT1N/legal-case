@@ -52,6 +52,24 @@ test('case catalog metadata labels only declared difficulty and supported exerci
   assert.equal(metadata.getDifficulty({ difficulty: 'invented' }), 'unrated');
 });
 
+test('legacy local cases receive new format metadata without replacing their text or learner fields', () => {
+  const context = { window: {} };
+  vm.runInNewContext(read('cases.js'), context);
+  const catalog = context.window.INITIAL_CASES;
+  const migrate = context.window.migrateKnownBundledCaseContent;
+  const saved = { ...catalog.find(item => item.id === 'lc-1'), learnerNote: 'keep this note' };
+  delete saved.formats;
+  const originalTitle = saved.title;
+  const originalOptions = saved.options;
+  const result = migrate([saved]);
+  assert.equal(result.changed, true);
+  assert.deepEqual([...result.cases[0].formats], ['multiple-choice', 'guided-analysis', 'document', 'branching']);
+  assert.equal(result.cases[0].title, originalTitle);
+  assert.equal(result.cases[0].options, originalOptions);
+  assert.equal(result.cases[0].learnerNote, 'keep this note');
+  assert.equal(result.cases[0].correct, saved.correct);
+});
+
 test('estimated exercise time uses the longest supported language and separates extended practice', () => {
   const metadata = loadMetadata();
   const item = { title: { kk: 'Short', ru: 'Short text' }, desc: { kk: 'Оқиға', ru: 'Длинное описание правовой ситуации' }, options: { kk: ['Иә', 'Жоқ'], ru: ['Да', 'Нет'] } };
@@ -78,5 +96,5 @@ test('case explorer metadata filters remain localized, URL-addressable, resettab
   assert.match(app, /format: state\.formatFilter/);
   assert.match(app, /time: state\.timeFilter/);
   assert.ok(worker.includes('./case-explorer-metadata.js?v=1'));
-  assert.match(worker, /legal-case-learning-shell-v122/);
+  assert.match(worker, /legal-case-learning-shell-v123/);
 });
