@@ -1,6 +1,41 @@
-export const disciplines=[["Мемлекет және құқық теориясы","Теория государства и права","Theory of state and law"],["Конституциялық құқық","Конституционное право","Constitutional law"],["Азаматтық құқық","Гражданское право","Civil law"],["Қылмыстық құқық","Уголовное право","Criminal law"],["Әкімшілік құқық","Административное право","Administrative law"],["Еңбек құқығы","Трудовое право","Labour law"],["Отбасы құқығы","Семейное право","Family law"],["Азаматтық процестік құқық","Гражданское процессуальное право","Civil procedure"],["Қылмыстық процестік құқық","Уголовное процессуальное право","Criminal procedure"],["Әкімшілік рәсімдік-процестік құқық","Административное процедурно-процессуальное право","Administrative procedure"],["Халықаралық құқық","Международное право","International law"],["Кәсіпкерлік құқық","Предпринимательское право","Business law"],["Салық құқығы","Налоговое право","Tax law"],["Қаржы құқығы","Финансовое право","Financial law"],["Экологиялық құқық","Экологическое право","Environmental law"],["Жер құқығы","Земельное право","Land law"],["Тұрғын үй құқығы","Жилищное право","Housing law"],["Құқық қорғау органдары","Правоохранительные органы","Law enforcement"],["Криминалистика","Криминалистика","Forensic science"],["Криминология","Криминология","Criminology"],["Атқарушылық іс жүргізу","Исполнительное производство","Enforcement proceedings"],["Адвокатура және заң көмегі","Адвокатура и юридическая помощь","Advocacy and legal aid"],["Нотариат","Нотариат","Notarial practice"],["Цифрлық құқық","Цифровое право","Digital law"],["Сыбайлас жемқорлыққа қарсы заңнама","Антикоррупционное законодательство","Anti-corruption law"],["Заңгердің кәсіби этикасы","Профессиональная этика юриста","Professional legal ethics"]];
-export const levels=[['Бастапқы','Начальный','Beginner'],['Базалық','Базовый','Basic'],['Жетілдірілген','Продвинутый','Advanced'],['Кәсіби','Профессиональный','Professional']];
-export const lessons=[];
-export function published(items){return items.filter(x=>x.reviewed===true&&typeof x.source==='string'&&x.source.startsWith('https://adilet.zan.kz/')&&x.reviewedAt&&x.text?.every?.(s=>typeof s==='string'&&s.trim())&&x.text.length===3)}
-export function score(key,answers){if(!Array.isArray(key)||!key.length||!Array.isArray(answers)||answers.length!==key.length)return null;return Math.round(100*key.filter((v,i)=>v===answers[i]).length/key.length)}
-export function progress(total,done){return Number.isInteger(total)&&total>0&&Number.isInteger(done)&&done>=0&&done<=total?Math.round(100*done/total):null}
+import catalog from '../app/cases/case-catalog.generated.json' with {type: 'json'};
+
+export const academyCategories = catalog.categories;
+export const lessons = catalog.cases.map(item => ({
+  id: item.id,
+  category: item.category,
+  status: 'published',
+  title: Object.fromEntries(['kk', 'ru', 'en'].map(locale => [locale, item.copy[locale].title])),
+  scenario: Object.fromEntries(['kk', 'ru', 'en'].map(locale => [locale, item.copy[locale].scenario])),
+  question: Object.fromEntries(['kk', 'ru', 'en'].map(locale => [locale, item.copy[locale].question])),
+  choices: Object.fromEntries(['kk', 'ru', 'en'].map(locale => [locale, item.copy[locale].choices])),
+  correct: Number(item.correct),
+  explanation: Object.fromEntries(['kk', 'ru', 'en'].map(locale => [locale, item.copy[locale].explanation])),
+  law: item.law,
+  sourceUrl: item.sourceUrl,
+}));
+
+export function published(items = lessons) {
+  return items.filter(item => item?.status === 'published'
+    && typeof item.id === 'string'
+    && ['kk', 'ru', 'en'].every(locale => typeof item.title?.[locale] === 'string'
+      && typeof item.scenario?.[locale] === 'string'
+      && Array.isArray(item.choices?.[locale])
+      && typeof item.explanation?.[locale] === 'string')
+    && new Set(['kk', 'ru', 'en'].map(locale => item.choices[locale].length)).size === 1
+    && Number.isInteger(item.correct)
+    && item.choices.en.length >= 2
+    && item.correct >= 0
+    && item.correct < item.choices.en.length);
+}
+
+export function score(key, answers) {
+  if (!Array.isArray(key) || !key.length || !Array.isArray(answers) || answers.length !== key.length) return null;
+  return Math.round(100 * key.filter((value, index) => value === answers[index]).length / key.length);
+}
+
+export function progress(total, done) {
+  return Number.isInteger(total) && total > 0 && Number.isInteger(done) && done >= 0 && done <= total
+    ? Math.round(100 * done / total)
+    : null;
+}

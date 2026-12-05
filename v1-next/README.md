@@ -1,7 +1,7 @@
-# Isolated Next.js architecture · alpha.20
+# Isolated Next.js architecture · alpha.21
 This Next.js app runs independently of the static v1 preview. The internal DemoSessions test adapter is separate from STAGING Auth.
 
-The Cases catalog is generated from the canonical root `cases.js` and `case-translations.en.js` data before development, tests, and builds. Generation fails if the 150 published records, localized answer sets, answer indexes, categories, or HTTPS source URLs are inconsistent. The candidate exposes all 150 records as localized multiple-choice practice pages; it does not claim that every planned exercise format, source review, legal editorial review, or exam integrity is complete. No canonical case content is rewritten by the generator.
+The Cases catalog is generated from the canonical root `cases.js` and `case-translations.en.js` data before development, tests, and builds. Generation fails if the 150 published records, localized answer sets, answer indexes, categories, or HTTPS source URLs are inconsistent. Cases and Academy reuse these same 150 records; the Academy adds category filtering, localized search, answer feedback, and per-case account progress. This does not claim legal editorial review or completion of other planned exercise formats or exam integrity. No canonical case content is rewritten by the generator.
 
 ## Alpha.19 STAGING
 

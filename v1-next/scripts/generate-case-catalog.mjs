@@ -31,7 +31,9 @@ export async function buildCaseCatalog() {
   if (published.length !== 150) throw new Error(`Expected 150 published cases; found ${published.length}.`);
 
   const result = published.map(item => {
-    if (typeof item.id !== 'string' || ids.has(item.id)) throw new Error('Published case IDs must be unique.');
+    if (typeof item.id !== 'string' || !/^[a-zA-Z0-9_-]{1,80}$/.test(item.id) || ids.has(item.id)) {
+      throw new Error('Published case IDs must be unique and compatible with the progress API.');
+    }
     ids.add(item.id);
     const translated = english[item.id];
     const optionSets = {kk: item.options?.kk, ru: item.options?.ru, en: translated?.options};
