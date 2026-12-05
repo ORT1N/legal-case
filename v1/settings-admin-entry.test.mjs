@@ -20,7 +20,8 @@ test('shared settings offer a localized link to the protected administrator sign
   assert.match(css, /lc-settings-admin-link:focus-visible/);
   assert.match(admin, /id="loginForm"/);
   assert.match(admin, /application-аутентификатор|приложение-аутентификатор/);
-  assert.doesNotMatch(visual, /service_role|secret_key|api[_-]?key/i);
+  assert.doesNotMatch(visual, /service_role|secret_key/i);
+  assert.match(visual, /apikey: config\.publishableKey/);
 });
 
 test('every shared settings page loads versioned assets and the offline shell refreshes them', () => {
@@ -31,11 +32,11 @@ test('every shared settings page loads versioned assets and the offline shell re
   ];
   for (const page of pages) {
     const html = read(page);
-    assert.match(html, /visual\.js\?v=design-system-8/, `${page} lacks the updated settings code`);
-    assert.match(html, /visual\.css\?v=global-redesign-7/, `${page} lacks the updated settings style`);
+    assert.match(html, /visual\.js\?v=design-system-9/, `${page} lacks the updated settings code`);
+    assert.match(html, /visual\.css\?v=global-redesign-8/, `${page} lacks the updated settings style`);
   }
   const worker = read('sw.js');
-  assert.match(worker, /legal-case-learning-shell-v124/);
-  assert.match(worker, /visual\.js\?v=design-system-8/);
-  assert.match(worker, /visual\.css\?v=global-redesign-7/);
+  assert.match(worker, /legal-case-learning-shell-v125/);
+  assert.match(worker, /visual\.js\?v=design-system-9/);
+  assert.match(worker, /visual\.css\?v=global-redesign-8/);
 });

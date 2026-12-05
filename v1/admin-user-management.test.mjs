@@ -34,7 +34,7 @@ test('admin account lookup projects only approved fields and rejects identity ex
 test('USER MANAGEMENT lookup is localized and calls only the protected Edge Function', () => {
   const html = read('admin.html');
   const app = read('admin.js');
-  assert.match(html, /admin\.js\?v=admin-access-center-1/);
+  assert.match(html, /admin\.js\?v=admin-notifications-1/);
   assert.match(html, /id="userLookupForm"/);
   assert.match(html, /maxlength="36"/);
   assert.match(app, /client\.functions\.invoke\('user-management'/);

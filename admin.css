@@ -184,6 +184,12 @@ input::placeholder { color: var(--placeholder); }
 .translation-history-list strong { color: var(--gold); font-size: .85rem; }
 .translation-history-list p { margin: 8px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
 .audit-panel { margin-top: 24px; padding: clamp(18px, 3vw, 30px); }
+.notification-form { display: grid; gap: 10px; }
+.notification-form > input, .notification-form textarea, .notification-form select { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--input-bg); color: var(--ink); font: inherit; }
+.notification-form textarea { min-height: 100px; resize: vertical; line-height: 1.5; }
+.notification-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 10px; margin-top: 6px; }
+.health-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--inset-bg); }
+.health-row strong { flex: 1 1 240px; overflow-wrap: anywhere; }
 .audit-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
 .audit-toolbar p { margin: 0; }
 .audit-toolbar > div { display: flex; flex-wrap: wrap; justify-content: end; gap: 8px; }
