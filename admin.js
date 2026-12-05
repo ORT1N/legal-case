@@ -81,9 +81,12 @@
   Object.assign(copy.kk, { caseReviewTitle:'Жария кейстер каталогын тексеру',caseReviewIntro:'Тек жарияланған оқу кейстерінің KZ/RU/EN мәтіндерінің толықтығы, санаттары және қайталанатын ID-лері тексеріледі. Бұл шолу заңдық дұрыстықты бағаламайды және контентті өзгертпейді.',caseReviewOpen:'Кейстерді тексеру',caseReviewClose:'Модульдерге оралу',caseReviewRefresh:'Қайта есептеу',caseReviewSearch:'Санаттарды іздеу',caseReviewSearchPlaceholder:'Санат атауы',caseReviewLoading:'Жария кейстер тексерілуде…',caseReviewUnavailable:'Модуль құқығын немесе ашық кейстер каталогын тексеру мүмкін болмады.',caseReviewReady:'Жария кейстер: {total}; KZ толық: {kk}; RU толық: {ru}; EN расталған: {en}; қайталанатын ID: {duplicates}; ID-сіз: {missing}; санатсыз: {uncategorized}.',caseReviewEmpty:'Сәйкес санат жоқ.',caseReviewCases:'жария кейс',caseReviewKk:'KZ',caseReviewRu:'RU',caseReviewEn:'EN' });
   Object.assign(copy.ru, { caseReviewTitle:'Проверка каталога опубликованных кейсов',caseReviewIntro:'Проверяется полнота текстов KZ/RU/EN, категорий и повторяющихся ID только у опубликованных учебных кейсов. Проверка не оценивает юридическую точность и не меняет материалы.',caseReviewOpen:'Проверить кейсы',caseReviewClose:'К модулям',caseReviewRefresh:'Пересчитать',caseReviewSearch:'Поиск категории',caseReviewSearchPlaceholder:'Название категории',caseReviewLoading:'Проверяем опубликованные кейсы…',caseReviewUnavailable:'Не удалось проверить право модуля или открытый каталог кейсов.',caseReviewReady:'Опубликовано кейсов: {total}; KZ заполнено: {kk}; RU заполнено: {ru}; EN подтверждено: {en}; повторяющихся ID: {duplicates}; без ID: {missing}; без категории: {uncategorized}.',caseReviewEmpty:'Нет подходящих категорий.',caseReviewCases:'опубликованных кейсов',caseReviewKk:'KZ',caseReviewRu:'RU',caseReviewEn:'EN' });
   Object.assign(copy.en, { caseReviewTitle:'Published case catalog review',caseReviewIntro:'Checks KZ/RU/EN text completeness, categories, and duplicate IDs for published learning cases only. It does not assess legal accuracy or change content.',caseReviewOpen:'Review cases',caseReviewClose:'Back to modules',caseReviewRefresh:'Recalculate',caseReviewSearch:'Search categories',caseReviewSearchPlaceholder:'Category name',caseReviewLoading:'Checking published cases…',caseReviewUnavailable:'Could not verify module access or the public case catalog.',caseReviewReady:'Published cases: {total}; KZ complete: {kk}; RU complete: {ru}; EN verified: {en}; duplicate IDs: {duplicates}; missing IDs: {missing}; missing categories: {uncategorized}.',caseReviewEmpty:'No matching categories.',caseReviewCases:'published cases',caseReviewKk:'KZ',caseReviewRu:'RU',caseReviewEn:'EN' });
-  Object.assign(copy.kk, { caseDraftOpen:'Кейс черновиктері',caseDraftTitle:'Кейс черновиктерінің жұмыс кеңістігі',caseDraftIntro:'Черновиктер мен нұсқалар тарихы бөлек сақталады. Олар жарияланған кейстерді де, оқу барысын да өзгертпейді және ЖИ-ге жіберілмейді.',caseDraftClose:'Каталог тексеруіне',caseDraftSelect:'Черновик',caseDraftNone:'Жаңа черновик',caseDraftSource:'Жарияланған кейстен бастау',caseDraftBlank:'Бос үлгі',caseDraftNew:'Жаңа',caseDraftPayload:'KZ / RU / EN мазмұны (JSON)',caseDraftJsonHelp:'Өрістер: category, law, title, desc, options, formats, correct, explanation. 30 000 байтқа дейін.',caseDraftSave:'Жаңа нұсқаны сақтау',caseDraftArchive:'Мұрағатқа',caseDraftHistory:'Нұсқалар тарихы',caseDraftSaved:'Жаңа черновик нұсқасы сақталды.',caseDraftArchived:'Черновик мұрағатталды.',caseDraftRestored:'Таңдалған нұсқа жаңа черновик ретінде қалпына келтірілді.',caseDraftLoaded:'Черновиктер жүктелді.',caseDraftEmpty:'Черновиктер жоқ.',caseDraftInvalid:'JSON не өрістердің бірінде қате бар. ИИН сияқты 12 таңбалы санды енгізбеңіз.',caseDraftUnavailable:'Черновиктерді жүктеу не сақтау мүмкін болмады. Құқықты және MFA сессиясын тексеріңіз.',caseDraftConflict:'Черновик басқа жерде жаңартылған. Тарихты қайта жүктеп көріңіз.',caseDraftArchiveConfirm:'Осы черновикті мұрағатқа жіберу керек пе?',caseDraftRestore:'Осы нұсқаны қалпына келтіру',caseDraftRevision:'Нұсқа',caseDraftArchivedState:'Мұрағатталған',caseDraftActiveState:'Черновик' });
-  Object.assign(copy.ru, { caseDraftOpen:'Черновики кейсов',caseDraftTitle:'Рабочее пространство черновиков кейсов',caseDraftIntro:'Черновики и история версий хранятся отдельно. Они не меняют опубликованные кейсы и учебный прогресс, а также не передаются ИИ.',caseDraftClose:'К проверке каталога',caseDraftSelect:'Черновик',caseDraftNone:'Новый черновик',caseDraftSource:'Начать с опубликованного кейса',caseDraftBlank:'Пустая основа',caseDraftNew:'Новый',caseDraftPayload:'Содержимое на KZ / RU / EN (JSON)',caseDraftJsonHelp:'Поля: category, law, title, desc, options, formats, correct, explanation. До 30 000 байт.',caseDraftSave:'Сохранить новую версию',caseDraftArchive:'В архив',caseDraftHistory:'История версий',caseDraftSaved:'Новая версия черновика сохранена.',caseDraftArchived:'Черновик отправлен в архив.',caseDraftRestored:'Выбранная версия восстановлена как новый черновик.',caseDraftLoaded:'Черновики загружены.',caseDraftEmpty:'Черновиков пока нет.',caseDraftInvalid:'В JSON или его полях есть ошибка. Не добавляйте 12-значные числа, похожие на ИИН.',caseDraftUnavailable:'Не удалось загрузить или сохранить черновики. Проверьте права и MFA-сессию.',caseDraftConflict:'Черновик изменился в другой сессии. Обновите историю и повторите действие.',caseDraftArchiveConfirm:'Переместить этот черновик в архив?',caseDraftRestore:'Восстановить эту версию',caseDraftRevision:'Версия',caseDraftArchivedState:'В архиве',caseDraftActiveState:'Черновик' });
-  Object.assign(copy.en, { caseDraftOpen:'Case drafts',caseDraftTitle:'Case draft workspace',caseDraftIntro:'Drafts and revision history are stored separately. They do not change published cases or learning progress and are never sent to AI.',caseDraftClose:'Back to catalog review',caseDraftSelect:'Draft',caseDraftNone:'New draft',caseDraftSource:'Start from a published case',caseDraftBlank:'Blank draft',caseDraftNew:'New',caseDraftPayload:'KZ / RU / EN content (JSON)',caseDraftJsonHelp:'Fields: category, law, title, desc, options, formats, correct, explanation. Up to 30,000 bytes.',caseDraftSave:'Save new revision',caseDraftArchive:'Archive',caseDraftHistory:'Revision history',caseDraftSaved:'New draft revision saved.',caseDraftArchived:'Draft archived.',caseDraftRestored:'Selected revision restored as a new draft.',caseDraftLoaded:'Drafts loaded.',caseDraftEmpty:'There are no drafts yet.',caseDraftInvalid:'The JSON or one of its fields is invalid. Do not enter 12-digit numbers resembling a national ID.',caseDraftUnavailable:'Could not load or save drafts. Check access and the MFA session.',caseDraftConflict:'The draft changed in another session. Reload its history and try again.',caseDraftArchiveConfirm:'Move this draft to the archive?',caseDraftRestore:'Restore this revision',caseDraftRevision:'Revision',caseDraftArchivedState:'Archived',caseDraftActiveState:'Draft' });
+  Object.assign(copy.kk, { caseDraftOpen:'Кейс черновиктері',caseDraftTitle:'Кейс черновиктерінің жұмыс кеңістігі',caseDraftIntro:'Черновиктер мен нұсқалар тарихы бөлек сақталады. Олар жарияланған кейстерді де, оқу барысын да өзгертпейді және ЖИ-ге жіберілмейді.',caseDraftClose:'Каталог тексеруіне',caseDraftSelect:'Черновик',caseDraftNone:'Жаңа черновик',caseDraftSource:'Жарияланған кейстен бастау',caseDraftBlank:'Бос үлгі',caseDraftNew:'Жаңа',caseDraftPayload:'KZ / RU / EN мазмұны (JSON)',caseDraftJsonHelp:'Өрістер: category, law, title, desc, options, formats, correct, explanation. 30 000 байтқа дейін.',caseDraftSave:'Жаңа нұсқаны сақтау',caseDraftArchive:'Мұрағатқа',caseDraftHistory:'Нұсқалар тарихы',caseDraftSaved:'Жаңа черновик нұсқасы сақталды.',caseDraftArchived:'Черновик мұрағатталды.',caseDraftRestored:'Таңдалған нұсқа жаңа черновик ретінде қалпына келтірілді.',caseDraftLoaded:'Черновиктер жүктелді.',caseDraftEmpty:'Черновиктер жоқ.',caseDraftInvalid:'Кейбір өрістер жарамсыз. ИИН сияқты 12 таңбалы санды енгізбеңіз.',caseDraftUnavailable:'Черновиктерді жүктеу не сақтау мүмкін болмады. Құқықты және MFA сессиясын тексеріңіз.',caseDraftConflict:'Черновик басқа жерде жаңартылған. Тарихты қайта жүктеп көріңіз.',caseDraftArchiveConfirm:'Осы черновикті мұрағатқа жіберу керек пе?',caseDraftRestore:'Осы нұсқаны қалпына келтіру',caseDraftRevision:'Нұсқа',caseDraftArchivedState:'Мұрағатталған',caseDraftActiveState:'Черновик' });
+  Object.assign(copy.ru, { caseDraftOpen:'Черновики кейсов',caseDraftTitle:'Рабочее пространство черновиков кейсов',caseDraftIntro:'Черновики и история версий хранятся отдельно. Они не меняют опубликованные кейсы и учебный прогресс, а также не передаются ИИ.',caseDraftClose:'К проверке каталога',caseDraftSelect:'Черновик',caseDraftNone:'Новый черновик',caseDraftSource:'Начать с опубликованного кейса',caseDraftBlank:'Пустая основа',caseDraftNew:'Новый',caseDraftPayload:'Содержимое на KZ / RU / EN (JSON)',caseDraftJsonHelp:'Поля: category, law, title, desc, options, formats, correct, explanation. До 30 000 байт.',caseDraftSave:'Сохранить новую версию',caseDraftArchive:'В архив',caseDraftHistory:'История версий',caseDraftSaved:'Новая версия черновика сохранена.',caseDraftArchived:'Черновик отправлен в архив.',caseDraftRestored:'Выбранная версия восстановлена как новый черновик.',caseDraftLoaded:'Черновики загружены.',caseDraftEmpty:'Черновиков пока нет.',caseDraftInvalid:'Проверьте поля. Не добавляйте 12-значные числа, похожие на ИИН.',caseDraftUnavailable:'Не удалось загрузить или сохранить черновики. Проверьте права и MFA-сессию.',caseDraftConflict:'Черновик изменился в другой сессии. Обновите историю и повторите действие.',caseDraftArchiveConfirm:'Переместить этот черновик в архив?',caseDraftRestore:'Восстановить эту версию',caseDraftRevision:'Версия',caseDraftArchivedState:'В архиве',caseDraftActiveState:'Черновик' });
+  Object.assign(copy.en, { caseDraftOpen:'Case drafts',caseDraftTitle:'Case draft workspace',caseDraftIntro:'Drafts and revision history are stored separately. They do not change published cases or learning progress and are never sent to AI.',caseDraftClose:'Back to catalog review',caseDraftSelect:'Draft',caseDraftNone:'New draft',caseDraftSource:'Start from a published case',caseDraftBlank:'Blank draft',caseDraftNew:'New',caseDraftPayload:'KZ / RU / EN content (JSON)',caseDraftJsonHelp:'Fields: category, law, title, desc, options, formats, correct, explanation. Up to 30,000 bytes.',caseDraftSave:'Save new revision',caseDraftArchive:'Archive',caseDraftHistory:'Revision history',caseDraftSaved:'New draft revision saved.',caseDraftArchived:'Draft archived.',caseDraftRestored:'Selected revision restored as a new draft.',caseDraftLoaded:'Drafts loaded.',caseDraftEmpty:'There are no drafts yet.',caseDraftInvalid:'Check the fields. Do not enter 12-digit numbers resembling a national ID.',caseDraftUnavailable:'Could not load or save drafts. Check access and the MFA session.',caseDraftConflict:'The draft changed in another session. Reload its history and try again.',caseDraftArchiveConfirm:'Move this draft to the archive?',caseDraftRestore:'Restore this revision',caseDraftRevision:'Revision',caseDraftArchivedState:'Archived',caseDraftActiveState:'Draft' });
+  Object.assign(copy.kk, { caseDraftCategory:'Санат',caseDraftCategoryNone:'Санатты таңдаңыз',caseDraftLaw:'Құқықтық негіз',caseDraftCorrect:'Дұрыс жауап',caseDraftFormats:'Жаттығу форматы',caseDraftFormatChoice:'Жауапты таңдау',caseDraftFormatGuided:'Кезең-кезеңімен талдау',caseDraftFormatDocument:'Құжатпен жұмыс',caseDraftFormatBranching:'Тармақталған сценарий',caseDraftKk:'Қазақша (KZ)',caseDraftRu:'Русский (RU)',caseDraftEn:'English (EN)',caseDraftTitleLabel:'Кейс тақырыбы',caseDraftDescription:'Жағдай',caseDraftOptions:'Жауап нұсқалары',caseDraftExplanation:'Жауаптың түсіндірмесі',caseDraftPreview:'Алдын ала қарау',caseDraftFormHelp:'Әр тілді жеке толтырыңыз. Черновик жарияланбайды.',caseDraftAnswerPreview:'Дұрыс жауап: {letter}',caseDraftNoPreview:'Мәтінді енгізгенде алдын ала қарау осында көрінеді.',caseDraftLocaleLabel:'Черновик тілі' });
+  Object.assign(copy.ru, { caseDraftCategory:'Категория',caseDraftCategoryNone:'Выберите категорию',caseDraftLaw:'Правовая основа',caseDraftCorrect:'Правильный ответ',caseDraftFormats:'Формат упражнения',caseDraftFormatChoice:'Выбор ответа',caseDraftFormatGuided:'Пошаговый разбор',caseDraftFormatDocument:'Работа с документом',caseDraftFormatBranching:'Сценарий с ветвлением',caseDraftKk:'Қазақша (KZ)',caseDraftRu:'Русский (RU)',caseDraftEn:'English (EN)',caseDraftTitleLabel:'Заголовок кейса',caseDraftDescription:'Ситуация',caseDraftOptions:'Варианты ответа',caseDraftExplanation:'Пояснение ответа',caseDraftPreview:'Предпросмотр',caseDraftFormHelp:'Заполняйте каждый язык отдельно. Черновик не публикуется.',caseDraftAnswerPreview:'Правильный ответ: {letter}',caseDraftNoPreview:'Предпросмотр появится здесь по мере заполнения.',caseDraftLocaleLabel:'Язык черновика' });
+  Object.assign(copy.en, { caseDraftCategory:'Category',caseDraftCategoryNone:'Choose a category',caseDraftLaw:'Legal basis',caseDraftCorrect:'Correct answer',caseDraftFormats:'Exercise formats',caseDraftFormatChoice:'Choose an answer',caseDraftFormatGuided:'Guided analysis',caseDraftFormatDocument:'Work with a document',caseDraftFormatBranching:'Branching scenario',caseDraftKk:'Қазақша (KZ)',caseDraftRu:'Русский (RU)',caseDraftEn:'English (EN)',caseDraftTitleLabel:'Case title',caseDraftDescription:'Scenario',caseDraftOptions:'Answer options',caseDraftExplanation:'Answer explanation',caseDraftPreview:'Preview',caseDraftFormHelp:'Fill each language separately. The draft is not published.',caseDraftAnswerPreview:'Correct answer: {letter}',caseDraftNoPreview:'A preview will appear here as you enter the content.',caseDraftLocaleLabel:'Draft language' });
   Object.assign(copy.kk, { legalIndexReviewTitle:'Ресми ресурстар каталогын шолу',legalIndexReviewIntro:'Жария сілтемелер, олардың қауіпсіз ашылуы, KZ/RU/EN мәтіндері және сыртқы қызметтер туралы хабарламалар тексеріледі. Сыртқы сайттардың қолжетімділігі тексерілмейді.',legalIndexReviewOpen:'Ресурстар каталогын тексеру',legalIndexReviewClose:'Модульдерге оралу',legalIndexReviewRefresh:'Қайта тексеру',legalIndexReviewLoading:'Жария ресурстар каталогы тексерілуде…',legalIndexReviewReady:'Жария каталогтың бастапқы тексеруі аяқталды.',legalIndexReviewIncomplete:'Каталогтың кейбір талаптары табылмады.',legalIndexReviewUnavailable:'Модуль құқығын немесе жария каталогты тексеру мүмкін болмады.',legalIndexCount:'Каталогтағы ресми ресурстар',legalIndexOfficial:'HTTPS және рұқсат етілген домендер',legalIndexLocales:'KZ/RU/EN атаулары мен сипаттамалары',legalIndexLinkSafety:'Сыртқы сілтемені қауіпсіз ашу',legalIndexNotice:'Сыртқы оператор туралы ескерту',legalIndexPrivacy:'Құпиялық шекарасы' });
   Object.assign(copy.ru, { legalIndexReviewTitle:'Проверка каталога официальных ресурсов',legalIndexReviewIntro:'Проверяются опубликованные ссылки, безопасное открытие, тексты KZ/RU/EN и уведомления о сторонних сервисах. Доступность внешних сайтов не проверяется.',legalIndexReviewOpen:'Проверить каталог ресурсов',legalIndexReviewClose:'К модулям',legalIndexReviewRefresh:'Проверить снова',legalIndexReviewLoading:'Проверяем опубликованный каталог…',legalIndexReviewReady:'Базовая проверка опубликованного каталога завершена.',legalIndexReviewIncomplete:'Некоторые требования каталога не найдены.',legalIndexReviewUnavailable:'Не удалось проверить право модуля или опубликованный каталог.',legalIndexCount:'Ресурсов в каталоге',legalIndexOfficial:'HTTPS и разрешённые домены',legalIndexLocales:'Названия и описания KZ/RU/EN',legalIndexLinkSafety:'Безопасное открытие внешних ссылок',legalIndexNotice:'Уведомление о стороннем операторе',legalIndexPrivacy:'Граница приватности' });
   Object.assign(copy.en, { legalIndexReviewTitle:'Official resources catalog review',legalIndexReviewIntro:'Checks published links, safe external opening, KZ/RU/EN copy, and third-party service notices. External site availability is not checked.',legalIndexReviewOpen:'Review resources catalog',legalIndexReviewClose:'Back to modules',legalIndexReviewRefresh:'Check again',legalIndexReviewLoading:'Checking the published catalog…',legalIndexReviewReady:'The baseline review of the published catalog is complete.',legalIndexReviewIncomplete:'Some catalog requirements were not found.',legalIndexReviewUnavailable:'Could not verify module access or the published catalog.',legalIndexCount:'Resources in catalog',legalIndexOfficial:'HTTPS and allowed domains',legalIndexLocales:'KZ/RU/EN titles and descriptions',legalIndexLinkSafety:'Safe external link opening',legalIndexNotice:'Third-party operator notice',legalIndexPrivacy:'Privacy boundary' });
@@ -2918,8 +2921,16 @@
   let caseDraftSelectedId = null;
   let caseDraftExpectedRevision = 0;
   let caseDraftCore = null;
+  let caseDraftWorkingPayload = null;
+  let caseDraftLocale = 'kk';
   function draftSourceLabel(item) { return String(item.title?.[lang] || item.title?.ru || item.id); }
   function populateCaseDraftSources() {
+    const categorySelect = byId('caseDraftCategory');
+    const categoryPlaceholder = document.createElement('option'); categoryPlaceholder.value = ''; categoryPlaceholder.textContent = t('caseDraftCategoryNone');
+    categorySelect.replaceChildren(categoryPlaceholder);
+    for (const item of (window.LEGAL_CASE_PUBLIC_CATEGORIES || [])) {
+      const option = document.createElement('option'); option.value = item.id; option.textContent = String(item[lang] || item.ru || item.id); categorySelect.append(option);
+    }
     const select = byId('caseDraftSource');
     const first = select.querySelector('option');
     select.replaceChildren(first);
@@ -2940,10 +2951,67 @@
     if (!caseDraftSelectedId) return;
     const selected = caseDraftRows.find(row => row.draft_id === caseDraftSelectedId);
     if (!selected) return;
-    byId('caseDraftPayload').value = JSON.stringify(selected.payload, null, 2);
+    renderCaseDraftEditor(selected.payload);
     byId('caseDraftSource').value = selected.source_case_id || '';
     caseDraftExpectedRevision = selected.revision;
     byId('caseDraftArchive').hidden = selected.state === 'archived';
+  }
+  function blankCaseDraftPayload() {
+    const firstCategory = window.LEGAL_CASE_PUBLIC_CATEGORIES?.[0]?.id || 'labor';
+    return { category:firstCategory, law:'', title:{kk:'',ru:'',en:''}, desc:{kk:'',ru:'',en:''}, options:{kk:['','','',''],ru:['','','',''],en:['','','','']}, formats:['multiple-choice'], correct:0, explanation:{kk:'',ru:'',en:''} };
+  }
+  function setCaseDraftLocale(locale, syncCurrent = true) {
+    if (!['kk','ru','en'].includes(locale) || !caseDraftWorkingPayload) return;
+    if (syncCurrent) readCaseDraftEditor();
+    caseDraftLocale = locale;
+    for (const tab of byId('caseDraftLocaleTabs').querySelectorAll('[data-draft-locale]')) {
+      tab.setAttribute('aria-pressed', String(tab.dataset.draftLocale === locale));
+    }
+    byId('caseDraftTitleText').value = caseDraftWorkingPayload.title?.[locale] || '';
+    byId('caseDraftDescription').value = caseDraftWorkingPayload.desc?.[locale] || '';
+    byId('caseDraftExplanation').value = caseDraftWorkingPayload.explanation?.[locale] || '';
+    for (let index = 0; index < 4; index += 1) byId(`caseDraftOption${index}`).value = caseDraftWorkingPayload.options?.[locale]?.[index] || '';
+    updateCaseDraftPreview();
+  }
+  function renderCaseDraftEditor(payload) {
+    caseDraftWorkingPayload = payload ? JSON.parse(JSON.stringify(payload)) : blankCaseDraftPayload();
+    caseDraftWorkingPayload.options ||= {};
+    caseDraftWorkingPayload.title ||= {};
+    caseDraftWorkingPayload.desc ||= {};
+    caseDraftWorkingPayload.explanation ||= {};
+    for (const locale of ['kk','ru','en']) {
+      caseDraftWorkingPayload.options[locale] = Array.isArray(caseDraftWorkingPayload.options[locale]) ? caseDraftWorkingPayload.options[locale].slice(0,4) : ['','','',''];
+      while (caseDraftWorkingPayload.options[locale].length < 4) caseDraftWorkingPayload.options[locale].push('');
+    }
+    byId('caseDraftCategory').value = caseDraftWorkingPayload.category || '';
+    byId('caseDraftLaw').value = caseDraftWorkingPayload.law || '';
+    byId('caseDraftCorrect').value = String(caseDraftWorkingPayload.correct ?? 0);
+    for (const checkbox of byId('caseDraftForm').querySelectorAll('[data-draft-format]')) checkbox.checked = (caseDraftWorkingPayload.formats || []).includes(checkbox.value);
+    setCaseDraftLocale(caseDraftLocale, false);
+  }
+  function readCaseDraftEditor() {
+    if (!caseDraftWorkingPayload) caseDraftWorkingPayload = blankCaseDraftPayload();
+    const locale = caseDraftLocale;
+    caseDraftWorkingPayload.category = byId('caseDraftCategory').value;
+    caseDraftWorkingPayload.law = byId('caseDraftLaw').value;
+    caseDraftWorkingPayload.correct = Number(byId('caseDraftCorrect').value);
+    caseDraftWorkingPayload.formats = [...byId('caseDraftForm').querySelectorAll('[data-draft-format]:checked')].map(input => input.value);
+    caseDraftWorkingPayload.title[locale] = byId('caseDraftTitleText').value;
+    caseDraftWorkingPayload.desc[locale] = byId('caseDraftDescription').value;
+    caseDraftWorkingPayload.explanation[locale] = byId('caseDraftExplanation').value;
+    caseDraftWorkingPayload.options[locale] = Array.from({ length:4 }, (_, index) => byId(`caseDraftOption${index}`).value);
+    return caseDraftWorkingPayload;
+  }
+  function updateCaseDraftPreview() {
+    if (!caseDraftWorkingPayload) return;
+    const payload = readCaseDraftEditor();
+    byId('caseDraftPreviewHeading').textContent = payload.title?.[caseDraftLocale] || t('caseDraftNoPreview');
+    byId('caseDraftPreviewStory').textContent = payload.desc?.[caseDraftLocale] || '';
+    const options = byId('caseDraftPreviewOptions');
+    const fragment = document.createDocumentFragment();
+    for (const text of payload.options?.[caseDraftLocale] || []) { const item = document.createElement('li'); item.textContent = text || '…'; fragment.append(item); }
+    options.replaceChildren(fragment);
+    byId('caseDraftPreviewAnswer').textContent = t('caseDraftAnswerPreview').replace('{letter}', ['A','B','C','D'][payload.correct] || 'A');
   }
   async function loadCaseDrafts(selectedId = caseDraftSelectedId) {
     const { data, error } = await client.rpc('lc_admin_case_draft_list');
@@ -2974,13 +3042,13 @@
     await openCaseReview(button);
     byId('caseCatalogReview').hidden = true;
     byId('caseDraftWorkspace').hidden = false;
-    byId('caseDraftPayload').focus();
+    byId('caseDraftCategory').focus();
     try {
       if (!caseDraftCore) caseDraftCore = await import('./admin-case-draft-core.mjs');
       populateCaseDraftSources();
       await loadCaseDrafts(null);
       caseDraftExpectedRevision = 0;
-      byId('caseDraftPayload').value = JSON.stringify({ category:'labor', law:'', title:{kk:'',ru:'',en:''}, desc:{kk:'',ru:'',en:''}, options:{kk:['','','',''],ru:['','','',''],en:['','','','']}, formats:['multiple-choice'], correct:0, explanation:{kk:'',ru:'',en:''} }, null, 2);
+      renderCaseDraftEditor(null);
     } catch { byId('caseDraftStatus').textContent = t('caseDraftUnavailable'); }
   }
   function closeCaseDraftWorkspace() {
@@ -2991,7 +3059,7 @@
   async function saveCaseDraft(event) {
     event.preventDefault();
     try {
-      const payload = JSON.parse(byId('caseDraftPayload').value);
+      const payload = readCaseDraftEditor();
       if (caseDraftCore.validateCaseDraftPayload(payload) || new TextEncoder().encode(JSON.stringify(payload)).length > 30000) throw new Error('validation');
       const source = byId('caseDraftSource').value || null;
       const { data, error } = await client.rpc('lc_admin_case_draft_save', { p_draft_id:caseDraftSelectedId, p_expected_revision:caseDraftExpectedRevision, p_source_case_id:source, p_payload:payload });
@@ -3974,15 +4042,21 @@
     byId('caseDraftSource').addEventListener('change', event => {
       if (caseDraftSelectedId) return;
       const item = (window.INITIAL_CASES || []).find(row => row.id === event.target.value && row.status === 'published');
-      if (item && caseDraftCore) byId('caseDraftPayload').value = JSON.stringify(caseDraftCore.caseToDraftPayload(item), null, 2);
+      if (item && caseDraftCore) renderCaseDraftEditor(caseDraftCore.caseToDraftPayload(item));
     });
     byId('caseDraftNew').addEventListener('click', () => {
       caseDraftSelectedId = null; caseDraftExpectedRevision = 0;
       byId('caseDraftSelect').value = ''; byId('caseDraftSource').value = '';
       byId('caseDraftArchive').hidden = true; byId('caseDraftHistoryList').replaceChildren();
-      byId('caseDraftPayload').value = JSON.stringify({ category:'labor', law:'', title:{kk:'',ru:'',en:''}, desc:{kk:'',ru:'',en:''}, options:{kk:['','','',''],ru:['','','',''],en:['','','','']}, formats:['multiple-choice'], correct:0, explanation:{kk:'',ru:'',en:''} }, null, 2);
+      renderCaseDraftEditor(null);
       byId('caseDraftStatus').textContent = t('caseDraftEmpty');
     });
+    byId('caseDraftLocaleTabs').addEventListener('click', event => {
+      const tab = event.target.closest('[data-draft-locale]');
+      if (tab) setCaseDraftLocale(tab.dataset.draftLocale);
+    });
+    byId('caseDraftForm').addEventListener('input', updateCaseDraftPreview);
+    byId('caseDraftForm').addEventListener('change', updateCaseDraftPreview);
     byId('caseDraftHistoryList').addEventListener('click', event => {
       const button = event.target.closest('[data-restore-revision]');
       if (button && caseDraftSelectedId) void restoreCaseDraftRevision(button.dataset.restoreRevision);
