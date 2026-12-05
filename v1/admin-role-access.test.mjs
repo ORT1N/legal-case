@@ -9,7 +9,7 @@ test('role access writes use dedicated localized UI controls and delegated handl
   const script = read('admin.js');
   assert.match(html, /id="roleAccessForm"/);
   assert.match(html, /id="roleAccessIdentityConfirmed" type="checkbox" required/);
-  assert.match(html, /admin\.js\?v=admin-maintenance-1/);
+  assert.match(html, /admin\.js\?v=admin-session-control-1/);
   assert.match(html, /id="accessCenterPanel"[^>]*hidden/);
   assert.match(script, /action\.dataset\.moduleAction = 'access-center'/);
   assert.match(script, /client\.rpc\('lc_my_admin_modules'\)[\s\S]*module\.slug === 'access-center'/);
