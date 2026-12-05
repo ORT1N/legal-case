@@ -274,14 +274,15 @@
     el('passwordRecovery').hidden = !ready || !recoveryMode;
     el('account-email').textContent = session?.user?.email || '';
     const canSyncDesign = !!session?.user?.email_confirmed_at && session.user.is_anonymous !== true;
+    const canRequestDeletionReview = !!session?.user?.id && session.user.is_anonymous !== true;
     el('designSync').hidden = !ready || !canSyncDesign;
     for (const id of ['designSave', 'designRestore']) el(id).disabled = designSyncBusy || busy || !canSyncDesign;
     el('designSyncStatus').textContent = copy[lang][designSyncNotice] || '';
     el('accountDataExport').hidden = !ready || !canSyncDesign;
     el('exportAccountData').disabled = exportBusy || busy || !canSyncDesign;
     el('exportStatus').textContent = t[exportNotice] || '';
-    el('accountDeletionRequest').hidden = !ready || !canSyncDesign;
-    el('requestAccountDeletion').disabled = deletionRequestBusy || busy || !canSyncDesign || deletionRequestSubmitted;
+    el('accountDeletionRequest').hidden = !ready || !canRequestDeletionReview;
+    el('requestAccountDeletion').disabled = deletionRequestBusy || busy || !canRequestDeletionReview || deletionRequestSubmitted;
     el('accountDeletionStatus').textContent = t[deletionRequestNotice] || '';
     el('supportAccountDeletionLink').hidden = !deletionRequestSubmitted;
     el('supportAccountDeletionLink').href = `support.html?lang=${encodeURIComponent(lang)}`;
@@ -388,6 +389,15 @@
       throw new Error('A confirmed account session is required');
     }
     return result.data.user;
+  }
+
+  async function verifiedDeletionRequester() {
+    const result = await auth.getUser();
+    const user = result.data?.user;
+    if (result.error || !user?.id || user.is_anonymous === true || session?.user?.id !== user.id) {
+      throw new Error('A signed-in account session is required');
+    }
+    return user;
   }
 
   async function loadCloudProgress(userId) {
@@ -792,7 +802,7 @@
     deletionRequestNotice = 'deletionRequestWorking';
     render();
     try {
-      const user = await verifiedSyncUser();
+      const user = await verifiedDeletionRequester();
       const { data, error } = await client.rpc('lc_support_ticket_create', {
         p_locale: lang,
         p_category: 'account',
@@ -802,7 +812,7 @@
       if (error) throw error;
       const row = Array.isArray(data) ? data[0] : data;
       if (!row?.ticket_id) throw new Error('request_not_created');
-      const latestUser = await verifiedSyncUser();
+      const latestUser = await verifiedDeletionRequester();
       if (latestUser.id !== user.id) throw new Error('account_changed');
       deletionRequestSubmitted = true;
       deletionRequestNotice = 'deletionRequestSuccess';
