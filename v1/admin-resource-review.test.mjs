@@ -41,7 +41,7 @@ test('resource-control is a protected read-only review of fixed public PWA files
   assert.match(script, /credentials:'omit'/);
   assert.match(script, /admin-resource-core\.mjs/);
   assert.match(html, /id="resourceReviewPanel"/);
-  assert.match(html, /admin\.js\?v=admin-notifications-1/);
+  assert.match(html, /admin\.js\?v=admin-maintenance-1/);
   const start = script.indexOf('async function loadResourceReview');
   const end = script.indexOf('\n  async function openRoleCatalog', start);
   assert.ok(start >= 0 && end > start);
