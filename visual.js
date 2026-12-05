@@ -28,6 +28,74 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){try{if(!sessionStora
 })();
 
 (() => {
+  'use strict';
+  const root = document.documentElement;
+  const panel = document.querySelector('.lc-settings-panel');
+  if (!panel || !window.fetch) return;
+  const section = document.createElement('section');
+  section.className = 'lc-public-notifications';
+  section.setAttribute('aria-live', 'polite');
+  section.hidden = true;
+  const heading = document.createElement('h3');
+  const list = document.createElement('ul');
+  list.className = 'lc-public-notification-list';
+  section.append(heading, list);
+  const adminEntry = panel.querySelector('.lc-settings-admin-entry');
+  if (adminEntry) panel.insertBefore(section, adminEntry);
+  else panel.append(section);
+  let rows = [];
+  const locale = () => ['kk','ru','en'].includes(root.lang) ? root.lang : 'ru';
+  const translations = {
+    kk: { title: 'Хабарландырулар' }, ru: { title: 'Уведомления' }, en: { title: 'Notifications' }
+  };
+  function render() {
+    const language = locale();
+    heading.textContent = translations[language].title;
+    list.replaceChildren();
+    for (const row of rows.slice(0, 5)) {
+      const item = document.createElement('li');
+      item.dataset.severity = ['info','warning','critical'].includes(row.severity) ? row.severity : 'info';
+      const title = document.createElement('strong');
+      title.textContent = String(row[`title_${language}`] || row.title_ru || '');
+      const message = document.createElement('p');
+      message.textContent = String(row[`body_${language}`] || row.body_ru || '');
+      item.append(title, message);
+      if (typeof row.link_path === 'string' && /^\/[A-Za-z0-9/_-]*(\?[A-Za-z0-9_=&%-]*)?(#[A-Za-z0-9_-]*)?$/.test(row.link_path)) {
+        const link = document.createElement('a');
+        link.href = row.link_path;
+        link.textContent = language === 'en' ? 'Open' : language === 'kk' ? 'Ашу' : 'Открыть';
+        item.append(link);
+      }
+      list.append(item);
+    }
+    section.hidden = rows.length === 0;
+  }
+  new MutationObserver(render).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  function configReady() {
+    if (window.LEGAL_CASE_CLOUD_CONFIG?.projectUrl && window.LEGAL_CASE_CLOUD_CONFIG?.publishableKey) return Promise.resolve(window.LEGAL_CASE_CLOUD_CONFIG);
+    return new Promise(resolve => {
+      const script = document.createElement('script');
+      script.src = './cloud-config.js?v=production-1';
+      script.onload = () => resolve(window.LEGAL_CASE_CLOUD_CONFIG || null);
+      script.onerror = () => resolve(null);
+      document.head.append(script);
+    });
+  }
+  configReady().then(async config => {
+    if (!config) return;
+    try {
+      const response = await fetch(`${config.projectUrl}/rest/v1/site_notifications?select=id,title_kk,title_ru,title_en,body_kk,body_ru,body_en,severity,link_path,starts_at,ends_at&order=starts_at.desc&limit=5`, {
+        headers: { apikey: config.publishableKey, Accept: 'application/json' }, credentials: 'omit', cache: 'no-store'
+      });
+      if (!response.ok) return;
+      const data = await response.json();
+      rows = Array.isArray(data) ? data : [];
+      render();
+    } catch { /* Public notices are optional while the site remains available. */ }
+  });
+})();
+
+(() => {
   const root = document.documentElement;
   const nav = document.getElementById('mainNav');
   if (!nav) return;

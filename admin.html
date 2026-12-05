@@ -20,13 +20,13 @@
       } catch { document.documentElement.dataset.theme = 'system'; }
     })();
   </script>
-  <link rel="stylesheet" href="admin.css?v=admin-access-center-1">
+  <link rel="stylesheet" href="admin.css?v=admin-notifications-1">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
   <script defer src="admin-analytics-copy.js?v=1"></script>
-  <script defer src="admin.js?v=admin-access-center-1"></script>
+  <script defer src="admin.js?v=admin-notifications-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -173,6 +173,23 @@
             <tbody id="auditRows"></tbody>
           </table>
         </div>
+      </section>
+      <section id="notificationPanel" class="panel translation-panel" hidden aria-labelledby="notificationTitle">
+        <div class="translation-heading"><div><h2 id="notificationTitle" data-copy="notificationTitle">Центр уведомлений</h2><p class="muted" data-copy="notificationIntro">Публикация покажет сообщение всем посетителям сайта. Ничего не отправляется автоматически.</p></div><button id="closeNotifications" class="button secondary" type="button" data-copy="notificationClose">К модулям</button></div>
+        <p id="notificationStatus" class="muted" role="status" aria-live="polite"></p>
+        <form id="notificationForm" class="notification-form">
+          <input id="notificationId" type="hidden"><input id="notificationRevision" type="hidden">
+          <label for="notificationTitleKk" data-copy="notificationTitleKk">Заголовок · Қазақша</label><input id="notificationTitleKk" maxlength="120" required>
+          <label for="notificationTitleRu" data-copy="notificationTitleRu">Заголовок · Русский</label><input id="notificationTitleRu" maxlength="120" required>
+          <label for="notificationTitleEn" data-copy="notificationTitleEn">Заголовок · English</label><input id="notificationTitleEn" maxlength="120" required>
+          <label for="notificationBodyKk" data-copy="notificationBodyKk">Сообщение · Қазақша</label><textarea id="notificationBodyKk" maxlength="2000" rows="3" required></textarea>
+          <label for="notificationBodyRu" data-copy="notificationBodyRu">Сообщение · Русский</label><textarea id="notificationBodyRu" maxlength="2000" rows="3" required></textarea>
+          <label for="notificationBodyEn" data-copy="notificationBodyEn">Сообщение · English</label><textarea id="notificationBodyEn" maxlength="2000" rows="3" required></textarea>
+          <div class="translation-fields"><div><label for="notificationSeverity" data-copy="notificationSeverity">Важность</label><select id="notificationSeverity"><option value="info" data-copy="notificationInfo">Информация</option><option value="warning" data-copy="notificationWarning">Предупреждение</option><option value="critical" data-copy="notificationCritical">Критическое</option></select></div><div><label for="notificationLink" data-copy="notificationLink">Внутренняя ссылка (необязательно)</label><input id="notificationLink" maxlength="240" placeholder="/cases.html"></div></div>
+          <div class="translation-fields"><div><label for="notificationStarts" data-copy="notificationStarts">Начало показа</label><input id="notificationStarts" type="datetime-local" required></div><div><label for="notificationEnds" data-copy="notificationEnds">Конец показа</label><input id="notificationEnds" type="datetime-local" required></div></div>
+          <div class="notification-actions"><button class="button secondary" type="submit" data-notification-action="draft" data-copy="notificationSaveDraft">Сохранить черновик</button><button class="button primary" type="submit" data-notification-action="publish" data-copy="notificationPublish">Опубликовать сообщение</button></div>
+        </form>
+        <div class="translation-history"><h3 data-copy="notificationList">Сообщения</h3><ul id="notificationList" class="health-list"></ul></div>
       </section>
       <section id="systemHealthPanel" class="panel health-panel" hidden aria-labelledby="systemHealthTitle">
         <div class="translation-heading">
