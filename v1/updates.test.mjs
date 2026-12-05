@@ -36,13 +36,13 @@ test('the update page presents only dated, verified website changes in KZ/RU/EN'
 
 test('updates route participates in search, breadcrumbs and the offline shell', () => {
   const search = read('site-search.js');
-  const breadcrumbs = read('breadcrumbs.js');
+  const breadcrumbs = read('breadcrumbs-v2.js');
   const sw = read('sw.js');
   const js = read('updates.js');
   assert.match(search, /paths: \['updates\.html'\]/);
   assert.match(breadcrumbs, /'updates\.html': 'updates'/);
   for (const label of ['Жаңартулар', 'Обновления', 'Updates']) assert.ok(breadcrumbs.includes(label));
-  assert.match(sw, /legal-case-learning-shell-v129/);
+  assert.match(sw, /legal-case-learning-shell-v130/);
   assert.ok(sw.includes('./updates.html'));
   assert.ok(sw.includes('./updates.css?v=updates-1'));
   assert.ok(sw.includes('./updates.js?v=updates-16'));

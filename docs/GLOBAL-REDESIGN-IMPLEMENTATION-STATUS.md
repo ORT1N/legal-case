@@ -1,3 +1,7 @@
+## Accessibility breadcrumb compatibility follow-up — pending live verification 5 December 2026
+
+A live-browser check after PRs #361 and #362 found that an already-active service worker could still return the earlier breadcrumb script, because its cache lookup ignores query strings. The follow-up uses a distinct asset path (`breadcrumbs-v2.js`) so old workers do not treat the new script as a cached shell asset; offline shell v130 precaches it. Local browser checks show the EN breadcrumb, and all 367 local regression tests pass. PR/CI and live-browser verification are still pending; this is not yet considered released.
+
 ## Accessibility-page navigation consistency — implementation in progress 5 December 2026
 
 The accessibility information page now uses the shared localized breadcrumb on KZ/RU/EN and is included in the offline shell. The shell was advanced from v127 to v128 so installed clients refresh the public asset list. Focused breadcrumb/PWA checks pass (7/7). The complete suite, CI, and live deployment check are pending; do not treat this change as released until those gates pass.

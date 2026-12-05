@@ -28,7 +28,7 @@ test('LEGAL INDEX is three-language, local-only, accessible, and clearly externa
   const worker = read('sw.js');
   const search = read('site-search.js');
   const footer = read('site-footer.js');
-  const breadcrumbs = read('breadcrumbs.js');
+  const breadcrumbs = read('breadcrumbs-v2.js');
   const prefs = read('navigation-preferences.js');
   for (const language of ['kk', 'ru', 'en']) assert.match(script, new RegExp(`\\b${language}: \\{`));
   for (const key of ['title', 'notice', 'searchPlaceholder', 'empty', 'sourceNote']) assert.equal((script.match(new RegExp(`${key}:`, 'g')) || []).length, 3);
@@ -44,5 +44,5 @@ test('LEGAL INDEX is three-language, local-only, accessible, and clearly externa
   assert.match(breadcrumbs, /'legal-index\.html': 'index'/);
   assert.match(prefs, /'legal-index\.html', 'index'/);
   for (const asset of ['./legal-index.html', './legal-index.css?v=legal-index-1', './legal-index.js?v=legal-index-1', './legal-index-core.mjs']) assert.ok(worker.includes(asset));
-  assert.match(worker, /legal-case-learning-shell-v129/);
+  assert.match(worker, /legal-case-learning-shell-v130/);
 });

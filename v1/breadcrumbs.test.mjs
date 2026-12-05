@@ -6,7 +6,7 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf
 const pages = ['cases.html', 'academy-preview.html', 'university.html', 'legal-code.html', 'legal-shield.html', 'campus.html', 'faq.html', 'goals.html', 'methodology.html', 'team.html', 'project.html', 'updates.html', 'legal-ai-kk.html', 'legal-ai-ru.html', 'legal-ai-en.html'];
 
 test('localized breadcrumbs cover every mapped content route and update with the document language', () => {
-  const js = read('breadcrumbs.js');
+  const js = read('breadcrumbs-v2.js');
   for (const page of pages) assert.match(js, new RegExp(`'${page}':`), `Missing breadcrumb route: ${page}`);
   for (const locale of ['kk', 'ru', 'en']) assert.match(js, new RegExp(`^\\s*${locale}: \\{`, 'm'), `Missing ${locale} labels`);
   assert.match(js, /setAttribute\('aria-current', 'page'\)/);
@@ -22,7 +22,7 @@ test('breadcrumbs use a compact shared style and load on each mapped content pag
   for (const page of pages) {
     const html = read(page);
     assert.match(html, /breadcrumbs\.css\?v=breadcrumbs-1/, `${page} should load breadcrumb styles`);
-    assert.match(html, /breadcrumbs\.js\?v=breadcrumbs-2/, `${page} should load breadcrumb behavior`);
+    assert.match(html, /breadcrumbs-v2\.js\?v=1/, `${page} should load breadcrumb behavior`);
   }
   assert.match(css, /\.lc-breadcrumbs a:focus-visible/);
   assert.match(css, /aria-current="page"/);
@@ -35,7 +35,7 @@ test('breadcrumbs use a compact shared style and load on each mapped content pag
 
 test('breadcrumb assets are included in the current offline shell', () => {
   const worker = read('sw.js');
-  assert.match(worker, /legal-case-learning-shell-v129/);
+  assert.match(worker, /legal-case-learning-shell-v130/);
   assert.match(worker, /breadcrumbs\.css\?v=breadcrumbs-1/);
-  assert.match(worker, /breadcrumbs\.js\?v=breadcrumbs-2/);
+  assert.match(worker, /breadcrumbs-v2\.js\?v=1/);
 });
