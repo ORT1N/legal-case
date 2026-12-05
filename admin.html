@@ -26,7 +26,7 @@
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
   <script defer src="admin-analytics-copy.js?v=1"></script>
-  <script defer src="admin.js?v=admin-support-center-1&amp;feature-inventory=1&amp;platform-review=1"></script>
+  <script defer src="admin.js?v=admin-support-center-1&amp;feature-inventory=1&amp;platform-review=1&amp;moderation=1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -258,6 +258,15 @@
         </div>
         <p id="caseReviewStatus" class="muted" role="status" aria-live="polite"></p>
         <ul id="caseReviewTracks" class="academy-review-tracks" aria-live="polite"></ul>
+      </section>
+      <section id="moderationReviewPanel" class="panel health-panel" hidden aria-labelledby="moderationReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="moderationReviewTitle" data-copy="moderationReviewTitle">Безопасность опубликованного контента</h2><p class="muted" data-copy="moderationReviewIntro">Локальная эвристическая проверка открытого каталога на возможные ИИН, адреса электронной почты и телефоны. Найденный шаблон требует ручной проверки и сам по себе не доказывает наличие личных данных.</p></div>
+          <button id="closeModerationReview" class="button secondary" type="button" data-copy="moderationReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="moderationReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="moderationReviewRefresh" class="button secondary" type="button" data-copy="moderationReviewRefresh">Проверить снова</button></div>
+        <ul id="moderationReviewMetrics" class="health-list" aria-live="polite"></ul>
+        <p class="muted small" data-copy="moderationReviewScope">Сканируется только опубликованный учебный каталог в памяти этой страницы. Обращения, аккаунты, ИИН пользователей, прогресс, заметки и Supabase не читаются. Проверка не сохраняет результаты, не вызывает ИИ и ничего не редактирует.</p>
       </section>
       <section id="caseProReviewPanel" class="panel health-panel" hidden aria-labelledby="caseProReviewTitle">
         <div class="translation-heading">

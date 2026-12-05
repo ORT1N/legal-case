@@ -144,7 +144,7 @@
   Object.assign(copy.kk, { platformReviewTitle:'Платформа конфигурациясын шолу',platformReviewIntro:'Жария сайттың ревизиясы, тілдері және PWA shell тексеріледі. Бұл тек оқу құралы: жүйе параметрлерін өзгертпейді және пайдаланушы деректерін оқымайды.',platformReviewOpen:'Платформа конфигурациясын тексеру',platformReviewClose:'Модульдерге оралу',platformReviewRefresh:'Қайта тексеру',platformReviewLoading:'Жария конфигурация тексерілуде…',platformReviewReady:'Жария конфигурация тексерілді.',platformReviewUnavailable:'Құқықты немесе жария конфигурацияны тексеру мүмкін болмады.',platformReviewRevision:'Жарияланған ревизия',platformReviewLanguages:'Басты бет тілдері',platformReviewPwa:'Офлайн shell нұсқасы',platformReviewScope:'Тек тұрақты same-origin жария файлдар оқылады. Supabase кестелері, аккаунттар, ИИН, оқу прогресі, кілттер және құпиялар оқылмайды.' });
   Object.assign(copy.ru, { platformReviewTitle:'Проверка конфигурации платформы',platformReviewIntro:'Проверяются ревизия опубликованного сайта, языки и PWA shell. Это режим чтения: системные настройки не меняются, пользовательские данные не читаются.',platformReviewOpen:'Проверить конфигурацию платформы',platformReviewClose:'К модулям',platformReviewRefresh:'Проверить снова',platformReviewLoading:'Проверяем публичную конфигурацию…',platformReviewReady:'Публичная конфигурация проверена.',platformReviewUnavailable:'Не удалось проверить право доступа или публичную конфигурацию.',platformReviewRevision:'Опубликованная ревизия',platformReviewLanguages:'Языки главной страницы',platformReviewPwa:'Версия офлайн shell',platformReviewScope:'Читаются только фиксированные публичные файлы того же сайта. Таблицы Supabase, аккаунты, ИИН, учебный прогресс, ключи и секреты не читаются.' });
   Object.assign(copy.en, { platformReviewTitle:'Platform configuration review',platformReviewIntro:'Checks the published site revision, languages, and PWA shell. This is read-only: it does not change system settings or read user data.',platformReviewOpen:'Review platform configuration',platformReviewClose:'Back to modules',platformReviewRefresh:'Check again',platformReviewLoading:'Checking public configuration…',platformReviewReady:'Public configuration was checked.',platformReviewUnavailable:'Could not verify module access or public configuration.',platformReviewRevision:'Published revision',platformReviewLanguages:'Homepage languages',platformReviewPwa:'Offline shell version',platformReviewScope:'Reads only fixed public same-origin files. It does not read Supabase tables, accounts, IIN, learning progress, keys, or secrets.' });
-  const operationalModuleSlugs = new Set(['admin-dashboard', 'user-management', 'session-control', 'support-center', 'translation-center', 'audit-center', 'notification-center', 'maintenance-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'case-pro-management', 'academy-management', 'campus-management', 'university-management', 'exam-management', 'certificate-center', 'legal-ai-control', 'resource-control', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management', 'access-center', 'news-center', 'media-library', 'arena-management', 'feature-control', 'platform-settings']);
+  const operationalModuleSlugs = new Set(['admin-dashboard', 'user-management', 'session-control', 'support-center', 'translation-center', 'audit-center', 'notification-center', 'maintenance-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'case-pro-management', 'academy-management', 'campus-management', 'university-management', 'exam-management', 'certificate-center', 'legal-ai-control', 'resource-control', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management', 'access-center', 'news-center', 'media-library', 'arena-management', 'feature-control', 'platform-settings', 'moderation-center']);
   operationalModuleSlugs.add('analytics-center');
   const groups = [
     ['groupOverview',['admin-dashboard']],
@@ -173,6 +173,9 @@
   Object.assign(copy.kk, { accessCenterTitle:'Қолжетімділікті басқару орталығы',accessCenterIntro:'Қолжетімділік сұраулары, белсенді рұқсаттар және журнал. Өзгерісті басқа OWNER растауы керек; өз өтінішін өзі мақұлдауға болмайды. Тек аккаунт UUID-і қолданылады, ЖСН сұралмайды.',accessCenterOpen:'Қолжетімділікті басқару',accessCenterClose:'Модульдерге оралу',accessCenterRefresh:'Жаңарту',accessCenterLoading:'Қолжетімділік деректері жүктелуде…',accessCenterReady:'Қолжетімділік деректері жаңартылды.',accessCenterUnavailable:'ACCESS CENTER рұқсатын немесе деректерін тексеру мүмкін болмады.',roleCatalogIntro:'12 әкімшілік рөлдің міндеттері. Рөлдер анықтамалығы рұқсаттарды өздігінен өзгертпейді.' });
   Object.assign(copy.ru, { accessCenterTitle:'Центр управления доступом',accessCenterIntro:'Заявки, активные права и журнал доступа. Изменение подтверждает другой OWNER; самосогласование запрещено. Используется только UUID аккаунта, ИИН не запрашивается.',accessCenterOpen:'Управление доступом',accessCenterClose:'К модулям',accessCenterRefresh:'Обновить',accessCenterLoading:'Загружаем данные доступа…',accessCenterReady:'Данные доступа обновлены.',accessCenterUnavailable:'Не удалось проверить право ACCESS CENTER или загрузить данные.',roleCatalogIntro:'Обязанности 12 административных ролей. Справочник не меняет права доступа.' });
   Object.assign(copy.en, { accessCenterTitle:'Access Center',accessCenterIntro:'Access requests, active grants, and the audit log. Another OWNER must approve changes; self-approval is blocked. Only account UUIDs are used; national IDs are not requested.',accessCenterOpen:'Manage access',accessCenterClose:'Back to modules',accessCenterRefresh:'Refresh',accessCenterLoading:'Loading access data…',accessCenterReady:'Access data refreshed.',accessCenterUnavailable:'Could not verify ACCESS CENTER permission or load its data.',roleCatalogIntro:'Responsibilities of the 12 administrative roles. The catalog does not change access rights.' });
+  Object.assign(copy.kk, { moderationReviewTitle:'Жария контенттің қауіпсіздік шолуы',moderationReviewIntro:'Ашық каталогтан ықтимал ЖСН, электрондық пошта және телефон пішімдерін іздейтін эвристикалық тексеру. Үлгі табылса, адам қарап шығуы керек; бұл жеке дерек барын дәлелдемейді.',moderationReviewOpen:'Контент қауіпсіздігін тексеру',moderationReviewClose:'Модульдерге оралу',moderationReviewRefresh:'Қайта тексеру',moderationReviewLoading:'Ашық оқу контенті тексерілуде…',moderationReviewReady:'Контентті бастапқы тексеру аяқталды.',moderationReviewUnavailable:'MODERATION CENTER құқығын немесе ашық каталогты тексеру мүмкін болмады.',moderationReviewTotal:'Жарияланған жазбалар',moderationReviewIin:'Ықтимал ЖСН үлгілері',moderationReviewEmail:'Ықтимал электрондық пошта',moderationReviewPhone:'Ықтимал телефон нөмірлері',moderationReviewScope:'Тек осы беттегі жария оқу каталогы тексеріледі. Өтініштер, аккаунттар, пайдаланушылардың ЖСН-і, оқу барысы, жазбалар және Supabase оқылмайды. Нәтиже сақталмайды, ЖИ шақырылмайды, ештеңе өңделмейді.' });
+  Object.assign(copy.ru, { moderationReviewTitle:'Проверка безопасности опубликованного контента',moderationReviewIntro:'Эвристический поиск возможных ИИН, электронных адресов и телефонов в открытом каталоге. Совпадение требует ручной проверки и само по себе не доказывает наличие персональных данных.',moderationReviewOpen:'Проверить безопасность контента',moderationReviewClose:'К модулям',moderationReviewRefresh:'Проверить снова',moderationReviewLoading:'Проверяем открытые учебные материалы…',moderationReviewReady:'Первичная проверка контента завершена.',moderationReviewUnavailable:'Не удалось проверить право MODERATION CENTER или открытый каталог.',moderationReviewTotal:'Опубликованных записей',moderationReviewIin:'Возможные шаблоны ИИН',moderationReviewEmail:'Возможные электронные адреса',moderationReviewPhone:'Возможные номера телефонов',moderationReviewScope:'Проверяется только опубликованный учебный каталог, загруженный на этой странице. Обращения, аккаунты, ИИН пользователей, прогресс, заметки и Supabase не читаются. Результат не сохраняется, ИИ не вызывается, изменения не вносятся.' });
+  Object.assign(copy.en, { moderationReviewTitle:'Published content safety review',moderationReviewIntro:'A heuristic scan of the public catalog for possible national ID numbers, email addresses, and phone numbers. A match needs human review and does not prove personal data is present.',moderationReviewOpen:'Review content safety',moderationReviewClose:'Back to modules',moderationReviewRefresh:'Check again',moderationReviewLoading:'Scanning public learning content…',moderationReviewReady:'Initial content review is complete.',moderationReviewUnavailable:'Could not verify MODERATION CENTER access or the public catalog.',moderationReviewTotal:'Published records',moderationReviewIin:'Possible national ID patterns',moderationReviewEmail:'Possible email addresses',moderationReviewPhone:'Possible phone numbers',moderationReviewScope:'Only the published learning catalog loaded on this page is scanned. Requests, accounts, user ID numbers, progress, notes, and Supabase are not read. Results are not saved, AI is not called, and no content is changed.' });
   const byId = id => document.getElementById(id);
   const ADMIN_THEME_KEY = 'lc_admin_theme_v1';
   const ADMIN_MOTION_KEY = 'lc_admin_motion_v1';
@@ -550,6 +553,15 @@
       action.textContent = t('caseReviewOpen');
       action.dataset.moduleAction = 'case-management';
       action.addEventListener('click', () => openCaseReview(action));
+      card.append(action);
+    }
+    if (module.slug === 'moderation-center') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.textContent = t('moderationReviewOpen');
+      action.dataset.moduleAction = 'moderation-center';
+      action.addEventListener('click', () => openModerationReview(action));
       card.append(action);
     }
     if (module.slug === 'case-pro-management') {
@@ -3528,6 +3540,57 @@
     finally { setBusy(false); }
   }
 
+  let moderationReviewBackFocus = null;
+  let moderationReviewVisiblePanels = [];
+  let reviewPublishedContent = null;
+  async function openModerationReview(button) {
+    if (!activeModules.some(module => module.slug === 'moderation-center')) return;
+    moderationReviewBackFocus = button;
+    byId('moduleGroups').hidden = true;
+    byId('moduleNotice').hidden = true;
+    moderationReviewVisiblePanels = [...document.querySelectorAll('main .panel')].filter(panel => !panel.hidden);
+    moderationReviewVisiblePanels.forEach(panel => { panel.hidden = true; });
+    byId('moderationReviewPanel').hidden = false;
+    byId('moderationReviewRefresh').focus();
+    await loadModerationReview();
+  }
+  function closeModerationReview() {
+    byId('moderationReviewPanel').hidden = true;
+    moderationReviewVisiblePanels.forEach(panel => { panel.hidden = false; });
+    moderationReviewVisiblePanels = [];
+    byId('moduleGroups').hidden = false;
+    byId('moduleNotice').hidden = false;
+    (moderationReviewBackFocus?.isConnected ? moderationReviewBackFocus : byId('refreshModules')).focus();
+  }
+  function renderModerationReview(summary) {
+    const rows = [
+      ['moderationReviewTotal', summary.published], ['moderationReviewIin', summary.iinSignals],
+      ['moderationReviewEmail', summary.emailSignals], ['moderationReviewPhone', summary.phoneSignals]
+    ].map(([label, value]) => {
+      const item = document.createElement('li');
+      const title = document.createElement('span'); title.textContent = t(label);
+      const count = document.createElement('strong'); count.textContent = String(value);
+      item.append(title, count); return item;
+    });
+    byId('moderationReviewMetrics').replaceChildren(...rows);
+    byId('moderationReviewStatus').textContent = t('moderationReviewReady');
+  }
+  async function loadModerationReview() {
+    byId('moderationReviewStatus').textContent = t('moderationReviewLoading');
+    byId('moderationReviewMetrics').replaceChildren();
+    try {
+      const { data, error } = await client.rpc('lc_my_admin_modules');
+      if (error || !Array.isArray(data) || !data.some(module => module.slug === 'moderation-center')) throw new Error('permission');
+      await ensureReportAssets();
+      if (!Array.isArray(window.INITIAL_CASES)) throw new Error('catalog');
+      if (!reviewPublishedContent) ({ reviewPublishedContent } = await import('./admin-moderation-core.mjs'));
+      renderModerationReview(reviewPublishedContent(window.INITIAL_CASES));
+    } catch {
+      byId('moderationReviewStatus').textContent = t('moderationReviewUnavailable');
+    }
+  }
+
+
   async function initialize() {
     applyAdminTheme(getAdminThemePreference());
     applyAdminMotion(getAdminMotionPreference());
@@ -3591,6 +3654,10 @@
       if (!byId('caseReviewPanel').hidden) {
         caseReviewBackFocus = document.querySelector('[data-module-action="case-management"]');
         loadCaseReview();
+      }
+      if (!byId('moderationReviewPanel').hidden) {
+        moderationReviewBackFocus = document.querySelector('[data-module-action="moderation-center"]');
+        loadModerationReview();
       }
       if (!byId('caseProReviewPanel').hidden) {
         caseProReviewBackFocus = document.querySelector('[data-module-action="case-pro-management"]');
@@ -3758,6 +3825,8 @@
     byId('roleAccessRequestList').addEventListener('click', handleRoleAccessAction);
     byId('closeCaseReview').addEventListener('click', closeCaseReview);
     byId('caseReviewRefresh').addEventListener('click', loadCaseReview);
+    byId('closeModerationReview').addEventListener('click', closeModerationReview);
+    byId('moderationReviewRefresh').addEventListener('click', loadModerationReview);
     byId('caseReviewSearch').addEventListener('input', renderCaseReview);
     byId('closeCaseProReview').addEventListener('click', closeCaseProReview);
     byId('closeFeatureInventory').addEventListener('click', closeFeatureInventory);
