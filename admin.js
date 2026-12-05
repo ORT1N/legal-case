@@ -216,6 +216,9 @@
 
   try { const saved = localStorage.getItem('lc_lang'); if (saved === 'kk' || saved === 'ru' || saved === 'en') lang = saved; } catch {}
 
+  Object.assign(copy.kk, { caseDraftReadinessTitle:'Толтыруды тексеру',caseDraftReadinessNote:'Бұл тек өрістердің толтырылуын тексереді, заңдық дәлдікті емес. Черновик жарияланбайды.',caseDraftReadinessSummary:'{ready} / 3 тілдің мәтін өрістері толық.',caseDraftFieldsComplete:'Өрістер толтырылған',caseDraftFieldsIncomplete:'Толтыру керек',caseDraftMissingPrefix:'Бос өрістер: ',caseDraftCommonLabel:'Ортақ өрістер',caseDraftCommonComplete:'Санат, құқықтық негіз және формат толтырылған.',caseDraftCommonIncomplete:'Толтыру керек: ',caseDraftMissingOptions:'Жауап нұсқалары' });
+  Object.assign(copy.ru, { caseDraftReadinessTitle:'Проверка заполнения',caseDraftReadinessNote:'Проверяется только заполненность полей, а не юридическая точность. Черновик остаётся неопубликованным.',caseDraftReadinessSummary:'Текст заполнен на {ready} из 3 языков.',caseDraftFieldsComplete:'Поля заполнены',caseDraftFieldsIncomplete:'Нужно заполнить',caseDraftMissingPrefix:'Пустые поля: ',caseDraftCommonLabel:'Общие поля',caseDraftCommonComplete:'Категория, правовая основа и формат указаны.',caseDraftCommonIncomplete:'Нужно заполнить: ',caseDraftMissingOptions:'Варианты ответа' });
+  Object.assign(copy.en, { caseDraftReadinessTitle:'Completeness check',caseDraftReadinessNote:'This checks whether fields are filled in, not legal accuracy. The draft remains unpublished.',caseDraftReadinessSummary:'Text fields are complete in {ready} of 3 languages.',caseDraftFieldsComplete:'Fields complete',caseDraftFieldsIncomplete:'Needs content',caseDraftMissingPrefix:'Missing: ',caseDraftCommonLabel:'Shared fields',caseDraftCommonComplete:'Category, legal basis, and exercise format are set.',caseDraftCommonIncomplete:'Complete: ',caseDraftMissingOptions:'Answer options' });
   function t(key) { return statusCopy[lang]?.[key] || copy[lang][key] || copy.ru[key] || key; }
   function createAdminIcon(name, size = 20) {
     const icons = window.LEGAL_CASE_ICONS;
@@ -3012,6 +3015,25 @@
     for (const text of payload.options?.[caseDraftLocale] || []) { const item = document.createElement('li'); item.textContent = text || '…'; fragment.append(item); }
     options.replaceChildren(fragment);
     byId('caseDraftPreviewAnswer').textContent = t('caseDraftAnswerPreview').replace('{letter}', ['A','B','C','D'][payload.correct] || 'A');
+    updateCaseDraftReadiness(payload);
+  }
+  function updateCaseDraftReadiness(payload) {
+    const result = caseDraftCore.summarizeCaseDraftReadiness(payload);
+    const summary = t('caseDraftReadinessSummary').replace('{ready}', String(result.completeLocales));
+    byId('caseDraftReadinessStatus').textContent = `${summary} ${result.complete ? t('caseDraftFieldsComplete') : t('caseDraftFieldsIncomplete')}`;
+    const localeKeys = { kk:'caseDraftKk', ru:'caseDraftRu', en:'caseDraftEn' };
+    const fieldKeys = { title:'caseDraftTitleLabel', desc:'caseDraftDescription', options:'caseDraftMissingOptions', explanation:'caseDraftExplanation' };
+    const localeRows = caseDraftCore.CASE_DRAFT_LOCALES.map(locale => {
+      const missing = result.locales[locale];
+      const message = missing.length ? `${t('caseDraftMissingPrefix')}${missing.map(key => t(fieldKeys[key])).join(', ')}` : t('caseDraftFieldsComplete');
+      return `${t(localeKeys[locale])}: ${message}`;
+    });
+    const commonKeys = { category:'caseDraftCategory', law:'caseDraftLaw', formats:'caseDraftFormats' };
+    const common = result.commonMissing.length
+      ? `${t('caseDraftCommonLabel')}: ${t('caseDraftCommonIncomplete')}${result.commonMissing.map(key => t(commonKeys[key])).join(', ')}`
+      : `${t('caseDraftCommonLabel')}: ${t('caseDraftCommonComplete')}`;
+    const rows = [common, ...localeRows].map(text => { const item = document.createElement('li'); item.textContent = text; return item; });
+    byId('caseDraftReadinessLocales').replaceChildren(...rows);
   }
   async function loadCaseDrafts(selectedId = caseDraftSelectedId) {
     const { data, error } = await client.rpc('lc_admin_case_draft_list');
