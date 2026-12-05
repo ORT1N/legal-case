@@ -1,12 +1,15 @@
 {
   "name": "legal-case-v1",
-  "version": "1.0.0-alpha.19",
+  "version": "1.0.0-alpha.20",
   "private": true,
   "scripts": {
+    "predev": "node scripts/generate-case-catalog.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/generate-case-catalog.mjs",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "pretest": "node scripts/generate-case-catalog.mjs",
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {

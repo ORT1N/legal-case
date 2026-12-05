@@ -8,9 +8,9 @@ import {LanguageSelect, useLocale} from '../locale';
 import type {PracticeCase} from './case-catalog';
 
 const controls = {
-  kk: {back: 'Құқықтық кейстер', check: 'Жауапты тексеру', right: 'Дұрыс.', wrong: 'Жауап қате.'},
-  ru: {back: 'Юридические кейсы', check: 'Проверить ответ', right: 'Верно.', wrong: 'Ответ неверный.'},
-  en: {back: 'Legal cases', check: 'Check answer', right: 'Correct.', wrong: 'Incorrect.'},
+  kk: {back: 'Құқықтық кейстер', check: 'Жауапты тексеру', right: 'Дұрыс.', wrong: 'Жауап қате.', law: 'Құқықтық негіз', source: 'Ресми дереккөзді ашу'},
+  ru: {back: 'Юридические кейсы', check: 'Проверить ответ', right: 'Верно.', wrong: 'Ответ неверный.', law: 'Правовая основа', source: 'Открыть официальный источник'},
+  en: {back: 'Legal cases', check: 'Check answer', right: 'Correct.', wrong: 'Incorrect.', law: 'Legal reference', source: 'Open official source'},
 };
 
 function Exercise({exercise, position, onSelect}: {exercise: PracticeCase; position: number; onSelect: (position: number) => void}) {
@@ -35,7 +35,8 @@ function Exercise({exercise, position, onSelect}: {exercise: PracticeCase; posit
     </fieldset>
     <button type="button" disabled={position === 0} onClick={() => setChecked(position)}>{controls[locale].check}</button>
     <div role="status">{result !== null && <p><strong>{result === 100 ? controls[locale].right : controls[locale].wrong}</strong> {t.explanation}</p>}</div>
-    <p><a href={exercise.source}>{t.source}</a></p>
+    <p><strong>{controls[locale].law}:</strong> {exercise.law[locale]}</p>
+    {exercise.sourceUrl && <p><a href={exercise.sourceUrl} target="_blank" rel="noopener noreferrer">{controls[locale].source}</a></p>}
   </article>;
 }
 
