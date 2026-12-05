@@ -9,7 +9,7 @@ const read = file => readFileSync(new URL(file, root), 'utf8');
 test('LEGAL ARENA demo is localized, responsive, and clearly not a real competition service', () => {
   const html = read('arena.html');
   const js = read('arena.js');
-  const currentJs = read('arena-v3.js');
+  const currentJs = read('arena-v4.js');
   const css = read('arena.css');
   for (const lang of ['kk:', 'ru:', 'en:']) assert.ok(js.includes(lang));
   for (const phrase of ['Реальные участники', 'Real participants', 'нақты қатысушылар']) assert.ok(js.includes(phrase));
@@ -37,6 +37,8 @@ test('LEGAL ARENA demo is localized, responsive, and clearly not a real competit
   assert.ok(currentJs.includes("languageGroup.setAttribute('aria-label', copy[lang].language)"));
   assert.ok(currentJs.includes("button.setAttribute('aria-pressed', String(button.dataset.lang === lang))"));
   assert.match(currentJs, /copy\.en\.language = 'Language'/);
+  assert.ok(currentJs.includes("url.searchParams.set('lang', value)"));
+  assert.ok(currentJs.includes("history.replaceState(history.state, '', url)"));
   const breadcrumbs = read('breadcrumbs-v4.js');
   assert.match(breadcrumbs, /'arena\.html': 'arena'/);
   for (const label of ['LEGAL ARENA', 'Басты бет', 'Главная', 'Home']) assert.ok(breadcrumbs.includes(label));
@@ -50,8 +52,8 @@ test('LEGAL ARENA is available from search, site navigation preferences, footer,
   assert.match(read('visual.js'), /arenaLink\.href = `arena\.html\?lang=\$\{language\}`/);
   assert.match(read('visual.js'), /if \(!hasNavPath\('arena\.html'\) && !arenaLink\.isConnected\) nav\.append\(arenaLink\)/);
   const sw = read('sw.js');
-  for (const resource of ['arena.html', 'arena.css?v=2', 'arena-v3.js', 'arena-core.mjs', 'breadcrumbs-v4.js', 'visual.js?v=design-system-9', 'v132']) assert.ok(sw.includes(resource));
-  assert.match(read('arena.html'), /arena-v3\.js/);
+  for (const resource of ['arena.html', 'arena.css?v=2', 'arena-v3.js', 'arena-v4.js', 'arena-core.mjs', 'breadcrumbs-v4.js', 'visual.js?v=design-system-9', 'v133']) assert.ok(sw.includes(resource));
+  assert.match(read('arena.html'), /arena-v4\.js/);
 });
 
 test('practice questions have complete KZ/RU/EN content and scoring stays in memory', () => {
