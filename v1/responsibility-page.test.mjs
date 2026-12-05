@@ -27,12 +27,12 @@ test('LEGAL RESPONSIBILITY has a real localized page and home links no longer po
 
 test('responsibility page is searchable, breadcrumbed, and part of the public offline shell', () => {
   const search = read('site-search.js');
-  const breadcrumbs = read('breadcrumbs.js');
+  const breadcrumbs = read('breadcrumbs-v2.js');
   const worker = read('sw.js');
   assert.match(search, /paths: \['responsibility\.html'\]/);
   assert.match(search, /Responsible use/);
   assert.match(breadcrumbs, /'responsibility\.html': 'responsibility'/);
-  assert.match(worker, /legal-case-learning-shell-v129/);
+  assert.match(worker, /legal-case-learning-shell-v130/);
   for (const asset of ['./responsibility.html', './responsibility.css\?v=1', './responsibility.js\?v=1']) {
     assert.ok(worker.includes(asset), `offline shell includes ${asset}`);
   }
