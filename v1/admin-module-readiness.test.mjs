@@ -13,7 +13,11 @@ test('admin cards distinguish working tools from modules that are not connected 
   const operational = [...script.matchAll(/const operationalModuleSlugs = new Set\(\[([^\]]+)\]\)/g)].flatMap(match => [...match[1].matchAll(/'([^']+)'/g)].map(item => item[1]));
   operational.push(...[...script.matchAll(/operationalModuleSlugs\.add\('([^']+)'\)/g)].map(match => match[1]));
   assert.equal(registered.length, 40);
+  assert.equal(operational.length, 33);
   assert.deepEqual(operational.sort(), ['academy-management', 'access-center', 'admin-dashboard', 'analytics-center', 'arena-management', 'audit-center', 'campus-management', 'case-management', 'case-pro-management', 'certificate-center', 'design-control', 'exam-management', 'homepage-control', 'legal-ai-control', 'legal-code-center', 'legal-help-center', 'legal-index-control', 'legal-shield-control', 'media-library', 'navigation-control', 'news-center', 'notification-center', 'privacy-center', 'release-center', 'report-center', 'resource-control', 'responsibility-control', 'role-management', 'security-center', 'system-health', 'translation-center', 'university-management', 'user-management'].sort());
+  const status = readFileSync(new URL('../docs/GLOBAL-REDESIGN-IMPLEMENTATION-STATUS.md', import.meta.url), 'utf8');
+  assert.match(status, /33 of 40 module entry points connected/);
+  assert.match(status, /Seven of the 40 registered module tools remain disconnected/);
   assert.match(script, /notificationOpen:/);
   assert.match(script, /openNotificationCenter\(action\)/);
   assert.match(script, /moduleStatusReady:/);
