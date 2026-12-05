@@ -60,7 +60,17 @@
       exportTitle: 'Аккаунт деректерін жүктеу',
       exportIntro: 'Файлға расталған электрондық пошта, бұлттағы кейс жауаптары, Академиядағы оқу орны мен сынақ нәтижелері және рұқсат етілген көрініс баптаулары кіреді. ЖСН мен аты-жөні, браузердегі жергілікті жазбалар, таңдаулылар мен черновиктер кірмейді. Файл осы құрылғыға жүктеледі; оны құпия сақтаңыз.',
       exportButton: 'Бұлттағы деректерді жүктеу', exportWorking: 'Аккаунт деректері оқылып жатыр…',
-      exportSuccess: 'Экспорт файлы жүктелді.', exportFailed: 'Экспорт орындалмады. Есептік жазбаға кіріп, байланысты тексеріңіз.'
+      exportSuccess: 'Экспорт файлы жүктелді.', exportFailed: 'Экспорт орындалмады. Есептік жазбаға кіріп, байланысты тексеріңіз.',
+      deletionRequestTitle: 'Аккаунтты жою туралы өтініш',
+      deletionRequestIntro: 'Бұл сұрау аккаунтты немесе оқу деректерін жоймайды. Ол қорғалған қолдау кезегіне аккаунт ID-ін, тақырыпты және тұрақты мәтінді жібереді. ЖСН немесе қосымша жеке мәлімет жіберілмейді. Жауапты Қолдау орталығынан көресіз.',
+      deletionRequestButton: 'Жою мүмкіндігін қарастыруды сұрау',
+      deletionRequestConfirm: 'Аккаунтты жою мүмкіндігін қарастыру туралы өтініш жіберілсін бе? Бұл әрекет деректерді жоймайды.',
+      deletionRequestWorking: 'Қолдау орталығына өтініш жіберілуде…',
+      deletionRequestSuccess: 'Өтініш жіберілді. Ешбір дерек жойылған жоқ. Жауапты Қолдау орталығынан көріңіз.',
+      deletionRequestFailed: 'Өтініш жіберілмеді. Аккаунтқа қайта кіріп, кейінірек көріңіз.',
+      deletionSupportLink: 'Қолдау орталығындағы өтініштерімді ашу',
+      deletionRequestSubject: 'Аккаунтты жою туралы өтініш',
+      deletionRequestBody: 'Аккаунтымды жою мүмкіндігін қарастыруыңызды сұраймын. Жауапты қорғалған қолдау бетінде күтемін.'
     },
     ru: {
       brand: 'Правовой тренажёр', home: '← На главную', title: 'Облачный аккаунт',
@@ -120,7 +130,17 @@
       exportTitle: 'Скачать данные аккаунта',
       exportIntro: 'В файл войдут подтверждённая электронная почта, облачные ответы на кейсы, учебная позиция и результаты пробных экзаменов в Академии, а также разрешённые настройки оформления. ИИН и ФИО, локальные записи браузера, избранное и черновики не включаются. Файл скачивается на это устройство; храните его конфиденциально.',
       exportButton: 'Скачать облачные данные', exportWorking: 'Читаем данные аккаунта…',
-      exportSuccess: 'Файл экспорта скачан.', exportFailed: 'Не удалось выполнить экспорт. Войдите в аккаунт и проверьте соединение.'
+      exportSuccess: 'Файл экспорта скачан.', exportFailed: 'Не удалось выполнить экспорт. Войдите в аккаунт и проверьте соединение.',
+      deletionRequestTitle: 'Запрос на рассмотрение удаления аккаунта',
+      deletionRequestIntro: 'Этот запрос не удаляет аккаунт или учебные данные. В защищённую очередь поддержки поступят ID аккаунта, тема и фиксированный текст. ИИН и дополнительные личные сведения не отправляются. Ответ появится в Центре поддержки.',
+      deletionRequestButton: 'Запросить рассмотрение удаления',
+      deletionRequestConfirm: 'Отправить запрос на рассмотрение удаления аккаунта? Это действие не удаляет данные.',
+      deletionRequestWorking: 'Отправляем запрос в Центр поддержки…',
+      deletionRequestSuccess: 'Запрос отправлен. Данные не удалены. Ответ можно прочитать в Центре поддержки.',
+      deletionRequestFailed: 'Не удалось отправить запрос. Войдите в аккаунт и попробуйте позже.',
+      deletionSupportLink: 'Открыть мои запросы в Центре поддержки',
+      deletionRequestSubject: 'Запрос о рассмотрении удаления аккаунта',
+      deletionRequestBody: 'Прошу рассмотреть удаление моего аккаунта. Жду ответ в защищённом разделе поддержки.'
     },
     en: {
       brand: 'Legal learning platform', home: '← Home', title: 'Cloud account',
@@ -180,7 +200,17 @@
       exportTitle: 'Download account data',
       exportIntro: 'The file includes your confirmed email, cloud case answers, Academy course positions and practice exam results, and allowlisted appearance preferences. It excludes IIN and names, browser-only records, bookmarks, and drafts. The file downloads to this device; keep it private.',
       exportButton: 'Download cloud data', exportWorking: 'Reading account data…',
-      exportSuccess: 'The export file was downloaded.', exportFailed: 'Could not export data. Sign in and check your connection.'
+      exportSuccess: 'The export file was downloaded.', exportFailed: 'Could not export data. Sign in and check your connection.',
+      deletionRequestTitle: 'Request account deletion review',
+      deletionRequestIntro: 'This request does not delete your account or learning data. It sends your account ID, a topic, and fixed text to the protected support queue. No IIN or additional personal details are sent. Replies appear in the Support Center.',
+      deletionRequestButton: 'Request deletion review',
+      deletionRequestConfirm: 'Send a request to review account deletion? This action does not delete any data.',
+      deletionRequestWorking: 'Sending a request to the Support Center…',
+      deletionRequestSuccess: 'Request sent. No data was deleted. Read the reply in the Support Center.',
+      deletionRequestFailed: 'Could not send the request. Sign in again and try later.',
+      deletionSupportLink: 'Open my Support Center requests',
+      deletionRequestSubject: 'Account deletion review request',
+      deletionRequestBody: 'Please review my request to delete my account. I will wait for a reply in the protected support area.'
     }
   };
   const el = id => document.getElementById(id);
@@ -220,6 +250,9 @@
   let syncedDesignUserId = null;
   let exportBusy = false;
   let exportNotice = '';
+  let deletionRequestBusy = false;
+  let deletionRequestNotice = '';
+  let deletionRequestSubmitted = false;
 
   function render() {
     const t = copy[lang];
@@ -247,11 +280,17 @@
     el('accountDataExport').hidden = !ready || !canSyncDesign;
     el('exportAccountData').disabled = exportBusy || busy || !canSyncDesign;
     el('exportStatus').textContent = t[exportNotice] || '';
+    el('accountDeletionRequest').hidden = !ready || !canSyncDesign;
+    el('requestAccountDeletion').disabled = deletionRequestBusy || busy || !canSyncDesign || deletionRequestSubmitted;
+    el('accountDeletionStatus').textContent = t[deletionRequestNotice] || '';
+    el('supportAccountDeletionLink').hidden = !deletionRequestSubmitted;
+    el('supportAccountDeletionLink').href = `support.html?lang=${encodeURIComponent(lang)}`;
     el('password').autocomplete = mode === 'login' ? 'current-password' : 'new-password';
     el('submit').textContent = t[mode];
     el('resend').hidden = !canResend;
     el('forgotPassword').hidden = mode !== 'login';
-    for (const id of ['email', 'password', 'submit', 'resend', 'forgotPassword', 'logout', 'newPassword', 'confirmPassword', 'saveNewPassword']) el(id).disabled = busy;
+    for (const id of ['email', 'password', 'submit', 'resend', 'forgotPassword', 'newPassword', 'confirmPassword', 'saveNewPassword']) el(id).disabled = busy;
+    el('logout').disabled = busy || deletionRequestBusy;
     el('status').textContent = t[notice] || '';
     el('status').dataset.error = String(isError);
     renderSync(t);
@@ -747,6 +786,35 @@
   }
   el('exportAccountData').onclick = exportAccountData;
 
+  async function requestAccountDeletionReview() {
+    if (deletionRequestBusy || deletionRequestSubmitted || !window.confirm(copy[lang].deletionRequestConfirm)) return;
+    deletionRequestBusy = true;
+    deletionRequestNotice = 'deletionRequestWorking';
+    render();
+    try {
+      const user = await verifiedSyncUser();
+      const { data, error } = await client.rpc('lc_support_ticket_create', {
+        p_locale: lang,
+        p_category: 'account',
+        p_subject: copy[lang].deletionRequestSubject,
+        p_body: copy[lang].deletionRequestBody
+      });
+      if (error) throw error;
+      const row = Array.isArray(data) ? data[0] : data;
+      if (!row?.ticket_id) throw new Error('request_not_created');
+      const latestUser = await verifiedSyncUser();
+      if (latestUser.id !== user.id) throw new Error('account_changed');
+      deletionRequestSubmitted = true;
+      deletionRequestNotice = 'deletionRequestSuccess';
+    } catch {
+      deletionRequestNotice = 'deletionRequestFailed';
+    } finally {
+      deletionRequestBusy = false;
+      render();
+    }
+  }
+  el('requestAccountDeletion').onclick = requestAccountDeletionReview;
+
   async function init() {
     render();
     try {
@@ -767,6 +835,8 @@
         if (session?.user?.id !== nextSession?.user?.id) {
           syncedDesignUserId = null;
           exportNotice = '';
+          deletionRequestNotice = '';
+          deletionRequestSubmitted = false;
           designSyncNotice = '';
           syncPlan = null;
           syncMeta = null;
