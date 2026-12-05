@@ -5,7 +5,7 @@ Regression: 89 assertions across academy (10), case engine (11), simulator (8), 
 ## Release blockers
 - Confirm CI install, tests, typecheck, build; lock dependencies; browser E2E and accessibility/performance measurements.
 - Isolated backend, backup/restore and migration rehearsal; verify RLS and server auth, MFA, role grants, privacy and Kazakhstan data residency.
-- Preserve and migrate 150 legacy cases with legal review; academy lessons and other reviewed content missing; most formats are catalogs, not working trainers.
+- The v1-next alpha.20 now builds all 150 published legacy cases directly from the canonical KZ/RU and English source files, with catalog consistency checks. The records still need subject-matter/legal editorial review before release; only the multiple-choice flow is functional in this candidate, while the other advertised exercise formats and academy content still need implementation/review.
 - Persistent progress, server-authoritative grading, XP and rating idempotency; exam deadlines and competition integrity.
 - Real moderation, age verification, reports/appeals, privacy and minor safeguards; forum remains closed.
 - Complete localization, shared navigation, mobile testing, PWA install and offline browser tests; public offline materials limited to fallback page.
