@@ -3,9 +3,9 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 const read = path => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
-const [page, portal, adminHtml, adminJs, migration, rollback, worker, privacy] = await Promise.all([
+const [page, portal, adminHtml, adminJs, migration, indexMigration, rollback, worker, privacy] = await Promise.all([
   read('support.html'), read('support-portal.js'), read('admin.html'), read('admin.js'),
-  read('supabase/migrations/20261205133000_admin_support_center.sql'),
+  read('supabase/migrations/20261205133000_admin_support_center.sql'), read('supabase/migrations/20261205140000_support_messages_author_index.sql'),
   read('supabase/rollback/20261205133000_admin_support_center.rollback.sql'), read('sw.js'), read('app.js')
 ]);
 
@@ -51,6 +51,7 @@ test('support storage is private and all database operations are owner- or modul
   assert.match(migration, /v_messages>=200/);
   assert.match(migration, /v_recent>=10/);
   assert.match(migration, /author_kind text not null check \(author_kind in \('requester', 'support'\)\)/);
+  assert.match(indexMigration, /create index support_messages_author_id_idx on lc_admin\.support_messages\(author_id\)/);
   assert.match(migration, /status='closed'[\s\S]*Only a closed ticket can be deleted/);
   assert.match(migration, /drop constraint audit_events_action_check/);
   assert.match(migration, /support\.ticket_deleted/);
