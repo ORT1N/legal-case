@@ -69,7 +69,7 @@ test('case draft UI only uses guarded draft RPCs and has no publication path', (
   assert.match(html, /id="caseDraftWorkspace"[^>]*hidden/);
   for (const field of ['caseDraftCategory','caseDraftLaw','caseDraftLocaleTabs','caseDraftTitleText','caseDraftDescription','caseDraftOption0','caseDraftExplanation','caseDraftReadinessStatus','caseDraftReadinessLocales','caseDraftPreviewHeading']) assert.match(html, new RegExp(`id="${field}"`));
   assert.match(script, /summarizeCaseDraftReadiness/);
-  assert.match(html, /case-draft-readiness-1/);
+  assert.match(html, /backup-center-1/);
   assert.doesNotMatch(html, /id="caseDraftPayload"/);
   const block = script.slice(script.indexOf('let caseDraftBackFocus'), script.indexOf('let caseProReviewBackFocus'));
   assert.doesNotMatch(block, /client\.from\(|localStorage|sessionStorage|lc_admin_case_draft_publish/i);

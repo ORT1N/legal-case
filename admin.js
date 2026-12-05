@@ -150,7 +150,7 @@
   Object.assign(copy.kk, { platformReviewTitle:'Платформа конфигурациясын шолу',platformReviewIntro:'Жария сайттың ревизиясы, тілдері және PWA shell тексеріледі. Бұл тек оқу құралы: жүйе параметрлерін өзгертпейді және пайдаланушы деректерін оқымайды.',platformReviewOpen:'Платформа конфигурациясын тексеру',platformReviewClose:'Модульдерге оралу',platformReviewRefresh:'Қайта тексеру',platformReviewLoading:'Жария конфигурация тексерілуде…',platformReviewReady:'Жария конфигурация тексерілді.',platformReviewUnavailable:'Құқықты немесе жария конфигурацияны тексеру мүмкін болмады.',platformReviewRevision:'Жарияланған ревизия',platformReviewLanguages:'Басты бет тілдері',platformReviewPwa:'Офлайн shell нұсқасы',platformReviewScope:'Тек тұрақты same-origin жария файлдар оқылады. Supabase кестелері, аккаунттар, ИИН, оқу прогресі, кілттер және құпиялар оқылмайды.' });
   Object.assign(copy.ru, { platformReviewTitle:'Проверка конфигурации платформы',platformReviewIntro:'Проверяются ревизия опубликованного сайта, языки и PWA shell. Это режим чтения: системные настройки не меняются, пользовательские данные не читаются.',platformReviewOpen:'Проверить конфигурацию платформы',platformReviewClose:'К модулям',platformReviewRefresh:'Проверить снова',platformReviewLoading:'Проверяем публичную конфигурацию…',platformReviewReady:'Публичная конфигурация проверена.',platformReviewUnavailable:'Не удалось проверить право доступа или публичную конфигурацию.',platformReviewRevision:'Опубликованная ревизия',platformReviewLanguages:'Языки главной страницы',platformReviewPwa:'Версия офлайн shell',platformReviewScope:'Читаются только фиксированные публичные файлы того же сайта. Таблицы Supabase, аккаунты, ИИН, учебный прогресс, ключи и секреты не читаются.' });
   Object.assign(copy.en, { platformReviewTitle:'Platform configuration review',platformReviewIntro:'Checks the published site revision, languages, and PWA shell. This is read-only: it does not change system settings or read user data.',platformReviewOpen:'Review platform configuration',platformReviewClose:'Back to modules',platformReviewRefresh:'Check again',platformReviewLoading:'Checking public configuration…',platformReviewReady:'Public configuration was checked.',platformReviewUnavailable:'Could not verify module access or public configuration.',platformReviewRevision:'Published revision',platformReviewLanguages:'Homepage languages',platformReviewPwa:'Offline shell version',platformReviewScope:'Reads only fixed public same-origin files. It does not read Supabase tables, accounts, IIN, learning progress, keys, or secrets.' });
-  const operationalModuleSlugs = new Set(['admin-dashboard', 'user-management', 'session-control', 'support-center', 'translation-center', 'audit-center', 'notification-center', 'maintenance-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'case-pro-management', 'academy-management', 'campus-management', 'university-management', 'exam-management', 'certificate-center', 'legal-ai-control', 'resource-control', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management', 'access-center', 'news-center', 'media-library', 'arena-management', 'feature-control', 'platform-settings', 'moderation-center']);
+  const operationalModuleSlugs = new Set(['admin-dashboard', 'user-management', 'session-control', 'support-center', 'translation-center', 'audit-center', 'notification-center', 'maintenance-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'case-pro-management', 'academy-management', 'campus-management', 'university-management', 'exam-management', 'certificate-center', 'legal-ai-control', 'resource-control', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management', 'access-center', 'news-center', 'media-library', 'arena-management', 'feature-control', 'platform-settings', 'moderation-center', 'backup-center']);
   operationalModuleSlugs.add('analytics-center');
   const groups = [
     ['groupOverview',['admin-dashboard']],
@@ -219,6 +219,9 @@
   Object.assign(copy.kk, { caseDraftReadinessTitle:'Толтыруды тексеру',caseDraftReadinessNote:'Бұл тек өрістердің толтырылуын тексереді, заңдық дәлдікті емес. Черновик жарияланбайды.',caseDraftReadinessSummary:'{ready} / 3 тілдің мәтін өрістері толық.',caseDraftFieldsComplete:'Өрістер толтырылған',caseDraftFieldsIncomplete:'Толтыру керек',caseDraftMissingPrefix:'Бос өрістер: ',caseDraftCommonLabel:'Ортақ өрістер',caseDraftCommonComplete:'Санат, құқықтық негіз және формат толтырылған.',caseDraftCommonIncomplete:'Толтыру керек: ',caseDraftMissingOptions:'Жауап нұсқалары' });
   Object.assign(copy.ru, { caseDraftReadinessTitle:'Проверка заполнения',caseDraftReadinessNote:'Проверяется только заполненность полей, а не юридическая точность. Черновик остаётся неопубликованным.',caseDraftReadinessSummary:'Текст заполнен на {ready} из 3 языков.',caseDraftFieldsComplete:'Поля заполнены',caseDraftFieldsIncomplete:'Нужно заполнить',caseDraftMissingPrefix:'Пустые поля: ',caseDraftCommonLabel:'Общие поля',caseDraftCommonComplete:'Категория, правовая основа и формат указаны.',caseDraftCommonIncomplete:'Нужно заполнить: ',caseDraftMissingOptions:'Варианты ответа' });
   Object.assign(copy.en, { caseDraftReadinessTitle:'Completeness check',caseDraftReadinessNote:'This checks whether fields are filled in, not legal accuracy. The draft remains unpublished.',caseDraftReadinessSummary:'Text fields are complete in {ready} of 3 languages.',caseDraftFieldsComplete:'Fields complete',caseDraftFieldsIncomplete:'Needs content',caseDraftMissingPrefix:'Missing: ',caseDraftCommonLabel:'Shared fields',caseDraftCommonComplete:'Category, legal basis, and exercise format are set.',caseDraftCommonIncomplete:'Complete: ',caseDraftMissingOptions:'Answer options' });
+  Object.assign(copy.kk, { backupCenterTitle:'Дерекқордың сақтық көшірмесі және қалпына келтіру',backupCenterIntro:'Сақтық көшірме жөніндегі қауіпсіз нұсқаулық. Бұл панель көшірме жасамайды, жүктемейді және қалпына келтірмейді.',backupCenterOpen:'Сақтық көшірме нұсқаулығы',backupCenterClose:'Модульдерге',backupCenterStatus:'Сайт жоба тарифін және көшірмелер күйін көрмейді. Оларды Supabase ішінде тексеріңіз.',backupCenterDashboardLink:'Сақтық көшірмелер бөлімін ашу',backupCenterDocsLink:'Supabase ресми нұсқаулығы',backupCenterDaily:'Автоматты күнделікті көшірмелер ақылы жоспарларда қолжетімді; сақтау мерзімі жоспарға байланысты.',backupCenterManual:'Тегін жоспар үшін Supabase CLI арқылы қолмен экспорт жасап, көшірмені жобадан тыс сақтауды ұсынады.',backupCenterDumpLimits:'CLI дерекқор экспорты Auth және Storage схемаларын қамтымайды. Storage нысандарын бөлек сақтау керек; дерекқор файлы аккаунттар мен жүктелген файлдарды өздігінен қалпына келтірмейді.',backupCenterRestore:'Қалпына келтіру ағымдағы деректерді ауыстырып, жобаны уақытша қолжетімсіз етуі мүмкін. Алдымен бөлек жоба не ортада тексеріңіз.',backupCenterSecrets:'Дерекқор құпиясөзін немесе қолжетімділік токенін осы сайтқа, GitHub-қа не чатқа енгізбеңіз. Панель оларды сұрамайды және сақтамайды.',backupCenterLinkUnavailable:'Жоба сілтемесін қауіпсіз анықтау мүмкін болмады. Supabase Dashboard ішінен сақтық көшірме бөлімін қолмен ашыңыз.' });
+  Object.assign(copy.ru, { backupCenterTitle:'Резервирование базы и восстановление',backupCenterIntro:'Безопасная памятка по резервированию. Эта панель не создаёт, не загружает и не восстанавливает копии.',backupCenterOpen:'Памятка по резервированию',backupCenterClose:'К модулям',backupCenterStatus:'Сайт не видит тариф проекта и состояние резервных копий. Проверьте их в Supabase.',backupCenterDashboardLink:'Открыть раздел резервных копий',backupCenterDocsLink:'Официальная инструкция Supabase',backupCenterDaily:'Автоматические ежедневные копии доступны на платных планах; сроки хранения зависят от плана.',backupCenterManual:'Для бесплатного плана Supabase рекомендует ручной экспорт через CLI и хранение копии вне проекта.',backupCenterDumpLimits:'Экспорт базы через CLI не включает схемы Auth и Storage. Объекты Storage нужно сохранять отдельно; файл базы сам по себе не восстанавливает учётные записи и загруженные файлы.',backupCenterRestore:'Восстановление может заменить текущие данные и временно сделать проект недоступным. Сначала проверяйте копию в отдельном проекте или среде.',backupCenterSecrets:'Не вводите пароль базы или токен доступа в этот сайт, GitHub или чат. Панель резервирования их не запрашивает и не хранит.',backupCenterLinkUnavailable:'Не удалось безопасно определить ссылку проекта. Откройте резервирование через Supabase Dashboard вручную.' });
+  Object.assign(copy.en, { backupCenterTitle:'Database backup and restore',backupCenterIntro:'Safe backup guidance. This panel does not create, download, or restore backups.',backupCenterOpen:'Backup guidance',backupCenterClose:'Back to modules',backupCenterStatus:'This site cannot see the project plan or backup status. Check them in Supabase.',backupCenterDashboardLink:'Open database backups',backupCenterDocsLink:'Official Supabase guide',backupCenterDaily:'Automatic daily backups are available on paid plans; retention depends on the plan.',backupCenterManual:'For the Free plan, Supabase recommends manual CLI exports and keeping a copy outside the project.',backupCenterDumpLimits:'CLI database dumps exclude the Auth and Storage schemas. Storage objects must be backed up separately; a database file alone cannot restore user accounts or uploaded files.',backupCenterRestore:'Restoring may replace current data and make the project temporarily unavailable. Test a copy in a separate project or environment first.',backupCenterSecrets:'Do not enter the database password or access token in this site, GitHub, or chat. This panel never requests or stores them.',backupCenterLinkUnavailable:'The project link could not be determined safely. Open the backups page manually from Supabase Dashboard.' });
   function t(key) { return statusCopy[lang]?.[key] || copy[lang][key] || copy.ru[key] || key; }
   function createAdminIcon(name, size = 20) {
     const icons = window.LEGAL_CASE_ICONS;
@@ -578,6 +581,15 @@
       action.textContent = t('moderationReviewOpen');
       action.dataset.moduleAction = 'moderation-center';
       action.addEventListener('click', () => openModerationReview(action));
+      card.append(action);
+    }
+    if (module.slug === 'backup-center') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.textContent = t('backupCenterOpen');
+      action.dataset.moduleAction = 'backup-center';
+      action.addEventListener('click', () => void openBackupCenter(action));
       card.append(action);
     }
     if (module.slug === 'case-pro-management') {
@@ -3782,6 +3794,33 @@
     byId('moduleNotice').hidden = false;
     (moderationReviewBackFocus?.isConnected ? moderationReviewBackFocus : byId('refreshModules')).focus();
   }
+  let backupCenterBackFocus = null;
+  let backupCenterCore = null;
+  async function openBackupCenter(button) {
+    if (!activeModules.some(module => module.slug === 'backup-center')) return;
+    backupCenterBackFocus = button;
+    byId('moduleGroups').hidden = true;
+    byId('moduleNotice').hidden = true;
+    document.querySelectorAll('.panel').forEach(panel => { panel.hidden = true; });
+    byId('backupCenterPanel').hidden = false;
+    byId('closeBackupCenter').focus();
+    const dashboardLink = byId('backupCenterDashboardLink');
+    dashboardLink.hidden = true;
+    byId('backupCenterLinkUnavailable').hidden = true;
+    try {
+      if (!backupCenterCore) backupCenterCore = await import('./admin-backup-center-core.mjs');
+      dashboardLink.href = backupCenterCore.supabaseBackupDashboardUrl(window.LEGAL_CASE_CLOUD_CONFIG?.projectUrl);
+      dashboardLink.hidden = false;
+    } catch {
+      byId('backupCenterLinkUnavailable').hidden = false;
+    }
+  }
+  function closeBackupCenter() {
+    byId('backupCenterPanel').hidden = true;
+    byId('moduleGroups').hidden = false;
+    byId('moduleNotice').hidden = false;
+    (backupCenterBackFocus?.isConnected ? backupCenterBackFocus : byId('refreshModules')).focus();
+  }
   function renderModerationReview(summary) {
     const rows = [
       ['moderationReviewTotal', summary.published], ['moderationReviewIin', summary.iinSignals],
@@ -4048,6 +4087,7 @@
     byId('caseReviewRefresh').addEventListener('click', loadCaseReview);
     byId('closeModerationReview').addEventListener('click', closeModerationReview);
     byId('moderationReviewRefresh').addEventListener('click', loadModerationReview);
+    byId('closeBackupCenter').addEventListener('click', closeBackupCenter);
     byId('caseReviewSearch').addEventListener('input', renderCaseReview);
     byId('closeCaseDraftWorkspace').addEventListener('click', closeCaseDraftWorkspace);
     byId('caseDraftForm').addEventListener('submit', saveCaseDraft);
