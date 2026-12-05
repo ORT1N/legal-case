@@ -56,7 +56,7 @@ test('Academy review is permission gated and does not read private learner recor
   const script = read('admin.js');
   const css = read('admin.css');
   const migration = read('supabase/migrations/20261202140000_admin_module_access.sql');
-  const code = script.slice(script.indexOf('let academyReviewBackFocus'), script.indexOf('function openSystemHealth'));
+  const code = script.slice(script.indexOf('let academyReviewBackFocus'), script.indexOf('let caseReviewBackFocus'));
   assert.match(migration, /'academy-management'/);
   assert.match(script, /activeModules\.some\(module => module\.slug === 'academy-management'\)/);
   assert.match(code, /client\.rpc\('lc_my_admin_modules'\)/);

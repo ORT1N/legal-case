@@ -48,7 +48,7 @@ test('Legal Code Center appears only with server-verified module access and read
   const script = read('admin.js');
   const css = read('admin.css');
   const migration = read('supabase/migrations/20261202140000_admin_module_access.sql');
-  const moduleCode = script.slice(script.indexOf('let legalCodeBackFocus'), script.indexOf('function openSystemHealth'));
+  const moduleCode = script.slice(script.indexOf('let legalCodeBackFocus'), script.indexOf('let academyReviewBackFocus'));
 
   assert.match(migration, /'legal-code-center'/);
   assert.match(script, /'legal-code-center'/);

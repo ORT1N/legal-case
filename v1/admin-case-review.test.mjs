@@ -44,7 +44,7 @@ test('published case catalog report agrees with the live public dataset', () => 
 
 test('case management review rechecks the server permission and reads public catalog only', () => {
   const script = read('admin.js');
-  const block = script.slice(script.indexOf('let caseReviewBackFocus'), script.indexOf('function openSystemHealth', script.indexOf('let caseReviewBackFocus')));
+  const block = script.slice(script.indexOf('let caseReviewBackFocus'), script.indexOf('let caseDraftBackFocus', script.indexOf('let caseReviewBackFocus')));
   assert.match(script, /module\.slug === 'case-management'/);
   assert.match(block, /client\.rpc\('lc_my_admin_modules'\)/);
   assert.match(block, /module\.slug === 'case-management'/);
