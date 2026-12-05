@@ -33,6 +33,9 @@
   Object.assign(copy.kk, { notificationEdit:'Хабарды өңдеу',notificationArchiveConfirm:'Хабарды келушілерден жасырып, мұрағаттайсыз ба?' });
   Object.assign(copy.ru, { notificationEdit:'Изменить сообщение',notificationArchiveConfirm:'Скрыть сообщение от посетителей и переместить в архив?' });
   Object.assign(copy.en, { notificationEdit:'Edit message',notificationArchiveConfirm:'Hide this message from visitors and archive it?' });
+  Object.assign(copy.kk, { maintenanceOpen:'Жұмыс кестесі',maintenanceTitle:'Жоспарлы жұмыстар',maintenanceIntro:'Мұнда келушілерге жоспарлы жұмыстар туралы хабарлама жариялауға болады. Бұл сайтты өшірмейді және қызметтің қолжетімділігін өзгертпейді.',maintenanceEmpty:'Жоспарлы жұмыстар туралы хабарлама әлі жоқ.',maintenancePublishConfirm:'Үш тілдегі жоспарлы жұмыс хабарламасын сайтқа кіргендерге жариялайсыз ба?' });
+  Object.assign(copy.ru, { maintenanceOpen:'Плановые работы',maintenanceTitle:'Плановые работы',maintenanceIntro:'Здесь можно опубликовать посетителям сообщение о плановых работах. Этот инструмент не отключает сайт и не меняет доступность сервисов.',maintenanceEmpty:'Сообщений о плановых работах пока нет.',maintenancePublishConfirm:'Опубликовать сообщение о плановых работах на трёх языках для посетителей сайта?' });
+  Object.assign(copy.en, { maintenanceOpen:'Planned work',maintenanceTitle:'Planned work notices',maintenanceIntro:'Publish a notice about planned work for visitors. This tool does not take the site offline or change service availability.',maintenanceEmpty:'There are no planned work notices yet.',maintenancePublishConfirm:'Publish this planned work notice in all three languages for site visitors?' });
   Object.assign(copy.kk, { setupMfa:'Аутентификаторды баптау' });
   Object.assign(copy.ru, { setupMfa:'Настроить приложение-аутентификатор' });
   Object.assign(copy.en, { setupMfa:'Set up authenticator app' });
@@ -126,7 +129,7 @@
   Object.assign(copy.kk, { caseProReviewTitle:'CASE PRO қамтуын тексеру',caseProReviewIntro:'Жария кейстерге CASE PRO қолжетімділігін, үш тілді мәтіндерді, сақтау шекарасын және офлайн файлдарды тексереді. Бұл құрал материалды өзгертпейді және құқықтық дұрыстықты бағаламайды.',caseProReviewOpen:'CASE PRO шолуы',caseProReviewClose:'Модульдерге оралу',caseProReviewRefresh:'Қайта тексеру',caseProReviewLoading:'CASE PRO ашық файлдары тексерілуде…',caseProReviewReady:'CASE PRO қамтуын тексеру аяқталды.',caseProReviewIncomplete:'Кейбір CASE PRO қамту көрсеткіштері орындалмады.',caseProReviewUnavailable:'Модуль құқығын немесе CASE PRO ашық файлдарын тексеру мүмкін болмады.',caseProCatalog:'Жарияланған кейстер бумасы',caseProEnglish:'Ағылшын аудармалары',caseProHomepageCount:'Басты беттегі көрсеткіш пен бума',caseProGuided:'Кезеңдік талдау',caseProDocuments:'Құжат тапсырмасы',caseProBranches:'Тармақталған тапсырмалар',caseProPrivacy:'Жергілікті сақтау және шектеулер',caseProOffline:'Офлайн қабық файлдары',caseProSourceBounds:'Ашық файлдардың көлемі',caseProReviewScope:'Алдымен сервер модуль құқығын тексереді. Тек көлемі шектелген ашық сайт файлдары есептеледі; аккаунттар, ЖСН, оқу прогресі, жазбалар және Supabase кестелері оқылмайды.' });
   Object.assign(copy.ru, { caseProReviewTitle:'Проверка покрытия CASE PRO',caseProReviewIntro:'Проверяет, для скольких опубликованных кейсов доступны упражнения CASE PRO, а также языки, границы хранения и офлайн-файлы. Инструмент ничего не меняет и не оценивает юридическую точность.',caseProReviewOpen:'Обзор CASE PRO',caseProReviewClose:'К модулям',caseProReviewRefresh:'Проверить снова',caseProReviewLoading:'Проверяем открытые файлы CASE PRO…',caseProReviewReady:'Проверка покрытия CASE PRO завершена.',caseProReviewIncomplete:'Некоторые показатели покрытия CASE PRO не выполнены.',caseProReviewUnavailable:'Не удалось проверить право модуля или открытые файлы CASE PRO.',caseProCatalog:'Опубликованный каталог в сборке',caseProEnglish:'Английские переводы кейсов',caseProHomepageCount:'Счётчик главной и каталог',caseProGuided:'Пошаговый разбор',caseProDocuments:'Документная практика',caseProBranches:'Разветвлённые задания',caseProPrivacy:'Локальное хранение и ограничения',caseProOffline:'Файлы офлайн-оболочки',caseProSourceBounds:'Размер открытых файлов',caseProReviewScope:'Сначала сервер проверяет право на модуль. Затем анализируются только ограниченные открытые файлы сайта; аккаунты, ИИН, прогресс, заметки и таблицы Supabase не читаются.' });
   Object.assign(copy.en, { caseProReviewTitle:'CASE PRO coverage review',caseProReviewIntro:'Checks how many published cases have CASE PRO exercises, as well as locales, storage boundaries, and offline assets. It does not change content or assess legal accuracy.',caseProReviewOpen:'Review CASE PRO',caseProReviewClose:'Back to modules',caseProReviewRefresh:'Check again',caseProReviewLoading:'Checking public CASE PRO files…',caseProReviewReady:'CASE PRO coverage review is complete.',caseProReviewIncomplete:'Some CASE PRO coverage indicators did not pass.',caseProReviewUnavailable:'Could not verify module access or public CASE PRO files.',caseProCatalog:'Published cases in the bundle',caseProEnglish:'English case translations',caseProHomepageCount:'Homepage count vs. bundle',caseProGuided:'Step-by-step analysis',caseProDocuments:'Document exercise',caseProBranches:'Branching exercises',caseProPrivacy:'Local storage and limits',caseProOffline:'Offline-shell assets',caseProSourceBounds:'Public source size',caseProReviewScope:'The server checks the module grant first. Only bounded public site files are analyzed; accounts, IIN, progress, notes, and Supabase tables are not read.' });
-  const operationalModuleSlugs = new Set(['admin-dashboard', 'user-management', 'translation-center', 'audit-center', 'notification-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'case-pro-management', 'academy-management', 'campus-management', 'university-management', 'exam-management', 'certificate-center', 'legal-ai-control', 'resource-control', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management', 'access-center', 'news-center', 'media-library', 'arena-management']);
+  const operationalModuleSlugs = new Set(['admin-dashboard', 'user-management', 'translation-center', 'audit-center', 'notification-center', 'maintenance-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'case-pro-management', 'academy-management', 'campus-management', 'university-management', 'exam-management', 'certificate-center', 'legal-ai-control', 'resource-control', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management', 'access-center', 'news-center', 'media-library', 'arena-management']);
   operationalModuleSlugs.add('analytics-center');
   const groups = [
     ['groupOverview',['admin-dashboard']],
@@ -261,6 +264,7 @@
     document.querySelectorAll('[data-copy]').forEach(node => { node.textContent = t(node.dataset.copy); });
     document.querySelectorAll('[data-copy-label]').forEach(node => { node.setAttribute('aria-label', t(node.dataset.copyLabel)); });
     document.querySelectorAll('[data-copy-placeholder]').forEach(node => { node.setAttribute('placeholder', t(node.dataset.copyPlaceholder)); });
+    setNotificationMode(notificationMode);
     document.querySelectorAll('[data-lang]').forEach(button => {
       const active = button.dataset.lang === lang;
       button.setAttribute('aria-pressed', String(active));
@@ -421,6 +425,15 @@
       action.textContent = t('notificationOpen');
       action.dataset.moduleAction = 'notification-center';
       action.addEventListener('click', () => openNotificationCenter(action));
+      card.append(action);
+    }
+    if (module.slug === 'maintenance-center') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.textContent = t('maintenanceOpen');
+      action.dataset.moduleAction = 'maintenance-center';
+      action.addEventListener('click', () => openNotificationCenter(action, 'maintenance'));
       card.append(action);
     }
     if (module.slug === 'audit-center') {
@@ -2908,20 +2921,29 @@
   let notificationBackFocus = null;
   let notificationRows = [];
   let notificationBusy = false;
+  let notificationMode = 'site';
+  function setNotificationMode(mode) {
+    notificationMode = mode === 'maintenance' ? 'maintenance' : 'site';
+    byId('notificationTitle').textContent = t(notificationMode === 'maintenance' ? 'maintenanceTitle' : 'notificationTitle');
+    byId('notificationIntro').textContent = t(notificationMode === 'maintenance' ? 'maintenanceIntro' : 'notificationIntro');
+  }
   function showNotificationPanel(panelId) {
     document.querySelectorAll('#dashboardView [id$="Panel"]').forEach(panel => { panel.hidden = true; });
     byId('moduleGroups').hidden = true;
     byId('moduleNotice').hidden = true;
     byId(panelId).hidden = false;
   }
-  function openNotificationCenter(button) {
+  function openNotificationCenter(button, mode = 'site') {
+    setNotificationMode(mode);
     notificationBackFocus = button;
     showNotificationPanel('notificationPanel');
+    setNotificationForm(null);
     byId('notificationTitleKk').focus();
     loadNotifications();
   }
   function closeNotificationCenter() {
     byId('notificationPanel').hidden = true;
+    setNotificationMode('site');
     byId('moduleGroups').hidden = false;
     byId('moduleNotice').hidden = false;
     notificationBackFocus?.focus();
@@ -2939,7 +2961,7 @@
   function renderNotifications() {
     const list = byId('notificationList');
     list.replaceChildren();
-    if (!notificationRows.length) { const empty=document.createElement('li'); empty.textContent=t('notificationEmpty'); list.append(empty); return; }
+    if (!notificationRows.length) { const empty=document.createElement('li'); empty.textContent=t(notificationMode === 'maintenance' ? 'maintenanceEmpty' : 'notificationEmpty'); list.append(empty); return; }
     for (const row of notificationRows) {
       const item=document.createElement('li'); item.className='health-row';
       const title=row[`title_${lang}`] || row.title_ru;
@@ -2952,13 +2974,13 @@
   async function loadNotifications() {
     if (notificationBusy || !client) return;
     notificationBusy=true; byId('notificationStatus').textContent=t('notificationLoading');
-    try { const {data,error}=await client.rpc('lc_admin_notification_list'); if(error) throw error; notificationRows=Array.isArray(data)?data:[]; renderNotifications(); byId('notificationStatus').textContent=t('notificationLoaded'); }
+    try { const {data,error}=await client.rpc(notificationMode === 'maintenance' ? 'lc_admin_maintenance_notice_list' : 'lc_admin_notification_list'); if(error) throw error; notificationRows=Array.isArray(data)?data:[]; renderNotifications(); byId('notificationStatus').textContent=t('notificationLoaded'); }
     catch { byId('notificationStatus').textContent=t('notificationError'); }
     finally { notificationBusy=false; }
   }
   async function saveNotification(action, selectedRow=null) {
     if (notificationBusy || !client) return;
-    if (action==='publish' && !window.confirm(t('notificationPublishConfirm'))) return;
+    if (action==='publish' && !window.confirm(t(notificationMode === 'maintenance' ? 'maintenancePublishConfirm' : 'notificationPublishConfirm'))) return;
     if (action==='archive' && !window.confirm(t('notificationArchiveConfirm'))) return;
     const row=selectedRow;
     const input=id=>byId(id).value;
@@ -2968,7 +2990,7 @@
     const revision=row?.revision ?? (input('notificationRevision')?Number(input('notificationRevision')):null);
     const args={p_id:id,p_expected_revision:revision,p_title_kk:value('notificationTitleKk','title_kk'),p_title_ru:value('notificationTitleRu','title_ru'),p_title_en:value('notificationTitleEn','title_en'),p_body_kk:value('notificationBodyKk','body_kk'),p_body_ru:value('notificationBodyRu','body_ru'),p_body_en:value('notificationBodyEn','body_en'),p_severity:row?.severity || input('notificationSeverity'),p_link_path:row?.link_path ?? (input('notificationLink').trim()||null),p_starts_at:row?.starts_at || toIso('notificationStarts'),p_ends_at:row?.ends_at || toIso('notificationEnds'),p_action:action};
     notificationBusy=true; byId('notificationStatus').textContent=t('notificationLoading');
-    try { const {error}=await client.rpc('lc_admin_notification_save',args); if(error) throw error; byId('notificationStatus').textContent=t(action==='publish'?'notificationPublished':action==='archive'?'notificationArchived':'notificationSaved'); setNotificationForm(null); notificationBusy=false; await loadNotifications(); }
+    try { const {error}=await client.rpc(notificationMode === 'maintenance' ? 'lc_admin_maintenance_notice_save' : 'lc_admin_notification_save',args); if(error) throw error; byId('notificationStatus').textContent=t(action==='publish'?'notificationPublished':action==='archive'?'notificationArchived':'notificationSaved'); setNotificationForm(null); notificationBusy=false; await loadNotifications(); }
     catch (error) { byId('notificationStatus').textContent=String(error?.code)==='40001'?t('notificationConflict'):t('notificationError'); }
     finally { notificationBusy=false; }
   }
