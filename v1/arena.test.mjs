@@ -29,6 +29,10 @@ test('LEGAL ARENA demo is localized, responsive, and clearly not a real competit
   assert.match(js, /button\.textContent = label/);
   assert.match(js, /arenaRoundResultTitle'\)\.focus\(\)/);
   assert.doesNotMatch(js, /fetch\s*\(|XMLHttpRequest|\.submit\s*\(|sessionStorage|localStorage\.setItem\('lc_arena/);
+  assert.match(html, /breadcrumbs-v4\.js/);
+  const breadcrumbs = read('breadcrumbs-v4.js');
+  assert.match(breadcrumbs, /'arena\.html': 'arena'/);
+  for (const label of ['LEGAL ARENA', 'Басты бет', 'Главная', 'Home']) assert.ok(breadcrumbs.includes(label));
 });
 
 test('LEGAL ARENA is available from search, site navigation preferences, footer, and offline shell', () => {
@@ -39,7 +43,7 @@ test('LEGAL ARENA is available from search, site navigation preferences, footer,
   assert.match(read('visual.js'), /arenaLink\.href = `arena\.html\?lang=\$\{language\}`/);
   assert.match(read('visual.js'), /if \(!hasNavPath\('arena\.html'\) && !arenaLink\.isConnected\) nav\.append\(arenaLink\)/);
   const sw = read('sw.js');
-  for (const resource of ['arena.html', 'arena.css?v=2', 'arena.js?v=2', 'arena-core.mjs', 'visual.js?v=design-system-9', 'v130']) assert.ok(sw.includes(resource));
+  for (const resource of ['arena.html', 'arena.css?v=2', 'arena.js?v=2', 'arena-core.mjs', 'breadcrumbs-v4.js', 'visual.js?v=design-system-9', 'v131']) assert.ok(sw.includes(resource));
 });
 
 test('practice questions have complete KZ/RU/EN content and scoring stays in memory', () => {
