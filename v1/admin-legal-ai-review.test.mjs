@@ -50,7 +50,7 @@ test('LEGAL AI CONTROL rechecks its grant and reads only fixed public source fil
   assert.match(html,/admin\.js\?v=admin-support-center-1/);
   assert.match(script,/admin-legal-ai-core\.mjs/);
   const start=script.indexOf('async function loadLegalAiReview');
-  const end=script.indexOf('\n  let resourceReviewBackFocus',start);
+  const end=script.indexOf('\n  async function checkLegalAiRuntime',start);
   assert.ok(start>=0&&end>start);
   assert.match(script.slice(start,end),/client\.rpc\('lc_my_admin_modules'\)/);
   const sourceStart=script.indexOf('async function fetchLegalAiReviewSource');
@@ -59,5 +59,18 @@ test('LEGAL AI CONTROL rechecks its grant and reads only fixed public source fil
   assert.match(script.slice(sourceStart,sourceEnd),/credentials:'omit'/);
   assert.match(script.slice(sourceStart,sourceEnd),/redirect:'error'/);
   assert.doesNotMatch(script.slice(start,end),/api\.openai\.com|functions\.invoke|OPENAI_API_KEY|\.from\(|localStorage|sessionStorage|\.insert\(/i);
+  const runtimeStart=script.indexOf('async function checkLegalAiRuntime');
+  const runtimeEnd=script.indexOf('\n  let resourceReviewBackFocus',runtimeStart);
+  assert.ok(runtimeStart>=0&&runtimeEnd>runtimeStart);
+  const runtime=script.slice(runtimeStart,runtimeEnd);
+  assert.match(runtime,/client\.rpc\('lc_my_admin_modules'\)/);
+  assert.match(runtime,/client\.functions\.invoke\('legal-ai', \{ body: \{ action: 'status', locale: lang \} \}\)/);
+  assert.match(runtime,/module\.slug === 'legal-ai-control'/);
+  assert.doesNotMatch(runtime,/OPENAI_API_KEY|api\.openai\.com|action: ['"]ask|\.from\(|localStorage|sessionStorage|\.insert\(/i);
+  assert.match(html,/id="legalAiRuntimeCheck"/);
+  assert.match(html,/aiRuntimeScope/);
   for(const locale of ['kk','ru','en']) assert.match(script,new RegExp(`Object\\.assign\\(copy\\.${locale}, \\{ aiReviewTitle:`));
+  for(const locale of ['kk','ru','en']) {
+    assert.match(script,new RegExp(`Object\\.assign\\(copy\\.${locale}, \\{ aiReviewTitle:[^\\n]*aiRuntimeButton:`));
+  }
 });

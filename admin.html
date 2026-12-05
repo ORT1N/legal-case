@@ -26,7 +26,7 @@
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
   <script defer src="admin-analytics-copy.js?v=1"></script>
-  <script defer src="admin.js?v=admin-support-center-1&amp;feature-inventory=1&amp;platform-review=1&amp;moderation=1"></script>
+  <script defer src="admin.js?v=admin-support-center-1&amp;feature-inventory=1&amp;platform-review=1&amp;moderation=1&amp;ai-runtime=1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -430,6 +430,8 @@
           <button id="closeLegalAiReview" class="button secondary" type="button" data-copy="aiReviewClose">К модулям</button>
         </div>
         <div class="health-toolbar"><p id="legalAiReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="legalAiReviewRefresh" class="button secondary" type="button" data-copy="aiReviewRefresh">Проверить снова</button></div>
+        <div class="health-toolbar"><p id="legalAiRuntimeStatus" class="muted" role="status" aria-live="polite"></p><button id="legalAiRuntimeCheck" class="button secondary" type="button" data-copy="aiRuntimeButton">Проверить состояние</button></div>
+        <p class="muted small" data-copy="aiRuntimeScope">Кнопка делает один аутентифицированный запрос к Supabase Edge Function. Она не отправляет вопрос в OpenAI, не расходует его токены и не читает ключ; один вызов может учитываться в лимите Supabase.</p>
         <ul id="legalAiReviewMetrics" class="health-list" aria-live="polite"></ul>
         <p class="muted small" data-copy="aiScope">Проверяются только три публичные страницы, клиентский скрипт и доступный исходный код обработчика. Значение/наличие API-ключа, среда Supabase и фактическая доступность API не проверяются.</p>
       </section>
