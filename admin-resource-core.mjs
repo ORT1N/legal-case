@@ -24,7 +24,7 @@ export function summarizeResources({ worker = '', manifest = '', origin = 'https
     && manifestData.scope === './'
     && ['standalone', 'minimal-ui', 'fullscreen', 'browser'].includes(manifestData.display)
     && Array.isArray(manifestData.icons) && manifestData.icons.some(icon => typeof icon.src === 'string' && icon.src.startsWith('./')));
-  const networkOnly = /const NETWORK_ONLY\s*=\s*\/\(\?:\^\|\\\/\)\(\?:admin\|cloud-auth\)/i.test(worker);
+  const networkOnly = /const NETWORK_ONLY\s*=\s*\/\(\?:\^\|\\\/\)\(\?:admin\|cloud-auth\|support\)/i.test(worker);
   const noPrivateCache = privateRoutesCached.length === 0
     && !/service_role|secret_key|localStorage|sessionStorage|indexedDB|v1_case_progress|auth\.getSession\(/i.test(worker);
   const publicOffline = REQUIRED_PUBLIC_ROUTES.length - missingRoutes.length;

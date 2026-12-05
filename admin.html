@@ -26,7 +26,7 @@
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
   <script defer src="admin-analytics-copy.js?v=1"></script>
-  <script defer src="admin.js?v=admin-session-control-1"></script>
+  <script defer src="admin.js?v=admin-support-center-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -465,6 +465,25 @@
         </div>
         <p class="muted small" data-copy="sessionControlScope">Действие затрагивает только другие сеансы вашего аккаунта администратора. Список сессий, токены и чужие аккаунты не просматриваются.</p>
         <div class="health-toolbar"><p id="sessionControlStatus" class="muted" role="status" aria-live="polite"></p><button id="sessionControlAction" class="button secondary" type="button" data-copy="sessionControlAction">Завершить другие сеансы</button></div>
+      </section>
+      <section id="supportCenterPanel" class="panel health-panel" hidden aria-labelledby="supportCenterTitle">
+        <div class="translation-heading">
+          <div><h2 id="supportCenterTitle" data-copy="supportCenterTitle">Обращения в поддержку</h2><p class="muted" data-copy="supportCenterIntro">Показываются только ID аккаунта, тема и сообщения. ИИН и email не запрашиваются; тексты не отправляются по email.</p></div>
+          <button id="closeSupportCenter" class="button secondary" type="button" data-copy="supportCenterClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="supportCenterStatus" class="muted" role="status" aria-live="polite"></p><button id="supportCenterRefresh" class="button secondary" type="button" data-copy="supportCenterOpen">Обновить</button></div>
+        <ul id="adminSupportTicketList" class="health-list support-admin-list"></ul>
+        <section id="adminSupportConversation" class="support-admin-conversation" hidden aria-labelledby="adminSupportConversationTitle">
+          <h3 id="adminSupportConversationTitle"></h3>
+          <p id="adminSupportAccount" class="muted small"></p>
+          <ul id="adminSupportMessages" class="health-list"></ul>
+          <form id="adminSupportReplyForm">
+            <label for="adminSupportReply" data-copy="supportCenterReplyLabel">Ответ поддержки</label>
+            <textarea id="adminSupportReply" rows="4" maxlength="2000" minlength="20" required></textarea>
+            <button class="button secondary" type="submit" data-copy="supportCenterReply">Отправить ответ</button>
+          </form>
+          <button id="adminSupportStatusButton" class="button secondary" type="button" data-copy="supportCenterCloseTicket">Закрыть обращение</button>
+        </section>
       </section>
       <section id="roleCatalogPanel" class="panel health-panel" hidden aria-labelledby="roleCatalogTitle">
         <div class="translation-heading">
