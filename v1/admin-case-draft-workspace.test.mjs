@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import test from 'node:test';
-import { caseToDraftPayload, validateCaseDraftPayload } from '../admin-case-draft-core.mjs';
+import { caseToDraftPayload, summarizeCaseDraftReadiness, validateCaseDraftPayload } from '../admin-case-draft-core.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = file => readFileSync(new URL(file, root), 'utf8');
@@ -35,6 +35,27 @@ test('draft validation rejects invalid options, unexpected keys, and IIN-like se
   assert.equal(validateCaseDraftPayload({ ...valid, law: 'Person 123 456 789 012' }), 'personal-id');
 });
 
+test('draft readiness identifies missing shared and per-language fields without requiring publication', () => {
+  const draft = caseToDraftPayload(sample);
+  const readiness = summarizeCaseDraftReadiness(draft);
+  assert.equal(readiness.complete, false);
+  assert.equal(readiness.completeLocales, 2);
+  assert.deepEqual(readiness.commonMissing, []);
+  assert.deepEqual(readiness.locales.kk, []);
+  assert.deepEqual(readiness.locales.ru, []);
+  assert.deepEqual(readiness.locales.en, ['title', 'desc', 'options', 'explanation']);
+
+  const complete = structuredClone(draft);
+  complete.title.en = 'Title';
+  complete.desc.en = 'Scenario';
+  complete.explanation.en = 'Explanation';
+  complete.options.en = ['A', 'B', 'C', 'D'];
+  assert.equal(summarizeCaseDraftReadiness(complete).complete, true);
+  assert.equal(validateCaseDraftPayload(complete), '');
+  assert.equal(summarizeCaseDraftReadiness({}).completeLocales, 0);
+  assert.deepEqual(summarizeCaseDraftReadiness({}).commonMissing, ['category', 'law', 'formats']);
+});
+
 test('case draft UI only uses guarded draft RPCs and has no publication path', () => {
   const script = read('admin.js');
   const migration = read('supabase/migrations/20261205220728_case_draft_workspace.sql');
@@ -46,7 +67,9 @@ test('case draft UI only uses guarded draft RPCs and has no publication path', (
   assert.match(migration, /revoke all on lc_admin\.case_draft_revisions from public, anon, authenticated/);
   assert.doesNotMatch(migration, /references auth\.users\(id\)/);
   assert.match(html, /id="caseDraftWorkspace"[^>]*hidden/);
-  for (const field of ['caseDraftCategory','caseDraftLaw','caseDraftLocaleTabs','caseDraftTitleText','caseDraftDescription','caseDraftOption0','caseDraftExplanation','caseDraftPreviewHeading']) assert.match(html, new RegExp(`id="${field}"`));
+  for (const field of ['caseDraftCategory','caseDraftLaw','caseDraftLocaleTabs','caseDraftTitleText','caseDraftDescription','caseDraftOption0','caseDraftExplanation','caseDraftReadinessStatus','caseDraftReadinessLocales','caseDraftPreviewHeading']) assert.match(html, new RegExp(`id="${field}"`));
+  assert.match(script, /summarizeCaseDraftReadiness/);
+  assert.match(html, /case-draft-readiness-1/);
   assert.doesNotMatch(html, /id="caseDraftPayload"/);
   const block = script.slice(script.indexOf('let caseDraftBackFocus'), script.indexOf('let caseProReviewBackFocus'));
   assert.doesNotMatch(block, /client\.from\(|localStorage|sessionStorage|lc_admin_case_draft_publish/i);

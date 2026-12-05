@@ -37,6 +37,33 @@ export function validateCaseDraftPayload(payload) {
   return '';
 }
 
+export function summarizeCaseDraftReadiness(payload) {
+  const value = payload && typeof payload === 'object' && !Array.isArray(payload) ? payload : {};
+  const commonMissing = [];
+  if (typeof value.category !== 'string' || !value.category.trim()) commonMissing.push('category');
+  if (typeof value.law !== 'string' || !value.law.trim()) commonMissing.push('law');
+  if (!Array.isArray(value.formats) || value.formats.length === 0) commonMissing.push('formats');
+
+  const locales = Object.fromEntries(CASE_DRAFT_LOCALES.map(locale => {
+    const missing = [];
+    if (typeof value.title?.[locale] !== 'string' || !value.title[locale].trim()) missing.push('title');
+    if (typeof value.desc?.[locale] !== 'string' || !value.desc[locale].trim()) missing.push('desc');
+    const options = value.options?.[locale];
+    if (!Array.isArray(options) || options.length !== 4 || options.some(option => typeof option !== 'string' || !option.trim())) {
+      missing.push('options');
+    }
+    if (typeof value.explanation?.[locale] !== 'string' || !value.explanation[locale].trim()) missing.push('explanation');
+    return [locale, Object.freeze(missing)];
+  }));
+  const completeLocales = Object.values(locales).filter(missing => missing.length === 0).length;
+  return Object.freeze({
+    complete: commonMissing.length === 0 && completeLocales === CASE_DRAFT_LOCALES.length,
+    commonMissing: Object.freeze(commonMissing),
+    completeLocales,
+    locales: Object.freeze(locales)
+  });
+}
+
 function localizedObject(value, limit) {
   return Boolean(value && typeof value === 'object' && !Array.isArray(value)
     && Object.keys(value).every(locale => CASE_DRAFT_LOCALES.includes(locale) && typeof value[locale] === 'string' && value[locale].length <= limit));
