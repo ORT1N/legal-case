@@ -132,7 +132,13 @@
   Object.assign(copy.kk, { sessionControlTitle:'Қауіпсіз әкімші сеанстары',sessionControlIntro:'Бұл құрылғыдағы ағымдағы әкімші кіруі сақталады. Аккаунтыңыздың басқа құрылғыларындағы сеанстарды аяқтауға болады.',sessionControlOpen:'Сеанстарды басқару',sessionControlClose:'Модульдерге оралу',sessionControlAction:'Басқа сеанстарды аяқтау',sessionControlConfirm:'Ағымдағы құрылғыны сақтап, осы аккаунттың барлық басқа белсенді сеансын аяқтайсыз ба?',sessionControlLoading:'Қорғалған сұрау өңделуде…',sessionControlReady:'Басқа сеанстар үшін токендерді жаңарту тоқтатылды. Ағымдағы кіру сақталды.',sessionControlError:'Сеанстарды басқару мүмкін болмады. Құқық, MFA және белсенді кіруді тексеріңіз.',sessionControlScope:'Бұл тек өз әкімші аккаунтыңыздың басқа сеанстарына әсер етеді. Берілген access-токендер мерзімі біткенше жарамды болуы мүмкін. Басқа аккаунттар мен сеанстар тізімі қаралмайды.' });
   Object.assign(copy.ru, { sessionControlTitle:'Защита сеансов администратора',sessionControlIntro:'Текущий вход администратора на этом устройстве останется активным. Можно завершить сеансы этого аккаунта на других устройствах.',sessionControlOpen:'Управлять сеансами',sessionControlClose:'К модулям',sessionControlAction:'Завершить другие сеансы',sessionControlConfirm:'Завершить все остальные активные сеансы этого аккаунта, сохранив текущий вход на этом устройстве?',sessionControlLoading:'Выполняем защищённый запрос…',sessionControlReady:'Обновление токенов других сеансов отозвано. Текущий вход сохранён.',sessionControlError:'Не удалось управлять сеансами. Проверьте право, MFA и активный вход.',sessionControlScope:'Действие затрагивает только другие сеансы вашего аккаунта администратора. Уже выданные access-токены могут работать до истечения срока. Список сессий и чужие аккаунты не просматриваются.' });
   Object.assign(copy.en, { sessionControlTitle:'Administrator session security',sessionControlIntro:'Your current administrator sign-in on this device stays active. You can end sessions for this account on other devices.',sessionControlOpen:'Manage sessions',sessionControlClose:'Back to modules',sessionControlAction:'End other sessions',sessionControlConfirm:'End all other active sessions for this account while keeping this device signed in?',sessionControlLoading:'Processing the protected request…',sessionControlReady:'Refresh tokens for other sessions were revoked. This sign-in remains active.',sessionControlError:'Could not manage sessions. Check module access, MFA, and the active sign-in.',sessionControlScope:'This affects only other sessions for your own administrator account. Already-issued access tokens may remain valid until expiry. No session list or other accounts are accessed.' });
-  const operationalModuleSlugs = new Set(['admin-dashboard', 'user-management', 'session-control', 'translation-center', 'audit-center', 'notification-center', 'maintenance-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'case-pro-management', 'academy-management', 'campus-management', 'university-management', 'exam-management', 'certificate-center', 'legal-ai-control', 'resource-control', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management', 'access-center', 'news-center', 'media-library', 'arena-management']);
+  Object.assign(copy.kk, { supportCenterTitle:'Қолдау өтініштері',supportCenterIntro:'Аккаунт ID-і, тақырыбы және хабарламалар ғана көрсетіледі. ИИН мен email алынбайды; мәтін email арқылы жіберілмейді.',supportCenterOpen:'Қолдау кезегін ашу',supportCenterClose:'Модульдерге оралу',supportCenterLoading:'Қолдау өтініштері жүктелуде…',supportCenterEmpty:'Қолдау өтініштері жоқ.',supportCenterUnavailable:'Қолдау кезегін жүктеу немесе жаңарту мүмкін болмады.',supportCenterReady:'Қолдау кезегі жаңартылды.',supportCenterSelect:'Хабарламаларды көру үшін өтінішті таңдаңыз.',supportCenterReplyLabel:'Қолдау жауабы',supportCenterReply:'Жауап жіберу',supportCenterCloseTicket:'Өтінішті жабу',supportCenterReopenTicket:'Өтінішті қайта ашу',supportCenterReplyConfirm:'Осы жауап аккаунт иесіне қолдау порталында көрінеді. Жібересіз бе?',supportCenterStatusConfirm:'Өтініш күйін өзгертесіз бе?',supportCenterAnswer:'Жауап берілді',supportCenterOpenStatus:'Ашық',supportCenterClosed:'Жабық',supportCenterRequester:'Пайдаланушы',supportCenterStaff:'Қолдау қызметі',supportCenterUserId:'Аккаунт ID',supportCenterCategory:'Тақырып' });
+  Object.assign(copy.ru, { supportCenterTitle:'Обращения в поддержку',supportCenterIntro:'Показываются только ID аккаунта, тема и сообщения. ИИН и email не запрашиваются; тексты не отправляются по email.',supportCenterOpen:'Открыть очередь поддержки',supportCenterClose:'К модулям',supportCenterLoading:'Загружаем обращения поддержки…',supportCenterEmpty:'Обращений нет.',supportCenterUnavailable:'Не удалось загрузить или изменить очередь поддержки.',supportCenterReady:'Очередь поддержки обновлена.',supportCenterSelect:'Выберите обращение, чтобы увидеть переписку.',supportCenterReplyLabel:'Ответ поддержки',supportCenterReply:'Отправить ответ',supportCenterCloseTicket:'Закрыть обращение',supportCenterReopenTicket:'Повторно открыть обращение',supportCenterReplyConfirm:'Ответ появится владельцу аккаунта в портале поддержки. Отправить?',supportCenterStatusConfirm:'Изменить статус обращения?',supportCenterAnswer:'Есть ответ',supportCenterOpenStatus:'Открыто',supportCenterClosed:'Закрыто',supportCenterRequester:'Пользователь',supportCenterStaff:'Поддержка',supportCenterUserId:'ID аккаунта',supportCenterCategory:'Тема' });
+  Object.assign(copy.en, { supportCenterTitle:'Support requests',supportCenterIntro:'Only account ID, topic, and messages are shown. IIN and email are not requested; messages are not emailed.',supportCenterOpen:'Open support queue',supportCenterClose:'Back to modules',supportCenterLoading:'Loading support requests…',supportCenterEmpty:'No support requests.',supportCenterUnavailable:'Could not load or update the support queue.',supportCenterReady:'The support queue was refreshed.',supportCenterSelect:'Select a request to view its messages.',supportCenterReplyLabel:'Support reply',supportCenterReply:'Send reply',supportCenterCloseTicket:'Close request',supportCenterReopenTicket:'Reopen request',supportCenterReplyConfirm:'This reply will appear to the account owner in the support portal. Send it?',supportCenterStatusConfirm:'Change the request status?',supportCenterAnswer:'Answered',supportCenterOpenStatus:'Open',supportCenterClosed:'Closed',supportCenterRequester:'User',supportCenterStaff:'Support',supportCenterUserId:'Account ID',supportCenterCategory:'Topic' });
+  Object.assign(copy.kk, { supportCenterTopicTechnical:'Сайт',supportCenterTopicAccount:'Аккаунт',supportCenterTopicAccessibility:'Қолжетімділік',supportCenterTopicContent:'Материал' });
+  Object.assign(copy.ru, { supportCenterTopicTechnical:'Сайт',supportCenterTopicAccount:'Аккаунт',supportCenterTopicAccessibility:'Доступность',supportCenterTopicContent:'Материал' });
+  Object.assign(copy.en, { supportCenterTopicTechnical:'Site',supportCenterTopicAccount:'Account',supportCenterTopicAccessibility:'Accessibility',supportCenterTopicContent:'Content' });
+  const operationalModuleSlugs = new Set(['admin-dashboard', 'user-management', 'session-control', 'support-center', 'translation-center', 'audit-center', 'notification-center', 'maintenance-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'case-pro-management', 'academy-management', 'campus-management', 'university-management', 'exam-management', 'certificate-center', 'legal-ai-control', 'resource-control', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management', 'access-center', 'news-center', 'media-library', 'arena-management']);
   operationalModuleSlugs.add('analytics-center');
   const groups = [
     ['groupOverview',['admin-dashboard']],
@@ -240,6 +246,7 @@
     byId('analyticsPanel').hidden = true;
     byId('userManagementPanel').hidden = true;
     byId('sessionControlPanel').hidden = true;
+    byId('supportCenterPanel').hidden = true;
     byId('responsibilityReviewPanel').hidden = true;
     byId('legalIndexReviewPanel').hidden = true;
     byId('securityReviewPanel').hidden = true;
@@ -447,6 +454,15 @@
       action.textContent = t('sessionControlOpen');
       action.dataset.moduleAction = 'session-control';
       action.addEventListener('click', () => openSessionControl(action));
+      card.append(action);
+    }
+    if (module.slug === 'support-center') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.textContent = t('supportCenterOpen');
+      action.dataset.moduleAction = 'support-center';
+      action.addEventListener('click', () => openSupportCenter(action));
       card.append(action);
     }
     if (module.slug === 'audit-center') {
@@ -1759,6 +1775,123 @@
     } finally {
       button.disabled = false;
     }
+  }
+  let supportAdminBackFocus = null;
+  let supportAdminTickets = [];
+  let supportAdminSelectedId = null;
+  let supportAdminMessages = [];
+  function openSupportCenter(button) {
+    if (!activeModules.some(module => module.slug === 'support-center')) return;
+    supportAdminBackFocus = button;
+    supportAdminSelectedId = null;
+    supportAdminMessages = [];
+    showNotificationPanel('supportCenterPanel');
+    byId('adminSupportConversation').hidden = true;
+    byId('supportCenterRefresh').focus();
+    void loadAdminSupportTickets();
+  }
+  function closeSupportCenter() {
+    byId('supportCenterPanel').hidden = true;
+    byId('moduleGroups').hidden = false;
+    byId('moduleNotice').hidden = false;
+    (supportAdminBackFocus?.isConnected ? supportAdminBackFocus : byId('refreshModules')).focus();
+  }
+  function supportCategoryLabel(value) {
+    const key = ({technical:'supportCenterTopicTechnical',account:'supportCenterTopicAccount',accessibility:'supportCenterTopicAccessibility',content:'supportCenterTopicContent'})[value];
+    return key ? t(key) : '';
+  }
+  function supportDate(value) {
+    const date = new Date(value);
+    if (!Number.isFinite(date.getTime())) return '';
+    const dateLocale = lang === 'kk' ? 'kk-KZ' : lang === 'en' ? 'en' : 'ru';
+    return new Intl.DateTimeFormat(dateLocale,{dateStyle:'medium',timeStyle:'short'}).format(date);
+  }
+  function renderAdminSupportTickets() {
+    const list=byId('adminSupportTicketList'); list.replaceChildren();
+    for (const ticket of supportAdminTickets) {
+      const item=document.createElement('li'); item.className='health-item';
+      const button=document.createElement('button'); button.type='button'; button.className='support-admin-ticket';
+      button.setAttribute('aria-current',String(ticket.ticket_id===supportAdminSelectedId));
+      const summary=document.createElement('span');
+      const subject=document.createElement('strong'); subject.textContent=ticket.subject;
+      const meta=document.createElement('small'); meta.textContent=`${supportCategoryLabel(ticket.category)} · ${t(ticket.status==='closed'?'supportCenterClosed':ticket.status==='answered'?'supportCenterAnswer':'supportCenterOpenStatus')} · ${supportDate(ticket.updated_at)}`;
+      summary.append(subject,meta);
+      const account=document.createElement('code'); account.textContent=ticket.requester_id;
+      button.append(summary,account);
+      button.addEventListener('click',()=>void openAdminSupportTicket(ticket.ticket_id));
+      item.append(button); list.append(item);
+    }
+    if (!supportAdminTickets.length) byId('supportCenterStatus').textContent=t('supportCenterEmpty');
+  }
+  function renderAdminSupportMessages() {
+    const list=byId('adminSupportMessages'); list.replaceChildren();
+    for (const message of supportAdminMessages) {
+      const item=document.createElement('li'); item.className='health-item support-admin-message';
+      const title=document.createElement('strong'); title.textContent=message.author_kind==='support'?t('supportCenterStaff'):t('supportCenterRequester');
+      const body=document.createElement('p'); body.textContent=message.body;
+      const time=document.createElement('small'); time.textContent=supportDate(message.created_at);
+      item.append(title,body,time); list.append(item);
+    }
+  }
+  async function openAdminSupportTicket(id) {
+    if (!activeModules.some(module => module.slug === 'support-center')) return;
+    supportAdminSelectedId=id;
+    renderAdminSupportTickets();
+    byId('supportCenterStatus').textContent=t('supportCenterLoading');
+    try {
+      const {data,error}=await client.rpc('lc_admin_support_ticket_messages',{p_ticket_id:id});
+      if (error||!Array.isArray(data)) throw error||new Error('invalid_response');
+      supportAdminMessages=data;
+      renderAdminSupportMessages();
+      const ticket=supportAdminTickets.find(row=>row.ticket_id===id);
+      if (!ticket) throw new Error('missing_ticket');
+      byId('adminSupportConversationTitle').textContent=`${ticket.subject} · ${supportCategoryLabel(ticket.category)}`;
+      byId('adminSupportAccount').textContent=`${t('supportCenterUserId')}: ${ticket.requester_id} · ${t(ticket.status==='closed'?'supportCenterClosed':ticket.status==='answered'?'supportCenterAnswer':'supportCenterOpenStatus')}`;
+      byId('adminSupportStatusButton').textContent=t(ticket.status==='closed'?'supportCenterReopenTicket':'supportCenterCloseTicket');
+      byId('adminSupportReplyForm').hidden=ticket.status==='closed';
+      byId('adminSupportConversation').hidden=false;
+      byId('supportCenterStatus').textContent='';
+    } catch { supportAdminSelectedId=null; supportAdminMessages=[]; byId('adminSupportConversation').hidden=true; byId('supportCenterStatus').textContent=t('supportCenterUnavailable'); }
+  }
+  async function loadAdminSupportTickets() {
+    if (!activeModules.some(module => module.slug === 'support-center')) return;
+    byId('supportCenterStatus').textContent=t('supportCenterLoading');
+    try {
+      const {data,error}=await client.rpc('lc_admin_support_ticket_list');
+      if (error||!Array.isArray(data)) throw error||new Error('invalid_response');
+      supportAdminTickets=data;
+      if (!supportAdminTickets.some(ticket=>ticket.ticket_id===supportAdminSelectedId)) supportAdminSelectedId=null;
+      renderAdminSupportTickets();
+      if (supportAdminSelectedId) await openAdminSupportTicket(supportAdminSelectedId);
+      else { supportAdminMessages=[]; byId('adminSupportConversation').hidden=true; byId('supportCenterStatus').textContent=t(supportAdminTickets.length?'supportCenterSelect':'supportCenterEmpty'); }
+    } catch { byId('supportCenterStatus').textContent=t('supportCenterUnavailable'); }
+  }
+  async function submitAdminSupportReply(event) {
+    event.preventDefault();
+    if (!supportAdminSelectedId || !activeModules.some(module=>module.slug==='support-center')) return;
+    const body=byId('adminSupportReply').value.trim();
+    if (body.replace(/\D/g,'').length>=12) { byId('supportCenterStatus').textContent=t('supportCenterUnavailable'); return; }
+    if (!window.confirm(t('supportCenterReplyConfirm'))) return;
+    byId('supportCenterStatus').textContent=t('supportCenterLoading');
+    try {
+      const {error}=await client.rpc('lc_admin_support_ticket_reply',{p_ticket_id:supportAdminSelectedId,p_locale:lang,p_body:body});
+      if (error) throw error;
+      byId('adminSupportReplyForm').reset();
+      byId('supportCenterStatus').textContent=t('supportCenterReady');
+      await loadAdminSupportTickets();
+    } catch { byId('supportCenterStatus').textContent=t('supportCenterUnavailable'); }
+  }
+  async function changeAdminSupportStatus() {
+    const ticket=supportAdminTickets.find(row=>row.ticket_id===supportAdminSelectedId);
+    if (!ticket||!activeModules.some(module=>module.slug==='support-center')||!window.confirm(t('supportCenterStatusConfirm'))) return;
+    const nextStatus=ticket.status==='closed'?'open':'closed';
+    byId('supportCenterStatus').textContent=t('supportCenterLoading');
+    try {
+      const {error}=await client.rpc('lc_admin_support_ticket_set_status',{p_ticket_id:ticket.ticket_id,p_locale:lang,p_status:nextStatus});
+      if(error)throw error;
+      await loadAdminSupportTickets();
+      byId('supportCenterStatus').textContent=t('supportCenterReady');
+    } catch { byId('supportCenterStatus').textContent=t('supportCenterUnavailable'); }
   }
   function renderUserManagement(account) {
     const list = byId('userManagementResult');
@@ -3472,6 +3605,10 @@
     byId('closeUserManagement').addEventListener('click', closeUserManagement);
     byId('closeSessionControl').addEventListener('click', closeSessionControl);
     byId('sessionControlAction').addEventListener('click', requestOtherSessionRevocation);
+    byId('closeSupportCenter').addEventListener('click', closeSupportCenter);
+    byId('supportCenterRefresh').addEventListener('click', () => void loadAdminSupportTickets());
+    byId('adminSupportReplyForm').addEventListener('submit', submitAdminSupportReply);
+    byId('adminSupportStatusButton').addEventListener('click', () => void changeAdminSupportStatus());
     byId('closeAnalytics').addEventListener('click', closeAnalytics);
     byId('analyticsRefresh').addEventListener('click', loadAnalytics);
     byId('userLookupForm').addEventListener('submit', loadUserManagement);

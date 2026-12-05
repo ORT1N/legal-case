@@ -53,5 +53,5 @@ test('role reference panel is localized, accessible, and clearly read-only', () 
   assert.match(html, /id="roleCatalogList" class="health-list role-catalog-list"/);
   assert.match(html, /role="status" aria-live="polite"/);
   assert.match(script, /action\.dataset\.moduleAction = 'role-management'/);
-  assert.match(html, /admin\.js\?v=admin-session-control-1/);
+  assert.match(html, /admin\.js\?v=admin-support-center-1/);
 });
