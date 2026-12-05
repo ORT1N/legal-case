@@ -17,6 +17,20 @@ test('KZ/RU and English homepages provide separate guest and returning-learner h
   }
 });
 
+test('English homepage keeps the same ordered layout blocks and shared layout classes as KZ/RU', () => {
+  const layout = (file) => {
+    const html = read(file);
+    const blocks = [...html.matchAll(/data-home-block="([^"]+)"/g)].map((match) => match[1]);
+    const sections = [...html.matchAll(/<(main|section|details)\b([^>]*)>/g)].map(([, tag, attributes]) => {
+      const className = attributes.match(/\bclass="([^"]*)"/)?.[1] || '';
+      return `${tag}.${className}`;
+    });
+    return { blocks, sections };
+  };
+
+  assert.deepEqual(layout('en.html'), layout('index.html'));
+});
+
 test('the hero follows the existing local profile state and returns to the matching accessible heading', () => {
   const app = read('app.js');
   const render = app.match(/function renderPersonalHome\(\) \{[\s\S]*?\n  \}/)?.[0] || '';
