@@ -141,7 +141,10 @@
   Object.assign(copy.kk, { featureInventoryTitle:'Әкімші құралдарының қолжетімділігі',featureInventoryIntro:'Бұл шолу тек осы аккаунтқа берілген модульдерді көрсетеді. Ол құралдың қосылған-қосылмағанын ажыратады, бірақ функцияларды қоспайды және жүйе баптауларын өзгертпейді.',featureInventoryOpen:'Құралдардың күйін қарау',featureInventoryClose:'Модульдерге оралу',featureInventoryRefresh:'Қайта тексеру',featureInventoryLoading:'Әкімші құқықтары тексерілуде…',featureInventoryUnavailable:'Құқықтарды немесе модульдер тізімін тексеру мүмкін болмады.',featureInventoryReady:'Модульдердің қолжетімділігі тексерілді.',featureInventoryCount:'Сізге берілген модульдер',featureInventoryConnected:'Құралы қосылған',featureInventoryPending:'Құралы қосылмаған',featureInventoryModule:'Модуль',featureInventoryStatus:'Құрал күйі',featureInventoryAvailable:'Құрал жұмыс істейді',featureInventoryNotConnected:'Құрал әлі қосылмаған' });
   Object.assign(copy.ru, { featureInventoryTitle:'Доступность инструментов администратора',featureInventoryIntro:'Обзор показывает только модули, назначенные этому аккаунту, и отмечает, подключён ли инструмент. Он не включает функции и не меняет настройки системы.',featureInventoryOpen:'Проверить состояние инструментов',featureInventoryClose:'К модулям',featureInventoryRefresh:'Проверить снова',featureInventoryLoading:'Проверяем права администратора…',featureInventoryUnavailable:'Не удалось проверить права или список модулей.',featureInventoryReady:'Доступность модулей проверена.',featureInventoryCount:'Назначено вам модулей',featureInventoryConnected:'Инструмент подключён',featureInventoryPending:'Инструмент не подключён',featureInventoryModule:'Модуль',featureInventoryStatus:'Состояние инструмента',featureInventoryAvailable:'Инструмент работает',featureInventoryNotConnected:'Инструмент ещё не подключён' });
   Object.assign(copy.en, { featureInventoryTitle:'Administrator tool availability',featureInventoryIntro:'This review shows only modules granted to this account and whether each has a connected tool. It does not enable features or change system settings.',featureInventoryOpen:'Review tool status',featureInventoryClose:'Back to modules',featureInventoryRefresh:'Check again',featureInventoryLoading:'Checking administrator permissions…',featureInventoryUnavailable:'Could not verify permissions or the module list.',featureInventoryReady:'Module availability was checked.',featureInventoryCount:'Modules granted to you',featureInventoryConnected:'Tool connected',featureInventoryPending:'Tool not connected',featureInventoryModule:'Module',featureInventoryStatus:'Tool status',featureInventoryAvailable:'Tool available',featureInventoryNotConnected:'Tool not connected yet' });
-  const operationalModuleSlugs = new Set(['admin-dashboard', 'user-management', 'session-control', 'support-center', 'translation-center', 'audit-center', 'notification-center', 'maintenance-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'case-pro-management', 'academy-management', 'campus-management', 'university-management', 'exam-management', 'certificate-center', 'legal-ai-control', 'resource-control', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management', 'access-center', 'news-center', 'media-library', 'arena-management', 'feature-control']);
+  Object.assign(copy.kk, { platformReviewTitle:'Платформа конфигурациясын шолу',platformReviewIntro:'Жария сайттың ревизиясы, тілдері және PWA shell тексеріледі. Бұл тек оқу құралы: жүйе параметрлерін өзгертпейді және пайдаланушы деректерін оқымайды.',platformReviewOpen:'Платформа конфигурациясын тексеру',platformReviewClose:'Модульдерге оралу',platformReviewRefresh:'Қайта тексеру',platformReviewLoading:'Жария конфигурация тексерілуде…',platformReviewReady:'Жария конфигурация тексерілді.',platformReviewUnavailable:'Құқықты немесе жария конфигурацияны тексеру мүмкін болмады.',platformReviewRevision:'Жарияланған ревизия',platformReviewLanguages:'Басты бет тілдері',platformReviewPwa:'Офлайн shell нұсқасы',platformReviewScope:'Тек тұрақты same-origin жария файлдар оқылады. Supabase кестелері, аккаунттар, ИИН, оқу прогресі, кілттер және құпиялар оқылмайды.' });
+  Object.assign(copy.ru, { platformReviewTitle:'Проверка конфигурации платформы',platformReviewIntro:'Проверяются ревизия опубликованного сайта, языки и PWA shell. Это режим чтения: системные настройки не меняются, пользовательские данные не читаются.',platformReviewOpen:'Проверить конфигурацию платформы',platformReviewClose:'К модулям',platformReviewRefresh:'Проверить снова',platformReviewLoading:'Проверяем публичную конфигурацию…',platformReviewReady:'Публичная конфигурация проверена.',platformReviewUnavailable:'Не удалось проверить право доступа или публичную конфигурацию.',platformReviewRevision:'Опубликованная ревизия',platformReviewLanguages:'Языки главной страницы',platformReviewPwa:'Версия офлайн shell',platformReviewScope:'Читаются только фиксированные публичные файлы того же сайта. Таблицы Supabase, аккаунты, ИИН, учебный прогресс, ключи и секреты не читаются.' });
+  Object.assign(copy.en, { platformReviewTitle:'Platform configuration review',platformReviewIntro:'Checks the published site revision, languages, and PWA shell. This is read-only: it does not change system settings or read user data.',platformReviewOpen:'Review platform configuration',platformReviewClose:'Back to modules',platformReviewRefresh:'Check again',platformReviewLoading:'Checking public configuration…',platformReviewReady:'Public configuration was checked.',platformReviewUnavailable:'Could not verify module access or public configuration.',platformReviewRevision:'Published revision',platformReviewLanguages:'Homepage languages',platformReviewPwa:'Offline shell version',platformReviewScope:'Reads only fixed public same-origin files. It does not read Supabase tables, accounts, IIN, learning progress, keys, or secrets.' });
+  const operationalModuleSlugs = new Set(['admin-dashboard', 'user-management', 'session-control', 'support-center', 'translation-center', 'audit-center', 'notification-center', 'maintenance-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'case-pro-management', 'academy-management', 'campus-management', 'university-management', 'exam-management', 'certificate-center', 'legal-ai-control', 'resource-control', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management', 'access-center', 'news-center', 'media-library', 'arena-management', 'feature-control', 'platform-settings']);
   operationalModuleSlugs.add('analytics-center');
   const groups = [
     ['groupOverview',['admin-dashboard']],
@@ -475,6 +478,15 @@
       action.dataset.moduleAction = 'feature-control';
       action.textContent = t('featureInventoryOpen');
       action.addEventListener('click', () => openFeatureInventory(action));
+      card.append(action);
+    }
+    if (module.slug === 'platform-settings') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.dataset.moduleAction = 'platform-settings';
+      action.textContent = t('platformReviewOpen');
+      action.addEventListener('click', () => openPlatformReview(action));
       card.append(action);
     }
     if (module.slug === 'audit-center') {
@@ -854,6 +866,7 @@
   }
   let homeReviewBackFocus = null;
   let summarizePublicHome = null;
+  let summarizePublicPlatform = null;
   async function openHomeReview(button) {
     if (!activeModules.some(module => module.slug === 'homepage-control')) return;
     homeReviewBackFocus = button;
@@ -918,6 +931,67 @@
       status.textContent = t('featureInventoryReady');
     } catch {
       status.textContent = t('featureInventoryUnavailable');
+    }
+  }
+  let platformReviewBackFocus = null;
+  async function openPlatformReview(button) {
+    if (!activeModules.some(module => module.slug === 'platform-settings')) return;
+    platformReviewBackFocus = button;
+    byId('moduleGroups').hidden = true;
+    byId('moduleNotice').hidden = true;
+    document.querySelectorAll('.panel').forEach(panel => { panel.hidden = true; });
+    byId('platformReviewPanel').hidden = false;
+    byId('platformReviewRefresh').focus();
+    await loadPlatformReview();
+  }
+  function closePlatformReview() {
+    byId('platformReviewPanel').hidden = true;
+    byId('moduleGroups').hidden = false;
+    byId('moduleNotice').hidden = false;
+    (platformReviewBackFocus?.isConnected ? platformReviewBackFocus : byId('refreshModules')).focus();
+  }
+  async function loadPlatformReview() {
+    const status = byId('platformReviewStatus');
+    const rows = byId('platformReviewMetrics');
+    status.textContent = t('platformReviewLoading');
+    rows.replaceChildren();
+    try {
+      const { data, error } = await client.rpc('lc_my_admin_modules');
+      if (error || !Array.isArray(data) || !data.some(module => module.slug === 'platform-settings')) throw new Error('permission');
+      const read = async (path, limit = 131072) => {
+        const response = await fetchPublicHealthAsset(path);
+        if (!response.ok) throw new Error('public source');
+        const declared = Number(response.headers.get('content-length'));
+        if (Number.isFinite(declared) && declared > limit) throw new Error('source size');
+        const text = await response.text();
+        if (new TextEncoder().encode(text).byteLength > limit) throw new Error('source size');
+        return text;
+      };
+      const [buildText, localHtml, englishHtml, worker] = await Promise.all([
+        read('build-info.json', 4096), read('index.html'), read('en.html'), read('sw.js', 262144)
+      ]);
+      if (!summarizePublicPlatform) summarizePublicPlatform = (await import('./admin-platform-review-core.mjs')).summarizePublicPlatform;
+      const summary = summarizePublicPlatform({ buildText, localHtml, englishHtml, worker });
+      const items = [
+        [t('platformReviewRevision'), summary.revision],
+        [t('platformReviewLanguages'), summary.languages.join(' · ')],
+        [t('platformReviewPwa'), summary.shellVersion]
+      ];
+      const fragment = document.createDocumentFragment();
+      for (const [label, value] of items) {
+        const item = document.createElement('li');
+        item.className = 'health-item report-metric';
+        const title = document.createElement('strong');
+        const detail = document.createElement('span');
+        title.textContent = label;
+        detail.textContent = value;
+        item.append(title, detail);
+        fragment.append(item);
+      }
+      rows.append(fragment);
+      status.textContent = t('platformReviewReady');
+    } catch {
+      status.textContent = t('platformReviewUnavailable');
     }
   }
   async function loadHomeReview() {
@@ -3688,6 +3762,8 @@
     byId('closeCaseProReview').addEventListener('click', closeCaseProReview);
     byId('closeFeatureInventory').addEventListener('click', closeFeatureInventory);
     byId('featureInventoryRefresh').addEventListener('click', loadFeatureInventory);
+    byId('closePlatformReview').addEventListener('click', closePlatformReview);
+    byId('platformReviewRefresh').addEventListener('click', loadPlatformReview);
     byId('caseProReviewRefresh').addEventListener('click', loadCaseProReview);
     byId('translationKey').addEventListener('input', updateTranslationSaveState);
     byId('translationLocale').addEventListener('change', updateTranslationSaveState);
