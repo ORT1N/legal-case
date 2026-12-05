@@ -22,7 +22,7 @@ test('breadcrumbs use a compact shared style and load on each mapped content pag
   for (const page of pages) {
     const html = read(page);
     assert.match(html, /breadcrumbs\.css\?v=breadcrumbs-1/, `${page} should load breadcrumb styles`);
-    assert.match(html, /breadcrumbs\.js\?v=breadcrumbs-1/, `${page} should load breadcrumb behavior`);
+    assert.match(html, /breadcrumbs\.js\?v=breadcrumbs-2/, `${page} should load breadcrumb behavior`);
   }
   assert.match(css, /\.lc-breadcrumbs a:focus-visible/);
   assert.match(css, /aria-current="page"/);
@@ -35,7 +35,7 @@ test('breadcrumbs use a compact shared style and load on each mapped content pag
 
 test('breadcrumb assets are included in the current offline shell', () => {
   const worker = read('sw.js');
-  assert.match(worker, /legal-case-learning-shell-v128/);
+  assert.match(worker, /legal-case-learning-shell-v129/);
   assert.match(worker, /breadcrumbs\.css\?v=breadcrumbs-1/);
-  assert.match(worker, /breadcrumbs\.js\?v=breadcrumbs-1/);
+  assert.match(worker, /breadcrumbs\.js\?v=breadcrumbs-2/);
 });
