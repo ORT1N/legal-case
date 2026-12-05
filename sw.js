@@ -1,9 +1,9 @@
 /* Offline shell for the public learning experience. Auth/admin are always network-only. */
 'use strict';
 
-const CACHE_NAME = 'legal-case-learning-shell-v126';
+const CACHE_NAME = 'legal-case-learning-shell-v127';
 const SHELL = [
-  './', './index.html', './en.html', './cases.html', './goals.html', './methodology.html', './accessibility.html',
+  './', './index.html', './en.html', './cases.html', './goals.html', './methodology.html', './accessibility.html', './responsibility.html', './responsibility.css?v=1', './responsibility.js?v=1',
   './faq.html', './team.html', './project.html', './updates.html', './updates.css?v=updates-1', './updates.js?v=updates-16', './legal-code.html',
   './legal-shield.html', './legal-shield.css?v=legal-shield-1', './legal-shield.js?v=legal-shield-1', './legal-shield-core.mjs',
   './legal-index.html', './legal-index.css?v=legal-index-1', './legal-index.js?v=legal-index-1', './legal-index-core.mjs',

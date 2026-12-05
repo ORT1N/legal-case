@@ -1,0 +1,6 @@
+.ed-responsibility-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ed-responsibility-grid>.ed-info-block{min-width:0;align-content:start}
+.ed-responsibility-grid h2{line-height:1.3}
+.ed-responsibility-grid p{overflow-wrap:anywhere}
+@media(max-width:640px){.ed-responsibility-grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.ed-responsibility-grid *{scroll-behavior:auto}}
