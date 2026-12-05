@@ -3,10 +3,10 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 const read = path => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
-const [page, portal, adminHtml, adminJs, migration, indexMigration, rollback, worker, privacy] = await Promise.all([
+const [page, portal, adminHtml, adminJs, migration, indexMigration, rollback, worker, privacy, breadcrumbs] = await Promise.all([
   read('support.html'), read('support-portal.js'), read('admin.html'), read('admin.js'),
   read('supabase/migrations/20261205133000_admin_support_center.sql'), read('supabase/migrations/20261205140000_support_messages_author_index.sql'),
-  read('supabase/rollback/20261205133000_admin_support_center.rollback.sql'), read('sw.js'), read('app.js')
+  read('supabase/rollback/20261205133000_admin_support_center.rollback.sql'), read('sw.js'), read('app.js'), read('breadcrumbs-v2.js')
 ]);
 
 test('SUPPORT CENTER is a multilingual signed-in platform help portal, separate from CAMPUS', () => {
@@ -79,4 +79,8 @@ test('support portal is excluded from the offline cache and loaded with the shar
   assert.match(worker, /app\.js\?v=global-redesign-32-support1/);
   assert.match(page, /cloud-config\.js\?v=production-1/);
   assert.match(page, /support-portal\.js\?v=1/);
+  assert.match(page, /breadcrumbs\.css\?v=breadcrumbs-1/);
+  assert.match(page, /breadcrumbs-v2\.js\?v=1/);
+  assert.match(breadcrumbs, /'support\.html': 'support'/);
+  for (const label of ['Қолдау орталығы', 'Центр поддержки', 'Support center']) assert.ok(breadcrumbs.includes(label));
 });
