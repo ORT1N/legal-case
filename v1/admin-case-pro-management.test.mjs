@@ -10,11 +10,11 @@ function fullCoverageFixture() {
   const catalog = ids.map(id => `{ id: '${id}', status: 'published' }`).join('\n');
   const translations = ids.map(id => `'${id}': Object.freeze({})`).join('\n');
   const steps = ['facts', 'issue', 'rule', 'apply', 'conclusion'].map(key => `key: '${key}'`).join(',');
-  const app = `const CASE_PRO_STEPS = [${steps}]; const CASE_PRO_BRANCHES = [{ id: 'payment-claimed' }, { id: 'period-disputed' }]; kk: ru: en: function renderWorkspace(){ id="caseProPanel"; current.id === 'lc-1'; id="caseProDocumentDraft"; id="caseProBranchPanel"; saveProgress(); saveCaseStats(); } function updateScoreDisplay(){} function readCasePro(caseId){ documentDraft; } function writeCasePro(caseId,value){ localStorage.setItem(key, JSON.stringify(data)); CASE_PRO_MAX_LENGTH; CASE_PRO_DOC_MAX_LENGTH; } function bookmarkKey(){}`;
+  const app = `const CASE_PRO_STEPS = [${steps}]; const CASE_PRO_BRANCHES = [{ id: 'payment-claimed' }, { id: 'period-disputed' }]; kk: ru: en: function renderWorkspace(){ id="caseProPanel"; id="caseProDocumentDraft"; if (current.id === 'lc-1') { id="caseProBranchPanel"; } saveProgress(); saveCaseStats(); } function updateScoreDisplay(){} function readCasePro(caseId){ documentDraft; } function writeCasePro(caseId,value){ localStorage.setItem(key, JSON.stringify(data)); CASE_PRO_MAX_LENGTH; CASE_PRO_DOC_MAX_LENGTH; } function bookmarkKey(){}`;
   return {
     homepage: '<strong id="statCasesCount">150</strong>',
     page: '<html></html>', catalog, translations, app,
-    worker: "'cases.html', 'cases.js', 'case-translations.en.js', 'case-explorer-metadata.js', 'app.js?v=global-redesign-32-support1'"
+    worker: "'cases.html', 'cases.js', 'case-translations.en.js', 'case-explorer-metadata.js', 'app.js?v=global-redesign-33-case-pro-memo'"
   };
 }
 
@@ -23,7 +23,7 @@ test('CASE PRO coverage reviewer reports complete fixture and its format boundar
   assert.equal(result.ready, true, JSON.stringify(result.checks));
   assert.equal(result.passedCount, result.checks.length);
   assert.equal(result.checks.find(check => check.id === 'catalogCoverage').value, '150/150');
-  assert.equal(result.checks.find(check => check.id === 'documentExercise').value, 'lc-1 only');
+  assert.equal(result.checks.find(check => check.id === 'documentExercise').value, '150 published cases');
   assert.equal(result.checks.find(check => check.id === 'branchingExercise').value, '2 branches · lc-1 only');
   assert.equal(result.checks.find(check => check.id === 'localPrivacyBoundary').passed, true);
 });
