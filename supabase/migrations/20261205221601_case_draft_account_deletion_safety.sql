@@ -1,0 +1,1 @@
+alter table lc_admin.case_draft_revisions drop constraint if exists case_draft_revisions_author_id_fkey;

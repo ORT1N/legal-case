@@ -20,13 +20,13 @@
       } catch { document.documentElement.dataset.theme = 'system'; }
     })();
   </script>
-  <link rel="stylesheet" href="admin.css?v=admin-notifications-1">
+  <link rel="stylesheet" href="admin.css?v=admin-notifications-1&amp;revision=case-draft-workspace-1">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
   <script defer src="admin-analytics-copy.js?v=1"></script>
-  <script defer src="admin.js?v=admin-support-center-1&amp;feature-inventory=1&amp;platform-review=1&amp;moderation=1&amp;ai-runtime=1"></script>
+  <script defer src="admin.js?v=admin-support-center-1&amp;feature-inventory=1&amp;platform-review=1&amp;moderation=1&amp;ai-runtime=1&amp;revision=case-draft-workspace-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -251,6 +251,13 @@
           <div><h2 id="caseReviewTitle" data-copy="caseReviewTitle">Проверка каталога опубликованных кейсов</h2><p class="muted" data-copy="caseReviewIntro">Проверяется полнота текстов KZ/RU/EN, категорий и повторяющихся ID только у опубликованных учебных кейсов. Проверка не оценивает юридическую точность и не меняет материалы.</p></div>
           <button id="closeCaseReview" class="button secondary" type="button" data-copy="caseReviewClose">К модулям</button>
         </div>
+        <section id="caseDraftWorkspace" class="case-draft-workspace" hidden aria-labelledby="caseDraftTitle">
+          <div class="translation-heading"><div><h3 id="caseDraftTitle" data-copy="caseDraftTitle">Рабочее пространство черновиков</h3><p class="muted" data-copy="caseDraftIntro">Черновики и история версий хранятся отдельно. Они не меняют опубликованные кейсы, прогресс и не передаются ИИ.</p></div><button id="closeCaseDraftWorkspace" class="button secondary" type="button" data-copy="caseDraftClose">К проверке каталога</button></div>
+          <div class="case-draft-toolbar"><div><label for="caseDraftSelect" data-copy="caseDraftSelect">Черновик</label><select id="caseDraftSelect"><option value="" data-copy="caseDraftNone">Новый черновик</option></select></div><div><label for="caseDraftSource" data-copy="caseDraftSource">Начать с опубликованного кейса</label><select id="caseDraftSource"><option value="" data-copy="caseDraftBlank">Пустая основа</option></select></div><button id="caseDraftNew" class="button secondary" type="button" data-copy="caseDraftNew">Новый</button></div>
+          <form id="caseDraftForm"><label for="caseDraftPayload" data-copy="caseDraftPayload">Содержимое на KZ / RU / EN (JSON)</label><textarea id="caseDraftPayload" rows="18" spellcheck="false" autocomplete="off" required></textarea><div class="case-draft-actions"><p class="muted small" data-copy="caseDraftJsonHelp">Поля: category, law, title, desc, options, formats, correct, explanation. До 30 000 байт.</p><button id="caseDraftSave" class="button primary" type="submit" data-copy="caseDraftSave">Сохранить новую версию</button><button id="caseDraftArchive" class="button secondary" type="button" data-copy="caseDraftArchive" hidden>В архив</button></div></form>
+          <p id="caseDraftStatus" class="muted" role="status" aria-live="polite"></p><h4 data-copy="caseDraftHistory">История версий</h4><ol id="caseDraftHistoryList" class="case-draft-history" aria-live="polite"></ol>
+        </section>
+        <div id="caseCatalogReview">
         <div class="academy-review-toolbar">
           <label for="caseReviewSearch" data-copy="caseReviewSearch">Поиск категории</label>
           <input id="caseReviewSearch" type="search" maxlength="100" autocomplete="off" data-copy-placeholder="caseReviewSearchPlaceholder" placeholder="Название категории">
@@ -258,6 +265,7 @@
         </div>
         <p id="caseReviewStatus" class="muted" role="status" aria-live="polite"></p>
         <ul id="caseReviewTracks" class="academy-review-tracks" aria-live="polite"></ul>
+        </div>
       </section>
       <section id="moderationReviewPanel" class="panel health-panel" hidden aria-labelledby="moderationReviewTitle">
         <div class="translation-heading">
