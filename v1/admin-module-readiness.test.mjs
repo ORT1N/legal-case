@@ -13,8 +13,8 @@ test('admin cards distinguish working tools from modules that are not connected 
   const operational = [...script.matchAll(/const operationalModuleSlugs = new Set\(\[([^\]]+)\]\)/g)].flatMap(match => [...match[1].matchAll(/'([^']+)'/g)].map(item => item[1]));
   operational.push(...[...script.matchAll(/operationalModuleSlugs\.add\('([^']+)'\)/g)].map(match => match[1]));
   assert.equal(registered.length, 40);
-  assert.equal(operational.length, 37);
-  assert.deepEqual(operational.sort(), ['academy-management', 'access-center', 'admin-dashboard', 'analytics-center', 'arena-management', 'audit-center', 'campus-management', 'case-management', 'case-pro-management', 'certificate-center', 'design-control', 'exam-management', 'feature-control', 'homepage-control', 'legal-ai-control', 'legal-code-center', 'legal-help-center', 'legal-index-control', 'legal-shield-control', 'media-library', 'maintenance-center', 'navigation-control', 'news-center', 'notification-center', 'privacy-center', 'release-center', 'report-center', 'resource-control', 'responsibility-control', 'role-management', 'security-center', 'session-control', 'support-center', 'system-health', 'translation-center', 'university-management', 'user-management'].sort());
+  assert.equal(operational.length, 38);
+  assert.deepEqual(operational.sort(), ['academy-management', 'access-center', 'admin-dashboard', 'analytics-center', 'arena-management', 'audit-center', 'campus-management', 'case-management', 'case-pro-management', 'certificate-center', 'design-control', 'exam-management', 'feature-control', 'homepage-control', 'legal-ai-control', 'legal-code-center', 'legal-help-center', 'legal-index-control', 'legal-shield-control', 'media-library', 'maintenance-center', 'navigation-control', 'news-center', 'notification-center', 'platform-settings', 'privacy-center', 'release-center', 'report-center', 'resource-control', 'responsibility-control', 'role-management', 'security-center', 'session-control', 'support-center', 'system-health', 'translation-center', 'university-management', 'user-management'].sort());
   const status = readFileSync(new URL('../docs/GLOBAL-REDESIGN-IMPLEMENTATION-STATUS.md', import.meta.url), 'utf8');
   assert.match(status, /ADMIN now has 37 of 40 connected module entry points/);
   assert.match(script, /notificationOpen:/);
@@ -60,6 +60,9 @@ test('admin cards distinguish working tools from modules that are not connected 
   assert.match(script, /homeReviewIntro:/);
   assert.match(script, /featureInventoryOpen:/);
   assert.match(script, /featureInventoryIntro:/);
+  assert.match(script, /platformReviewIntro:/);
+  assert.match(script, /openPlatformReview\(action\)/);
+  assert.match(html, /id="platformReviewPanel"/);
   assert.match(script, /data\.some\(module => module\.slug === 'feature-control'\)/);
   assert.match(script, /client\.rpc\('lc_my_admin_modules'\)/);
   assert.match(html, /id="featureInventoryPanel"/);
