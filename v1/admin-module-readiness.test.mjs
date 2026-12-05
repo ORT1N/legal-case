@@ -13,12 +13,12 @@ test('admin cards distinguish working tools from modules that are not connected 
   const operational = [...script.matchAll(/const operationalModuleSlugs = new Set\(\[([^\]]+)\]\)/g)].flatMap(match => [...match[1].matchAll(/'([^']+)'/g)].map(item => item[1]));
   operational.push(...[...script.matchAll(/operationalModuleSlugs\.add\('([^']+)'\)/g)].map(match => match[1]));
   assert.equal(registered.length, 40);
-  assert.equal(operational.length, 38);
-  assert.deepEqual(operational.sort(), ['academy-management', 'access-center', 'admin-dashboard', 'analytics-center', 'arena-management', 'audit-center', 'campus-management', 'case-management', 'case-pro-management', 'certificate-center', 'design-control', 'exam-management', 'feature-control', 'homepage-control', 'legal-ai-control', 'legal-code-center', 'legal-help-center', 'legal-index-control', 'legal-shield-control', 'media-library', 'maintenance-center', 'navigation-control', 'news-center', 'notification-center', 'platform-settings', 'privacy-center', 'release-center', 'report-center', 'resource-control', 'responsibility-control', 'role-management', 'security-center', 'session-control', 'support-center', 'system-health', 'translation-center', 'university-management', 'user-management'].sort());
+  assert.equal(operational.length, 39);
+  assert.deepEqual(operational.sort(), ['academy-management', 'access-center', 'admin-dashboard', 'analytics-center', 'arena-management', 'audit-center', 'campus-management', 'case-management', 'case-pro-management', 'certificate-center', 'design-control', 'exam-management', 'feature-control', 'homepage-control', 'legal-ai-control', 'legal-code-center', 'legal-help-center', 'legal-index-control', 'legal-shield-control', 'media-library', 'maintenance-center', 'moderation-center', 'navigation-control', 'news-center', 'notification-center', 'platform-settings', 'privacy-center', 'release-center', 'report-center', 'resource-control', 'responsibility-control', 'role-management', 'security-center', 'session-control', 'support-center', 'system-health', 'translation-center', 'university-management', 'user-management'].sort());
   const operationalSet = new Set(operational);
-  assert.deepEqual(registered.filter(slug => !operationalSet.has(slug)).sort(), ['backup-center', 'moderation-center']);
+  assert.deepEqual(registered.filter(slug => !operationalSet.has(slug)).sort(), ['backup-center']);
   const status = readFileSync(new URL('../docs/GLOBAL-REDESIGN-IMPLEMENTATION-STATUS.md', import.meta.url), 'utf8');
-  assert.match(status, /Delivery snapshot: 38\/40 LEGAL ADMIN entry points are connected; MODERATION CENTER and BACKUP CENTER remain unavailable\./);
+  assert.match(status, /Delivery snapshot: 39\/40 LEGAL ADMIN entry points are connected; BACKUP CENTER remains unavailable\./);
   assert.match(script, /notificationOpen:/);
   assert.match(script, /openNotificationCenter\(action\)/);
   assert.match(script, /moduleStatusReady:/);
