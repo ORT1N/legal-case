@@ -26,7 +26,7 @@
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
   <script defer src="admin-analytics-copy.js?v=1"></script>
-  <script defer src="admin.js?v=admin-support-center-1"></script>
+  <script defer src="admin.js?v=admin-support-center-1&amp;feature-inventory=1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -305,6 +305,19 @@
         </div>
         <div class="health-toolbar"><p id="homeReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="homeReviewRefresh" class="button secondary" type="button" data-copy="homeReviewRefresh">Проверить снова</button></div>
         <ul id="homeReviewMetrics" class="health-list" aria-live="polite"></ul>
+      </section>
+      <section id="featureInventoryPanel" class="panel health-panel" hidden aria-labelledby="featureInventoryTitle">
+        <div class="translation-heading">
+          <div><h2 id="featureInventoryTitle" data-copy="featureInventoryTitle">Доступность инструментов администратора</h2><p class="muted" data-copy="featureInventoryIntro">Обзор показывает только модули, назначенные этому аккаунту, и отмечает, подключён ли инструмент. Он не включает функции и не меняет настройки системы.</p></div>
+          <button id="closeFeatureInventory" class="button secondary" type="button" data-copy="featureInventoryClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="featureInventoryStatus" class="muted" role="status" aria-live="polite"></p><button id="featureInventoryRefresh" class="button secondary" type="button" data-copy="featureInventoryRefresh">Проверить снова</button></div>
+        <ul class="health-list" aria-live="polite">
+          <li class="health-item"><strong data-copy="featureInventoryCount">Назначено вам модулей</strong><span id="featureInventoryCountValue">—</span></li>
+          <li class="health-item"><strong data-copy="featureInventoryConnected">Инструмент подключён</strong><span id="featureInventoryConnectedValue">—</span></li>
+          <li class="health-item"><strong data-copy="featureInventoryPending">Инструмент не подключён</strong><span id="featureInventoryPendingValue">—</span></li>
+        </ul>
+        <ul id="featureInventoryRows" class="health-list" aria-live="polite"></ul>
       </section>
       <section id="privacyReviewPanel" class="panel health-panel" hidden aria-labelledby="privacyReviewTitle">
         <div class="translation-heading">

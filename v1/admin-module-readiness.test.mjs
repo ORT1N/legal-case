@@ -13,11 +13,10 @@ test('admin cards distinguish working tools from modules that are not connected 
   const operational = [...script.matchAll(/const operationalModuleSlugs = new Set\(\[([^\]]+)\]\)/g)].flatMap(match => [...match[1].matchAll(/'([^']+)'/g)].map(item => item[1]));
   operational.push(...[...script.matchAll(/operationalModuleSlugs\.add\('([^']+)'\)/g)].map(match => match[1]));
   assert.equal(registered.length, 40);
-  assert.equal(operational.length, 36);
-  assert.deepEqual(operational.sort(), ['academy-management', 'access-center', 'admin-dashboard', 'analytics-center', 'arena-management', 'audit-center', 'campus-management', 'case-management', 'case-pro-management', 'certificate-center', 'design-control', 'exam-management', 'homepage-control', 'legal-ai-control', 'legal-code-center', 'legal-help-center', 'legal-index-control', 'legal-shield-control', 'media-library', 'maintenance-center', 'navigation-control', 'news-center', 'notification-center', 'privacy-center', 'release-center', 'report-center', 'resource-control', 'responsibility-control', 'role-management', 'security-center', 'session-control', 'support-center', 'system-health', 'translation-center', 'university-management', 'user-management'].sort());
+  assert.equal(operational.length, 37);
+  assert.deepEqual(operational.sort(), ['academy-management', 'access-center', 'admin-dashboard', 'analytics-center', 'arena-management', 'audit-center', 'campus-management', 'case-management', 'case-pro-management', 'certificate-center', 'design-control', 'exam-management', 'feature-control', 'homepage-control', 'legal-ai-control', 'legal-code-center', 'legal-help-center', 'legal-index-control', 'legal-shield-control', 'media-library', 'maintenance-center', 'navigation-control', 'news-center', 'notification-center', 'privacy-center', 'release-center', 'report-center', 'resource-control', 'responsibility-control', 'role-management', 'security-center', 'session-control', 'support-center', 'system-health', 'translation-center', 'university-management', 'user-management'].sort());
   const status = readFileSync(new URL('../docs/GLOBAL-REDESIGN-IMPLEMENTATION-STATUS.md', import.meta.url), 'utf8');
-  assert.match(status, /36 of 40 module entry points connected/);
-  assert.match(status, /Four of the 40 registered module tools remain disconnected/);
+  assert.match(status, /Production now has 35 of 40 connected module entry points/);
   assert.match(script, /notificationOpen:/);
   assert.match(script, /openNotificationCenter\(action\)/);
   assert.match(script, /moduleStatusReady:/);
@@ -59,13 +58,19 @@ test('admin cards distinguish working tools from modules that are not connected 
   assert.match(analyticsCopy, /analyticsOpen:/);
   assert.match(script, /homeReviewOpen:/);
   assert.match(script, /homeReviewIntro:/);
+  assert.match(script, /featureInventoryOpen:/);
+  assert.match(script, /featureInventoryIntro:/);
+  assert.match(script, /data\.some\(module => module\.slug === 'feature-control'\)/);
+  assert.match(script, /client\.rpc\('lc_my_admin_modules'\)/);
+  assert.match(html, /id="featureInventoryPanel"/);
+  assert.match(html, /id="featureInventoryRows"/);
   assert.match(script, /status\.dataset\.moduleStatus = operational \? 'ready' : 'pending'/);
   assert.match(script, /status\.textContent = t\(operational \? 'moduleStatusReady' : 'moduleStatusPending'\)/);
   for (const language of ['kk', 'ru', 'en']) {
     assert.match(script, new RegExp(`Object\\.assign\\(copy\\.${language}, \\{ moduleStatusReady:`));
   }
   assert.match(html, /admin\.css\?v=admin-notifications-1/);
-  assert.match(html, /admin\.js\?v=admin-support-center-1/);
+  assert.match(html, /admin\.js\?v=admin-support-center-1&amp;feature-inventory=1/);
   assert.match(html, /admin-analytics-copy\.js\?v=1/);
   assert.match(html, /id="analyticsPanel"/);
   assert.match(html, /id="caseProReviewPanel"/);
