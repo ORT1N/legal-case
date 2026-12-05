@@ -225,6 +225,18 @@ input::placeholder { color: var(--placeholder); }
 .academy-review-track p { margin: 8px 0 12px; color: var(--muted); }
 .academy-review-locales { display: flex; flex-wrap: wrap; gap: 6px; }
 .academy-review-locales span { padding: 5px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: .78rem; }
+.case-draft-workspace { margin: 22px 0; padding: clamp(16px, 2.5vw, 24px); border: 1px solid var(--line); border-radius: 14px; background: var(--inset-bg); }
+.case-draft-workspace h3 { margin: 0 0 7px; }
+.case-draft-workspace h4 { margin: 24px 0 10px; }
+.case-draft-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto; align-items: end; gap: 12px; margin: 20px 0; }
+.case-draft-toolbar > div { display: grid; gap: 7px; min-width: 0; }
+.case-draft-toolbar select, #caseDraftPayload { width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--input-bg); color: var(--ink); font: inherit; }
+#caseDraftPayload { min-height: 280px; resize: vertical; font: .84rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; tab-size: 2; }
+.case-draft-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+.case-draft-actions p { flex: 1 1 300px; margin: 0; }
+.case-draft-history { display: grid; gap: 8px; max-height: min(45vh, 480px); overflow: auto; margin: 0; padding-inline-start: 28px; }
+.case-draft-history li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--card-bg); }
+.case-draft-history li > span { color: var(--muted); }
 .legal-help-toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .legal-help-toolbar > div { display: grid; gap: 6px; min-width: 0; }
 .legal-help-toolbar input, .legal-help-toolbar select { width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--input-bg); color: var(--ink); font: inherit; }
@@ -278,6 +290,10 @@ input::placeholder { color: var(--placeholder); }
   .academy-review-toolbar { grid-template-columns: minmax(0, 1fr); }
   .academy-review-toolbar label { grid-column: auto; }
   .academy-review-toolbar .button { width: 100%; }
+  .case-draft-toolbar { grid-template-columns: minmax(0, 1fr); }
+  .case-draft-toolbar .button, .case-draft-actions .button, .case-draft-history .button { width: 100%; }
+  .case-draft-actions { align-items: stretch; flex-direction: column; }
+  .case-draft-history li { align-items: stretch; flex-direction: column; }
   .legal-help-toolbar { grid-template-columns: minmax(0, 1fr); }
   .legal-help-toolbar .button { width: 100%; }
   .topbar { min-height: 62px; flex-wrap: wrap; padding: 8px 14px; }
