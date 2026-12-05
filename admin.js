@@ -138,7 +138,10 @@
   Object.assign(copy.kk, { supportCenterTopicTechnical:'Сайт',supportCenterTopicAccount:'Аккаунт',supportCenterTopicAccessibility:'Қолжетімділік',supportCenterTopicContent:'Материал' });
   Object.assign(copy.ru, { supportCenterTopicTechnical:'Сайт',supportCenterTopicAccount:'Аккаунт',supportCenterTopicAccessibility:'Доступность',supportCenterTopicContent:'Материал' });
   Object.assign(copy.en, { supportCenterTopicTechnical:'Site',supportCenterTopicAccount:'Account',supportCenterTopicAccessibility:'Accessibility',supportCenterTopicContent:'Content' });
-  const operationalModuleSlugs = new Set(['admin-dashboard', 'user-management', 'session-control', 'support-center', 'translation-center', 'audit-center', 'notification-center', 'maintenance-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'case-pro-management', 'academy-management', 'campus-management', 'university-management', 'exam-management', 'certificate-center', 'legal-ai-control', 'resource-control', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management', 'access-center', 'news-center', 'media-library', 'arena-management']);
+  Object.assign(copy.kk, { featureInventoryTitle:'Әкімші құралдарының қолжетімділігі',featureInventoryIntro:'Бұл шолу тек осы аккаунтқа берілген модульдерді көрсетеді. Ол құралдың қосылған-қосылмағанын ажыратады, бірақ функцияларды қоспайды және жүйе баптауларын өзгертпейді.',featureInventoryOpen:'Құралдардың күйін қарау',featureInventoryClose:'Модульдерге оралу',featureInventoryRefresh:'Қайта тексеру',featureInventoryLoading:'Әкімші құқықтары тексерілуде…',featureInventoryUnavailable:'Құқықтарды немесе модульдер тізімін тексеру мүмкін болмады.',featureInventoryReady:'Модульдердің қолжетімділігі тексерілді.',featureInventoryCount:'Сізге берілген модульдер',featureInventoryConnected:'Құралы қосылған',featureInventoryPending:'Құралы қосылмаған',featureInventoryModule:'Модуль',featureInventoryStatus:'Құрал күйі',featureInventoryAvailable:'Құрал жұмыс істейді',featureInventoryNotConnected:'Құрал әлі қосылмаған' });
+  Object.assign(copy.ru, { featureInventoryTitle:'Доступность инструментов администратора',featureInventoryIntro:'Обзор показывает только модули, назначенные этому аккаунту, и отмечает, подключён ли инструмент. Он не включает функции и не меняет настройки системы.',featureInventoryOpen:'Проверить состояние инструментов',featureInventoryClose:'К модулям',featureInventoryRefresh:'Проверить снова',featureInventoryLoading:'Проверяем права администратора…',featureInventoryUnavailable:'Не удалось проверить права или список модулей.',featureInventoryReady:'Доступность модулей проверена.',featureInventoryCount:'Назначено вам модулей',featureInventoryConnected:'Инструмент подключён',featureInventoryPending:'Инструмент не подключён',featureInventoryModule:'Модуль',featureInventoryStatus:'Состояние инструмента',featureInventoryAvailable:'Инструмент работает',featureInventoryNotConnected:'Инструмент ещё не подключён' });
+  Object.assign(copy.en, { featureInventoryTitle:'Administrator tool availability',featureInventoryIntro:'This review shows only modules granted to this account and whether each has a connected tool. It does not enable features or change system settings.',featureInventoryOpen:'Review tool status',featureInventoryClose:'Back to modules',featureInventoryRefresh:'Check again',featureInventoryLoading:'Checking administrator permissions…',featureInventoryUnavailable:'Could not verify permissions or the module list.',featureInventoryReady:'Module availability was checked.',featureInventoryCount:'Modules granted to you',featureInventoryConnected:'Tool connected',featureInventoryPending:'Tool not connected',featureInventoryModule:'Module',featureInventoryStatus:'Tool status',featureInventoryAvailable:'Tool available',featureInventoryNotConnected:'Tool not connected yet' });
+  const operationalModuleSlugs = new Set(['admin-dashboard', 'user-management', 'session-control', 'support-center', 'translation-center', 'audit-center', 'notification-center', 'maintenance-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'case-pro-management', 'academy-management', 'campus-management', 'university-management', 'exam-management', 'certificate-center', 'legal-ai-control', 'resource-control', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management', 'access-center', 'news-center', 'media-library', 'arena-management', 'feature-control']);
   operationalModuleSlugs.add('analytics-center');
   const groups = [
     ['groupOverview',['admin-dashboard']],
@@ -463,6 +466,15 @@
       action.textContent = t('supportCenterOpen');
       action.dataset.moduleAction = 'support-center';
       action.addEventListener('click', () => openSupportCenter(action));
+      card.append(action);
+    }
+    if (module.slug === 'feature-control') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.dataset.moduleAction = 'feature-control';
+      action.textContent = t('featureInventoryOpen');
+      action.addEventListener('click', () => openFeatureInventory(action));
       card.append(action);
     }
     if (module.slug === 'audit-center') {
@@ -859,6 +871,54 @@
     byId('moduleGroups').hidden = false;
     byId('moduleNotice').hidden = false;
     (homeReviewBackFocus?.isConnected ? homeReviewBackFocus : byId('refreshModules')).focus();
+  }
+  let featureInventoryBackFocus = null;
+  async function openFeatureInventory(button) {
+    if (!activeModules.some(module => module.slug === 'feature-control')) return;
+    featureInventoryBackFocus = button;
+    byId('moduleGroups').hidden = true;
+    byId('moduleNotice').hidden = true;
+    document.querySelectorAll('.panel').forEach(panel => { panel.hidden = true; });
+    byId('featureInventoryPanel').hidden = false;
+    byId('featureInventoryRefresh').focus();
+    await loadFeatureInventory();
+  }
+  function closeFeatureInventory() {
+    byId('featureInventoryPanel').hidden = true;
+    byId('moduleGroups').hidden = false;
+    byId('moduleNotice').hidden = false;
+    (featureInventoryBackFocus?.isConnected ? featureInventoryBackFocus : byId('refreshModules')).focus();
+  }
+  async function loadFeatureInventory() {
+    const status = byId('featureInventoryStatus');
+    const rows = byId('featureInventoryRows');
+    status.textContent = t('featureInventoryLoading');
+    rows.replaceChildren();
+    try {
+      const { data, error } = await client.rpc('lc_my_admin_modules');
+      if (error || !Array.isArray(data) || !data.some(module => module.slug === 'feature-control')) throw new Error('permission');
+      const fragment = document.createDocumentFragment();
+      let connected = 0;
+      for (const module of data) {
+        const ready = operationalModuleSlugs.has(module.slug);
+        if (ready) connected++;
+        const row = document.createElement('li');
+        row.className = 'health-item';
+        const title = document.createElement('strong');
+        title.textContent = String(module.title || module.slug || '');
+        const state = document.createElement('span');
+        state.textContent = t(ready ? 'featureInventoryAvailable' : 'featureInventoryNotConnected');
+        row.append(title, state);
+        fragment.append(row);
+      }
+      rows.append(fragment);
+      byId('featureInventoryCountValue').textContent = String(data.length);
+      byId('featureInventoryConnectedValue').textContent = String(connected);
+      byId('featureInventoryPendingValue').textContent = String(data.length - connected);
+      status.textContent = t('featureInventoryReady');
+    } catch {
+      status.textContent = t('featureInventoryUnavailable');
+    }
   }
   async function loadHomeReview() {
     byId('homeReviewStatus').textContent = t('homeReviewLoading');
@@ -3446,6 +3506,10 @@
         homeReviewBackFocus = document.querySelector('[data-module-action="homepage-control"]');
         loadHomeReview();
       }
+      if (!byId('featureInventoryPanel').hidden) {
+        featureInventoryBackFocus = document.querySelector('[data-module-action="feature-control"]');
+        loadFeatureInventory();
+      }
       if (!byId('privacyReviewPanel').hidden) {
         privacyReviewBackFocus = document.querySelector('[data-module-action="privacy-center"]');
         loadPrivacyReview();
@@ -3622,6 +3686,8 @@
     byId('caseReviewRefresh').addEventListener('click', loadCaseReview);
     byId('caseReviewSearch').addEventListener('input', renderCaseReview);
     byId('closeCaseProReview').addEventListener('click', closeCaseProReview);
+    byId('closeFeatureInventory').addEventListener('click', closeFeatureInventory);
+    byId('featureInventoryRefresh').addEventListener('click', loadFeatureInventory);
     byId('caseProReviewRefresh').addEventListener('click', loadCaseProReview);
     byId('translationKey').addEventListener('input', updateTranslationSaveState);
     byId('translationLocale').addEventListener('change', updateTranslationSaveState);
