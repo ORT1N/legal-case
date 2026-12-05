@@ -1,10 +1,10 @@
-## Accessibility breadcrumb compatibility follow-up — pending live verification 5 December 2026
+## SUPPORT CENTER breadcrumb and cache compatibility — live verified 5 December 2026
 
-A live-browser check after PRs #361 and #362 found that an already-active service worker could still return the earlier breadcrumb script, because its cache lookup ignores query strings. The follow-up uses a distinct asset path (`breadcrumbs-v2.js`) so old workers do not treat the new script as a cached shell asset; offline shell v130 precaches it. Local browser checks show the EN breadcrumb, and all 367 local regression tests pass. PR/CI and live-browser verification are still pending; this is not yet considered released.
+PR #364 added a KZ/RU/EN breadcrumb to the signed-in support page while keeping the page network-only and leaving its authentication, form, and Supabase behavior unchanged. Live verification found that an older service worker still supplied a stale shared script because its cache lookup ignores query strings. PR #365 fixed this with a distinct `breadcrumbs-v3.js` asset path, intentionally not added to the offline shell. Commits `1cef3e00aeedbb8934436f2e0050bbb2e5144a2a` and `20a51ea3a59d5a4e053c4fd6ce6602dedc1f4502` are deployed; Pages `build-info.json`, the live HTML/script, and the rendered English breadcrumb were checked. The 367-test regression suite and both post-merge workflows passed. No support request was submitted; no account, learning data, database, or paid service changed.
 
-## Accessibility-page navigation consistency — implementation in progress 5 December 2026
+## Accessibility-page navigation consistency — live verified 5 December 2026
 
-The accessibility information page now uses the shared localized breadcrumb on KZ/RU/EN and is included in the offline shell. The shell was advanced from v127 to v128 so installed clients refresh the public asset list. Focused breadcrumb/PWA checks pass (7/7). The complete suite, CI, and live deployment check are pending; do not treat this change as released until those gates pass.
+The accessibility information page uses the shared localized breadcrumb on KZ/RU/EN and is included in the offline shell. The shell was advanced from v127 to v130 across PRs #361–#363. After identifying stale service-worker asset behavior, PR #363 moved the shared script to a new physical URL. The full 367-test suite and PR/post-merge workflows passed. Pages reports commit `698d1b21c1bd115dfbbe1ef4c1a0a2612e203733`; a live browser verified the rendered breadcrumb and English labels. The page does not claim WCAG conformance; broader screen-reader and physical-device validation remains outstanding.
 
 ## LEGAL RESPONSIBILITY page — live verified 5 December 2026
 
