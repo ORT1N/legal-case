@@ -15,8 +15,10 @@ test('admin cards distinguish working tools from modules that are not connected 
   assert.equal(registered.length, 40);
   assert.equal(operational.length, 38);
   assert.deepEqual(operational.sort(), ['academy-management', 'access-center', 'admin-dashboard', 'analytics-center', 'arena-management', 'audit-center', 'campus-management', 'case-management', 'case-pro-management', 'certificate-center', 'design-control', 'exam-management', 'feature-control', 'homepage-control', 'legal-ai-control', 'legal-code-center', 'legal-help-center', 'legal-index-control', 'legal-shield-control', 'media-library', 'maintenance-center', 'navigation-control', 'news-center', 'notification-center', 'platform-settings', 'privacy-center', 'release-center', 'report-center', 'resource-control', 'responsibility-control', 'role-management', 'security-center', 'session-control', 'support-center', 'system-health', 'translation-center', 'university-management', 'user-management'].sort());
+  const operationalSet = new Set(operational);
+  assert.deepEqual(registered.filter(slug => !operationalSet.has(slug)).sort(), ['backup-center', 'moderation-center']);
   const status = readFileSync(new URL('../docs/GLOBAL-REDESIGN-IMPLEMENTATION-STATUS.md', import.meta.url), 'utf8');
-  assert.match(status, /ADMIN now has 37 of 40 connected module entry points/);
+  assert.match(status, /Delivery snapshot: 38\/40 LEGAL ADMIN entry points are connected; MODERATION CENTER and BACKUP CENTER remain unavailable\./);
   assert.match(script, /notificationOpen:/);
   assert.match(script, /openNotificationCenter\(action\)/);
   assert.match(script, /moduleStatusReady:/);
