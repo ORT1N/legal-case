@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
-const pages = ['cases.html', 'academy-preview.html', 'university.html', 'legal-code.html', 'legal-shield.html', 'campus.html', 'faq.html', 'goals.html', 'methodology.html', 'team.html', 'project.html', 'updates.html', 'legal-ai-kk.html', 'legal-ai-ru.html', 'legal-ai-en.html'];
+const pages = ['cases.html', 'academy-preview.html', 'university.html', 'legal-code.html', 'legal-shield.html', 'campus.html', 'faq.html', 'goals.html', 'methodology.html', 'team.html', 'project.html', 'updates.html', 'legal-ai-kk.html', 'legal-ai-ru.html', 'legal-ai-en.html', 'support.html'];
 
 test('localized breadcrumbs cover every mapped content route and update with the document language', () => {
   const js = read('breadcrumbs-v2.js');
