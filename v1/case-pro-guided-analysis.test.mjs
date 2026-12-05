@@ -23,7 +23,7 @@ test('CASE PRO provides a localized five-step analysis without replacing learner
   assert.doesNotMatch(workspace.slice(workspace.indexOf('const caseProInput'), workspace.indexOf('const hintBtn')), /fetch\(|supabase|saveProgress\(|saveCaseStats\(/i);
   assert.match(page, /app\.js\?v=global-redesign-32-support1/);
   assert.match(worker, /app\.js\?v=global-redesign-32-support1/);
-  assert.match(worker, /legal-case-learning-shell-v131/);
+  assert.match(worker, /legal-case-learning-shell-v132/);
   assert.match(page, /case-pro-panel/);
 });
 
