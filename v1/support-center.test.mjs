@@ -75,7 +75,7 @@ test('admin queue uses the existing protected support-center module and text-saf
 test('support portal is excluded from the offline cache and loaded with the shared release assets', () => {
   assert.match(worker, /NETWORK_ONLY = .*support/);
   assert.doesNotMatch(worker, /support\.html/);
-  assert.match(worker, /legal-case-learning-shell-v131/);
+  assert.match(worker, /legal-case-learning-shell-v132/);
   assert.match(worker, /app\.js\?v=global-redesign-32-support1/);
   assert.match(page, /cloud-config\.js\?v=production-1/);
   assert.match(page, /support-portal\.js\?v=1/);
