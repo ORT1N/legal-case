@@ -10,6 +10,10 @@ Earlier backend release addendum (2026-12-06): PR #379, squash commit `ff4668972
 
 Delivery snapshot: 40/40 LEGAL ADMIN entry points are connected; BACKUP CENTER provides guidance only and does not create or restore backups. MODERATION CENTER is a protected, read-only heuristic scan of the published learning catalog for possible IIN, email, and phone patterns; it does not read user requests, edit or store content, or call AI. LEGAL AI remains fail-closed until the owner configures a provider/API key and spending controls; LEGAL AI CONTROL can now check whether the protected Edge Function is configured without sending an AI prompt or reading the secret value. Real LEGAL CAMPUS submissions remain intentionally disabled pending explicit approval and a safe intake design. Protected account and MFA success paths still need an eligible account-holder session; physical-device and broader screen-reader checks remain outstanding. These limits are not represented as completed features.
 
+## Admin sign-in responsive and locale check — live checked 6 December 2026
+
+The signed-out admin page was checked at 320, 375, 768, 1024, and 1440 CSS pixels; the document width did not exceed the viewport at any tested size. RU, KZ, and EN buttons changed the sign-in heading and related labels, then the page was returned to RU. This only verifies the signed-out screen; no owner credentials or MFA code were entered, and no signed-in admin feature was exercised. Physical devices and screen-reader acceptance remain outstanding.
+
 ## LEGAL AI runtime readiness — live verified 5 December 2026
 
 PR #376 merged as `3a5a178c73be56240c1500793acea5718eb07527`. LEGAL AI CONTROL now offers a manual, authenticated runtime-status request to the existing `legal-ai` Edge Function. The function returns only `ready`/`not_configured`; the check sends no question to OpenAI, consumes no OpenAI tokens, and does not reveal or return a secret. The UI notes that the request may count toward Supabase function limits. No secret was configured, no paid provider call was made, and no schema, account, case, or learner data changed.
