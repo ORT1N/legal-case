@@ -129,7 +129,10 @@
   Object.assign(copy.kk, { caseProReviewTitle:'CASE PRO қамтуын тексеру',caseProReviewIntro:'Жария кейстерге CASE PRO қолжетімділігін, үш тілді мәтіндерді, сақтау шекарасын және офлайн файлдарды тексереді. Бұл құрал материалды өзгертпейді және құқықтық дұрыстықты бағаламайды.',caseProReviewOpen:'CASE PRO шолуы',caseProReviewClose:'Модульдерге оралу',caseProReviewRefresh:'Қайта тексеру',caseProReviewLoading:'CASE PRO ашық файлдары тексерілуде…',caseProReviewReady:'CASE PRO қамтуын тексеру аяқталды.',caseProReviewIncomplete:'Кейбір CASE PRO қамту көрсеткіштері орындалмады.',caseProReviewUnavailable:'Модуль құқығын немесе CASE PRO ашық файлдарын тексеру мүмкін болмады.',caseProCatalog:'Жарияланған кейстер бумасы',caseProEnglish:'Ағылшын аудармалары',caseProHomepageCount:'Басты беттегі көрсеткіш пен бума',caseProGuided:'Кезеңдік талдау',caseProDocuments:'Құжат тапсырмасы',caseProBranches:'Тармақталған тапсырмалар',caseProPrivacy:'Жергілікті сақтау және шектеулер',caseProOffline:'Офлайн қабық файлдары',caseProSourceBounds:'Ашық файлдардың көлемі',caseProReviewScope:'Алдымен сервер модуль құқығын тексереді. Тек көлемі шектелген ашық сайт файлдары есептеледі; аккаунттар, ЖСН, оқу прогресі, жазбалар және Supabase кестелері оқылмайды.' });
   Object.assign(copy.ru, { caseProReviewTitle:'Проверка покрытия CASE PRO',caseProReviewIntro:'Проверяет, для скольких опубликованных кейсов доступны упражнения CASE PRO, а также языки, границы хранения и офлайн-файлы. Инструмент ничего не меняет и не оценивает юридическую точность.',caseProReviewOpen:'Обзор CASE PRO',caseProReviewClose:'К модулям',caseProReviewRefresh:'Проверить снова',caseProReviewLoading:'Проверяем открытые файлы CASE PRO…',caseProReviewReady:'Проверка покрытия CASE PRO завершена.',caseProReviewIncomplete:'Некоторые показатели покрытия CASE PRO не выполнены.',caseProReviewUnavailable:'Не удалось проверить право модуля или открытые файлы CASE PRO.',caseProCatalog:'Опубликованный каталог в сборке',caseProEnglish:'Английские переводы кейсов',caseProHomepageCount:'Счётчик главной и каталог',caseProGuided:'Пошаговый разбор',caseProDocuments:'Документная практика',caseProBranches:'Разветвлённые задания',caseProPrivacy:'Локальное хранение и ограничения',caseProOffline:'Файлы офлайн-оболочки',caseProSourceBounds:'Размер открытых файлов',caseProReviewScope:'Сначала сервер проверяет право на модуль. Затем анализируются только ограниченные открытые файлы сайта; аккаунты, ИИН, прогресс, заметки и таблицы Supabase не читаются.' });
   Object.assign(copy.en, { caseProReviewTitle:'CASE PRO coverage review',caseProReviewIntro:'Checks how many published cases have CASE PRO exercises, as well as locales, storage boundaries, and offline assets. It does not change content or assess legal accuracy.',caseProReviewOpen:'Review CASE PRO',caseProReviewClose:'Back to modules',caseProReviewRefresh:'Check again',caseProReviewLoading:'Checking public CASE PRO files…',caseProReviewReady:'CASE PRO coverage review is complete.',caseProReviewIncomplete:'Some CASE PRO coverage indicators did not pass.',caseProReviewUnavailable:'Could not verify module access or public CASE PRO files.',caseProCatalog:'Published cases in the bundle',caseProEnglish:'English case translations',caseProHomepageCount:'Homepage count vs. bundle',caseProGuided:'Step-by-step analysis',caseProDocuments:'Document exercise',caseProBranches:'Branching exercises',caseProPrivacy:'Local storage and limits',caseProOffline:'Offline-shell assets',caseProSourceBounds:'Public source size',caseProReviewScope:'The server checks the module grant first. Only bounded public site files are analyzed; accounts, IIN, progress, notes, and Supabase tables are not read.' });
-  const operationalModuleSlugs = new Set(['admin-dashboard', 'user-management', 'translation-center', 'audit-center', 'notification-center', 'maintenance-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'case-pro-management', 'academy-management', 'campus-management', 'university-management', 'exam-management', 'certificate-center', 'legal-ai-control', 'resource-control', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management', 'access-center', 'news-center', 'media-library', 'arena-management']);
+  Object.assign(copy.kk, { sessionControlTitle:'Қауіпсіз әкімші сеанстары',sessionControlIntro:'Бұл құрылғыдағы ағымдағы әкімші кіруі сақталады. Аккаунтыңыздың басқа құрылғыларындағы сеанстарды аяқтауға болады.',sessionControlOpen:'Сеанстарды басқару',sessionControlClose:'Модульдерге оралу',sessionControlAction:'Басқа сеанстарды аяқтау',sessionControlConfirm:'Ағымдағы құрылғыны сақтап, осы аккаунттың барлық басқа белсенді сеансын аяқтайсыз ба?',sessionControlLoading:'Қорғалған сұрау өңделуде…',sessionControlReady:'Басқа сеанстар үшін токендерді жаңарту тоқтатылды. Ағымдағы кіру сақталды.',sessionControlError:'Сеанстарды басқару мүмкін болмады. Құқық, MFA және белсенді кіруді тексеріңіз.',sessionControlScope:'Бұл тек өз әкімші аккаунтыңыздың басқа сеанстарына әсер етеді. Берілген access-токендер мерзімі біткенше жарамды болуы мүмкін. Басқа аккаунттар мен сеанстар тізімі қаралмайды.' });
+  Object.assign(copy.ru, { sessionControlTitle:'Защита сеансов администратора',sessionControlIntro:'Текущий вход администратора на этом устройстве останется активным. Можно завершить сеансы этого аккаунта на других устройствах.',sessionControlOpen:'Управлять сеансами',sessionControlClose:'К модулям',sessionControlAction:'Завершить другие сеансы',sessionControlConfirm:'Завершить все остальные активные сеансы этого аккаунта, сохранив текущий вход на этом устройстве?',sessionControlLoading:'Выполняем защищённый запрос…',sessionControlReady:'Обновление токенов других сеансов отозвано. Текущий вход сохранён.',sessionControlError:'Не удалось управлять сеансами. Проверьте право, MFA и активный вход.',sessionControlScope:'Действие затрагивает только другие сеансы вашего аккаунта администратора. Уже выданные access-токены могут работать до истечения срока. Список сессий и чужие аккаунты не просматриваются.' });
+  Object.assign(copy.en, { sessionControlTitle:'Administrator session security',sessionControlIntro:'Your current administrator sign-in on this device stays active. You can end sessions for this account on other devices.',sessionControlOpen:'Manage sessions',sessionControlClose:'Back to modules',sessionControlAction:'End other sessions',sessionControlConfirm:'End all other active sessions for this account while keeping this device signed in?',sessionControlLoading:'Processing the protected request…',sessionControlReady:'Refresh tokens for other sessions were revoked. This sign-in remains active.',sessionControlError:'Could not manage sessions. Check module access, MFA, and the active sign-in.',sessionControlScope:'This affects only other sessions for your own administrator account. Already-issued access tokens may remain valid until expiry. No session list or other accounts are accessed.' });
+  const operationalModuleSlugs = new Set(['admin-dashboard', 'user-management', 'session-control', 'translation-center', 'audit-center', 'notification-center', 'maintenance-center', 'system-health', 'release-center', 'report-center', 'legal-code-center', 'case-management', 'case-pro-management', 'academy-management', 'campus-management', 'university-management', 'exam-management', 'certificate-center', 'legal-ai-control', 'resource-control', 'legal-help-center', 'design-control', 'navigation-control', 'homepage-control', 'privacy-center', 'responsibility-control', 'legal-index-control', 'security-center', 'legal-shield-control', 'role-management', 'access-center', 'news-center', 'media-library', 'arena-management']);
   operationalModuleSlugs.add('analytics-center');
   const groups = [
     ['groupOverview',['admin-dashboard']],
@@ -236,6 +239,7 @@
   function setView(id) {
     byId('analyticsPanel').hidden = true;
     byId('userManagementPanel').hidden = true;
+    byId('sessionControlPanel').hidden = true;
     byId('responsibilityReviewPanel').hidden = true;
     byId('legalIndexReviewPanel').hidden = true;
     byId('securityReviewPanel').hidden = true;
@@ -434,6 +438,15 @@
       action.textContent = t('maintenanceOpen');
       action.dataset.moduleAction = 'maintenance-center';
       action.addEventListener('click', () => openNotificationCenter(action, 'maintenance'));
+      card.append(action);
+    }
+    if (module.slug === 'session-control') {
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'button secondary module-action';
+      action.textContent = t('sessionControlOpen');
+      action.dataset.moduleAction = 'session-control';
+      action.addEventListener('click', () => openSessionControl(action));
       card.append(action);
     }
     if (module.slug === 'audit-center') {
@@ -1717,6 +1730,35 @@
     byId('moduleGroups').hidden = false;
     byId('moduleNotice').hidden = false;
     (userManagementBackFocus?.isConnected ? userManagementBackFocus : byId('refreshModules')).focus();
+  }
+  let sessionControlBackFocus = null;
+  function openSessionControl(button) {
+    if (!activeModules.some(module => module.slug === 'session-control')) return;
+    sessionControlBackFocus = button;
+    showNotificationPanel('sessionControlPanel');
+    byId('sessionControlStatus').textContent = '';
+    byId('sessionControlAction').focus();
+  }
+  function closeSessionControl() {
+    byId('sessionControlPanel').hidden = true;
+    byId('moduleGroups').hidden = false;
+    byId('moduleNotice').hidden = false;
+    (sessionControlBackFocus?.isConnected ? sessionControlBackFocus : byId('refreshModules')).focus();
+  }
+  async function requestOtherSessionRevocation() {
+    const button = byId('sessionControlAction');
+    if (!activeModules.some(module => module.slug === 'session-control') || !window.confirm(t('sessionControlConfirm'))) return;
+    button.disabled = true;
+    byId('sessionControlStatus').textContent = t('sessionControlLoading');
+    try {
+      const { data, error } = await client.functions.invoke('session-control', { body: { locale: lang } });
+      if (error || data?.error || data?.ok !== true) throw new Error('session_control_failed');
+      byId('sessionControlStatus').textContent = t('sessionControlReady');
+    } catch {
+      byId('sessionControlStatus').textContent = t('sessionControlError');
+    } finally {
+      button.disabled = false;
+    }
   }
   function renderUserManagement(account) {
     const list = byId('userManagementResult');
@@ -3428,6 +3470,8 @@
     byId('mediaLibrarySearch').addEventListener('input', renderMediaLibraryCatalog);
     byId('closeRoleCatalog').addEventListener('click', closeRoleCatalog);
     byId('closeUserManagement').addEventListener('click', closeUserManagement);
+    byId('closeSessionControl').addEventListener('click', closeSessionControl);
+    byId('sessionControlAction').addEventListener('click', requestOtherSessionRevocation);
     byId('closeAnalytics').addEventListener('click', closeAnalytics);
     byId('analyticsRefresh').addEventListener('click', loadAnalytics);
     byId('userLookupForm').addEventListener('submit', loadUserManagement);

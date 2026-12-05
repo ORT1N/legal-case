@@ -15,7 +15,7 @@ test('Maintenance Center has a localized, explicitly non-disruptive planned-work
   assert.match(js, /setNotificationMode\(notificationMode\)/);
   assert.equal([...js.matchAll(/maintenanceOpen:/g)].length, 3);
   assert.match(js, /does not take the site offline or change service availability/);
-  assert.match(html, /admin\.js\?v=admin-maintenance-1/);
+  assert.match(html, /admin\.js\?v=admin-session-control-1/);
 });
 
 test('planned notices are isolated from ordinary site notices and protected server-side', () => {
