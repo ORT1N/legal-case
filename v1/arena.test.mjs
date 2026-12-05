@@ -39,7 +39,7 @@ test('LEGAL ARENA is available from search, site navigation preferences, footer,
   assert.match(read('visual.js'), /arenaLink\.href = `arena\.html\?lang=\$\{language\}`/);
   assert.match(read('visual.js'), /if \(!hasNavPath\('arena\.html'\) && !arenaLink\.isConnected\) nav\.append\(arenaLink\)/);
   const sw = read('sw.js');
-  for (const resource of ['arena.html', 'arena.css?v=2', 'arena.js?v=2', 'arena-core.mjs', 'visual.js?v=design-system-9', 'v126']) assert.ok(sw.includes(resource));
+  for (const resource of ['arena.html', 'arena.css?v=2', 'arena.js?v=2', 'arena-core.mjs', 'visual.js?v=design-system-9', 'v127']) assert.ok(sw.includes(resource));
 });
 
 test('practice questions have complete KZ/RU/EN content and scoring stays in memory', () => {
