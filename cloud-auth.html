@@ -13,7 +13,7 @@
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="case-progress-sync.js?v=1"></script>
-  <script defer src="cloud-auth.js?v=production-8"></script>
+  <script defer src="cloud-auth.js?v=production-9"></script>
   <script type="module" src="local-learning-export.mjs?v=1"></script>
   <script type="module" src="local-learning-import.mjs?v=3"></script>
   <script src="legal-icons.js?v=icons-1"></script>
@@ -107,6 +107,13 @@
           <a href="cases.html" class="btn btn-gold" data-text="trainer">Тренажерге өту</a>
           <button id="logout" type="button" class="btn btn-outline" data-text="logout">Шығу</button>
         </div>
+        <section id="accountDeletionRequest" class="account-data-export" aria-labelledby="accountDeletionRequestTitle" hidden>
+          <h2 id="accountDeletionRequestTitle" data-text="deletionRequestTitle">Аккаунтты жою туралы өтініш</h2>
+          <p data-text="deletionRequestIntro">Бұл сұрау аккаунтты немесе оқу деректерін жоймайды. Ол қорғалған қолдау кезегіне аккаунт ID-ін, тақырыпты және тұрақты мәтінді жібереді. ЖСН немесе қосымша жеке мәлімет жіберілмейді. Жауапты Қолдау орталығынан көресіз.</p>
+          <button id="requestAccountDeletion" type="button" class="btn btn-outline" data-text="deletionRequestButton">Жою мүмкіндігін қарастыруды сұрау</button>
+          <p id="accountDeletionStatus" role="status" aria-live="polite"></p>
+          <a id="supportAccountDeletionLink" href="support.html?lang=kk" hidden data-text="deletionSupportLink">Қолдау орталығындағы өтініштерімді ашу</a>
+        </section>
         <section id="accountDataExport" class="account-data-export" aria-labelledby="accountDataExportTitle" hidden>
           <h2 id="accountDataExportTitle" data-text="exportTitle">Скачать данные аккаунта</h2>
           <p data-text="exportIntro">В файл войдут данные аккаунта, сохранённые в облаке. Локальные данные браузера не включаются. Файл скачивается на это устройство; храните его конфиденциально.</p>
