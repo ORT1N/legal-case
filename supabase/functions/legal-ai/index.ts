@@ -49,6 +49,10 @@ export default {
     if (!quota.data[0].allowed) return json({ error: "daily_limit" }, 429);
 
     let upstream: Response;
+    const upstreamController = new AbortController();
+    const upstreamTimeout = setTimeout(() => upstreamController.abort(), 25_000);
+    const abortUpstream = () => upstreamController.abort(request.signal.reason);
+    request.signal.addEventListener("abort", abortUpstream, { once: true });
     try {
       upstream = await fetch("https://api.openai.com/v1/responses", {
         method: "POST",
@@ -60,17 +64,19 @@ export default {
           max_output_tokens: 400,
           store: false
         }),
-        signal: AbortSignal.timeout(25000)
+        signal: upstreamController.signal
       });
+      if (!upstream.ok) return json({ error: upstream.status === 429 ? "provider_busy" : "provider_unavailable" }, upstream.status === 429 ? 429 : 502);
+      const response: unknown = await upstream.json();
+      const answer = extractResponseText(response);
+      if (!answer) return json({ error: "empty_answer" }, 502);
+      return json({ answer, remainingToday: Number(quota.data[0].user_remaining) });
     } catch {
+      if (request.signal.aborted) return json({ error: "request_cancelled" }, 499);
       return json({ error: "provider_unavailable" }, 502);
+    } finally {
+      clearTimeout(upstreamTimeout);
+      request.signal.removeEventListener("abort", abortUpstream);
     }
-
-    if (!upstream.ok) return json({ error: upstream.status === 429 ? "provider_busy" : "provider_unavailable" }, upstream.status === 429 ? 429 : 502);
-    let response: unknown;
-    try { response = await upstream.json(); } catch { return json({ error: "provider_unavailable" }, 502); }
-    const answer = extractResponseText(response);
-    if (!answer) return json({ error: "empty_answer" }, 502);
-    return json({ answer, remainingToday: Number(quota.data[0].user_remaining) });
   })
 };
