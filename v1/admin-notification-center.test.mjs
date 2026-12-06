@@ -8,6 +8,7 @@ test('notification center is wired to a translated, explicit admin workflow', ()
   const html = read('admin.html');
   const js = read('admin.js');
   assert.match(html, /id="notificationPanel"/);
+  assert.match(html, /<p id="notificationIntro"[^>]*data-copy="notificationIntro"/);
   assert.match(html, /notificationTitleKk/);
   assert.match(html, /notificationTitleRu/);
   assert.match(html, /notificationTitleEn/);
@@ -21,6 +22,14 @@ test('notification center is wired to a translated, explicit admin workflow', ()
   for (const locale of ['kk', 'ru', 'en']) assert.match(js, new RegExp(`Object\\.assign\\(copy\\.${locale}, \\{ notificationTitle:`));
   assert.match(js, /const title=row\[`title_\$\{lang\}`\]/);
   assert.match(js, /notificationBusy=false; await loadNotifications\(\)/);
+});
+
+test('every static admin element lookup exists in the admin document', () => {
+  const html = read('admin.html');
+  const js = read('admin.js');
+  const declared = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
+  const lookedUp = new Set([...js.matchAll(/byId\(['"]([^'"]+)['"]\)/g)].map(match => match[1]));
+  assert.deepEqual([...lookedUp].filter(id => !declared.has(id)), []);
 });
 
 test('database migration limits public reads to live notices and gates admin writes', () => {
