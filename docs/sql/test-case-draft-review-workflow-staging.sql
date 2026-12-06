@@ -20,6 +20,10 @@ declare
   v_can_submit boolean;
   v_can_review boolean;
   v_can_act boolean;
+  v_queue_count integer;
+  v_queue_revision integer;
+  v_queue_category text;
+  v_queue_title jsonb;
   v_status text;
 begin
   insert into auth.users(id, email, email_confirmed_at, raw_app_meta_data, raw_user_meta_data)
@@ -39,6 +43,9 @@ begin
   select draft_id into v_draft from public.lc_admin_case_draft_save(null,0,null,v_payload);
   perform * from public.lc_admin_case_draft_review_submit(v_draft,1);
 
+  select count(*) into v_queue_count from public.lc_admin_case_draft_review_queue();
+  if v_queue_count <> 0 then raise exception 'A reviewer queue exposed the submitter’s own draft'; end if;
+
   begin
     perform * from public.lc_admin_case_draft_review_decide(v_draft,1,'approved',null);
     raise exception 'Self-approval was unexpectedly allowed';
@@ -50,6 +57,11 @@ begin
   select can_submit,can_review into v_can_submit,v_can_review
     from public.lc_admin_case_draft_review_capabilities();
   if v_can_submit or not v_can_review then raise exception 'Reviewer capability boundary failed'; end if;
+  select count(*), max(revision), max(category), jsonb_agg(title)->0 into v_queue_count,v_queue_revision,v_queue_category,v_queue_title
+    from public.lc_admin_case_draft_review_queue() where draft_id=v_draft;
+  if v_queue_count <> 1 or v_queue_revision <> 1 or v_queue_category <> 'labor' or v_queue_title->>'ru' <> 'Трудовой договор' then
+    raise exception 'Independent reviewer queue did not expose safe metadata for the current pending revision';
+  end if;
   select can_current_user_review into v_can_act
     from public.lc_admin_case_draft_review_list(v_draft) where revision=1;
   if not v_can_act then raise exception 'A current revision was not available to an independent reviewer'; end if;
@@ -80,7 +92,12 @@ begin
 
   perform set_config('request.jwt.claims', json_build_object('sub',v_reviewer::text,'role','authenticated','aud','authenticated','aal','aal2','session_id',v_reviewer_session::text)::text, true);
   perform set_config('request.jwt.claim.sub',v_reviewer::text,true);
+  select count(*), max(revision) into v_queue_count,v_queue_revision
+    from public.lc_admin_case_draft_review_queue() where draft_id=v_draft;
+  if v_queue_count <> 1 or v_queue_revision <> 3 then raise exception 'Queue did not replace stale revisions with the latest pending revision'; end if;
   perform * from public.lc_admin_case_draft_review_decide(v_draft,3,'approved',null);
+  select count(*) into v_queue_count from public.lc_admin_case_draft_review_queue();
+  if v_queue_count <> 0 then raise exception 'An approved revision remained in the pending queue'; end if;
   select status into v_status from public.lc_admin_case_draft_review_list(v_draft) where revision=3;
   if v_status <> 'approved' then raise exception 'Approval state was not recorded'; end if;
 

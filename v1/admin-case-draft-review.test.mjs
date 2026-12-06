@@ -7,6 +7,7 @@ const read = file => readFileSync(new URL(file, root), 'utf8');
 
 test('case draft expert review is private, MFA-gated, revision-pinned, and cannot publish', () => {
   const migration = read('supabase/migrations/20261206175319_case_draft_review_workflow.sql');
+  const queueMigration = read('supabase/migrations/20261206182743_case_draft_review_queue.sql');
   const rollback = read('docs/sql/rollback-case-draft-review-workflow.sql');
   const draftMigration = read('supabase/migrations/20261205220728_case_draft_workspace.sql');
   const script = read('admin.js');
@@ -30,9 +31,22 @@ test('case draft expert review is private, MFA-gated, revision-pinned, and canno
   assert.doesNotMatch(migration, /lc_admin_case_draft_publish|case_catalog/i);
   assert.match(rollback, /revoke all on function public\.lc_admin_case_draft_review_submit/);
   assert.match(rollback, /retain|preserve/i);
+  assert.match(queueMigration, /create function public\.lc_admin_case_draft_review_queue\(\)/);
+  assert.match(queueMigration, /role_name in \('owner', 'legal-expert'\)/);
+  assert.match(queueMigration, /r\.submitted_by <> v_actor/);
+  assert.match(queueMigration, /d\.author_id <> v_actor/);
+  assert.match(queueMigration, /max\(latest\.revision\)/);
+  assert.match(queueMigration, /limit 100/);
+  assert.match(queueMigration, /revoke all on function public\.lc_admin_case_draft_review_queue\(\) from public, anon, authenticated/);
+  assert.match(queueMigration, /grant execute on function public\.lc_admin_case_draft_review_queue\(\) to authenticated/);
+  assert.match(queueMigration, /case_draft_reviews_pending_queue_idx/);
   assert.match(html, /id="caseDraftSubmitReview"[^>]*hidden/);
   assert.match(html, /id="caseDraftReviewPanel"[^>]*hidden/);
+  assert.match(html, /id="caseDraftReviewQueue"[^>]*hidden/);
   assert.match(html, /caseDraftReviewIntro/);
+  assert.match(script, /rpc\('lc_admin_case_draft_review_queue'\)/);
+  assert.match(script, /open\.dataset\.reviewOpenDraft = row\.draft_id/);
+  assert.match(script, /detail\.textContent = `\$\{title\}/);
   assert.match(script, /caseDraftReviewStale/);
   assert.match(script, /textContent = row\.review_note/);
   assert.doesNotMatch(script, /innerHTML\s*=\s*row\.review_note/);

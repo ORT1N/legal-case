@@ -28,7 +28,11 @@ test('every static admin element lookup exists in the admin document', () => {
   const html = read('admin.html');
   const js = read('admin.js');
   const declared = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
-  const lookedUp = new Set([...js.matchAll(/byId\(['"]([^'"]+)['"]\)/g)].map(match => match[1]));
+  const lookedUp = new Set([
+    ...[...js.matchAll(/byId\(['"]([^'"]+)['"]\)/g)].map(match => match[1]),
+    ...[...js.matchAll(/document\.getElementById\(['"]([^'"]+)['"]\)/g)].map(match => match[1]),
+    ...[...js.matchAll(/document\.querySelector(?:All)?\(['"]#([A-Za-z][\w-]*)/g)].map(match => match[1])
+  ]);
   assert.deepEqual([...lookedUp].filter(id => !declared.has(id)), []);
 });
 
