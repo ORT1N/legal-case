@@ -37,6 +37,33 @@ export function validateCaseDraftPayload(payload) {
   return '';
 }
 
+export function parseCaseDraftImport(text, knownSourceIds = null) {
+  if (typeof text !== 'string' || new TextEncoder().encode(text).byteLength > 40000) throw new Error('file-too-large');
+  let value;
+  try { value = JSON.parse(text); } catch { throw new Error('json'); }
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('bundle');
+
+  let sourceCaseId = null;
+  let hasSourceCaseId = false;
+  let payload = value;
+  if (value.kind === 'legal-case-approved-draft') {
+    const allowed = ['schemaVersion','kind','exportedAt','draftId','sourceCaseId','revision','approvedAt','payload'];
+    const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+    if (value.schemaVersion !== 1 || Object.keys(value).some(key => !allowed.includes(key))
+      || typeof value.exportedAt !== 'string' || !Number.isFinite(Date.parse(value.exportedAt))
+      || typeof value.draftId !== 'string' || !uuid.test(value.draftId)
+      || !Number.isInteger(value.revision) || value.revision < 1
+      || typeof value.approvedAt !== 'string' || !Number.isFinite(Date.parse(value.approvedAt))) throw new Error('bundle');
+    if (value.sourceCaseId !== null && (typeof value.sourceCaseId !== 'string' || !/^[A-Za-z0-9_-]{1,80}$/.test(value.sourceCaseId))) throw new Error('source');
+    sourceCaseId = value.sourceCaseId;
+    hasSourceCaseId = true;
+    payload = value.payload;
+  }
+  if (sourceCaseId && knownSourceIds && !knownSourceIds.includes(sourceCaseId)) throw new Error('source');
+  if (validateCaseDraftPayload(payload)) throw new Error('payload');
+  return { sourceCaseId, hasSourceCaseId, payload: JSON.parse(JSON.stringify(payload)) };
+}
+
 export function summarizeCaseDraftReadiness(payload) {
   const value = payload && typeof payload === 'object' && !Array.isArray(payload) ? payload : {};
   const commonMissing = [];
