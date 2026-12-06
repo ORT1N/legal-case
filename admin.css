@@ -285,6 +285,11 @@ input::placeholder { color: var(--placeholder); }
 .case-draft-compare li { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; overflow-wrap: anywhere; }
 .case-draft-compare summary { cursor: pointer; font-weight: 650; }
 .case-draft-compare p { white-space: pre-wrap; margin-block: 8px 0; }
+.case-draft-review { margin-block: 18px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card-bg); }
+.case-draft-review ol { display: grid; gap: 8px; padding-inline-start: 24px; }
+.case-draft-review li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; overflow-wrap: anywhere; }
+.case-draft-review li > span { color: var(--muted); }
+.case-draft-review li > p { flex-basis: 100%; margin: 0; white-space: pre-wrap; }
 .legal-help-toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .legal-help-toolbar > div { display: grid; gap: 6px; min-width: 0; }
 .legal-help-toolbar input, .legal-help-toolbar select { width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--input-bg); color: var(--ink); font: inherit; }
