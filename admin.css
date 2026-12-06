@@ -150,6 +150,7 @@ input::placeholder { color: var(--placeholder); }
 .module-filter-field { display: grid; gap: 7px; min-width: 0; }
 .module-filter-field label { color: var(--muted); font-size: .86rem; font-weight: 650; }
 .module-filter-field input, .module-filter-field select { width: 100%; min-height: 46px; margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--input-bg); color: var(--ink); font: inherit; }
+.module-search-shortcut { margin: 0; color: var(--muted); font-size: .76rem; }
 .module-results { margin: 0 0 12px; color: var(--muted); font-size: .86rem; white-space: nowrap; }
 .module-groups { display: grid; gap: 20px; }
 .module-group { min-width: 0; }

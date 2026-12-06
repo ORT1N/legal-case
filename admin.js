@@ -39,9 +39,9 @@
   Object.assign(copy.kk, { setupMfa:'Аутентификаторды баптау' });
   Object.assign(copy.ru, { setupMfa:'Настроить приложение-аутентификатор' });
   Object.assign(copy.en, { setupMfa:'Set up authenticator app' });
-  Object.assign(copy.kk, { moduleSearchLabel:'Қолжетімді модульдерді іздеу', moduleSearchPlaceholder:'Модуль атауы', moduleGroupLabel:'Модуль тобы', moduleAllGroups:'Барлық топ', moduleResults:'{shown} / {total} модуль' });
-  Object.assign(copy.ru, { moduleSearchLabel:'Поиск по доступным модулям', moduleSearchPlaceholder:'Название модуля', moduleGroupLabel:'Группа модулей', moduleAllGroups:'Все группы', moduleResults:'Показано {shown} из {total} модулей' });
-  Object.assign(copy.en, { moduleSearchLabel:'Search available modules', moduleSearchPlaceholder:'Module name', moduleGroupLabel:'Module group', moduleAllGroups:'All groups', moduleResults:'Showing {shown} of {total} modules' });
+  Object.assign(copy.kk, { moduleSearchLabel:'Қолжетімді модульдерді іздеу', moduleSearchPlaceholder:'Модуль атауы', moduleSearchShortcut:'Жылдам ашу: Ctrl+K немесе ⌘K', moduleGroupLabel:'Модуль тобы', moduleAllGroups:'Барлық топ', moduleResults:'{shown} / {total} модуль' });
+  Object.assign(copy.ru, { moduleSearchLabel:'Поиск по доступным модулям', moduleSearchPlaceholder:'Название модуля', moduleSearchShortcut:'Быстрый поиск: Ctrl+K или ⌘K', moduleGroupLabel:'Группа модулей', moduleAllGroups:'Все группы', moduleResults:'Показано {shown} из {total} модулей' });
+  Object.assign(copy.en, { moduleSearchLabel:'Search available modules', moduleSearchPlaceholder:'Module name', moduleSearchShortcut:'Quick search: Ctrl+K or ⌘K', moduleGroupLabel:'Module group', moduleAllGroups:'All groups', moduleResults:'Showing {shown} of {total} modules' });
   Object.assign(copy.kk, { pinnedModules:'Бекітілген құралдар', pinModule:'Бекіту: {title}', unpinModule:'Бекітуден алу: {title}', openPinnedModule:'Модульге өту: {title}', modulePinned:'Құрал осы құрылғыға бекітілді.', moduleUnpinned:'Құрал бекітуден алынды.', modulePinLimit:'Ең көбі 12 құралды бекітуге болады.', modulePinStorageError:'Құралдарды бекіту мүмкін болмады. Браузер жады қолжетімсіз.' });
   Object.assign(copy.ru, { pinnedModules:'Закреплённые инструменты', pinModule:'Закрепить: {title}', unpinModule:'Открепить: {title}', openPinnedModule:'Перейти к модулю: {title}', modulePinned:'Инструмент закреплён на этом устройстве.', moduleUnpinned:'Инструмент откреплён.', modulePinLimit:'Можно закрепить не больше 12 инструментов.', modulePinStorageError:'Не удалось сохранить закрепления: память браузера недоступна.' });
   Object.assign(copy.en, { pinnedModules:'Pinned tools', pinModule:'Pin: {title}', unpinModule:'Unpin: {title}', openPinnedModule:'Go to module: {title}', modulePinned:'Tool pinned on this device.', moduleUnpinned:'Tool unpinned.', modulePinLimit:'You can pin up to 12 tools.', modulePinStorageError:'Could not save pins because browser storage is unavailable.' });
@@ -466,6 +466,15 @@
       section.append(heading, grid);
       root.append(section);
     }
+  }
+  function handleAdminQuickSearch(event) {
+    if (event.defaultPrevented || byId('dashboardView').hidden || !activeModules.length) return;
+    if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey || event.key.toLowerCase() !== 'k') return;
+    const search = byId('moduleSearch');
+    if (event.target !== search && event.target?.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+    event.preventDefault();
+    search.focus({ preventScroll: true });
+    search.select();
   }
   function getPinnedModuleSlugs() {
     try {
@@ -4107,6 +4116,7 @@
     byId('logout').addEventListener('click', signOut);
     byId('refreshModules').addEventListener('click', loadModules);
     byId('moduleSearch').addEventListener('input', () => renderModules(activeModules));
+    document.addEventListener('keydown', handleAdminQuickSearch);
     byId('moduleGroupFilter').addEventListener('change', () => renderModules(activeModules));
     byId('translationLoadForm').addEventListener('submit', event => { event.preventDefault(); loadTranslationHistory(); });
     byId('translationEditForm').addEventListener('submit', saveTranslationDraft);

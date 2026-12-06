@@ -20,13 +20,13 @@
       } catch { document.documentElement.dataset.theme = 'system'; }
     })();
   </script>
-  <link rel="stylesheet" href="admin.css?v=admin-notifications-1&amp;revision=case-draft-editor-2&amp;pins=1&amp;density=1">
+  <link rel="stylesheet" href="admin.css?v=admin-notifications-1&amp;revision=case-draft-editor-2&amp;pins=1&amp;density=1&amp;quick-search=1">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
   <script defer src="admin-analytics-copy.js?v=1"></script>
-  <script defer src="admin.js?v=admin-support-center-2&amp;feature-inventory=1&amp;platform-review=1&amp;moderation=1&amp;ai-runtime=1&amp;revision=backup-center-1&amp;module-copy=1&amp;pins=1&amp;density=1"></script>
+  <script defer src="admin.js?v=admin-support-center-2&amp;feature-inventory=1&amp;platform-review=1&amp;moderation=1&amp;ai-runtime=1&amp;revision=backup-center-1&amp;module-copy=1&amp;pins=1&amp;density=1&amp;quick-search=1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -124,7 +124,8 @@
       <div class="module-toolbar">
         <div class="module-filter-field">
           <label for="moduleSearch" data-copy="moduleSearchLabel">Поиск по доступным модулям</label>
-          <input id="moduleSearch" type="search" maxlength="100" autocomplete="off" data-copy-placeholder="moduleSearchPlaceholder" placeholder="Название модуля">
+          <input id="moduleSearch" type="search" maxlength="100" autocomplete="off" aria-describedby="moduleSearchShortcut" data-copy-placeholder="moduleSearchPlaceholder" placeholder="Название модуля">
+          <p id="moduleSearchShortcut" class="module-search-shortcut" data-copy="moduleSearchShortcut">Быстрый поиск: Ctrl+K или ⌘K</p>
         </div>
         <div class="module-filter-field">
           <label for="moduleGroupFilter" data-copy="moduleGroupLabel">Группа модулей</label>
