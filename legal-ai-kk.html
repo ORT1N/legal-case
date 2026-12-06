@@ -13,10 +13,10 @@
   <link rel="stylesheet" href="card-system.css?v=card-system-2">
   <link rel="stylesheet" href="breadcrumbs.css?v=breadcrumbs-1">
   <link rel="stylesheet" href="site-footer.css?v=1">
-  <link rel="stylesheet" href="legal-ai.css?v=secure-ai-2">
+  <link rel="stylesheet" href="legal-ai.css?v=secure-ai-3">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
-  <script defer src="legal-ai-client.js?v=secure-ai-2"></script>
+  <script defer src="legal-ai-client.js?v=secure-ai-3"></script>
 </head>
 <body class="theme-navy">
   <a class="skip-link" href="#mainContent">Мазмұнға өту</a>
@@ -55,6 +55,7 @@
       <h2 id="legalAiTitle" data-ai="title">LEGAL AI — оқу көмекшісі</h2>
       <p data-ai="notice">Бұл — оқу құралы, заңгердің кеңесі емес. Нақты жағдай, құпия мәлімет, құпиясөз немесе ЖСН жібермеңіз. Сұрақ жібергенде оның мәтіні жауап жасау үшін OpenAI қызметіне беріледі. Сайт чат тарихын сақтамайды. Жауапты ресми дереккөзден тексеріңіз.</p>
       <p id="legalAiStatus" class="legal-ai-status" role="status" aria-live="polite" data-ai="checking">Қауіпсіз AI қызметінің күйі тексерілуде…</p>
+      <p id="legalAiQuota" class="legal-ai-quota" hidden></p>
       <a id="legalAiLogin" class="btn btn-outline" href="cloud-auth.html" data-ai="login" hidden>Жалғастыру үшін аккаунтқа кіріңіз</a>
       <div id="legalAiChatTools" class="legal-ai-chat-tools" hidden>
         <div class="legal-ai-chat-actions"><button id="legalAiNewChat" class="btn btn-outline btn-sm" type="button" data-ai="newChat">Жаңа чат</button><button id="legalAiClearHistory" class="btn btn-outline btn-sm" type="button" data-ai="clearHistory">Тарихты тазарту</button></div>
