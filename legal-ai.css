@@ -45,6 +45,12 @@
 .legal-ai-history-item { max-width: 100%; overflow: hidden; padding: .5rem .7rem; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: var(--surface); text-align: left; text-overflow: ellipsis; white-space: nowrap; }
 .legal-ai-history-item[aria-current="true"] { border-color: var(--gold); }
 .legal-ai-source-limit { font-size: .95rem; }
+.legal-ai-sources { margin-top: .8rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+.legal-ai-sources h3 { margin: 0 0 .4rem; font-size: 1rem; }
+.legal-ai-sources ul { margin: .4rem 0 0; padding-left: 1.25rem; }
+.legal-ai-sources li + li { margin-top: .35rem; }
+.legal-ai-sources a, .legal-ai-search-price a { color: var(--gold); text-underline-offset: .18em; }
+.legal-ai-search-price { margin: -.4rem 0 .2rem !important; font-size: .9rem; }
 .legal-ai-message-actions { margin-top: .75rem; }
 .legal-ai-message-actions [aria-pressed="true"] { border-color: var(--gold); }
 @media (max-width: 480px) {

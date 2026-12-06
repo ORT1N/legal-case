@@ -38,7 +38,7 @@ test('security-center is server-grant gated and only reads fixed same-origin pub
   const script = read('admin.js');
   const readiness = read('v1/admin-module-readiness.test.mjs');
   assert.match(html, /id="securityReviewPanel"/);
-  assert.match(html, /admin\.js\?v=admin-support-center-1/);
+  assert.match(html, /admin\.js\?v=admin-support-center-2/);
   assert.match(script, /module\.slug === 'security-center'/);
   assert.match(script, /data\.some\(module => module\.slug === 'security-center'\)/);
   assert.match(script, /const securityReviewSourceNames = new Set\(\[/);

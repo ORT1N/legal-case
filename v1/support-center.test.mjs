@@ -69,13 +69,13 @@ test('admin queue uses the existing protected support-center module and text-saf
   assert.match(adminJs, /lc_admin_support_ticket_set_status/);
   assert.match(adminJs, /body\.textContent=message\.body/);
   assert.match(adminHtml, /id="supportCenterPanel"/);
-  assert.match(adminHtml, /admin\.js\?v=admin-support-center-1/);
+  assert.match(adminHtml, /admin\.js\?v=admin-support-center-2/);
 });
 
 test('support portal is excluded from the offline cache and loaded with the shared release assets', () => {
   assert.match(worker, /NETWORK_ONLY = .*support/);
   assert.doesNotMatch(worker, /support\.html/);
-  assert.match(worker, /legal-case-learning-shell-v137/);
+  assert.match(worker, /legal-case-learning-shell-v138/);
   assert.match(worker, /app\.js\?v=global-redesign-33-case-pro-memo/);
   assert.match(page, /cloud-config\.js\?v=production-1/);
   assert.match(page, /support-portal\.js\?v=1/);

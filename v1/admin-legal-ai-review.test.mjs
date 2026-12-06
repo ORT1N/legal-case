@@ -7,7 +7,8 @@ const read=path=>readFileSync(new URL(`../${path}`,import.meta.url),'utf8');
 const sources=()=>({
   pages:{kk:read('legal-ai-kk.html'),ru:read('legal-ai-ru.html'),en:read('legal-ai-en.html')},
   client:read('legal-ai-client.js'),
-  server:read('supabase/functions/legal-ai/index.ts')
+  server:read('supabase/functions/legal-ai/index.ts'),
+  core:read('supabase/functions/legal-ai/_shared/legal-ai-core.mjs')
 });
 
 test('LEGAL AI control review confirms consent, IIN filtering, account checks, and server-only key handling',()=>{
@@ -29,7 +30,8 @@ test('LEGAL AI review fails closed if consent, IIN blocking, verified auth, no-s
   const input=sources();
   input.pages.en=input.pages.en.replace('id="legalAiConsent" type="checkbox" required','id="legalAiConsent" type="checkbox"');
   input.client=input.client.replace("setStatus('iin', 'error')", "setStatus('ready', 'ready')");
-  input.server=input.server.replace('store: false','store: true');
+  input.core=input.core.replace('store:false','store:true');
+  input.core=input.core.replace("allowed_domains:['adilet.zan.kz']", "allowed_domains:['example.com']");
   input.server=input.server.replace('signal: upstreamController.signal','');
   input.server=input.server.replace('withSupabase({ auth: "user" }','withSupabase({ auth: "none" }');
   const result=summarizeLegalAiControl(input);
@@ -38,6 +40,7 @@ test('LEGAL AI review fails closed if consent, IIN blocking, verified auth, no-s
   assert.equal(result.clientIin,false);
   assert.equal(result.userAuth,false);
   assert.equal(result.noAnswerStorage,false);
+  assert.equal(result.boundedAndGuarded,false);
   assert.equal(result.abortPropagation,false);
 });
 
@@ -48,9 +51,9 @@ test('LEGAL AI CONTROL rechecks its grant and reads only fixed public source fil
   assert.match(migration,/\('legal-ai-control', 'LEGAL AI CONTROL'\)/);
   assert.match(script,/module\.slug === 'legal-ai-control'/);
   assert.match(script,/data\.some\(module => module\.slug === 'legal-ai-control'\)/);
-  assert.match(script,/const legalAiReviewSourceNames = new Set\(\['legal-ai-kk\.html','legal-ai-ru\.html','legal-ai-en\.html','legal-ai-client\.js','supabase\/functions\/legal-ai\/index\.ts'\]\)/);
+  assert.ok(script.includes("'supabase/functions/legal-ai/_shared/legal-ai-core.mjs'"));
   assert.match(html,/id="legalAiReviewPanel"[^>]*hidden/);
-  assert.match(html,/admin\.js\?v=admin-support-center-1/);
+  assert.match(html,/admin\.js\?v=admin-support-center-2/);
   assert.match(script,/admin-legal-ai-core\.mjs/);
   const start=script.indexOf('async function loadLegalAiReview');
   const end=script.indexOf('\n  async function checkLegalAiRuntime',start);

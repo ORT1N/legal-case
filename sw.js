@@ -1,13 +1,13 @@
 /* Offline shell for the public learning experience. Auth/admin are always network-only. */
 'use strict';
 
-const CACHE_NAME = 'legal-case-learning-shell-v137';
+const CACHE_NAME = 'legal-case-learning-shell-v138';
 const SHELL = [
   './', './index.html', './en.html', './cases.html', './goals.html', './methodology.html', './accessibility.html', './responsibility.html', './responsibility.css?v=1', './responsibility.js?v=1',
   './faq.html', './team.html', './project.html', './updates.html', './updates.css?v=updates-1', './updates.js?v=updates-16', './legal-code.html',
   './legal-shield.html', './legal-shield.css?v=legal-shield-1', './legal-shield.js?v=legal-shield-1', './legal-shield-core.mjs',
   './legal-index.html', './legal-index.css?v=legal-index-1', './legal-index.js?v=legal-index-1', './legal-index-core.mjs',
-  './legal-ai-kk.html', './legal-ai-ru.html', './legal-ai-en.html', './legal-ai.css?v=secure-ai-3', './legal-ai-client.js?v=secure-ai-3', './academy-preview.html', './university.html', './university.css?v=1', './university.js?v=1', './university-core.mjs', './arena.html', './arena.css?v=2', './arena-v3.js', './arena-v4.js', './arena-core.mjs',
+  './legal-ai-kk.html', './legal-ai-ru.html', './legal-ai-en.html', './legal-ai.css?v=secure-ai-4', './legal-ai-client.js?v=secure-ai-4', './academy-preview.html', './university.html', './university.css?v=1', './university.js?v=1', './university-core.mjs', './arena.html', './arena.css?v=2', './arena-v3.js', './arena-v4.js', './arena-core.mjs',
   './campus.html', './campus.css?v=campus-1', './campus.js?v=campus-1', './campus-core.mjs',
   './favicon.svg', './logo.png', './legal-icons.js?v=icons-1', './style.css?v=v1-design-3', './legal-help.css?v=2', './legal-help.js?v=3', './visual.css?v=global-redesign-9', './mobile-navigation.js?v=2', './site-footer.css?v=1', './site-footer.js?v=6', './home-question.css?v=1', './home-question-core.mjs', './home-question-of-day.mjs?v=1',
   './ed-home.css?v=home-24-redesign-1', './home-recommendation-core.js?v=1', './home-feedback.mjs?v=1', './global-design.css?v=phase10', './card-system.css?v=card-system-2', './breadcrumbs.css?v=breadcrumbs-1', './legal-help-data.js?v=1', './app.js?v=global-redesign-33-case-pro-memo',
