@@ -22,9 +22,9 @@ test('public settings show a localized badge for a new verified site release', (
   assert.match(css, /\.lc-site-notice/);
   assert.match(css, /\.lc-site-notice a:focus-visible/);
   assert.match(css, /\.lc-site-notice-dot/);
-  assert.match(worker, /legal-case-learning-shell-v136/);
+  assert.match(worker, /legal-case-learning-shell-v137/);
   assert.match(worker, /visual\.js\?v=design-system-9/);
-  assert.match(worker, /visual\.css\?v=global-redesign-8/);
+  assert.match(worker, /visual\.css\?v=global-redesign-9/);
 });
 
 test('all public pages load the versioned notification-capable settings and styles', () => {
@@ -32,6 +32,13 @@ test('all public pages load the versioned notification-capable settings and styl
   for (const page of pages) {
     const html = read(page);
     assert.match(html, /visual\.js\?v=design-system-9/, `${page} is missing updated settings`);
-    assert.match(html, /visual\.css\?v=global-redesign-8/, `${page} is missing notification styles`);
+    assert.match(html, /visual\.css\?v=global-redesign-9/, `${page} is missing notification styles`);
   }
+});
+
+test('empty public notification sections remain hidden despite their grid layout', () => {
+  const visual = read('visual.js');
+  const css = read('visual.css');
+  assert.match(visual, /section\.hidden = rows\.length === 0/);
+  assert.match(css, /\.lc-public-notifications\[hidden\]\s*\{\s*display:\s*none\s*!important/);
 });
