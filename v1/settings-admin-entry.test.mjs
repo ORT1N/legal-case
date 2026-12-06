@@ -33,10 +33,10 @@ test('every shared settings page loads versioned assets and the offline shell re
   for (const page of pages) {
     const html = read(page);
     assert.match(html, /visual\.js\?v=design-system-9/, `${page} lacks the updated settings code`);
-    assert.match(html, /visual\.css\?v=global-redesign-8/, `${page} lacks the updated settings style`);
+    assert.match(html, /visual\.css\?v=global-redesign-9/, `${page} lacks the updated settings style`);
   }
   const worker = read('sw.js');
-  assert.match(worker, /legal-case-learning-shell-v136/);
+  assert.match(worker, /legal-case-learning-shell-v137/);
   assert.match(worker, /visual\.js\?v=design-system-9/);
-  assert.match(worker, /visual\.css\?v=global-redesign-8/);
+  assert.match(worker, /visual\.css\?v=global-redesign-9/);
 });
