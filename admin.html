@@ -20,13 +20,13 @@
       } catch { document.documentElement.dataset.theme = 'system'; }
     })();
   </script>
-  <link rel="stylesheet" href="admin.css?v=admin-notifications-1&amp;revision=case-draft-editor-2&amp;pins=1&amp;density=1&amp;quick-search=1">
+  <link rel="stylesheet" href="admin.css?v=admin-notifications-1&amp;revision=case-draft-editor-2&amp;pins=1&amp;density=1&amp;quick-search=1&amp;saved-filters=1">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
   <script defer src="admin-analytics-copy.js?v=1"></script>
-  <script defer src="admin.js?v=admin-support-center-2&amp;feature-inventory=1&amp;platform-review=1&amp;moderation=1&amp;ai-runtime=1&amp;revision=backup-center-1&amp;module-copy=1&amp;pins=1&amp;density=1&amp;quick-search=1"></script>
+  <script defer src="admin.js?v=admin-support-center-2&amp;feature-inventory=1&amp;platform-review=1&amp;moderation=1&amp;ai-runtime=1&amp;revision=backup-center-1&amp;module-copy=1&amp;pins=1&amp;density=1&amp;quick-search=1&amp;saved-filters=1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -144,6 +144,15 @@
         </div>
         <p id="moduleResults" class="module-results" role="status" aria-live="polite"></p>
       </div>
+      <div class="module-saved-filter-toolbar">
+        <div class="module-filter-field">
+          <label for="savedModuleFilter" data-copy="savedModuleFilters">Сохранённые фильтры</label>
+          <select id="savedModuleFilter"><option value="" data-copy="savedModuleFiltersEmpty">Сохранённых представлений пока нет</option></select>
+        </div>
+        <button id="saveModuleFilter" class="button secondary" type="button" data-copy="saveModuleFilter">Сохранить текущий фильтр</button>
+        <button id="removeModuleFilter" class="button secondary" type="button" data-copy="removeModuleFilter" disabled>Удалить фильтр</button>
+      </div>
+      <p id="moduleFilterStatus" class="module-filter-status" role="status" aria-live="polite" hidden></p>
       <div id="moduleGroups" class="module-groups" aria-live="polite"></div>
       <p id="modulePinStatus" class="module-pin-status" role="status" aria-live="polite" hidden></p>
       <p id="moduleNotice" class="notice footer-notice" data-copy="moduleRoadmap">Панели модулей открывают инструменты в пределах проверенных прав. Некоторые разделы доступны только для просмотра, а черновики не публикуются автоматически.</p>

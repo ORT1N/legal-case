@@ -12,8 +12,8 @@ test('admin modules have localized, accessible client-side search and group filt
   assert.match(html, /data-copy-placeholder="moduleSearchPlaceholder"/);
   assert.match(html, /<option value="groupInfra"/);
   for (const locale of ['kk', 'ru', 'en']) assert.ok(script.includes(`Object.assign(copy.${locale}, { moduleSearchLabel:`));
-  assert.match(script, /addEventListener\('input', \(\) => renderModules\(activeModules\)\)/);
-  assert.match(script, /addEventListener\('change', \(\) => renderModules\(activeModules\)\)/);
+  assert.match(script, /addEventListener\('input', \(\) => \{ clearSavedModuleFilterSelection\(\); renderModules\(activeModules\); \}\)/);
+  assert.match(script, /addEventListener\('change', \(\) => \{ clearSavedModuleFilterSelection\(\); renderModules\(activeModules\); \}\)/);
   assert.match(script, /const visibleModules = modules\.filter\(/);
   assert.match(script, /title\.includes\(query\)/);
   assert.match(script, /replace\('\{shown\}'/);

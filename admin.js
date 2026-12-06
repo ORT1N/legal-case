@@ -42,6 +42,9 @@
   Object.assign(copy.kk, { moduleSearchLabel:'Қолжетімді модульдерді іздеу', moduleSearchPlaceholder:'Модуль атауы', moduleSearchShortcut:'Жылдам ашу: Ctrl+K немесе ⌘K', moduleGroupLabel:'Модуль тобы', moduleAllGroups:'Барлық топ', moduleResults:'{shown} / {total} модуль' });
   Object.assign(copy.ru, { moduleSearchLabel:'Поиск по доступным модулям', moduleSearchPlaceholder:'Название модуля', moduleSearchShortcut:'Быстрый поиск: Ctrl+K или ⌘K', moduleGroupLabel:'Группа модулей', moduleAllGroups:'Все группы', moduleResults:'Показано {shown} из {total} модулей' });
   Object.assign(copy.en, { moduleSearchLabel:'Search available modules', moduleSearchPlaceholder:'Module name', moduleSearchShortcut:'Quick search: Ctrl+K or ⌘K', moduleGroupLabel:'Module group', moduleAllGroups:'All groups', moduleResults:'Showing {shown} of {total} modules' });
+  Object.assign(copy.kk, { savedModuleFilters:'Сақталған сүзгілер', savedModuleFiltersEmpty:'Сақталған көріністер жоқ', saveModuleFilter:'Ағымдағы сүзгіні сақтау', removeModuleFilter:'Сүзгіні өшіру', moduleFilterSaved:'Сүзгі осы құрылғыда сақталды.', moduleFilterRemoved:'Сақталған сүзгі өшірілді.', moduleFilterExists:'Бұл сүзгі бұрыннан сақталған.', moduleFilterLimit:'Ең көбі 10 сүзгі сақтауға болады.', moduleFilterStorageError:'Сүзгіні браузерде сақтау мүмкін болмады.' });
+  Object.assign(copy.ru, { savedModuleFilters:'Сохранённые фильтры', savedModuleFiltersEmpty:'Сохранённых представлений пока нет', saveModuleFilter:'Сохранить текущий фильтр', removeModuleFilter:'Удалить фильтр', moduleFilterSaved:'Фильтр сохранён на этом устройстве.', moduleFilterRemoved:'Сохранённый фильтр удалён.', moduleFilterExists:'Такой фильтр уже сохранён.', moduleFilterLimit:'Можно сохранить не больше 10 фильтров.', moduleFilterStorageError:'Не удалось сохранить фильтр в браузере.' });
+  Object.assign(copy.en, { savedModuleFilters:'Saved filters', savedModuleFiltersEmpty:'No saved views yet', saveModuleFilter:'Save current filter', removeModuleFilter:'Remove filter', moduleFilterSaved:'Filter saved on this device.', moduleFilterRemoved:'Saved filter removed.', moduleFilterExists:'This filter is already saved.', moduleFilterLimit:'You can save up to 10 filters.', moduleFilterStorageError:'Could not save the filter in browser storage.' });
   Object.assign(copy.kk, { pinnedModules:'Бекітілген құралдар', pinModule:'Бекіту: {title}', unpinModule:'Бекітуден алу: {title}', openPinnedModule:'Модульге өту: {title}', modulePinned:'Құрал осы құрылғыға бекітілді.', moduleUnpinned:'Құрал бекітуден алынды.', modulePinLimit:'Ең көбі 12 құралды бекітуге болады.', modulePinStorageError:'Құралдарды бекіту мүмкін болмады. Браузер жады қолжетімсіз.' });
   Object.assign(copy.ru, { pinnedModules:'Закреплённые инструменты', pinModule:'Закрепить: {title}', unpinModule:'Открепить: {title}', openPinnedModule:'Перейти к модулю: {title}', modulePinned:'Инструмент закреплён на этом устройстве.', moduleUnpinned:'Инструмент откреплён.', modulePinLimit:'Можно закрепить не больше 12 инструментов.', modulePinStorageError:'Не удалось сохранить закрепления: память браузера недоступна.' });
   Object.assign(copy.en, { pinnedModules:'Pinned tools', pinModule:'Pin: {title}', unpinModule:'Unpin: {title}', openPinnedModule:'Go to module: {title}', modulePinned:'Tool pinned on this device.', moduleUnpinned:'Tool unpinned.', modulePinLimit:'You can pin up to 12 tools.', modulePinStorageError:'Could not save pins because browser storage is unavailable.' });
@@ -200,6 +203,8 @@
   let userEmail = '';
   const ADMIN_PINNED_MODULES_KEY = 'lc_admin_pinned_modules_v1';
   const MAX_PINNED_MODULES = 12;
+  const ADMIN_SAVED_MODULE_FILTERS_KEY = 'lc_admin_saved_module_filters_v1';
+  const MAX_SAVED_MODULE_FILTERS = 10;
   let activeStatus = '';
   let activeStatusError = true;
   let translationExpectedRevision = null;
@@ -221,6 +226,7 @@
   let translationBusy = false;
   let activeModules = [];
   let modulePinStatusKey = '';
+  let moduleFilterStatusKey = '';
   let adminUserId = '';
   let analyticsSnapshot = null;
 
@@ -323,6 +329,9 @@
     document.querySelectorAll('[data-copy-placeholder]').forEach(node => { node.setAttribute('placeholder', t(node.dataset.copyPlaceholder)); });
     byId('modulePinStatus').textContent = modulePinStatusKey ? t(modulePinStatusKey) : '';
     byId('modulePinStatus').hidden = !modulePinStatusKey;
+    byId('moduleFilterStatus').textContent = moduleFilterStatusKey ? t(moduleFilterStatusKey) : '';
+    byId('moduleFilterStatus').hidden = !moduleFilterStatusKey;
+    renderSavedModuleFilters();
     setNotificationMode(notificationMode);
     document.querySelectorAll('[data-lang]').forEach(button => {
       const active = button.dataset.lang === lang;
@@ -475,6 +484,105 @@
     event.preventDefault();
     search.focus({ preventScroll: true });
     search.select();
+  }
+  function getSavedModuleFilters() {
+    try {
+      const raw = localStorage.getItem(ADMIN_SAVED_MODULE_FILTERS_KEY) || '[]';
+      if (raw.length > 8192) return [];
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      const allowedGroups = new Set(['all', ...groups.map(([key]) => key)]);
+      const normalized = [];
+      for (const item of parsed) {
+        if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+        const query = typeof item.query === 'string' ? item.query.trim() : '';
+        const group = typeof item.group === 'string' ? item.group : '';
+        if (query.length > 100 || !allowedGroups.has(group)) continue;
+        if (normalized.some(saved => saved.query === query && saved.group === group)) continue;
+        normalized.push({ query, group });
+        if (normalized.length >= MAX_SAVED_MODULE_FILTERS) break;
+      }
+      return normalized;
+    } catch { return []; }
+  }
+  function renderSavedModuleFilters() {
+    const select = byId('savedModuleFilter');
+    const previous = select.value;
+    const filters = getSavedModuleFilters();
+    select.replaceChildren();
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = t('savedModuleFiltersEmpty');
+    select.append(placeholder);
+    filters.forEach((filter, index) => {
+      const option = document.createElement('option');
+      option.value = String(index);
+      option.textContent = filter.query ? `${t(filter.group === 'all' ? 'moduleAllGroups' : filter.group)} · ${filter.query}` : t(filter.group === 'all' ? 'moduleAllGroups' : filter.group);
+      select.append(option);
+    });
+    if (previous !== '' && Number(previous) < filters.length) select.value = previous;
+    byId('removeModuleFilter').disabled = !select.value;
+  }
+  function setModuleFilterStatus(key) {
+    moduleFilterStatusKey = key;
+    byId('moduleFilterStatus').textContent = key ? t(key) : '';
+    byId('moduleFilterStatus').hidden = !key;
+  }
+  function saveCurrentModuleFilter() {
+    const query = byId('moduleSearch').value.trim();
+    const group = byId('moduleGroupFilter').value;
+    const filters = getSavedModuleFilters();
+    const existing = filters.findIndex(filter => filter.query === query && filter.group === group);
+    if (existing >= 0) {
+      renderSavedModuleFilters();
+      byId('savedModuleFilter').value = String(existing);
+      byId('removeModuleFilter').disabled = false;
+      setModuleFilterStatus('moduleFilterExists');
+      return;
+    }
+    if (filters.length >= MAX_SAVED_MODULE_FILTERS) {
+      setModuleFilterStatus('moduleFilterLimit');
+      return;
+    }
+    filters.push({ query, group });
+    try { localStorage.setItem(ADMIN_SAVED_MODULE_FILTERS_KEY, JSON.stringify(filters)); }
+    catch { setModuleFilterStatus('moduleFilterStorageError'); return; }
+    renderSavedModuleFilters();
+    byId('savedModuleFilter').value = String(filters.length - 1);
+    byId('removeModuleFilter').disabled = false;
+    setModuleFilterStatus('moduleFilterSaved');
+  }
+  function applySavedModuleFilter() {
+    if (!byId('savedModuleFilter').value) {
+      byId('removeModuleFilter').disabled = true;
+      return;
+    }
+    const index = Number(byId('savedModuleFilter').value);
+    const filter = getSavedModuleFilters()[index];
+    byId('removeModuleFilter').disabled = !filter;
+    if (!filter) return;
+    byId('moduleSearch').value = filter.query;
+    byId('moduleGroupFilter').value = filter.group;
+    setModuleFilterStatus('');
+    renderModules(activeModules);
+  }
+  function removeSavedModuleFilter() {
+    if (!byId('savedModuleFilter').value) return;
+    const index = Number(byId('savedModuleFilter').value);
+    const filters = getSavedModuleFilters();
+    if (!Number.isInteger(index) || index < 0 || index >= filters.length) return;
+    filters.splice(index, 1);
+    try { localStorage.setItem(ADMIN_SAVED_MODULE_FILTERS_KEY, JSON.stringify(filters)); }
+    catch { setModuleFilterStatus('moduleFilterStorageError'); return; }
+    renderSavedModuleFilters();
+    byId('savedModuleFilter').value = '';
+    byId('removeModuleFilter').disabled = true;
+    setModuleFilterStatus('moduleFilterRemoved');
+  }
+  function clearSavedModuleFilterSelection() {
+    byId('savedModuleFilter').value = '';
+    byId('removeModuleFilter').disabled = true;
+    setModuleFilterStatus('');
   }
   function getPinnedModuleSlugs() {
     try {
@@ -4115,9 +4223,12 @@
     byId('deniedLogout').addEventListener('click', signOut);
     byId('logout').addEventListener('click', signOut);
     byId('refreshModules').addEventListener('click', loadModules);
-    byId('moduleSearch').addEventListener('input', () => renderModules(activeModules));
+    byId('moduleSearch').addEventListener('input', () => { clearSavedModuleFilterSelection(); renderModules(activeModules); });
     document.addEventListener('keydown', handleAdminQuickSearch);
-    byId('moduleGroupFilter').addEventListener('change', () => renderModules(activeModules));
+    byId('moduleGroupFilter').addEventListener('change', () => { clearSavedModuleFilterSelection(); renderModules(activeModules); });
+    byId('savedModuleFilter').addEventListener('change', applySavedModuleFilter);
+    byId('saveModuleFilter').addEventListener('click', saveCurrentModuleFilter);
+    byId('removeModuleFilter').addEventListener('click', removeSavedModuleFilter);
     byId('translationLoadForm').addEventListener('submit', event => { event.preventDefault(); loadTranslationHistory(); });
     byId('translationEditForm').addEventListener('submit', saveTranslationDraft);
     byId('closeTranslation').addEventListener('click', closeTranslationCenter);
