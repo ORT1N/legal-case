@@ -39,14 +39,26 @@ test('LEGAL AI pages provide localized, explicit consent and require account sig
     assert.match(html, /id="legalAiForm"/);
     assert.match(html, /id="legalAiConsent" type="checkbox" required/);
     assert.match(html, /id="legalAiLogin"/);
-    assert.match(html, /legal-ai-client\.js\?v=secure-ai-1/);
-    assert.match(html, /legal-ai\.css\?v=secure-ai-1/);
+    assert.match(html, /id="legalAiChatTools"/);
+    assert.match(html, /id="legalAiNewChat"/);
+    assert.match(html, /id="legalAiClearHistory"/);
+    assert.match(html, /id="legalAiCancel"/);
+    assert.match(html, /data-ai="sourceLimit"/);
+    assert.match(html, /legal-ai-client\.js\?v=secure-ai-2/);
+    assert.match(html, /legal-ai\.css\?v=secure-ai-2/);
   }
   const client = read('legal-ai-client.js');
   assert.match(client, /client\.auth\.getUser\(\)/);
   assert.match(client, /client\.functions\.invoke\('legal-ai'/);
+  assert.match(client, /signal:controller\.signal/);
+  assert.match(client, /navigator\.clipboard\.writeText/);
+  assert.match(client, /data-ai-feedback/);
+  assert.match(client, /function clearConversationHistory\(\)/);
+  assert.match(client, /conversation\.messages\.forEach\(addMessage\)/);
+  assert.match(client, /question\.slice\(0, 64\)/);
   assert.match(client, /consent\.checked = false/);
-  assert.match(client, /content\.textContent = value/);
+  assert.match(client, /content\.textContent = message\.text/);
+  assert.match(client, /historyList\.replaceChildren\(\)/);
   assert.doesNotMatch(client, /localStorage|sessionStorage/);
 });
 
@@ -61,6 +73,11 @@ test('Edge Function uses verified user auth, server-only API secret, no response
   assert.match(fn, /max_output_tokens:\s*400/);
   assert.match(fn, /lc_consume_legal_ai_quota/);
   assert.match(fn, /validateLegalAiQuestion/);
+  assert.match(fn, /request\.signal\.addEventListener\("abort", abortUpstream/);
+  assert.match(fn, /const abortUpstream = \(\) => upstreamController\.abort\(request\.signal\.reason\)/);
+  assert.match(fn, /signal: upstreamController\.signal/);
+  assert.match(fn, /clearTimeout\(upstreamTimeout\)/);
+  assert.match(fn, /request\.signal\.removeEventListener\("abort", abortUpstream\)/);
   assert.doesNotMatch(fn, /console\.(log|error)\s*\(/);
   assert.match(migration, /enable row level security/);
   assert.match(migration, /revoke all on function public\.lc_consume_legal_ai_quota\(uuid\) from public, anon, authenticated/);
@@ -73,7 +90,8 @@ test('Edge Function uses verified user auth, server-only API secret, no response
 
 test('offline shell includes only the static AI client, not API credentials or conversations', () => {
   const shell = read('sw.js');
-  assert.match(shell, /legal-case-learning-shell-v134/);
-  assert.match(shell, /legal-ai-client\.js\?v=secure-ai-1/);
+  assert.match(shell, /legal-case-learning-shell-v135/);
+  assert.match(shell, /legal-ai-client\.js\?v=secure-ai-2/);
+  assert.match(shell, /legal-ai\.css\?v=secure-ai-2/);
   assert.doesNotMatch(shell, /OPENAI_API_KEY|legal-ai\/.*conversation/i);
 });

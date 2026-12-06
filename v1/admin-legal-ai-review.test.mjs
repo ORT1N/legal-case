@@ -13,7 +13,7 @@ const sources=()=>({
 test('LEGAL AI control review confirms consent, IIN filtering, account checks, and server-only key handling',()=>{
   const result=summarizeLegalAiControl(sources());
   assert.equal(result.ready,true);
-  assert.equal(result.passedCount,10);
+  assert.equal(result.passedCount,11);
   assert.deepEqual(result.noticeLocales,{kk:true,ru:true,en:true});
   assert.deepEqual(result.consentLocales,{kk:true,ru:true,en:true});
   assert.equal(result.clientIin,true);
@@ -22,6 +22,7 @@ test('LEGAL AI control review confirms consent, IIN filtering, account checks, a
   assert.equal(result.boundedAndGuarded,true);
   assert.equal(result.serverConfigured,true);
   assert.equal(result.noAnswerStorage,true);
+  assert.equal(result.abortPropagation,true);
 });
 
 test('LEGAL AI review fails closed if consent, IIN blocking, verified auth, no-store, or backend gate regresses',()=>{
@@ -29,6 +30,7 @@ test('LEGAL AI review fails closed if consent, IIN blocking, verified auth, no-s
   input.pages.en=input.pages.en.replace('id="legalAiConsent" type="checkbox" required','id="legalAiConsent" type="checkbox"');
   input.client=input.client.replace("setStatus('iin', 'error')", "setStatus('ready', 'ready')");
   input.server=input.server.replace('store: false','store: true');
+  input.server=input.server.replace('signal: upstreamController.signal','');
   input.server=input.server.replace('withSupabase({ auth: "user" }','withSupabase({ auth: "none" }');
   const result=summarizeLegalAiControl(input);
   assert.equal(result.ready,false);
@@ -36,6 +38,7 @@ test('LEGAL AI review fails closed if consent, IIN blocking, verified auth, no-s
   assert.equal(result.clientIin,false);
   assert.equal(result.userAuth,false);
   assert.equal(result.noAnswerStorage,false);
+  assert.equal(result.abortPropagation,false);
 });
 
 test('LEGAL AI CONTROL rechecks its grant and reads only fixed public source files',()=>{

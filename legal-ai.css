@@ -36,7 +36,19 @@
 .legal-ai-message { padding: .9rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-dark); }
 .legal-ai-message strong { display: block; margin-bottom: .3rem; }
 .legal-ai-message p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.legal-ai-chat-tools { display: grid; gap: 1rem; margin-block: 1rem; }
+.legal-ai-chat-tools[hidden] { display: none; }
+.legal-ai-chat-actions, .legal-ai-message-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.legal-ai-history { border-top: 1px solid var(--line); padding-top: .75rem; }
+.legal-ai-history h3 { margin: 0 0 .5rem; font-size: 1rem; }
+.legal-ai-history ol { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }
+.legal-ai-history-item { max-width: 100%; overflow: hidden; padding: .5rem .7rem; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: var(--surface); text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+.legal-ai-history-item[aria-current="true"] { border-color: var(--gold); }
+.legal-ai-source-limit { font-size: .95rem; }
+.legal-ai-message-actions { margin-top: .75rem; }
+.legal-ai-message-actions [aria-pressed="true"] { border-color: var(--gold); }
 @media (max-width: 480px) {
   .legal-ai-panel { margin-inline: -.25rem; }
   .legal-ai-panel .btn { width: 100%; }
+  .legal-ai-history-item { width: 100%; border-radius: 10px; white-space: normal; }
 }

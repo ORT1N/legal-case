@@ -34,7 +34,11 @@ export function summarizeLegalAiControl({ pages = {}, client = '', server = '' }
     && !/console\.(?:log|error)\s*\(/.test(server)
     && !/\.from\s*\(|\.insert\s*\(/.test(server);
   const boundedOutput = /max_output_tokens:\s*400/.test(server)
-    && /AbortSignal\.timeout\(25000\)/.test(server);
+    && /upstreamTimeout = setTimeout\(\(\) => upstreamController\.abort\(\), 25_000\)/.test(server);
+  const abortPropagation = /signal:controller\.signal/.test(client)
+    && /request\.signal\.addEventListener\("abort", abortUpstream/.test(server)
+    && /signal: upstreamController\.signal/.test(server)
+    && /request\.signal\.removeEventListener\("abort", abortUpstream\)/.test(server);
   const checks = [
     { id:'notices', passed:Object.values(noticeLocales).every(Boolean), value:`${Object.values(noticeLocales).filter(Boolean).length}/${LOCALES.length}` },
     { id:'consent', passed:Object.values(consentLocales).every(Boolean), value:`${Object.values(consentLocales).filter(Boolean).length}/${LOCALES.length}` },
@@ -45,7 +49,8 @@ export function summarizeLegalAiControl({ pages = {}, client = '', server = '' }
     { id:'boundedAndGuarded', passed:boundedAndGuarded, value:boundedAndGuarded ? 'ready' : 'review' },
     { id:'serverConfigured', passed:serverConfigured, value:serverConfigured ? 'ready' : 'review' },
     { id:'noAnswerStorage', passed:noAnswerStorage, value:noAnswerStorage ? 'ready' : 'review' },
-    { id:'boundedOutput', passed:boundedOutput, value:boundedOutput ? 'ready' : 'review' }
+    { id:'boundedOutput', passed:boundedOutput, value:boundedOutput ? 'ready' : 'review' },
+    { id:'abortPropagation', passed:abortPropagation, value:abortPropagation ? 'ready' : 'review' }
   ];
-  return { noticeLocales, consentLocales, clientIin, clientAuth, noBrowserKeyOrStorage, userAuth, boundedAndGuarded, serverConfigured, noAnswerStorage, boundedOutput, checks, passedCount:checks.filter(check=>check.passed).length, totalCount:checks.length, ready:checks.every(check=>check.passed) };
+  return { noticeLocales, consentLocales, clientIin, clientAuth, noBrowserKeyOrStorage, userAuth, boundedAndGuarded, serverConfigured, noAnswerStorage, boundedOutput, abortPropagation, checks, passedCount:checks.filter(check=>check.passed).length, totalCount:checks.length, ready:checks.every(check=>check.passed) };
 }

@@ -13,10 +13,10 @@
   <link rel="stylesheet" href="card-system.css?v=card-system-2">
   <link rel="stylesheet" href="breadcrumbs.css?v=breadcrumbs-1">
   <link rel="stylesheet" href="site-footer.css?v=1">
-  <link rel="stylesheet" href="legal-ai.css?v=secure-ai-1">
+  <link rel="stylesheet" href="legal-ai.css?v=secure-ai-2">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
-  <script defer src="legal-ai-client.js?v=secure-ai-1"></script>
+  <script defer src="legal-ai-client.js?v=secure-ai-2"></script>
 </head>
 <body class="theme-navy">
   <a class="skip-link" href="#mainContent">Skip to main content</a>
@@ -56,12 +56,18 @@
       <p data-ai="notice">This is a learning tool, not legal advice. Do not send real case details, confidential information, passwords, or IIN. When you submit a question, its text is sent to OpenAI to prepare an answer. The site does not save chat history. Verify answers against official sources.</p>
       <p id="legalAiStatus" class="legal-ai-status" role="status" aria-live="polite" data-ai="checking">Checking the protected AI service…</p>
       <a id="legalAiLogin" class="btn btn-outline" href="cloud-auth.html" data-ai="login" hidden>Sign in to continue</a>
+      <div id="legalAiChatTools" class="legal-ai-chat-tools" hidden>
+        <div class="legal-ai-chat-actions"><button id="legalAiNewChat" class="btn btn-outline btn-sm" type="button" data-ai="newChat">New chat</button><button id="legalAiClearHistory" class="btn btn-outline btn-sm" type="button" data-ai="clearHistory">Clear history</button></div>
+        <section class="legal-ai-history" aria-labelledby="legalAiHistoryTitle"><h3 id="legalAiHistoryTitle" data-ai="history">Chats in this session</h3><p id="legalAiHistoryEmpty" data-ai="noHistory">There are no chats in this session yet.</p><ol id="legalAiHistory" aria-label="Chat history"></ol></section>
+      </div>
       <form id="legalAiForm" class="legal-ai-form" hidden>
         <label for="legalAiQuestion" data-ai="questionLabel">Hypothetical question</label>
         <textarea id="legalAiQuestion" name="question" maxlength="1400" rows="5" required data-ai-placeholder="questionPlaceholder" placeholder="Ask a general question without personal information"></textarea>
         <label class="legal-ai-consent"><input id="legalAiConsent" type="checkbox" required><span data-ai="consent">I agree to send only this question text to OpenAI to prepare an answer.</span></label>
         <button id="legalAiSubmit" class="btn btn-gold" type="submit" data-ai="send">Send question</button>
+        <button id="legalAiCancel" class="btn btn-outline" type="button" data-ai="cancel" hidden>Stop answer</button>
       </form>
+      <p class="legal-ai-source-limit" data-ai="sourceLimit">AI answers are not automatically checked against the legal sources below. Verify the current version of any law yourself.</p>
       <ol id="legalAiMessages" class="legal-ai-messages" aria-live="polite"></ol>
     </section>
     <a class="btn btn-outline" href="en.html">Back to home</a>

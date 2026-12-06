@@ -13,10 +13,10 @@
   <link rel="stylesheet" href="card-system.css?v=card-system-2">
   <link rel="stylesheet" href="breadcrumbs.css?v=breadcrumbs-1">
   <link rel="stylesheet" href="site-footer.css?v=1">
-  <link rel="stylesheet" href="legal-ai.css?v=secure-ai-1">
+  <link rel="stylesheet" href="legal-ai.css?v=secure-ai-2">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
-  <script defer src="legal-ai-client.js?v=secure-ai-1"></script>
+  <script defer src="legal-ai-client.js?v=secure-ai-2"></script>
 </head>
 <body class="theme-navy">
   <a class="skip-link" href="#mainContent">Мазмұнға өту</a>
@@ -56,12 +56,18 @@
       <p data-ai="notice">Бұл — оқу құралы, заңгердің кеңесі емес. Нақты жағдай, құпия мәлімет, құпиясөз немесе ЖСН жібермеңіз. Сұрақ жібергенде оның мәтіні жауап жасау үшін OpenAI қызметіне беріледі. Сайт чат тарихын сақтамайды. Жауапты ресми дереккөзден тексеріңіз.</p>
       <p id="legalAiStatus" class="legal-ai-status" role="status" aria-live="polite" data-ai="checking">Қауіпсіз AI қызметінің күйі тексерілуде…</p>
       <a id="legalAiLogin" class="btn btn-outline" href="cloud-auth.html" data-ai="login" hidden>Жалғастыру үшін аккаунтқа кіріңіз</a>
+      <div id="legalAiChatTools" class="legal-ai-chat-tools" hidden>
+        <div class="legal-ai-chat-actions"><button id="legalAiNewChat" class="btn btn-outline btn-sm" type="button" data-ai="newChat">Жаңа чат</button><button id="legalAiClearHistory" class="btn btn-outline btn-sm" type="button" data-ai="clearHistory">Тарихты тазарту</button></div>
+        <section class="legal-ai-history" aria-labelledby="legalAiHistoryTitle"><h3 id="legalAiHistoryTitle" data-ai="history">Осы сеанстағы чаттар</h3><p id="legalAiHistoryEmpty" data-ai="noHistory">Бұл сеанста чат жоқ.</p><ol id="legalAiHistory" aria-label="Чат тарихы"></ol></section>
+      </div>
       <form id="legalAiForm" class="legal-ai-form" hidden>
         <label for="legalAiQuestion" data-ai="questionLabel">Гипотетикалық сұрақ</label>
         <textarea id="legalAiQuestion" name="question" maxlength="1400" rows="5" required data-ai-placeholder="questionPlaceholder" placeholder="Жеке деректерсіз жалпы сұрақ қойыңыз"></textarea>
         <label class="legal-ai-consent"><input id="legalAiConsent" type="checkbox" required><span data-ai="consent">Жауап дайындау үшін тек осы сұрақ мәтінін OpenAI қызметіне жіберуге келісемін.</span></label>
         <button id="legalAiSubmit" class="btn btn-gold" type="submit" data-ai="send">Сұрақты жіберу</button>
+        <button id="legalAiCancel" class="btn btn-outline" type="button" data-ai="cancel" hidden>Жауапты тоқтату</button>
       </form>
+      <p class="legal-ai-source-limit" data-ai="sourceLimit">AI жауабы төмендегі құқықтық дереккөздермен автоматты түрде тексерілмейді. Норманың қолданыстағы редакциясын өзіңіз тексеріңіз.</p>
       <ol id="legalAiMessages" class="legal-ai-messages" aria-live="polite"></ol>
     </section>
     <a class="btn btn-outline" href="index.html?lang=kk">Басты бетке оралу</a>
