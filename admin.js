@@ -42,6 +42,9 @@
   Object.assign(copy.kk, { moduleSearchLabel:'Қолжетімді модульдерді іздеу', moduleSearchPlaceholder:'Модуль атауы', moduleGroupLabel:'Модуль тобы', moduleAllGroups:'Барлық топ', moduleResults:'{shown} / {total} модуль' });
   Object.assign(copy.ru, { moduleSearchLabel:'Поиск по доступным модулям', moduleSearchPlaceholder:'Название модуля', moduleGroupLabel:'Группа модулей', moduleAllGroups:'Все группы', moduleResults:'Показано {shown} из {total} модулей' });
   Object.assign(copy.en, { moduleSearchLabel:'Search available modules', moduleSearchPlaceholder:'Module name', moduleGroupLabel:'Module group', moduleAllGroups:'All groups', moduleResults:'Showing {shown} of {total} modules' });
+  Object.assign(copy.kk, { pinnedModules:'Бекітілген құралдар', pinModule:'Бекіту: {title}', unpinModule:'Бекітуден алу: {title}', openPinnedModule:'Модульге өту: {title}', modulePinned:'Құрал осы құрылғыға бекітілді.', moduleUnpinned:'Құрал бекітуден алынды.', modulePinLimit:'Ең көбі 12 құралды бекітуге болады.', modulePinStorageError:'Құралдарды бекіту мүмкін болмады. Браузер жады қолжетімсіз.' });
+  Object.assign(copy.ru, { pinnedModules:'Закреплённые инструменты', pinModule:'Закрепить: {title}', unpinModule:'Открепить: {title}', openPinnedModule:'Перейти к модулю: {title}', modulePinned:'Инструмент закреплён на этом устройстве.', moduleUnpinned:'Инструмент откреплён.', modulePinLimit:'Можно закрепить не больше 12 инструментов.', modulePinStorageError:'Не удалось сохранить закрепления: память браузера недоступна.' });
+  Object.assign(copy.en, { pinnedModules:'Pinned tools', pinModule:'Pin: {title}', unpinModule:'Unpin: {title}', openPinnedModule:'Go to module: {title}', modulePinned:'Tool pinned on this device.', moduleUnpinned:'Tool unpinned.', modulePinLimit:'You can pin up to 12 tools.', modulePinStorageError:'Could not save pins because browser storage is unavailable.' });
   Object.assign(copy.kk, { moduleStatusReady:'Құрал жұмыс істейді', moduleStatusPending:'Әкімші құралы әлі қосылмаған' });
   Object.assign(copy.ru, { moduleStatusReady:'Инструмент работает', moduleStatusPending:'Инструмент модуля пока не подключён' });
   Object.assign(copy.en, { moduleStatusReady:'Tool available', moduleStatusPending:'Admin tool not connected yet' });
@@ -191,6 +194,8 @@
   let factorId = '';
   let busy = false;
   let userEmail = '';
+  const ADMIN_PINNED_MODULES_KEY = 'lc_admin_pinned_modules_v1';
+  const MAX_PINNED_MODULES = 12;
   let activeStatus = '';
   let activeStatusError = true;
   let translationExpectedRevision = null;
@@ -211,6 +216,7 @@
   let translationBackFocus = null;
   let translationBusy = false;
   let activeModules = [];
+  let modulePinStatusKey = '';
   let adminUserId = '';
   let analyticsSnapshot = null;
 
@@ -296,6 +302,8 @@
     document.querySelectorAll('[data-copy]').forEach(node => { node.textContent = t(node.dataset.copy); });
     document.querySelectorAll('[data-copy-label]').forEach(node => { node.setAttribute('aria-label', t(node.dataset.copyLabel)); });
     document.querySelectorAll('[data-copy-placeholder]').forEach(node => { node.setAttribute('placeholder', t(node.dataset.copyPlaceholder)); });
+    byId('modulePinStatus').textContent = modulePinStatusKey ? t(modulePinStatusKey) : '';
+    byId('modulePinStatus').hidden = !modulePinStatusKey;
     setNotificationMode(notificationMode);
     document.querySelectorAll('[data-lang]').forEach(button => {
       const active = button.dataset.lang === lang;
@@ -379,6 +387,36 @@
       .replace('{total}', String(modules.length));
     byId('moduleResults').textContent = resultText;
     const remaining = new Map(visibleModules.map(module => [module.slug, module]));
+    const pinnedSlugs = getPinnedModuleSlugs();
+    const pinnedModules = visibleModules.filter(module => pinnedSlugs.includes(module.slug));
+    if (pinnedModules.length) {
+      const section = document.createElement('section');
+      section.className = 'module-group module-pinned-group';
+      const heading = document.createElement('h3');
+      const star = document.createElement('span');
+      star.setAttribute('aria-hidden', 'true');
+      star.textContent = '★';
+      heading.append(star, document.createTextNode(t('pinnedModules')));
+      const shortcuts = document.createElement('div');
+      shortcuts.className = 'module-pinned-shortcuts';
+      for (const module of pinnedModules) {
+        const shortcut = document.createElement('button');
+        shortcut.type = 'button';
+        shortcut.className = 'module-pinned-shortcut';
+        shortcut.textContent = String(module.title || module.slug || '');
+        shortcut.setAttribute('aria-label', t('openPinnedModule').replace('{title}', String(module.title || module.slug || '')));
+        shortcut.addEventListener('click', () => {
+          const card = [...root.querySelectorAll('.module-card[data-module-slug]')].find(node => node.dataset.moduleSlug === module.slug);
+          if (!card) return;
+          const behavior = document.documentElement.dataset.motion === 'off' ? 'auto' : 'smooth';
+          card.scrollIntoView({ behavior, block: 'center' });
+          card.focus({ preventScroll: true });
+        });
+        shortcuts.append(shortcut);
+      }
+      section.append(heading, shortcuts);
+      root.append(section);
+    }
     for (const [groupKey, slugs] of groups) {
       const items = slugs.map(slug => remaining.get(slug)).filter(Boolean);
       for (const item of items) remaining.delete(item.slug);
@@ -410,10 +448,45 @@
       root.append(section);
     }
   }
+  function getPinnedModuleSlugs() {
+    try {
+      const raw = localStorage.getItem(ADMIN_PINNED_MODULES_KEY) || '[]';
+      if (raw.length > 4096) return [];
+      const saved = JSON.parse(raw);
+      return Array.isArray(saved)
+        ? [...new Set(saved.filter(slug => typeof slug === 'string' && /^[a-z0-9][a-z0-9-]{0,79}$/.test(slug)))].slice(0, MAX_PINNED_MODULES)
+        : [];
+    } catch { return []; }
+  }
+  function togglePinnedModule(slug) {
+    const current = getPinnedModuleSlugs();
+    const pinned = current.includes(slug);
+    if (!pinned && current.length >= MAX_PINNED_MODULES) {
+      setModulePinStatus('modulePinLimit');
+      return;
+    }
+    const updated = pinned ? current.filter(value => value !== slug) : [...current, slug];
+    try { localStorage.setItem(ADMIN_PINNED_MODULES_KEY, JSON.stringify(updated)); }
+    catch {
+      setModulePinStatus('modulePinStorageError');
+      return;
+    }
+    setModulePinStatus(pinned ? 'moduleUnpinned' : 'modulePinned');
+    renderModules(activeModules);
+    const replacement = [...byId('moduleGroups').querySelectorAll('[data-pin-slug]')].find(node => node.dataset.pinSlug === slug);
+    replacement?.focus();
+  }
+  function setModulePinStatus(key) {
+    modulePinStatusKey = key;
+    byId('modulePinStatus').textContent = key ? t(key) : '';
+    byId('modulePinStatus').hidden = !key;
+  }
   function createModuleCard(module) {
     const card = document.createElement('article');
     card.className = 'module-card';
     card.setAttribute('role','listitem');
+    card.dataset.moduleSlug = module.slug;
+    card.tabIndex = -1;
     const mark = document.createElement('span');
     mark.className = 'module-mark';
     mark.setAttribute('aria-hidden','true');
@@ -433,6 +506,16 @@
     status.textContent = t(operational ? 'moduleStatusReady' : 'moduleStatusPending');
     description.append(status);
     card.append(mark, description);
+    const pin = document.createElement('button');
+    pin.type = 'button';
+    pin.className = 'module-pin';
+    pin.dataset.pinSlug = module.slug;
+    const pinned = getPinnedModuleSlugs().includes(module.slug);
+    pin.setAttribute('aria-pressed', String(pinned));
+    pin.setAttribute('aria-label', t(pinned ? 'unpinModule' : 'pinModule').replace('{title}', String(module.title || module.slug || '')));
+    pin.textContent = pinned ? '★' : '☆';
+    pin.addEventListener('click', () => togglePinnedModule(module.slug));
+    card.append(pin);
     if (module.slug === 'analytics-center') {
       const action = document.createElement('button');
       action.type = 'button';
