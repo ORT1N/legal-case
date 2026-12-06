@@ -64,6 +64,25 @@ export function summarizeCaseDraftReadiness(payload) {
   });
 }
 
+export function compareCaseDraftPayloads(previous, current) {
+  const fields = [
+    ['category', 'category'], ['law', 'law'], ['correct', 'correct'], ['formats', 'formats'],
+    ...CASE_DRAFT_LOCALES.flatMap(locale => [
+      [`title.${locale}`, `title.${locale}`], [`desc.${locale}`, `desc.${locale}`],
+      ...[0, 1, 2, 3].map(index => [`options.${locale}.${index}`, `options.${locale}[${index}]`]),
+      [`explanation.${locale}`, `explanation.${locale}`]
+    ])
+  ];
+  const valueAt = (object, path) => path.split('.').reduce((value, key) => value?.[key], object);
+  return fields.flatMap(([path, label]) => {
+    const before = valueAt(previous || {}, path);
+    const after = valueAt(current || {}, path);
+    const beforeText = before === undefined ? '' : Array.isArray(before) ? before.join(', ') : String(before);
+    const afterText = after === undefined ? '' : Array.isArray(after) ? after.join(', ') : String(after);
+    return beforeText === afterText ? [] : [{ label, before: beforeText, after: afterText }];
+  });
+}
+
 function localizedObject(value, limit) {
   return Boolean(value && typeof value === 'object' && !Array.isArray(value)
     && Object.keys(value).every(locale => CASE_DRAFT_LOCALES.includes(locale) && typeof value[locale] === 'string' && value[locale].length <= limit));

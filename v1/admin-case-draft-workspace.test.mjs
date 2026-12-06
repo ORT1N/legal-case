@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import test from 'node:test';
-import { caseToDraftPayload, summarizeCaseDraftReadiness, validateCaseDraftPayload } from '../admin-case-draft-core.mjs';
+import { caseToDraftPayload, compareCaseDraftPayloads, summarizeCaseDraftReadiness, validateCaseDraftPayload } from '../admin-case-draft-core.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = file => readFileSync(new URL(file, root), 'utf8');
@@ -56,6 +56,20 @@ test('draft readiness identifies missing shared and per-language fields without 
   assert.deepEqual(summarizeCaseDraftReadiness({}).commonMissing, ['category', 'law', 'formats']);
 });
 
+test('draft revision comparison reports changed fields across locales without mutating drafts', () => {
+  const previous = caseToDraftPayload(sample);
+  const current = structuredClone(previous);
+  current.title.ru = 'Изменённый заголовок';
+  current.options.kk[2] = 'жаңа жауап';
+  const before = structuredClone(current);
+  assert.deepEqual(compareCaseDraftPayloads(previous, current), [
+    { label: 'options.kk[2]', before: 'c', after: 'жаңа жауап' },
+    { label: 'title.ru', before: 'RU', after: 'Изменённый заголовок' }
+  ]);
+  assert.deepEqual(current, before);
+  assert.deepEqual(compareCaseDraftPayloads(previous, previous), []);
+});
+
 test('case draft UI only uses guarded draft RPCs and has no publication path', () => {
   const script = read('admin.js');
   const migration = read('supabase/migrations/20261205220728_case_draft_workspace.sql');
@@ -69,6 +83,8 @@ test('case draft UI only uses guarded draft RPCs and has no publication path', (
   assert.match(html, /id="caseDraftWorkspace"[^>]*hidden/);
   for (const field of ['caseDraftCategory','caseDraftLaw','caseDraftLocaleTabs','caseDraftTitleText','caseDraftDescription','caseDraftOption0','caseDraftExplanation','caseDraftReadinessStatus','caseDraftReadinessLocales','caseDraftPreviewHeading']) assert.match(html, new RegExp(`id="${field}"`));
   assert.match(script, /summarizeCaseDraftReadiness/);
+  assert.match(script, /compareCaseDraftPayloads/);
+  assert.match(html, /id="caseDraftComparePanel"[^>]*hidden/);
   assert.match(html, /backup-center-1/);
   assert.doesNotMatch(html, /id="caseDraftPayload"/);
   const block = script.slice(script.indexOf('let caseDraftBackFocus'), script.indexOf('let caseProReviewBackFocus'));
