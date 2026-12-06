@@ -52,3 +52,5 @@
   .legal-ai-panel .btn { width: 100%; }
   .legal-ai-history-item { width: 100%; border-radius: 10px; white-space: normal; }
 }
+
+.legal-ai-quota { color: var(--muted, #aebbd0); font-size: .9rem; margin: .25rem 0 .75rem; }
