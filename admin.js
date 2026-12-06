@@ -45,6 +45,9 @@
   Object.assign(copy.kk, { pinnedModules:'Бекітілген құралдар', pinModule:'Бекіту: {title}', unpinModule:'Бекітуден алу: {title}', openPinnedModule:'Модульге өту: {title}', modulePinned:'Құрал осы құрылғыға бекітілді.', moduleUnpinned:'Құрал бекітуден алынды.', modulePinLimit:'Ең көбі 12 құралды бекітуге болады.', modulePinStorageError:'Құралдарды бекіту мүмкін болмады. Браузер жады қолжетімсіз.' });
   Object.assign(copy.ru, { pinnedModules:'Закреплённые инструменты', pinModule:'Закрепить: {title}', unpinModule:'Открепить: {title}', openPinnedModule:'Перейти к модулю: {title}', modulePinned:'Инструмент закреплён на этом устройстве.', moduleUnpinned:'Инструмент откреплён.', modulePinLimit:'Можно закрепить не больше 12 инструментов.', modulePinStorageError:'Не удалось сохранить закрепления: память браузера недоступна.' });
   Object.assign(copy.en, { pinnedModules:'Pinned tools', pinModule:'Pin: {title}', unpinModule:'Unpin: {title}', openPinnedModule:'Go to module: {title}', modulePinned:'Tool pinned on this device.', moduleUnpinned:'Tool unpinned.', modulePinLimit:'You can pin up to 12 tools.', modulePinStorageError:'Could not save pins because browser storage is unavailable.' });
+  Object.assign(copy.kk, { auditTableDensity:'Кесте тығыздығы',densityCompact:'Ықшам',densityStandard:'Қалыпты',densityComfortable:'Кең' });
+  Object.assign(copy.ru, { auditTableDensity:'Плотность таблицы',densityCompact:'Компактная',densityStandard:'Обычная',densityComfortable:'Свободная' });
+  Object.assign(copy.en, { auditTableDensity:'Table density',densityCompact:'Compact',densityStandard:'Standard',densityComfortable:'Comfortable' });
   Object.assign(copy.kk, { moduleStatusReady:'Құрал жұмыс істейді', moduleStatusPending:'Әкімші құралы әлі қосылмаған' });
   Object.assign(copy.ru, { moduleStatusReady:'Инструмент работает', moduleStatusPending:'Инструмент модуля пока не подключён' });
   Object.assign(copy.en, { moduleStatusReady:'Tool available', moduleStatusPending:'Admin tool not connected yet' });
@@ -188,6 +191,7 @@
   const byId = id => document.getElementById(id);
   const ADMIN_THEME_KEY = 'lc_admin_theme_v1';
   const ADMIN_MOTION_KEY = 'lc_admin_motion_v1';
+  const ADMIN_TABLE_DENSITY_KEY = 'lc_admin_table_density_v1';
   const views = ['loginView','mfaView','deniedView','loadingView','dashboardView'];
   let lang = 'ru';
   let client;
@@ -267,6 +271,21 @@
     if (control) control.value = value;
     if (persist) {
       try { localStorage.setItem(ADMIN_MOTION_KEY, value); } catch {}
+    }
+  }
+  function getAdminTableDensity() {
+    try {
+      const saved = localStorage.getItem(ADMIN_TABLE_DENSITY_KEY);
+      return ['compact', 'standard', 'comfortable'].includes(saved) ? saved : 'standard';
+    } catch { return 'standard'; }
+  }
+  function applyAdminTableDensity(density, { persist = false } = {}) {
+    const value = ['compact', 'standard', 'comfortable'].includes(density) ? density : 'standard';
+    document.documentElement.dataset.adminTableDensity = value;
+    const control = byId('adminTableDensity');
+    if (control) control.value = value;
+    if (persist) {
+      try { localStorage.setItem(ADMIN_TABLE_DENSITY_KEY, value); } catch {}
     }
   }
   function setView(id) {
@@ -3936,6 +3955,7 @@
   async function initialize() {
     applyAdminTheme(getAdminThemePreference());
     applyAdminMotion(getAdminMotionPreference());
+    applyAdminTableDensity(getAdminTableDensity());
     renderLanguage();
     document.querySelectorAll('[data-lang]').forEach(button => button.addEventListener('click', () => {
       lang = button.dataset.lang;
@@ -4053,6 +4073,7 @@
     }));
     byId('adminThemeSelect').addEventListener('change', event => applyAdminTheme(event.currentTarget.value, { persist: true }));
     byId('adminMotionSelect').addEventListener('change', event => applyAdminMotion(event.currentTarget.value, { persist: true }));
+    byId('adminTableDensity').addEventListener('change', event => applyAdminTableDensity(event.currentTarget.value, { persist: true }));
     window.matchMedia?.('(prefers-color-scheme: light)').addEventListener('change', () => {
       if (byId('adminThemeSelect').value === 'system') updateThemeColorMeta('system');
     });
