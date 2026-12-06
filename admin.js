@@ -238,6 +238,9 @@
   Object.assign(copy.kk, { backupCenterTitle:'Дерекқордың сақтық көшірмесі және қалпына келтіру',backupCenterIntro:'Сақтық көшірме жөніндегі қауіпсіз нұсқаулық. Бұл панель көшірме жасамайды, жүктемейді және қалпына келтірмейді.',backupCenterOpen:'Сақтық көшірме нұсқаулығы',backupCenterClose:'Модульдерге',backupCenterStatus:'Сайт жоба тарифін және көшірмелер күйін көрмейді. Оларды Supabase ішінде тексеріңіз.',backupCenterDashboardLink:'Сақтық көшірмелер бөлімін ашу',backupCenterDocsLink:'Supabase ресми нұсқаулығы',backupCenterDaily:'Автоматты күнделікті көшірмелер ақылы жоспарларда қолжетімді; сақтау мерзімі жоспарға байланысты.',backupCenterManual:'Тегін жоспар үшін Supabase CLI арқылы қолмен экспорт жасап, көшірмені жобадан тыс сақтауды ұсынады.',backupCenterDumpLimits:'CLI дерекқор экспорты Auth және Storage схемаларын қамтымайды. Storage нысандарын бөлек сақтау керек; дерекқор файлы аккаунттар мен жүктелген файлдарды өздігінен қалпына келтірмейді.',backupCenterRestore:'Қалпына келтіру ағымдағы деректерді ауыстырып, жобаны уақытша қолжетімсіз етуі мүмкін. Алдымен бөлек жоба не ортада тексеріңіз.',backupCenterSecrets:'Дерекқор құпиясөзін немесе қолжетімділік токенін осы сайтқа, GitHub-қа не чатқа енгізбеңіз. Панель оларды сұрамайды және сақтамайды.',backupCenterLinkUnavailable:'Жоба сілтемесін қауіпсіз анықтау мүмкін болмады. Supabase Dashboard ішінен сақтық көшірме бөлімін қолмен ашыңыз.' });
   Object.assign(copy.ru, { backupCenterTitle:'Резервирование базы и восстановление',backupCenterIntro:'Безопасная памятка по резервированию. Эта панель не создаёт, не загружает и не восстанавливает копии.',backupCenterOpen:'Памятка по резервированию',backupCenterClose:'К модулям',backupCenterStatus:'Сайт не видит тариф проекта и состояние резервных копий. Проверьте их в Supabase.',backupCenterDashboardLink:'Открыть раздел резервных копий',backupCenterDocsLink:'Официальная инструкция Supabase',backupCenterDaily:'Автоматические ежедневные копии доступны на платных планах; сроки хранения зависят от плана.',backupCenterManual:'Для бесплатного плана Supabase рекомендует ручной экспорт через CLI и хранение копии вне проекта.',backupCenterDumpLimits:'Экспорт базы через CLI не включает схемы Auth и Storage. Объекты Storage нужно сохранять отдельно; файл базы сам по себе не восстанавливает учётные записи и загруженные файлы.',backupCenterRestore:'Восстановление может заменить текущие данные и временно сделать проект недоступным. Сначала проверяйте копию в отдельном проекте или среде.',backupCenterSecrets:'Не вводите пароль базы или токен доступа в этот сайт, GitHub или чат. Панель резервирования их не запрашивает и не хранит.',backupCenterLinkUnavailable:'Не удалось безопасно определить ссылку проекта. Откройте резервирование через Supabase Dashboard вручную.' });
   Object.assign(copy.en, { backupCenterTitle:'Database backup and restore',backupCenterIntro:'Safe backup guidance. This panel does not create, download, or restore backups.',backupCenterOpen:'Backup guidance',backupCenterClose:'Back to modules',backupCenterStatus:'This site cannot see the project plan or backup status. Check them in Supabase.',backupCenterDashboardLink:'Open database backups',backupCenterDocsLink:'Official Supabase guide',backupCenterDaily:'Automatic daily backups are available on paid plans; retention depends on the plan.',backupCenterManual:'For the Free plan, Supabase recommends manual CLI exports and keeping a copy outside the project.',backupCenterDumpLimits:'CLI database dumps exclude the Auth and Storage schemas. Storage objects must be backed up separately; a database file alone cannot restore user accounts or uploaded files.',backupCenterRestore:'Restoring may replace current data and make the project temporarily unavailable. Test a copy in a separate project or environment first.',backupCenterSecrets:'Do not enter the database password or access token in this site, GitHub, or chat. This panel never requests or stores them.',backupCenterLinkUnavailable:'The project link could not be determined safely. Open the backups page manually from Supabase Dashboard.' });
+  Object.assign(copy.kk, { caseDraftReviewQueueTitle:'Сарапшы тексеру кезегі',caseDraftReviewQueueIntro:'Тек өз нұсқасын жібермеген сарапшыларға арналған соңғы нұсқалар көрсетіледі.',caseDraftReviewQueueEmpty:'Тексеруді күтіп тұрған кейстер жоқ.',caseDraftReviewQueueUnavailable:'Тексеру кезегін жүктеу мүмкін болмады.',caseDraftReviewQueueOpen:'Кейсті ашу',caseDraftReviewQueueCategory:'Санат: {category} · нұсқа {revision}' });
+  Object.assign(copy.ru, { caseDraftReviewQueueTitle:'Очередь экспертной проверки',caseDraftReviewQueueIntro:'Показываются последние версии, кроме отправленных самим проверяющим.',caseDraftReviewQueueEmpty:'Нет кейсов, ожидающих проверки.',caseDraftReviewQueueUnavailable:'Не удалось загрузить очередь проверки.',caseDraftReviewQueueOpen:'Открыть кейс',caseDraftReviewQueueCategory:'Категория: {category} · версия {revision}' });
+  Object.assign(copy.en, { caseDraftReviewQueueTitle:'Expert review queue',caseDraftReviewQueueIntro:'Shows current revisions that were not submitted by the reviewer.',caseDraftReviewQueueEmpty:'No cases are waiting for review.',caseDraftReviewQueueUnavailable:'Could not load the review queue.',caseDraftReviewQueueOpen:'Open case',caseDraftReviewQueueCategory:'Category: {category} · revision {revision}' });
   function t(key) { return statusCopy[lang]?.[key] || copy[lang][key] || copy.ru[key] || key; }
   function createAdminIcon(name, size = 20) {
     const icons = window.LEGAL_CASE_ICONS;
@@ -3278,10 +3281,21 @@
     byId('caseDraftSelect').value = caseDraftSelectedId || '';
     byId('caseDraftStatus').textContent = data.length ? t('caseDraftLoaded') : t('caseDraftEmpty');
     if (caseDraftSelectedId) await loadCaseDraftHistory(caseDraftSelectedId);
+    await loadCaseDraftReviewQueue();
   }
   async function loadCaseDraftHistory(id) {
     const { data, error } = await client.rpc('lc_admin_case_draft_history', { p_draft_id: id });
     if (error || !Array.isArray(data)) throw error || new Error('Draft history unavailable');
+    const latest = data[0];
+    if (latest) {
+      const index = caseDraftRows.findIndex(row => row.draft_id === id);
+      if (index === -1) caseDraftRows.unshift(latest);
+      else caseDraftRows[index] = latest;
+      if (caseDraftSelectedId === id) {
+        renderCaseDraftRows();
+        byId('caseDraftSelect').value = id;
+      }
+    }
     caseDraftComparePayloads = new Map(); byId('caseDraftComparePanel').hidden = true;
     const fragment = document.createDocumentFragment();
     for (const row of data) {
@@ -3325,6 +3339,44 @@
     }
     byId('caseDraftReviewList').replaceChildren(fragment);
     byId('caseDraftReviewPanel').hidden = false;
+  }
+  async function loadCaseDraftReviewQueue() {
+    const section = byId('caseDraftReviewQueue');
+    const list = byId('caseDraftReviewQueueList');
+    list.replaceChildren();
+    section.hidden = !caseDraftReviewCaps.can_review;
+    if (section.hidden) return;
+    const { data, error } = await client.rpc('lc_admin_case_draft_review_queue');
+    const fragment = document.createDocumentFragment();
+    if (error || !Array.isArray(data)) {
+      const item = document.createElement('li'); item.textContent = t('caseDraftReviewQueueUnavailable'); fragment.append(item);
+    } else if (!data.length) {
+      const item = document.createElement('li'); item.textContent = t('caseDraftReviewQueueEmpty'); fragment.append(item);
+    } else {
+      for (const row of data) {
+        const item = document.createElement('li');
+        const detail = document.createElement('span');
+        const category = (window.LEGAL_CASE_PUBLIC_CATEGORIES || []).find(value => value.id === row.category);
+        const categoryLabel = category?.[lang] || category?.ru || row.category || '';
+        const title = row.title?.[lang] || row.title?.ru || row.title?.kk || row.draft_id;
+        detail.textContent = `${title} · ${t('caseDraftReviewQueueCategory').replace('{category}', categoryLabel).replace('{revision}', String(row.revision))}`;
+        const submitted = document.createElement('time'); submitted.dateTime = row.submitted_at;
+        submitted.textContent = new Date(row.submitted_at).toLocaleString(lang === 'kk' ? 'kk-KZ' : lang === 'en' ? 'en' : 'ru-RU');
+        const open = document.createElement('button'); open.type = 'button'; open.className = 'button secondary'; open.dataset.reviewOpenDraft = row.draft_id; open.textContent = t('caseDraftReviewQueueOpen');
+        item.append(detail, submitted, open); fragment.append(item);
+      }
+    }
+    list.replaceChildren(fragment);
+  }
+  async function openCaseDraftReviewQueueItem(id) {
+    caseDraftSelectedId = id;
+    try {
+      await loadCaseDraftHistory(id);
+      byId('caseDraftSelect').value = id;
+      byId('caseDraftStatus').textContent = t('caseDraftLoaded');
+    } catch {
+      byId('caseDraftStatus').textContent = t('caseDraftUnavailable');
+    }
   }
   let caseDraftComparePayloads = new Map();
   function renderCaseDraftComparison(revision) {
@@ -4436,6 +4488,10 @@
       if (compare && caseDraftSelectedId) { renderCaseDraftComparison(compare.dataset.compareRevision); return; }
       const button = event.target.closest('[data-restore-revision]');
       if (button && caseDraftSelectedId) void restoreCaseDraftRevision(button.dataset.restoreRevision);
+    });
+    byId('caseDraftReviewQueueList').addEventListener('click', event => {
+      const button = event.target.closest('[data-review-open-draft]');
+      if (button) void openCaseDraftReviewQueueItem(button.dataset.reviewOpenDraft);
     });
     byId('caseDraftReviewList').addEventListener('click', event => {
       const button = event.target.closest('[data-review-decision]');
