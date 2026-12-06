@@ -13,10 +13,10 @@
   <link rel="stylesheet" href="card-system.css?v=card-system-2">
   <link rel="stylesheet" href="breadcrumbs.css?v=breadcrumbs-1">
   <link rel="stylesheet" href="site-footer.css?v=1">
-  <link rel="stylesheet" href="legal-ai.css?v=secure-ai-3">
+  <link rel="stylesheet" href="legal-ai.css?v=secure-ai-4">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
-  <script defer src="legal-ai-client.js?v=secure-ai-3"></script>
+  <script defer src="legal-ai-client.js?v=secure-ai-4"></script>
 </head>
 <body class="theme-navy">
   <a class="skip-link" href="#mainContent">Skip to main content</a>
@@ -65,6 +65,8 @@
         <label for="legalAiQuestion" data-ai="questionLabel">Hypothetical question</label>
         <textarea id="legalAiQuestion" name="question" maxlength="1400" rows="5" required data-ai-placeholder="questionPlaceholder" placeholder="Ask a general question without personal information"></textarea>
         <label class="legal-ai-consent"><input id="legalAiConsent" type="checkbox" required><span data-ai="consent">I agree to send only this question text to OpenAI to prepare an answer.</span></label>
+        <label id="legalAiSearchConsentWrap" class="legal-ai-consent" hidden><input id="legalAiSearchConsent" type="checkbox"><span data-ai="searchConsent">I agree to search this hypothetical question only in official Adilet sources. This is a separate paid search feature; search and model tokens are billed at API rates.</span></label>
+        <p id="legalAiSearchPricingWrap" class="legal-ai-search-price" hidden><a href="https://developers.openai.com/api/docs/pricing/" target="_blank" rel="noopener noreferrer" data-ai="searchPricing">OpenAI pricing</a></p>
         <button id="legalAiSubmit" class="btn btn-gold" type="submit" data-ai="send">Send question</button>
         <button id="legalAiCancel" class="btn btn-outline" type="button" data-ai="cancel" hidden>Stop answer</button>
       </form>

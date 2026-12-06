@@ -96,5 +96,5 @@ test('case explorer metadata filters remain localized, URL-addressable, resettab
   assert.match(app, /format: state\.formatFilter/);
   assert.match(app, /time: state\.timeFilter/);
   assert.ok(worker.includes('./case-explorer-metadata.js?v=1'));
-  assert.match(worker, /legal-case-learning-shell-v137/);
+  assert.match(worker, /legal-case-learning-shell-v138/);
 });

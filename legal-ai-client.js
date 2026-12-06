@@ -15,14 +15,23 @@
     }
   };
 
+  const searchCopy = {
+    kk:{ searchConsent:'Осы гипотетикалық сұрақты тек ресми Әділет дереккөздерінен іздеуге келісемін. Бұл бөлек ақылы іздеу құралы; іздеу нәтижелері мен модель токендері API тарифімен есептеледі.', searchPricing:'OpenAI тарифтері', sources:'Ресми Әділет дереккөздері', sourceSearchNone:'Іздеу кезінде Әділеттен сенімді құжат сілтемесі табылмады.', searchedAt:'Іздеу уақыты', searchUnavailable:'Ресми дереккөз іздеуі қолжетімсіз. Іздеу орындалмады.', sourceLimit:'Ресми дереккөз сілтемелері тек бөлек іздеу қосылып, сіз оны таңдаған кезде беріледі. Бұл заңдық тексеріс емес. Қолданыстағы редакцияны әрдайым тексеріңіз.' },
+    ru:{ searchConsent:'Согласен искать этот гипотетический вопрос только по официальным источникам Әділет. Это отдельная платная функция поиска; поиск и токены модели оплачиваются по тарифу API.', searchPricing:'Тарифы OpenAI', sources:'Официальные источники Әділет', sourceSearchNone:'Надёжная ссылка на документ Әділет не найдена.', searchedAt:'Время поиска', searchUnavailable:'Поиск по официальным источникам сейчас недоступен. Поиск не выполнялся.', sourceLimit:'Ссылки на официальные источники появляются только при включённом поиске и вашем отдельном согласии. Это не юридическая проверка. Всегда проверяйте действующую редакцию.' },
+    en:{ searchConsent:'I agree to search this hypothetical question only in official Adilet sources. This is a separate paid search feature; search and model tokens are billed at API rates.', searchPricing:'OpenAI pricing', sources:'Official Adilet sources', sourceSearchNone:'No verified Adilet document link was found.', searchedAt:'Search time', searchUnavailable:'Official-source search is unavailable. No search was performed.', sourceLimit:'Official source links appear only when optional search is enabled and you explicitly choose it. This is not legal validation. Always verify the current text.' }
+  };
+
   const lang = document.documentElement.lang === 'kk' ? 'kk' : document.documentElement.lang === 'en' ? 'en' : 'ru';
-  const t = key => copy[lang][key] || copy.ru[key] || key;
+  const t = key => searchCopy[lang][key] || copy[lang][key] || copy.ru[key] || key;
   const status = document.getElementById('legalAiStatus');
   const quotaStatus = document.getElementById('legalAiQuota');
   const login = document.getElementById('legalAiLogin');
   const form = document.getElementById('legalAiForm');
   const textarea = document.getElementById('legalAiQuestion');
   const consent = document.getElementById('legalAiConsent');
+  const searchConsent = document.getElementById('legalAiSearchConsent');
+  const searchConsentWrap = document.getElementById('legalAiSearchConsentWrap');
+  const searchPricingWrap = document.getElementById('legalAiSearchPricingWrap');
   const submit = document.getElementById('legalAiSubmit');
   const cancel = document.getElementById('legalAiCancel');
   const chatTools = document.getElementById('legalAiChatTools');
@@ -59,6 +68,42 @@
     content.textContent = message.text;
     item.append(heading, content);
     if (message.role === 'answer') {
+      if (typeof message.retrievedAt === 'string' || Array.isArray(message.sources)) {
+        const section = document.createElement('section');
+        section.className = 'legal-ai-sources';
+        const sourceHeading = document.createElement('h3');
+        sourceHeading.textContent = t('sources');
+        section.append(sourceHeading);
+        if (typeof message.retrievedAt === 'string' && Number.isFinite(Date.parse(message.retrievedAt))) {
+          const checkedAt = document.createElement('p');
+          checkedAt.textContent = `${t('searchedAt')}: ${new Intl.DateTimeFormat(lang === 'kk' ? 'kk-KZ' : lang === 'en' ? 'en' : 'ru-RU', { dateStyle:'medium', timeStyle:'short', timeZone:'UTC' }).format(new Date(message.retrievedAt))} UTC`;
+          section.append(checkedAt);
+        }
+        const sourceList = document.createElement('ul');
+        const safeSources = (Array.isArray(message.sources) ? message.sources : []).filter(source => {
+          try {
+            const url = new URL(source?.url);
+            return url.protocol === 'https:' && url.hostname === 'adilet.zan.kz' && /^\/(?:rus|kaz|eng)\/docs(?:\/|$)/u.test(url.pathname);
+          } catch { return false; }
+        }).slice(0, 5);
+        for (const source of safeSources) {
+          const li = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = source.url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = typeof source.title === 'string' && source.title.trim() ? source.title.trim().slice(0, 180) : 'Әділет';
+          li.append(link);
+          sourceList.append(li);
+        }
+        if (safeSources.length) section.append(sourceList);
+        else {
+          const noSources = document.createElement('p');
+          noSources.textContent = t('sourceSearchNone');
+          section.append(noSources);
+        }
+        item.append(section);
+      }
       const actions = document.createElement('div');
       actions.className = 'legal-ai-message-actions';
       const copyButton = document.createElement('button');
@@ -134,6 +179,7 @@
     messages.replaceChildren();
     textarea.value = '';
     consent.checked = false;
+    if (searchConsent) searchConsent.checked = false;
     renderHistory();
     setStatus('ready', 'ready');
   }
@@ -173,6 +219,8 @@
         setStatus('notConfigured');
         return;
       }
+      if (searchConsentWrap) searchConsentWrap.hidden = result.officialSearchAvailable !== true;
+      if (searchPricingWrap) searchPricingWrap.hidden = result.officialSearchAvailable !== true;
       form.hidden = false;
       chatTools.hidden = false;
       setStatus('ready', 'ready');
@@ -185,6 +233,7 @@
         messages.replaceChildren();
         textarea.value = '';
         consent.checked = false;
+        if (searchConsent) searchConsent.checked = false;
         renderHistory();
         setStatus('ready', 'ready');
         textarea.focus();
@@ -223,6 +272,8 @@
       setStatus('signedOut', 'error');
       return;
     }
+    const searchRequested = searchConsent?.checked === true;
+    if (searchConsent) searchConsent.checked = false;
     const conversation = createConversation(question);
     conversation.messages.push({ role:'question', text:question });
     if (activeConversation === conversation) addMessage(conversation.messages.at(-1));
@@ -232,7 +283,7 @@
     const controller = new AbortController();
     activeRequest = { controller, conversation };
     try {
-      const { data, error } = await client.functions.invoke('legal-ai', { body:{ action:'ask', locale:lang, question }, signal:controller.signal });
+      const { data, error } = await client.functions.invoke('legal-ai', { body:{ action:'ask', locale:lang, question, searchOfficialSources:searchRequested }, signal:controller.signal });
       if (error) {
         if (controller.signal.aborted && activeRequest?.controller === controller) {
           setStatus('canceled', 'error');
@@ -241,16 +292,17 @@
         if (controller.signal.aborted) return;
         const code = await readError(error);
         if (code === 'daily_limit') setQuota(0);
-        setStatus(code === 'daily_limit' ? 'dailyLimit' : code === 'provider_busy' ? 'busy' : code === 'iin_detected' ? 'iin' : code === 'invalid_question' ? 'invalid' : 'askError', 'error');
+        setStatus(code === 'search_unavailable' ? 'searchUnavailable' : code === 'daily_limit' ? 'dailyLimit' : code === 'provider_busy' ? 'busy' : code === 'iin_detected' ? 'iin' : code === 'invalid_question' ? 'invalid' : 'askError', 'error');
         return;
       }
       if (typeof data?.answer !== 'string' || !data.answer.trim()) throw new Error('empty');
       if (Number.isInteger(data.remainingToday)) setQuota(data.remainingToday);
-      const answer = { role:'answer', text:data.answer.trim(), feedback:null };
+      const answer = { role:'answer', text:data.answer.trim(), feedback:null, ...(searchRequested ? { sources:Array.isArray(data.sources) ? data.sources : [], retrievedAt:typeof data.retrievedAt === 'string' ? data.retrievedAt : '' } : {}) };
       conversation.messages.push(answer);
       if (activeConversation === conversation) addMessage(answer);
       textarea.value = '';
       consent.checked = false;
+      if (searchConsent) searchConsent.checked = false;
       setStatus('answerReady', 'ready');
     } catch {
       if (controller.signal.aborted && activeRequest?.controller === controller) {

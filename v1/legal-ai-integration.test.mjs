@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { extractResponseText, isLegalAiConfigured, validateLegalAiQuestion } from '../supabase/functions/legal-ai/_shared/legal-ai-core.mjs';
+import { buildLegalAiRequest, extractResponseSources, extractResponseText, isLegalAiConfigured, isOfficialSourceSearchEnabled, validateLegalAiQuestion } from '../supabase/functions/legal-ai/_shared/legal-ai-core.mjs';
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
@@ -32,12 +32,55 @@ test('OpenAI Responses output extraction ignores non-text tool items and bounds 
   assert.equal(extractResponseText({ output:[] }), '');
 });
 
+test('official-source search requires both server enablement and per-request consent', () => {
+  assert.equal(isOfficialSourceSearchEnabled('false', true), false);
+  assert.equal(isOfficialSourceSearchEnabled('true', false), false);
+  assert.equal(isOfficialSourceSearchEnabled('true', true), true);
+  assert.equal(isOfficialSourceSearchEnabled('true', 'true'), false);
+});
+
+test('ordinary LEGAL AI requests do not include paid search tools', () => {
+  const base = { model:'test-model', instructions:'study assistant', input:'What is a contract?' };
+  assert.deepEqual(buildLegalAiRequest(base), { ...base, max_output_tokens:400, store:false });
+  assert.deepEqual(buildLegalAiRequest({ ...base, searchOfficialSources:true }), {
+    ...base,
+    max_output_tokens:400,
+    store:false,
+    tools:[{ type:'web_search', filters:{ allowed_domains:['adilet.zan.kz'] } }],
+    include:['web_search_call.action.sources']
+  });
+});
+
+test('LEGAL AI source extraction accepts only unique HTTPS Adilet legal documents', () => {
+  const sources = extractResponseSources({ output:[
+    { content:[{ type:'output_text', text:'x', annotations:[
+      { type:'url_citation', url:'https://adilet.zan.kz/rus/docs/K1400000226', title:'Criminal Code' },
+      { type:'url_citation', url_citation:{ url:'https://adilet.zan.kz/eng/docs/K1400000235#part', title:'Offences Code' } },
+      { type:'url_citation', url:'https://evil.example/rus/docs/K1', title:'evil' },
+      { type:'url_citation', url:'http://adilet.zan.kz/rus/docs/K2', title:'insecure' },
+      { type:'url_citation', url:'https://adilet.zan.kz.evil.example/rus/docs/K3', title:'lookalike' },
+      { type:'url_citation', url:'https://adilet.zan.kz/rus/docs/K1400000226', title:'duplicate' }
+    ] }] },
+    { type:'web_search_call', action:{ sources:[{ url:'https://adilet.zan.kz/kaz/docs/K1400000226', title:'Қылмыстық кодекс' }] } }
+  ] });
+  assert.deepEqual(sources, [
+    { url:'https://adilet.zan.kz/rus/docs/K1400000226', title:'Criminal Code' },
+    { url:'https://adilet.zan.kz/eng/docs/K1400000235', title:'Offences Code' },
+    { url:'https://adilet.zan.kz/kaz/docs/K1400000226', title:'Қылмыстық кодекс' }
+  ]);
+  assert.equal(extractResponseSources({ output:[] }).length, 0);
+});
+
 test('LEGAL AI pages provide localized, explicit consent and require account sign-in', () => {
   for (const [path, lang] of [['legal-ai-kk.html','kk'], ['legal-ai-ru.html','ru'], ['legal-ai-en.html','en']]) {
     const html = read(path);
     assert.match(html, new RegExp(`<html lang="${lang}"`));
     assert.match(html, /id="legalAiForm"/);
     assert.match(html, /id="legalAiConsent" type="checkbox" required/);
+    assert.match(html, /id="legalAiSearchConsent" type="checkbox"/);
+    assert.match(html, /id="legalAiSearchConsentWrap"[^>]*hidden/);
+    assert.match(html, /id="legalAiSearchPricingWrap"[^>]*hidden/);
+    assert.match(html, /developers\.openai\.com\/api\/docs\/pricing/);
     assert.match(html, /id="legalAiLogin"/);
     assert.match(html, /id="legalAiChatTools"/);
     assert.match(html, /id="legalAiNewChat"/);
@@ -45,8 +88,8 @@ test('LEGAL AI pages provide localized, explicit consent and require account sig
     assert.match(html, /id="legalAiCancel"/);
     assert.match(html, /id="legalAiQuota"/);
     assert.match(html, /data-ai="sourceLimit"/);
-    assert.match(html, /legal-ai-client\.js\?v=secure-ai-3/);
-    assert.match(html, /legal-ai\.css\?v=secure-ai-3/);
+    assert.match(html, /legal-ai-client\.js\?v=secure-ai-4/);
+    assert.match(html, /legal-ai\.css\?v=secure-ai-4/);
   }
   const client = read('legal-ai-client.js');
   assert.match(client, /client\.auth\.getUser\(\)/);
@@ -62,6 +105,10 @@ test('LEGAL AI pages provide localized, explicit consent and require account sig
   assert.match(client, /question\.slice\(0, 64\)/);
   assert.match(client, /consent\.checked = false/);
   assert.match(client, /content\.textContent = message\.text/);
+  assert.match(client, /link\.textContent = typeof source\.title/);
+  assert.match(client, /url\.hostname === 'adilet\.zan\.kz'/);
+  assert.match(client, /const searchRequested = searchConsent\?\.checked === true/);
+  assert.match(client, /searchOfficialSources:searchRequested/);
   assert.match(client, /historyList\.replaceChildren\(\)/);
   assert.doesNotMatch(client, /localStorage|sessionStorage/);
 });
@@ -73,10 +120,13 @@ test('Edge Function uses verified user auth, server-only API secret, no response
   assert.match(fn, /withSupabase\(\{ auth: "user" \}/);
   assert.match(fn, /context\.userClaims\?\.sub/);
   assert.match(fn, /Deno\.env\.get\("OPENAI_API_KEY"\)/);
-  assert.match(fn, /store:\s*false/);
-  assert.match(fn, /max_output_tokens:\s*400/);
+  assert.match(fn, /buildLegalAiRequest/);
   assert.match(fn, /lc_consume_legal_ai_quota/);
   assert.match(fn, /validateLegalAiQuestion/);
+  assert.match(fn, /LEGAL_AI_WEB_SEARCH_ENABLED/);
+  assert.match(fn, /isOfficialSourceSearchEnabled/);
+  assert.match(fn, /search_unavailable/);
+  assert.match(fn, /extractResponseSources\(response\)/);
   assert.match(fn, /request\.signal\.addEventListener\("abort", abortUpstream/);
   assert.match(fn, /const abortUpstream = \(\) => upstreamController\.abort\(request\.signal\.reason\)/);
   assert.match(fn, /signal: upstreamController\.signal/);
@@ -94,8 +144,8 @@ test('Edge Function uses verified user auth, server-only API secret, no response
 
 test('offline shell includes only the static AI client, not API credentials or conversations', () => {
   const shell = read('sw.js');
-  assert.match(shell, /legal-case-learning-shell-v137/);
-  assert.match(shell, /legal-ai-client\.js\?v=secure-ai-3/);
-  assert.match(shell, /legal-ai\.css\?v=secure-ai-3/);
+  assert.match(shell, /legal-case-learning-shell-v138/);
+  assert.match(shell, /legal-ai-client\.js\?v=secure-ai-4/);
+  assert.match(shell, /legal-ai\.css\?v=secure-ai-4/);
   assert.doesNotMatch(shell, /OPENAI_API_KEY|legal-ai\/.*conversation/i);
 });
