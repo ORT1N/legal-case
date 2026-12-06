@@ -152,6 +152,9 @@ input::placeholder { color: var(--placeholder); }
 .module-filter-field input, .module-filter-field select { width: 100%; min-height: 46px; margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--input-bg); color: var(--ink); font: inherit; }
 .module-search-shortcut { margin: 0; color: var(--muted); font-size: .76rem; }
 .module-results { margin: 0 0 12px; color: var(--muted); font-size: .86rem; white-space: nowrap; }
+.module-saved-filter-toolbar { display: grid; grid-template-columns: minmax(220px, 1fr) auto auto; align-items: end; gap: 10px; margin: 0 0 6px; }
+.module-saved-filter-toolbar .button { min-height: 44px; }
+.module-filter-status { min-height: 1.4em; margin: 0 0 12px; color: var(--muted); font-size: .86rem; }
 .module-groups { display: grid; gap: 20px; }
 .module-group { min-width: 0; }
 .module-group h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; color: var(--gold); font-size: .91rem; letter-spacing: .06em; text-transform: uppercase; }
@@ -354,6 +357,8 @@ input::placeholder { color: var(--placeholder); }
   .section-heading .button { width: 100%; }
   .module-toolbar { grid-template-columns: 1fr; gap: 10px; }
   .module-results { margin: 0; }
+  .module-saved-filter-toolbar { grid-template-columns: 1fr; }
+  .module-saved-filter-toolbar .button { width: 100%; }
   .module-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); }
   .module-card { min-height: 70px; padding: 11px; }
   .module-action { grid-column: 2 / -1; justify-self: start; margin-inline-start: 0; }
