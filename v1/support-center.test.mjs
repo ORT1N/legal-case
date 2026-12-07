@@ -69,7 +69,7 @@ test('admin queue uses the existing protected support-center module and text-saf
   assert.match(adminJs, /lc_admin_support_ticket_set_status/);
   assert.match(adminJs, /body\.textContent=message\.body/);
   assert.match(adminHtml, /id="supportCenterPanel"/);
-  assert.match(adminHtml, /admin\.js\?v=admin-academy-source-v3/);
+  assert.match(adminHtml, /admin\.js\?v=admin-academy-source-v4/);
 });
 
 test('support portal is excluded from the offline cache and loaded with the shared release assets', () => {

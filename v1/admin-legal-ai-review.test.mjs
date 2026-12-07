@@ -56,7 +56,7 @@ test('LEGAL AI CONTROL rechecks its grant and reads only fixed public source fil
   assert.doesNotMatch(script.match(/const legalAiReviewSourceNames = new Set\(\[([^\]]+)\]/)?.[1] || '', /_shared/);
   assert.match(script,/const server = `\$\{serverEntry\}\\n\$\{serverHandler\}`/);
   assert.match(html,/id="legalAiReviewPanel"[^>]*hidden/);
-  assert.match(html,/admin\.js\?v=admin-academy-source-v3[^\n]*ai-runtime=3/);
+  assert.match(html,/admin\.js\?v=admin-academy-source-v4[^\n]*ai-runtime=3/);
   assert.match(script,/admin-legal-ai-core\.mjs/);
   const start=script.indexOf('async function loadLegalAiReview');
   const end=script.indexOf('\n  async function checkLegalAiRuntime',start);

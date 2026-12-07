@@ -13,7 +13,7 @@ test('notification center is wired to a translated, explicit admin workflow', ()
   assert.match(html, /notificationTitleRu/);
   assert.match(html, /notificationTitleEn/);
   assert.match(html, /data-notification-action="publish"/);
-  assert.match(html, /admin\.js\?v=admin-academy-source-v3/);
+  assert.match(html, /admin\.js\?v=admin-academy-source-v4/);
   assert.match(js, /notification-center/);
   assert.match(js, /lc_admin_notification_list/);
   assert.match(js, /lc_admin_notification_save/);

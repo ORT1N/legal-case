@@ -11,7 +11,7 @@ function localeBlock(script, locale) {
   return script.slice(start, end < 0 ? undefined : end);
 }
 
-export function summarizePracticeExam({ page = '', script = '', stylesheet = '' } = {}) {
+export function summarizePracticeExam({ page = '', script = '', stylesheet = '', lessonGuide = '' } = {}) {
   const localeCoverage = Object.fromEntries(LOCALES.map(locale => {
     const block = localeBlock(script, locale);
     return [locale, REQUIRED_COPY.every(key => new RegExp(`\\b${key}\\s*:`).test(block))];
@@ -43,6 +43,25 @@ export function summarizePracticeExam({ page = '', script = '', stylesheet = '' 
     && /<label id="passLabel" for="pass"/.test(page)
     && /\.academy-exam-controls select,\.academy-exam-controls input\{[^}]*min-height:44px/.test(stylesheet)
     && /\.academy-exam-controls button\{[^}]*min-height:44px/.test(stylesheet);
+  const guideDisclaimer = { kk:'заңгерлік қорытынды емес', ru:'не юридическое заключение', en:'not a legal conclusion' };
+  const guidePrivacy = { kk:'ЖСН мен құпия деректерді енгізбеңіз', ru:'не вводите ИИН и конфиденциальные данные', en:'do not enter an IIN or confidential information' };
+  const guideCoverage = Object.fromEntries(LOCALES.map(locale => {
+    const marker = `${locale}: Object.freeze({`;
+    const start = lessonGuide.indexOf(marker);
+    if (start < 0) return [locale, false];
+    const next = LOCALES.filter(code => code !== locale).map(code => lessonGuide.indexOf(`${code}: Object.freeze({`, start + marker.length)).filter(index => index >= 0);
+    const block = lessonGuide.slice(start, next.length ? Math.min(...next) : undefined);
+    const stepList = block.match(/steps:\s*Object\.freeze\(\[([^\]]*)\]\)/)?.[1] || '';
+    const stepCount = (stepList.match(/'(?:[^'\\]|\\.)*'/g) || []).length;
+    return [locale, /title:\s*'[^']+'/.test(block) && /sources:\s*'[^']+'/.test(block) && /note:\s*'[^']+'/.test(block)
+      && block.includes(guideDisclaimer[locale]) && block.includes(guidePrivacy[locale]) && stepCount === 5];
+  }));
+  const lessonGuideReady = Object.values(guideCoverage).every(Boolean)
+    && /getElementById\('lessonGuideSources'\)/.test(lessonGuide)
+    && /sources\.textContent\s*=\s*guide\.sources/.test(lessonGuide)
+    && /sources\.href\s*=\s*`legal-index\.html\?lang=\$\{LESSON_GUIDES\[language\]\s*\?\s*language\s*:\s*'kk'\}`/.test(lessonGuide)
+    && /textContent/.test(lessonGuide) && !/innerHTML|insertAdjacentHTML|localStorage|sessionStorage|fetch\s*\(/.test(lessonGuide)
+    && /<details id="lessonGuide"/.test(page) && /<summary id="lessonGuideTitle"><\/summary>/.test(page);
   const checks = [
     { id: 'pageStructure', passed: pageStructure, value: pageStructure ? 'ready' : 'incomplete' },
     { id: 'locales', passed: Object.values(localeCoverage).every(Boolean), value: `${Object.values(localeCoverage).filter(Boolean).length}/${LOCALES.length}` },
@@ -52,7 +71,8 @@ export function summarizePracticeExam({ page = '', script = '', stylesheet = '' 
     { id: 'honestNotice', passed: honestNotice, value: honestNotice ? 'ready' : 'review' },
     { id: 'noIinPrompt', passed: noIinPrompt, value: noIinPrompt ? 'ready' : 'review' },
     { id: 'responsiveAndAccessible', passed: responsiveAndAccessible, value: responsiveAndAccessible ? 'ready' : 'incomplete' },
-    { id: 'safeRendering', passed: safeRendering, value: safeRendering ? 'ready' : 'review' }
+    { id: 'safeRendering', passed: safeRendering, value: safeRendering ? 'ready' : 'review' },
+    { id: 'lessonGuide', passed: lessonGuideReady, value: `${Object.values(guideCoverage).filter(Boolean).length}/${LOCALES.length}` }
   ];
   return {
     localeCoverage,
@@ -64,6 +84,8 @@ export function summarizePracticeExam({ page = '', script = '', stylesheet = '' 
     noIinPrompt,
     responsiveAndAccessible,
     safeRendering,
+    lessonGuide: lessonGuideReady,
+    guideCoverage,
     checks,
     passedCount: checks.filter(check => check.passed).length,
     totalCount: checks.length,

@@ -1854,9 +1854,12 @@
     }
   }
 
+  Object.assign(copy.kk, { examGuide:'Академиядағы бес қадамдық нұсқаулық', examScope:'Емтихан мен Академияның жария HTML/JS/CSS материалдары тексеріледі. Қатысушылардың жауаптары немесе аккаунттары оқылмайды.' });
+  Object.assign(copy.ru, { examGuide:'Пятишаговая памятка Академии', examScope:'Проверяются публичные HTML/JS/CSS материалы экзамена и Академии. Ответы участников и аккаунты не читаются.' });
+  Object.assign(copy.en, { examGuide:'Academy five-step guide', examScope:'Public exam and Academy HTML/JS/CSS sources are checked. Participant answers and accounts are not read.' });
   let examReviewBackFocus = null;
   let summarizePracticeExam = null;
-  const examReviewSourceNames = new Set(['academy-preview.html', 'academy-preview-v1.5.3.mjs', 'academy-preview-v1.1.15.css']);
+  const examReviewSourceNames = new Set(['academy-preview.html', 'academy-preview-v1.5.3.mjs', 'academy-preview-v1.1.15.css', 'academy-lesson-guide.mjs']);
   async function fetchExamReviewSource(path) {
     if (!examReviewSourceNames.has(path)) throw new Error('path');
     const url = new URL(path, location.href);
@@ -1891,10 +1894,10 @@
     try {
       const { data, error } = await client.rpc('lc_my_admin_modules');
       if (error || !Array.isArray(data) || !data.some(module => module.slug === 'exam-management')) throw new Error('permission');
-      const [page, script, stylesheet] = await Promise.all(['academy-preview.html','academy-preview-v1.5.3.mjs','academy-preview-v1.1.15.css'].map(fetchExamReviewSource));
+      const [page, script, stylesheet, lessonGuide] = await Promise.all(['academy-preview.html','academy-preview-v1.5.3.mjs','academy-preview-v1.1.15.css','academy-lesson-guide.mjs'].map(fetchExamReviewSource));
       if (!summarizePracticeExam) summarizePracticeExam = (await import('./admin-exam-core.mjs')).summarizePracticeExam;
-      const summary = summarizePracticeExam({ page, script, stylesheet });
-      const labels = { pageStructure:'examPageStructure', locales:'examLocales', boundedExam:'examBounds', publishedOnly:'examPublished', minimalResults:'examResultShape', honestNotice:'examOutcome', noIinPrompt:'examPrivacy', responsiveAndAccessible:'examAccessibility', safeRendering:'examSafeRender' };
+      const summary = summarizePracticeExam({ page, script, stylesheet, lessonGuide });
+      const labels = { pageStructure:'examPageStructure', locales:'examLocales', boundedExam:'examBounds', publishedOnly:'examPublished', minimalResults:'examResultShape', honestNotice:'examOutcome', noIinPrompt:'examPrivacy', responsiveAndAccessible:'examAccessibility', safeRendering:'examSafeRender', lessonGuide:'examGuide' };
       const fragment = document.createDocumentFragment();
       for (const check of summary.checks) {
         const item = document.createElement('li'); item.className = 'health-item report-metric';
