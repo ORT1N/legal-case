@@ -75,6 +75,9 @@
   Object.assign(copy.kk, { homeReviewTitle:'Басты бетті шолу',homeReviewIntro:'KZ/RU және EN басты беттерінің бастапқы блоктары, реті және блок баптауы тексеріледі. Бұл жерде бет дизайны мен әрекеті тексерілмейді.',homeReviewOpen:'Басты бетті тексеру',homeReviewClose:'Модульдерге оралу',homeReviewRefresh:'Қайта тексеру',homeReviewLoading:'Басты беттер тексерілуде…',homeReviewReady:'Басты беттердің бастапқы құрамы тексерілді.',homeReviewUnavailable:'Модуль құқығын немесе басты беттерді тексеру мүмкін болмады.',homeReviewLocalBlocks:'KZ/RU блоктары',homeReviewEnglishBlocks:'EN блоктары',homeReviewShared:'Ортақ блоктар',homeReviewOrder:'Блоктардың реті',homeReviewCustomize:'Блок баптауы',homeReviewMissing:'Жетіспейтін блоктар',homeReviewDuplicates:'Қайталанатын блоктар',homeReviewUnknown:'Белгісіз блоктар' });
   Object.assign(copy.ru, { homeReviewTitle:'Обзор главной страницы',homeReviewIntro:'Проверяется исходная разметка блоков главной KZ/RU и EN, их порядок и наличие настройки блоков. Визуальный вид и поведение страницы здесь не проверяются.',homeReviewOpen:'Проверить главную страницу',homeReviewClose:'К модулям',homeReviewRefresh:'Проверить снова',homeReviewLoading:'Проверяем главные страницы…',homeReviewReady:'Состав главных страниц проверен.',homeReviewUnavailable:'Не удалось проверить права модуля или главные страницы.',homeReviewLocalBlocks:'Блоки KZ/RU',homeReviewEnglishBlocks:'Блоки EN',homeReviewShared:'Общие блоки',homeReviewOrder:'Порядок блоков',homeReviewCustomize:'Настройка блоков',homeReviewMissing:'Отсутствующие блоки',homeReviewDuplicates:'Повторяющиеся блоки',homeReviewUnknown:'Неизвестные блоки' });
   Object.assign(copy.en, { homeReviewTitle:'Homepage review',homeReviewIntro:'Checks the source markup, order, and customization control for the KZ/RU and English homepages. It does not assess the rendered design or behavior.',homeReviewOpen:'Review homepage',homeReviewClose:'Back to modules',homeReviewRefresh:'Check again',homeReviewLoading:'Checking homepages…',homeReviewReady:'Homepage source structure was checked.',homeReviewUnavailable:'Could not verify module access or public homepages.',homeReviewLocalBlocks:'KZ/RU blocks',homeReviewEnglishBlocks:'EN blocks',homeReviewShared:'Shared blocks',homeReviewOrder:'Block order',homeReviewCustomize:'Block customization',homeReviewMissing:'Missing blocks',homeReviewDuplicates:'Repeated blocks',homeReviewUnknown:'Unknown blocks' });
+  Object.assign(copy.kk, { homeLayoutAdminTitle:'Басты беттің блоктарын басқару',homeLayoutAdminIntro:'Бұл келушілер мен жаңа құрылғыларға арналған бастапқы рет пен көрініс. Құрылғыдағы жеке баптаулар бөлек сақталады. Кейстер каталогы мен Академия қолжетімді болып қалады.',homeLayoutAdminLoading:'Басты бет баптаулары жүктелуде…',homeLayoutAdminReady:'Сайттың бастапқы баптаулары жаңартылды.',homeLayoutAdminUnavailable:'Бастапқы баптауларды жүктеу мүмкін болмады.',homeLayoutAdminSave:'Сайт үшін сақтау',homeLayoutAdminReset:'Әдепкі ретті қалпына келтіру',homeLayoutAdminSaved:'Жаңа бастапқы баптаулар сайтта жарияланды.',homeLayoutAdminSaveError:'Сақтау мүмкін болмады. Баптауларды қайта жүктеп көріңіз.',homeLayoutAdminConflict:'Баптаулар басқа әкімші тарапынан өзгертілді. Соңғы нұсқаны қайта жүктеңіз.',homeLayoutAdminMoveUp:'Жоғары жылжыту',homeLayoutAdminMoveDown:'Төмен жылжыту',homeLayoutAdminVisible:'Көрсету',homeLayoutAdminHidden:'Жасыру',homeLayoutAdminRequired:'Әрдайым ашық' });
+  Object.assign(copy.ru, { homeLayoutAdminTitle:'Управление блоками главной',homeLayoutAdminIntro:'Это порядок и видимость по умолчанию для посетителей и новых устройств. Личные настройки на устройстве сохраняются отдельно. Каталог кейсов и Академия остаются доступны.',homeLayoutAdminLoading:'Загружаем настройки главной…',homeLayoutAdminReady:'Настройки главной страницы загружены.',homeLayoutAdminUnavailable:'Не удалось загрузить настройки главной.',homeLayoutAdminSave:'Сохранить для сайта',homeLayoutAdminReset:'Вернуть порядок по умолчанию',homeLayoutAdminSaved:'Новые настройки по умолчанию опубликованы на сайте.',homeLayoutAdminSaveError:'Не удалось сохранить. Перезагрузите настройки и попробуйте снова.',homeLayoutAdminConflict:'Настройки изменил другой администратор. Загрузите последнюю версию.',homeLayoutAdminMoveUp:'Переместить вверх',homeLayoutAdminMoveDown:'Переместить вниз',homeLayoutAdminVisible:'Показывать',homeLayoutAdminHidden:'Скрыть',homeLayoutAdminRequired:'Всегда открыт' });
+  Object.assign(copy.en, { homeLayoutAdminTitle:'Manage homepage blocks',homeLayoutAdminIntro:'This sets the default order and visibility for visitors and new devices. Personal device settings stay separate. The case library and Academy remain available.',homeLayoutAdminLoading:'Loading homepage settings…',homeLayoutAdminReady:'Homepage defaults were loaded.',homeLayoutAdminUnavailable:'Could not load homepage settings.',homeLayoutAdminSave:'Save for the website',homeLayoutAdminReset:'Restore default order',homeLayoutAdminSaved:'The new homepage defaults are live on the website.',homeLayoutAdminSaveError:'Could not save. Reload the settings and try again.',homeLayoutAdminConflict:'Another administrator changed these settings. Reload the latest version.',homeLayoutAdminMoveUp:'Move up',homeLayoutAdminMoveDown:'Move down',homeLayoutAdminVisible:'Show',homeLayoutAdminHidden:'Hide',homeLayoutAdminRequired:'Always available' });
   Object.assign(copy.kk, { designReviewOpen:'Дизайн жүйесін тексеру' });
   Object.assign(copy.ru, { designReviewOpen:'Проверить дизайн-систему' });
   Object.assign(copy.en, { designReviewOpen:'Review design system' });
@@ -360,6 +363,7 @@
     }
     if (analyticsSnapshot) renderAnalyticsSnapshot(analyticsSnapshot);
     if (userDirectoryLoaded) renderUserDirectory();
+    if (!byId('homeReviewPanel').hidden && adminHomeLayout) renderAdminHomepageLayout();
   }
   function setBusy(value) {
     busy = value;
@@ -1143,6 +1147,9 @@
   }
   let homeReviewBackFocus = null;
   let summarizePublicHome = null;
+  let homeLayoutModel = null;
+  let adminHomeLayout = null;
+  let adminHomeRevision = 0;
   let summarizePublicPlatform = null;
   async function openHomeReview(button) {
     if (!activeModules.some(module => module.slug === 'homepage-control')) return;
@@ -1161,6 +1168,130 @@
     byId('moduleGroups').hidden = false;
     byId('moduleNotice').hidden = false;
     (homeReviewBackFocus?.isConnected ? homeReviewBackFocus : byId('refreshModules')).focus();
+  }
+  function homeLayoutDirty() {
+    return Boolean(adminHomeLayout && JSON.stringify({ version:2, order:adminHomeLayout.order, hidden:adminHomeLayout.hidden }) !== adminHomeLayout.saved);
+  }
+  function renderAdminHomepageLayout(focusId = null) {
+    if (!adminHomeLayout || !homeLayoutModel) return;
+    const { HOME_BLOCK_IDS, HOME_BLOCK_LABELS } = homeLayoutModel;
+    const list = byId('homeLayoutAdminRows');
+    const fragment = document.createDocumentFragment();
+    adminHomeLayout.order.forEach((id, index) => {
+      const row = document.createElement('li');
+      row.className = 'health-item home-layout-admin-row';
+      row.dataset.homeLayoutItem = id;
+      const name = document.createElement('strong');
+      name.textContent = HOME_BLOCK_LABELS[id]?.[lang] || id;
+      const controls = document.createElement('div');
+      controls.className = 'home-layout-admin-controls';
+      const isRequired = id === 'legal-case' || id === 'academy';
+      const visible = !adminHomeLayout.hidden.includes(id);
+      const visibilityLabel = document.createElement('label');
+      visibilityLabel.className = 'home-layout-admin-visibility';
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = visible;
+      checkbox.disabled = isRequired;
+      checkbox.dataset.homeLayoutVisibility = id;
+      checkbox.setAttribute('aria-label', `${t(visible ? 'homeLayoutAdminVisible' : 'homeLayoutAdminHidden')}: ${name.textContent}`);
+      const visibilityText = document.createElement('span');
+      visibilityText.textContent = isRequired ? t('homeLayoutAdminRequired') : t(visible ? 'homeLayoutAdminVisible' : 'homeLayoutAdminHidden');
+      visibilityLabel.append(checkbox, visibilityText);
+      controls.append(visibilityLabel);
+      for (const [action, key, disabled] of [
+        ['up', 'homeLayoutAdminMoveUp', index === 0],
+        ['down', 'homeLayoutAdminMoveDown', index === adminHomeLayout.order.length - 1]
+      ]) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'button secondary';
+        button.textContent = t(key);
+        button.dataset.homeLayoutAction = action;
+        button.dataset.homeLayoutId = id;
+        button.disabled = disabled;
+        button.setAttribute('aria-label', `${t(key)}: ${name.textContent}`);
+        controls.append(button);
+      }
+      row.append(name, controls);
+      fragment.append(row);
+    });
+    list.replaceChildren(fragment);
+    byId('homeLayoutAdminSave').disabled = !homeLayoutDirty();
+    if (focusId) list.querySelector(`[data-home-layout-item="${focusId}"] button:not(:disabled), [data-home-layout-item="${focusId}"] input:not(:disabled)`)?.focus();
+  }
+  function handleAdminHomepageLayoutChange(event) {
+    const checkbox = event.target.closest('input[data-home-layout-visibility]');
+    if (!checkbox || !adminHomeLayout) return;
+    const id = checkbox.dataset.homeLayoutVisibility;
+    const hidden = new Set(adminHomeLayout.hidden);
+    checkbox.checked ? hidden.delete(id) : hidden.add(id);
+    adminHomeLayout.hidden = homeLayoutModel.HOME_BLOCK_IDS.filter(blockId => hidden.has(blockId));
+    renderAdminHomepageLayout(id);
+  }
+  function handleAdminHomepageLayoutClick(event) {
+    const button = event.target.closest('button[data-home-layout-action]');
+    if (!button || !adminHomeLayout) return;
+    const index = adminHomeLayout.order.indexOf(button.dataset.homeLayoutId);
+    const next = index + (button.dataset.homeLayoutAction === 'up' ? -1 : 1);
+    if (index < 0 || next < 0 || next >= adminHomeLayout.order.length) return;
+    [adminHomeLayout.order[index], adminHomeLayout.order[next]] = [adminHomeLayout.order[next], adminHomeLayout.order[index]];
+    renderAdminHomepageLayout(button.dataset.homeLayoutId);
+  }
+  async function loadAdminHomepageLayout() {
+    const statusNode = byId('homeLayoutAdminStatus');
+    const save = byId('homeLayoutAdminSave');
+    statusNode.textContent = t('homeLayoutAdminLoading');
+    save.disabled = true;
+    try {
+      const { data, error } = await client.rpc('lc_admin_homepage_layout_get');
+      if (error || !Array.isArray(data) || data.length !== 1 || !Number.isInteger(data[0].revision)) throw new Error('load');
+      homeLayoutModel ||= await import('./home-layout-core.mjs');
+      const normalized = homeLayoutModel.normalizeHomeLayout(data[0].layout);
+      adminHomeRevision = data[0].revision;
+      adminHomeLayout = { ...normalized, saved: JSON.stringify(normalized) };
+      renderAdminHomepageLayout();
+      statusNode.textContent = t('homeLayoutAdminReady');
+    } catch {
+      adminHomeLayout = null;
+      byId('homeLayoutAdminRows').replaceChildren();
+      statusNode.textContent = t('homeLayoutAdminUnavailable');
+    }
+  }
+  async function saveAdminHomepageLayout() {
+    if (!adminHomeLayout || !homeLayoutDirty()) return;
+    const button = byId('homeLayoutAdminSave');
+    button.disabled = true;
+    byId('homeLayoutAdminStatus').textContent = t('homeLayoutAdminLoading');
+    try {
+      const layout = { version: 2, order: [...adminHomeLayout.order], hidden: [...adminHomeLayout.hidden] };
+      const { data, error } = await client.rpc('lc_admin_homepage_layout_save', {
+        p_layout: layout, p_expected_revision: adminHomeRevision
+      });
+      if (error) {
+        if (error.code === '40001') {
+          byId('homeLayoutAdminStatus').textContent = t('homeLayoutAdminConflict');
+          await loadAdminHomepageLayout();
+          byId('homeLayoutAdminStatus').textContent = t('homeLayoutAdminConflict');
+          return;
+        }
+        throw error;
+      }
+      if (!Array.isArray(data) || data.length !== 1 || !Number.isInteger(data[0].revision)) throw new Error('save');
+      adminHomeRevision = data[0].revision;
+      adminHomeLayout = { ...layout, saved: JSON.stringify(layout) };
+      renderAdminHomepageLayout();
+      byId('homeLayoutAdminStatus').textContent = t('homeLayoutAdminSaved');
+    } catch {
+      byId('homeLayoutAdminStatus').textContent = t('homeLayoutAdminSaveError');
+      button.disabled = !homeLayoutDirty();
+    }
+  }
+  function resetAdminHomepageLayout() {
+    if (!adminHomeLayout || !homeLayoutModel) return;
+    const normalized = homeLayoutModel.normalizeHomeLayout(null);
+    adminHomeLayout = { ...normalized, saved: adminHomeLayout.saved };
+    renderAdminHomepageLayout();
   }
   let featureInventoryBackFocus = null;
   async function openFeatureInventory(button) {
@@ -1363,6 +1494,7 @@
       }
       byId('homeReviewMetrics').append(fragment);
       byId('homeReviewStatus').textContent = t('homeReviewReady');
+      await loadAdminHomepageLayout();
     } catch {
       byId('homeReviewStatus').textContent = t('homeReviewUnavailable');
     }
@@ -4695,6 +4827,10 @@
     byId('navigationReviewRefresh').addEventListener('click', loadNavigationReview);
     byId('closeHomeReview').addEventListener('click', closeHomeReview);
     byId('homeReviewRefresh').addEventListener('click', loadHomeReview);
+    byId('homeLayoutAdminRows').addEventListener('click', handleAdminHomepageLayoutClick);
+    byId('homeLayoutAdminRows').addEventListener('change', handleAdminHomepageLayoutChange);
+    byId('homeLayoutAdminSave').addEventListener('click', saveAdminHomepageLayout);
+    byId('homeLayoutAdminReset').addEventListener('click', resetAdminHomepageLayout);
     byId('closePrivacyReview').addEventListener('click', closePrivacyReview);
     byId('privacyReviewRefresh').addEventListener('click', loadPrivacyReview);
     byId('closeResponsibilityReview').addEventListener('click', closeResponsibilityReview);

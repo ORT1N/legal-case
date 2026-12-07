@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { HOME_BLOCK_IDS, HOME_DASHBOARD_IDS, HOME_LAYOUT_KEY, HOME_MODULE_IDS, normalizeHomeLayout, serializeHomeLayout } from '../home-layout-core.mjs';
+import { HOME_BLOCK_IDS, HOME_DASHBOARD_IDS, HOME_LAYOUT_KEY, HOME_MODULE_IDS, mergeHomeLayouts, normalizeHomeLayout, serializeHomeLayout } from '../home-layout-core.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (file) => readFileSync(new URL(file, root), 'utf8');
@@ -33,11 +33,21 @@ test('layout normalization rejects unknown identifiers and round-trips version t
   assert.equal(HOME_LAYOUT_KEY, 'lc_home_layout_v1');
 });
 
+test('published defaults merge with saved device preferences without losing either', () => {
+  const published = { version:2, order:['academy','legal-case',...HOME_BLOCK_IDS.filter(id => !['academy','legal-case'].includes(id))], hidden:['legal-ai'] };
+  const personal = { version:2, order:['arena','legal-case',...HOME_BLOCK_IDS.filter(id => !['arena','legal-case'].includes(id))], hidden:['feedback'] };
+  const merged = mergeHomeLayouts(published, personal);
+  assert.deepEqual(merged.order, normalizeHomeLayout(personal).order);
+  assert.ok(merged.hidden.includes('legal-ai'));
+  assert.ok(merged.hidden.includes('feedback'));
+  assert.deepEqual(mergeHomeLayouts(published, null), normalizeHomeLayout(published));
+});
+
 test('KZ/RU and EN homes expose each of the 24 blocks exactly once', () => {
   for (const file of ['index.html', 'en.html']) {
     const html = read(file);
     assert.match(html, /id="homeCustomizeButton"/);
-    assert.match(html, /home-layout-controls\.mjs\?v=9/);
+    assert.match(html, /home-layout-controls\.mjs\?v=10/);
     for (const id of HOME_BLOCK_IDS) assert.equal((html.match(new RegExp(`data-home-block="${id}"`, 'g')) || []).length, 1, `${file}: ${id}`);
     assert.match(html, /id="homeRecentItems"/);
     assert.match(html, /home-feedback\.mjs/);
@@ -54,12 +64,18 @@ test('news and certificate notices are factual and feedback stays local', () => 
   assert.doesNotMatch(feedback, /fetch\(|XMLHttpRequest|supabase/i);
 });
 
-test('home settings remain local-only and work responsively', () => {
+test('personal home settings stay local while published defaults use a bounded anonymous read', () => {
   const controls = read('home-layout-controls.mjs');
   assert.match(controls, /Настройки сохраняются только на этом устройстве/);
   assert.match(controls, /These settings are stored on this device only/);
   assert.match(controls, /localStorage\.setItem\(HOME_LAYOUT_KEY/);
-  assert.doesNotMatch(controls, /fetch\(|supabase|iin|email/i);
+  assert.match(controls, /fetch\(url,\s*\{/);
+  assert.match(controls, /credentials:\s*'omit'/);
+  assert.match(controls, /cache:\s*'no-store'/);
+  assert.match(controls, /\/rest\/v1\/site_home_layout/);
+  assert.match(controls, /AbortController/);
+  assert.doesNotMatch(controls, /method:\s*'POST'|iin|email/i);
+  assert.match(controls, /mergeHomeLayouts\(publishedLayout, personalLayout\)/);
   const css = read('ed-home.css');
   assert.match(css, /@media\(max-width:620px\)/);
   assert.match(css, /min-height:44px/);

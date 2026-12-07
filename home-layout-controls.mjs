@@ -1,22 +1,22 @@
-import { HOME_BLOCK_IDS, HOME_LAYOUT_KEY, normalizeHomeLayout, serializeHomeLayout } from './home-layout-core.mjs';
+import { HOME_BLOCK_IDS, HOME_LAYOUT_KEY, mergeHomeLayouts, normalizeHomeLayout, serializeHomeLayout } from './home-layout-core.mjs';
 
 const copy = {
   kk: {
     open: 'Басты бетті баптау', title: 'Басты бетті баптау', intro: 'Бөлімдердің ретін өзгертіңіз немесе қажет емес бөлімдерді жасырыңыз. Таңдау осы құрылғыда ғана сақталады.',
-    stats: 'Платформа статистикасы', learning: 'Оқу бөлімдері', continue: 'Оқуды жалғастыру', favorites: 'Таңдаулы кейстер', recommendations: 'Сізге ұсынылады', daily: 'Күн кейсі', question: 'Күн сұрағы', recent: 'Соңғы ашылғандар', about: 'Жоба туралы', updates: 'Сайт жаңартулары', up: 'Жоғары жылжыту', down: 'Төмен жылжыту', hide: 'Жасыру', show: 'Көрсету',
-    reset: 'Әдепкі күйге қайтару', close: 'Жабу', saved: 'Басты бет баптаулары осы құрылғыда сақталды.', restored: 'Әдепкі баптаулар қалпына келтірілді.', moved: 'Бөлімдердің реті жаңартылды.', storageError: 'Баптауларды осы құрылғыда сақтау мүмкін болмады.', recentStorageError: 'Соңғы бөлімдер тарихын тазалау мүмкін болмады.',
+    stats: 'Платформа статистикасы', learning: 'Оқу бөлімдері', continue: 'Оқуды жалғастыру', favorites: 'Таңдаулы кейстер', recommendations: 'Сізге ұсынылады', daily: 'Күн кейсі', question: 'Күн сұрағы', recent: 'Соңғы ашылғандар', about: 'Жоба туралы', updates: 'Сайт жаңартулары', up: 'Жоғары жылжыту', down: 'Төмен жылжыту', hide: 'Жасыру', show: 'Көрсету', siteHidden: 'Сайт баптауында жасырылған',
+    reset: 'Сайт баптауларына қайтару', close: 'Жабу', saved: 'Басты бет баптаулары осы құрылғыда сақталды.', restored: 'Сайттың бастапқы баптаулары қалпына келтірілді.', moved: 'Бөлімдердің реті жаңартылды.', storageError: 'Баптауларды осы құрылғыда сақтау мүмкін болмады.', recentStorageError: 'Соңғы бөлімдер тарихын тазалау мүмкін болмады.',
     recentNote: 'Қоғамдық бөлімдерге соңғы өту осы құрылғыда ғана сақталады.', recentClear: 'Тарихты тазалау', recentEmpty: 'Әзірге басқа бөлім ашылған жоқ.', recentCleared: 'Соңғы бөлімдер тазартылды.'
   },
   ru: {
     open: 'Настроить главную', title: 'Настроить главную', intro: 'Меняйте порядок разделов и скрывайте те, которые не нужны. Настройки сохраняются только на этом устройстве.',
-    stats: 'Статистика платформы', learning: 'Разделы обучения', continue: 'Продолжить обучение', favorites: 'Избранные кейсы', recommendations: 'Рекомендация для вас', daily: 'Кейс дня', question: 'Вопрос дня', recent: 'Недавно открывали', about: 'О проекте', updates: 'Обновления сайта', up: 'Переместить вверх', down: 'Переместить вниз', hide: 'Скрыть', show: 'Показать',
-    reset: 'Вернуть по умолчанию', close: 'Закрыть', saved: 'Настройки главной сохранены на этом устройстве.', restored: 'Настройки по умолчанию восстановлены.', moved: 'Порядок разделов изменён.', storageError: 'Не удалось сохранить настройки на этом устройстве.', recentStorageError: 'Не удалось очистить историю недавних разделов.',
+    stats: 'Статистика платформы', learning: 'Разделы обучения', continue: 'Продолжить обучение', favorites: 'Избранные кейсы', recommendations: 'Рекомендация для вас', daily: 'Кейс дня', question: 'Вопрос дня', recent: 'Недавно открывали', about: 'О проекте', updates: 'Обновления сайта', up: 'Переместить вверх', down: 'Переместить вниз', hide: 'Скрыть', show: 'Показать', siteHidden: 'Скрыт настройкой сайта',
+    reset: 'Вернуть настройки сайта', close: 'Закрыть', saved: 'Настройки главной сохранены на этом устройстве.', restored: 'Настройки сайта восстановлены.', moved: 'Порядок разделов изменён.', storageError: 'Не удалось сохранить настройки на этом устройстве.', recentStorageError: 'Не удалось очистить историю недавних разделов.',
     recentNote: 'Недавние переходы по открытым разделам хранятся только на этом устройстве.', recentClear: 'Очистить историю', recentEmpty: 'Вы ещё не открывали другие разделы.', recentCleared: 'История недавних разделов очищена.'
   },
   en: {
     open: 'Customize home', title: 'Customize home', intro: 'Reorder sections or hide the ones you do not need. These settings are stored on this device only.',
-    stats: 'Platform statistics', learning: 'Learning sections', continue: 'Continue learning', favorites: 'Saved cases', recommendations: 'Recommended for you', daily: 'Case of the day', question: 'Question of the day', recent: 'Recently opened', about: 'About the project', updates: 'Site updates', up: 'Move up', down: 'Move down', hide: 'Hide', show: 'Show',
-    reset: 'Restore defaults', close: 'Close', saved: 'Home settings saved on this device.', restored: 'Default settings restored.', moved: 'Section order updated.', storageError: 'Could not save settings on this device.', recentStorageError: 'Could not clear recent section history.',
+    stats: 'Platform statistics', learning: 'Learning sections', continue: 'Continue learning', favorites: 'Saved cases', recommendations: 'Recommended for you', daily: 'Case of the day', question: 'Question of the day', recent: 'Recently opened', about: 'About the project', updates: 'Site updates', up: 'Move up', down: 'Move down', hide: 'Hide', show: 'Show', siteHidden: 'Hidden by site settings',
+    reset: 'Restore site settings', close: 'Close', saved: 'Home settings saved on this device.', restored: 'The site defaults were restored.', moved: 'Section order updated.', storageError: 'Could not save settings on this device.', recentStorageError: 'Could not clear recent section history.',
     recentNote: 'Recent visits to public sections are stored on this device only.', recentClear: 'Clear history', recentEmpty: 'You have not opened other sections yet.', recentCleared: 'Recent section history cleared.'
   }
 };
@@ -95,7 +95,9 @@ function start() {
   actions.append(reset, close);
   document.body.append(dialog);
 
-  let layout = loadLayout();
+  let publishedLayout = normalizeHomeLayout(null);
+  let personalLayout = loadSavedLayout();
+  let layout = mergeHomeLayouts(publishedLayout, personalLayout);
   let recentAnnouncement = '';
   const locale = () => ['kk', 'ru', 'en'].includes(document.documentElement.lang)
     ? document.documentElement.lang
@@ -103,7 +105,7 @@ function start() {
 
   function saveLayout(message = true) {
     let saved = true;
-    try { localStorage.setItem(HOME_LAYOUT_KEY, serializeHomeLayout(layout)); } catch { saved = false; }
+    try { localStorage.setItem(HOME_LAYOUT_KEY, serializeHomeLayout(personalLayout)); } catch { saved = false; }
     applyLayout();
     if (message) status.textContent = saved ? copy[locale()].saved : copy[locale()].storageError;
     return saved;
@@ -210,21 +212,24 @@ function start() {
         if (next < 0 || next >= layout.order.length) return;
         const order = [...layout.order];
         [order[index], order[next]] = [order[next], order[index]];
-        layout = { ...layout, order };
+        personalLayout = { version: 2, order, hidden: [...(personalLayout?.hidden || [])] };
+        layout = mergeHomeLayouts(publishedLayout, personalLayout);
         const saved = saveLayout(false);
         status.textContent = saved ? t.moved : t.storageError;
         render(id);
       };
+      const siteHidden = publishedLayout.hidden.includes(id);
       controls.append(
         button('↑', `${t.up}: ${name.textContent}`, () => move(-1), index === 0),
         button('↓', `${t.down}: ${name.textContent}`, () => move(1), index === layout.order.length - 1),
-        button(layout.hidden.includes(id) ? t.show : t.hide, `${layout.hidden.includes(id) ? t.show : t.hide}: ${name.textContent}`, () => {
-          const hidden = new Set(layout.hidden);
+        button(siteHidden ? t.siteHidden : (layout.hidden.includes(id) ? t.show : t.hide), `${siteHidden ? t.siteHidden : (layout.hidden.includes(id) ? t.show : t.hide)}: ${name.textContent}`, () => {
+          const hidden = new Set(personalLayout?.hidden || []);
           if (hidden.has(id)) hidden.delete(id); else hidden.add(id);
-          layout = { ...layout, hidden: [...hidden] };
+          personalLayout = { version: 2, order: [...layout.order], hidden: [...hidden] };
+          layout = mergeHomeLayouts(publishedLayout, personalLayout);
           saveLayout();
           render(id);
-        })
+        }, siteHidden)
       );
       row.append(name, controls);
       rows.append(row);
@@ -239,7 +244,8 @@ function start() {
   });
   close.addEventListener('click', () => dialog.close());
   reset.addEventListener('click', () => {
-    layout = normalizeHomeLayout(null);
+    layout = publishedLayout;
+    personalLayout = null;
     let restored = true;
     try { localStorage.removeItem(HOME_LAYOUT_KEY); } catch { restored = false; }
     applyLayout();
@@ -259,10 +265,42 @@ function start() {
   new MutationObserver(() => { render(); renderRecent(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   applyLayout();
   renderRecent();
+  void loadPublishedLayout().then((next) => {
+    if (!next) return;
+    publishedLayout = next;
+    layout = mergeHomeLayouts(publishedLayout, personalLayout);
+    applyLayout();
+    render();
+  });
 }
 
-function loadLayout() {
-  try { return normalizeHomeLayout(localStorage.getItem(HOME_LAYOUT_KEY)); } catch { return normalizeHomeLayout(null); }
+function loadSavedLayout() {
+  try {
+    const value = localStorage.getItem(HOME_LAYOUT_KEY);
+    return value ? normalizeHomeLayout(value) : null;
+  } catch { return null; }
+}
+
+async function loadPublishedLayout() {
+  const config = window.LEGAL_CASE_CLOUD_CONFIG;
+  if (!config?.projectUrl || !config?.publishableKey) return null;
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 1800);
+  try {
+    const url = new URL('/rest/v1/site_home_layout', config.projectUrl);
+    url.searchParams.set('select', 'layout,revision');
+    url.searchParams.set('limit', '1');
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: { apikey: config.publishableKey, accept: 'application/json' },
+      credentials: 'omit', cache: 'no-store', redirect: 'error', signal: controller.signal
+    });
+    if (!response.ok) return null;
+    const rows = await response.json();
+    if (!Array.isArray(rows) || rows.length !== 1 || !Number.isInteger(rows[0]?.revision)) return null;
+    return normalizeHomeLayout(rows[0].layout);
+  } catch { return null; }
+  finally { window.clearTimeout(timeout); }
 }
 
 if (typeof document !== 'undefined') {
