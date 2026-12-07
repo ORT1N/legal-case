@@ -1,5 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { withSupabase } from "npm:@supabase/server@^1";
+import { ACCOUNT_PAGE_SIZE, projectAdminAccountPage } from "./core.mjs";
 
 const UUID = /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i;
 
@@ -28,16 +29,31 @@ export default {
       && grant.is_active === true
     )) return json({ error: "forbidden" }, 403);
 
-    let body: { action?: unknown; accountId?: unknown };
+    let body: Record<string, unknown>;
     try {
       const raw = await request.text();
       if (raw.length > 1024) return json({ error: "invalid_request" }, 413);
-      body = JSON.parse(raw);
+      const parsed: unknown = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return json({ error: "invalid_request" }, 400);
+      body = parsed as Record<string, unknown>;
     } catch {
       return json({ error: "invalid_request" }, 400);
     }
+    if (body.action === "list") {
+      if (Object.keys(body).some((key) => !["action", "page"].includes(key))
+        || !Number.isSafeInteger(body.page) || (body.page as number) < 1 || (body.page as number) > 10000) {
+        return json({ error: "invalid_request" }, 400);
+      }
+      const { data, error } = await context.supabaseAdmin.auth.admin.listUsers({ page: body.page as number, perPage: ACCOUNT_PAGE_SIZE });
+      if (error) return json({ error: "service_unavailable" }, 503);
+      return json(projectAdminAccountPage(data?.users ?? []));
+    }
+
+    if (body.action !== "lookup" || Object.keys(body).some((key) => !["action", "accountId"].includes(key))) {
+      return json({ error: "invalid_request" }, 400);
+    }
     const accountId = typeof body.accountId === "string" ? body.accountId.trim().toLowerCase() : "";
-    if (body.action !== "lookup" || !UUID.test(accountId)) return json({ error: "invalid_request" }, 400);
+    if (!UUID.test(accountId)) return json({ error: "invalid_request" }, 400);
 
     const { data, error } = await context.supabaseAdmin.auth.admin.getUserById(accountId);
     if (error) {

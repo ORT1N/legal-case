@@ -249,6 +249,12 @@
   Object.assign(copy.kk, { caseDraftReviewIntro:'Жариялау тек соңғы нұсқаны сарапшы мақұлдап, үш тіл мен Adilet дереккөзі толтырылғаннан кейін қолжетімді.',caseDraftOfficialSource:'Adilet-тегі ресми дереккөз',caseDraftPublishAt:'Жариялау күні мен уақыты',caseDraftPublishHelp:'Дереу жариялау үшін бос қалдырыңыз. Үш тілдегі мәтін мен Adilet сілтемесі міндетті.',caseDraftPublishNow:'Қазір жариялау',caseDraftSchedule:'Жоспарлау',caseDraftPublishConfirm:'Осы сарапшы мақұлдаған нұсқаны жариялау керек пе?',caseDraftScheduleConfirm:'Осы мақұлданған нұсқаны көрсетілген уақытта жоспарлау керек пе?',caseDraftScheduleTimeInvalid:'Жоспарлау үшін болашақтағы уақытты таңдаңыз.',caseDraftArchiveRelease:'Сайттан мұрағаттау',caseDraftArchiveReleaseConfirm:'Бұл кейсті сайт каталогынан мұрағаттау керек пе?',caseDraftPublicationTitle:'Жарияланымдар мен тарих',caseDraftPublicationNone:'Жарияланымдар жоқ.',caseDraftPublicationUnavailable:'Жарияланым тарихын жүктеу мүмкін болмады.',caseDraftPublicationCancel:'Жоспардан алу',caseDraftPublicationScheduled:'Жариялау жоспарланды.',caseDraftPublicationPublished:'Кейс жарияланды.',caseDraftPublicationArchived:'Кейс сайттан мұрағатталды.',caseDraftPublicationCancelled:'Жоспарланған жариялау жойылды.',caseDraftPublicationIncomplete:'Жариялау үшін үш тілдің барлық өрісін және Adilet сілтемесін толтырыңыз.',caseDraftPublicationError:'Жариялау әрекеті орындалмады. Рұқсат пен ағымдағы сарапшылық мақұлдауды тексеріңіз.' });
   Object.assign(copy.ru, { caseDraftReviewIntro:'Публикация доступна после одобрения экспертом актуальной версии, заполнения трёх языков и добавления источника Adilet.',caseDraftOfficialSource:'Официальный источник на Adilet',caseDraftPublishAt:'Дата и время публикации',caseDraftPublishHelp:'Оставьте пустым для немедленной публикации. Нужны три языка и ссылка на Adilet.',caseDraftPublishNow:'Опубликовать сейчас',caseDraftSchedule:'Запланировать',caseDraftPublishConfirm:'Опубликовать эту одобренную экспертом версию?',caseDraftScheduleConfirm:'Запланировать эту одобренную версию на указанное время?',caseDraftScheduleTimeInvalid:'Выберите время в будущем для планирования.',caseDraftArchiveRelease:'Убрать с сайта в архив',caseDraftArchiveReleaseConfirm:'Переместить этот кейс из каталога сайта в архив?',caseDraftPublicationTitle:'Публикации и история',caseDraftPublicationNone:'Публикаций пока нет.',caseDraftPublicationUnavailable:'Не удалось загрузить историю публикаций.',caseDraftPublicationCancel:'Отменить расписание',caseDraftPublicationScheduled:'Публикация запланирована.',caseDraftPublicationPublished:'Кейс опубликован.',caseDraftPublicationArchived:'Кейс перемещён в архив сайта.',caseDraftPublicationCancelled:'Запланированная публикация отменена.',caseDraftPublicationIncomplete:'Для публикации заполните все поля на трёх языках и добавьте ссылку Adilet.',caseDraftPublicationError:'Не удалось выполнить публикацию. Проверьте доступ и актуальное экспертное одобрение.' });
   Object.assign(copy.en, { caseDraftReviewIntro:'Publishing is available after an expert approves the current revision, all three languages are complete, and an Adilet source is added.',caseDraftOfficialSource:'Official Adilet source',caseDraftPublishAt:'Publication date and time',caseDraftPublishHelp:'Leave empty to publish now. All three languages and an Adilet link are required.',caseDraftPublishNow:'Publish now',caseDraftSchedule:'Schedule',caseDraftPublishConfirm:'Publish this expert-approved revision?',caseDraftScheduleConfirm:'Schedule this approved revision for the selected time?',caseDraftScheduleTimeInvalid:'Choose a future time to schedule publication.',caseDraftArchiveRelease:'Archive from the site',caseDraftArchiveReleaseConfirm:'Remove this case from the public catalog and archive it?',caseDraftPublicationTitle:'Publications and history',caseDraftPublicationNone:'No publications yet.',caseDraftPublicationUnavailable:'Could not load publication history.',caseDraftPublicationCancel:'Cancel schedule',caseDraftPublicationScheduled:'Publication scheduled.',caseDraftPublicationPublished:'Case published.',caseDraftPublicationArchived:'Case archived from the site.',caseDraftPublicationCancelled:'Scheduled publication cancelled.',caseDraftPublicationIncomplete:'Fill every field in all three languages and add an Adilet link before publishing.',caseDraftPublicationError:'Publication failed. Check access and current expert approval.' });
+  Object.assign(copy.kk, { userDirectoryOpen:'Аккаунттар тізімін ашу',userDirectorySearchLabel:'Жүктелген беттен ID іздеу',userDirectoryFilterLabel:'Жүктелген бет сүзгісі',userDirectoryFilterAll:'Барлығы',userDirectoryFilterConfirmed:'Email расталған',userDirectoryFilterUnconfirmed:'Email расталмаған',userDirectoryFilterRestricted:'Шектеуі бар',userDirectoryFilterUnrestricted:'Шектеусіз',userDirectoryPrevious:'Артқа',userDirectoryNext:'Келесі',userDirectoryLoading:'Аккаунттардың қорғалған бетін жүктеу…',userDirectoryLoaded:'Қорғалған бет жүктелді',userDirectoryEmpty:'Бұл бет сүзгіге сай аккаунттарды қамтымайды.',userDirectoryPage:'Бет',userDirectoryOpenDetails:'Мәліметтерді ашу',userDirectoryScope:'Тізімде тек ID, жасалған күн, email расталуы және шектеудің бар-жоғы көрсетіледі. ЖСН, байланыс деректері, есімдер, метадеректер мен оқу жазбалары көрсетілмейді. Сүзгі жүктелген 25 аккаунтқа қолданылады.' });
+  Object.assign(copy.ru, { userDirectoryOpen:'Открыть список аккаунтов',userDirectorySearchLabel:'Поиск ID на загруженной странице',userDirectoryFilterLabel:'Фильтр загруженной страницы',userDirectoryFilterAll:'Все',userDirectoryFilterConfirmed:'Email подтверждён',userDirectoryFilterUnconfirmed:'Email не подтверждён',userDirectoryFilterRestricted:'С ограничением',userDirectoryFilterUnrestricted:'Без ограничения',userDirectoryPrevious:'Назад',userDirectoryNext:'Далее',userDirectoryLoading:'Загружаем защищённую страницу аккаунтов…',userDirectoryLoaded:'Защищённая страница загружена',userDirectoryEmpty:'На этой странице нет аккаунтов, подходящих под фильтр.',userDirectoryPage:'Страница',userDirectoryOpenDetails:'Открыть сведения',userDirectoryScope:'Список показывает только ID, дату создания, подтверждение email и наличие ограничения. ИИН, контакты, имена, метаданные и учебные записи не выводятся. Фильтр применяется к загруженным 25 аккаунтам.' });
+  Object.assign(copy.en, { userDirectoryOpen:'Open account directory',userDirectorySearchLabel:'Search IDs on the loaded page',userDirectoryFilterLabel:'Loaded-page filter',userDirectoryFilterAll:'All',userDirectoryFilterConfirmed:'Email confirmed',userDirectoryFilterUnconfirmed:'Email unconfirmed',userDirectoryFilterRestricted:'Restricted',userDirectoryFilterUnrestricted:'Unrestricted',userDirectoryPrevious:'Previous',userDirectoryNext:'Next',userDirectoryLoading:'Loading a protected account page…',userDirectoryLoaded:'Protected page loaded',userDirectoryEmpty:'No accounts on this page match the filter.',userDirectoryPage:'Page',userDirectoryOpenDetails:'Open details',userDirectoryScope:'The list shows only IDs, creation dates, email-confirmation state, and whether a restriction is active. It does not show IIN, contact details, names, metadata, or learning records. Filters apply to the 25 accounts currently loaded.' });
+  Object.assign(copy.kk, { userDirectorySearchPlaceholder:'00000000-0000-0000-0000-000000000000' });
+  Object.assign(copy.ru, { userDirectorySearchPlaceholder:'00000000-0000-0000-0000-000000000000' });
+  Object.assign(copy.en, { userDirectorySearchPlaceholder:'00000000-0000-0000-0000-000000000000' });
   function t(key) { return statusCopy[lang]?.[key] || copy[lang][key] || copy.ru[key] || key; }
   function createAdminIcon(name, size = 20) {
     const icons = window.LEGAL_CASE_ICONS;
@@ -353,6 +359,7 @@
       byId('status').dataset.error = String(activeStatusError);
     }
     if (analyticsSnapshot) renderAnalyticsSnapshot(analyticsSnapshot);
+    if (userDirectoryLoaded) renderUserDirectory();
   }
   function setBusy(value) {
     busy = value;
@@ -2363,6 +2370,80 @@
       byId('userManagementStatus').textContent = t('userManagementUnavailable');
     }
   }
+  function renderUserDirectory() {
+    const list = byId('userDirectoryResult');
+    list.replaceChildren();
+    const accounts = filterUserAccounts
+      ? filterUserAccounts(userDirectoryAccounts, byId('userDirectoryFilter').value, byId('userDirectorySearch').value)
+      : [];
+    const locale = lang === 'kk' ? 'kk-KZ' : lang === 'en' ? 'en-US' : 'ru-RU';
+    for (const account of accounts) {
+      const item = document.createElement('li');
+      item.className = 'health-item user-account-result user-directory-account';
+      const identity = document.createElement('div');
+      const id = document.createElement('strong');
+      id.textContent = account.id;
+      const created = document.createElement('small');
+      created.textContent = `${t('userManagementCreated')}: ${new Intl.DateTimeFormat(locale, { dateStyle:'medium', timeStyle:'short' }).format(new Date(account.createdAt))}`;
+      identity.append(id, created);
+      const state = document.createElement('span');
+      state.textContent = `${t(account.emailConfirmed ? 'userManagementConfirmed' : 'userManagementUnconfirmed')} · ${t(account.restricted ? 'userManagementRestricted' : 'userManagementUnrestricted')}`;
+      const open = document.createElement('button');
+      open.type = 'button';
+      open.className = 'button secondary';
+      open.textContent = t('userDirectoryOpenDetails');
+      open.addEventListener('click', () => {
+        byId('userLookupId').value = account.id;
+        void loadUserManagement();
+        byId('userLookupId').focus();
+      });
+      item.append(identity, state, open);
+      list.append(item);
+    }
+    if (!accounts.length) {
+      const empty = document.createElement('li');
+      empty.className = 'health-item';
+      empty.textContent = t('userDirectoryEmpty');
+      list.append(empty);
+    }
+    list.hidden = false;
+    byId('userDirectoryPrevious').disabled = userDirectoryPage <= 1;
+    byId('userDirectoryNext').disabled = !userDirectoryHasNext;
+    byId('userDirectoryStatus').textContent = `${t('userDirectoryLoaded')} · ${t('userDirectoryPage')} ${number(userDirectoryPage)} · ${number(accounts.length)}`;
+  }
+  async function loadUserDirectory(page = 1) {
+    byId('userDirectoryStatus').textContent = t('userDirectoryLoading');
+    byId('loadUserDirectory').disabled = true;
+    byId('userDirectorySearch').disabled = true;
+    byId('userDirectoryFilter').disabled = true;
+    byId('userDirectoryPrevious').disabled = true;
+    byId('userDirectoryNext').disabled = true;
+    try {
+      const { normalizeAdminAccountPage, filterAdminAccounts } = await import('./admin-user-core.mjs');
+      const { data, error } = await client.functions.invoke('user-management', { body:{ action:'list', page } });
+      if (error || data?.error === 'forbidden' || !data) throw new Error('permission');
+      const result = normalizeAdminAccountPage(data);
+      filterUserAccounts = filterAdminAccounts;
+      userDirectoryPage = page;
+      userDirectoryHasNext = result.hasNext;
+      userDirectoryAccounts = result.accounts;
+      userDirectoryLoaded = true;
+      byId('userDirectorySearch').disabled = false;
+      byId('userDirectoryFilter').disabled = false;
+      renderUserDirectory();
+    } catch {
+      userDirectoryLoaded = false;
+      userDirectoryAccounts = [];
+      userDirectoryHasNext = false;
+      byId('userDirectorySearch').disabled = true;
+      byId('userDirectoryFilter').disabled = true;
+      byId('userDirectoryResult').replaceChildren();
+      byId('userDirectoryResult').hidden = true;
+      byId('userDirectoryStatus').textContent = t('userManagementUnavailable');
+    } finally {
+      byId('loadUserDirectory').disabled = false;
+    }
+  }
   function closeRoleCatalog() {
     byId('roleCatalogPanel').hidden = true;
     byId('moduleGroups').hidden = false;
@@ -2611,6 +2692,11 @@
   let roleCatalogBackFocus = null;
   let accessCenterBackFocus = null;
   let userManagementBackFocus = null;
+  let userDirectoryPage = 1;
+  let userDirectoryHasNext = false;
+  let userDirectoryAccounts = [];
+  let userDirectoryLoaded = false;
+  let filterUserAccounts = null;
   let securityReviewBackFocus = null;
   let summarizeSecurityReview = null;
   const securityReviewSourceNames = new Set(['cloud-config.js', 'admin.html', 'sw.js', 'legal-ai-kk.html', 'legal-ai-ru.html', 'legal-ai-en.html', 'legal-ai-client.js']);
@@ -4587,6 +4673,11 @@
     byId('closeAnalytics').addEventListener('click', closeAnalytics);
     byId('analyticsRefresh').addEventListener('click', loadAnalytics);
     byId('userLookupForm').addEventListener('submit', loadUserManagement);
+    byId('loadUserDirectory').addEventListener('click', () => void loadUserDirectory(1));
+    byId('userDirectorySearch').addEventListener('input', renderUserDirectory);
+    byId('userDirectoryFilter').addEventListener('change', renderUserDirectory);
+    byId('userDirectoryPrevious').addEventListener('click', () => { if (userDirectoryPage > 1) void loadUserDirectory(userDirectoryPage - 1); });
+    byId('userDirectoryNext').addEventListener('click', () => { if (userDirectoryHasNext) void loadUserDirectory(userDirectoryPage + 1); });
     byId('roleCatalogRefresh').addEventListener('click', loadRoleCatalog);
     byId('closeAccessCenter').addEventListener('click', closeAccessCenter);
     byId('accessCenterRefresh').addEventListener('click', loadAccessCenter);

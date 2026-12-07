@@ -20,13 +20,13 @@
       } catch { document.documentElement.dataset.theme = 'system'; }
     })();
   </script>
-  <link rel="stylesheet" href="admin.css?v=admin-notifications-1&amp;revision=case-draft-editor-2&amp;publication=1&amp;pins=1&amp;density=1&amp;quick-search=1&amp;saved-filters=1&amp;grant-term-365d=1">
+  <link rel="stylesheet" href="admin.css?v=admin-notifications-1&amp;revision=case-draft-editor-2&amp;publication=1&amp;pins=1&amp;density=1&amp;quick-search=1&amp;saved-filters=1&amp;grant-term-365d=1&amp;user-directory=1">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
   <script defer src="admin-analytics-copy.js?v=1"></script>
-  <script defer src="admin.js?v=admin-support-center-2&amp;feature-inventory=1&amp;platform-review=1&amp;moderation=1&amp;ai-runtime=1&amp;revision=backup-center-1&amp;case-export=1&amp;case-import=1&amp;case-publication=1&amp;module-copy=1&amp;pins=1&amp;density=1&amp;quick-search=1&amp;saved-filters=1&amp;grant-term-365d=1"></script>
+  <script defer src="admin.js?v=admin-support-center-2&amp;feature-inventory=1&amp;platform-review=1&amp;moderation=1&amp;ai-runtime=1&amp;revision=backup-center-1&amp;case-export=1&amp;case-import=1&amp;case-publication=1&amp;module-copy=1&amp;pins=1&amp;density=1&amp;quick-search=1&amp;saved-filters=1&amp;grant-term-365d=1&amp;user-directory=1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -538,7 +538,22 @@
         </form>
         <p id="userManagementStatus" class="muted" role="status" aria-live="polite"></p>
         <ul id="userManagementResult" class="health-list" aria-live="polite" hidden></ul>
-        <p class="muted small" data-copy="userManagementScope">Доступен только поиск по точному ID. ИИН, адреса почты и список аккаунтов не показываются.</p>
+        <div class="user-directory-toolbar">
+          <button id="loadUserDirectory" class="button secondary" type="button" data-copy="userDirectoryOpen">Загрузить аккаунты</button>
+          <div><label for="userDirectorySearch" data-copy="userDirectorySearchLabel">Поиск по ID в загруженной странице</label><input id="userDirectorySearch" type="search" autocomplete="off" spellcheck="false" data-copy-placeholder="userDirectorySearchPlaceholder" placeholder="00000000-0000-0000-0000-000000000000" disabled></div>
+          <div><label for="userDirectoryFilter" data-copy="userDirectoryFilterLabel">Фильтр загруженной страницы</label><select id="userDirectoryFilter" disabled>
+            <option value="all" data-copy="userDirectoryFilterAll">Все</option>
+            <option value="confirmed" data-copy="userDirectoryFilterConfirmed">Email подтверждён</option>
+            <option value="unconfirmed" data-copy="userDirectoryFilterUnconfirmed">Email не подтверждён</option>
+            <option value="restricted" data-copy="userDirectoryFilterRestricted">С ограничением</option>
+            <option value="unrestricted" data-copy="userDirectoryFilterUnrestricted">Без ограничения</option>
+          </select></div>
+          <button id="userDirectoryPrevious" class="button secondary" type="button" data-copy="userDirectoryPrevious" disabled>Назад</button>
+          <button id="userDirectoryNext" class="button secondary" type="button" data-copy="userDirectoryNext" disabled>Далее</button>
+        </div>
+        <p id="userDirectoryStatus" class="muted" role="status" aria-live="polite"></p>
+        <ul id="userDirectoryResult" class="health-list" aria-live="polite" hidden></ul>
+        <p class="muted small" data-copy="userDirectoryScope">Каталог показывает только ID, дату создания, подтверждение email и наличие ограничения. ИИН, контакты, имена, метаданные и учебные записи не выводятся. Фильтр действует на загруженные 25 аккаунтов.</p>
       </section>
       <section id="sessionControlPanel" class="panel health-panel" hidden aria-labelledby="sessionControlTitle">
         <div class="translation-heading">
