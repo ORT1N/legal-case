@@ -9,6 +9,9 @@ test('case answers, bookmarks, and bounded notes persist on-device in all three 
   assert.match(practice, /toggleLocalBookmark\(window\.localStorage/);
   assert.match(practice, /writeLocalCaseDraft\(window\.localStorage/);
   assert.match(practice, /maxLength=\{4000\}/);
+  assert.match(practice, /noteDirty/);
+  assert.match(practice, /noteCleared:/);
+  assert.match(practice, /setNoteStatus\(note\.trim\(\) \? 'saved' : 'cleared'\)/);
   assert.match(practice, /Не указывайте ИИН или конфиденциальные сведения/);
   assert.match(practice, /Do not enter IIN or confidential information/);
   assert.match(read('app/learning-progress.tsx'), /writeLocalPosition\(window\.localStorage/);
