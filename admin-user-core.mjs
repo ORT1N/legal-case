@@ -1,5 +1,7 @@
 const ACCOUNT_ID_PATTERN = /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i;
 const ACCOUNT_FIELDS = Object.freeze(['id', 'created_at', 'email_confirmed', 'restricted']);
+const MAX_ACCOUNT_PAGE_SIZE = 25;
+const ACCOUNT_FILTERS = new Set(['all', 'confirmed', 'unconfirmed', 'restricted', 'unrestricted']);
 
 export function normalizeAccountId(value) {
   const id = typeof value === 'string' ? value.trim() : '';
@@ -19,4 +21,29 @@ export function normalizeAdminAccount(record) {
     throw new TypeError('Invalid account fields');
   }
   return { id, createdAt: new Date(createdAt).toISOString(), emailConfirmed: record.email_confirmed, restricted: record.restricted };
+}
+
+export function normalizeAdminAccountPage(record) {
+  if (!record || typeof record !== 'object' || Array.isArray(record)
+    || Object.keys(record).some(key => !['accounts', 'has_next'].includes(key))
+    || !Array.isArray(record.accounts) || record.accounts.length > MAX_ACCOUNT_PAGE_SIZE
+    || typeof record.has_next !== 'boolean') throw new TypeError('Invalid account page');
+  const accounts = record.accounts.map(normalizeAdminAccount);
+  if (new Set(accounts.map(account => account.id)).size !== accounts.length) throw new TypeError('Duplicate account');
+  return { accounts, hasNext: record.has_next };
+}
+
+export function filterAdminAccounts(accounts, filter = 'all', query = '') {
+  if (!Array.isArray(accounts) || !ACCOUNT_FILTERS.has(filter) || typeof query !== 'string' || query.length > 36) {
+    throw new TypeError('Invalid account filter');
+  }
+  const normalizedQuery = query.trim().toLowerCase();
+  return accounts.filter(account => {
+    if (normalizedQuery && !account.id.includes(normalizedQuery)) return false;
+    if (filter === 'confirmed' && !account.emailConfirmed) return false;
+    if (filter === 'unconfirmed' && account.emailConfirmed) return false;
+    if (filter === 'restricted' && !account.restricted) return false;
+    if (filter === 'unrestricted' && account.restricted) return false;
+    return true;
+  });
 }

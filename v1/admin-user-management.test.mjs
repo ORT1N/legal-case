@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { normalizeAccountId, normalizeAdminAccount } from '../admin-user-core.mjs';
+import { filterAdminAccounts, normalizeAccountId, normalizeAdminAccount, normalizeAdminAccountPage } from '../admin-user-core.mjs';
+import { ACCOUNT_PAGE_SIZE, projectAdminAccountPage } from '../supabase/functions/user-management/core.mjs';
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
@@ -31,13 +32,60 @@ test('admin account lookup projects only approved fields and rejects identity ex
   assert.throws(() => normalizeAdminAccount({ id:'bad', created_at:'invalid', email_confirmed:1, restricted:false }), /Invalid account fields/);
 });
 
+test('admin account directory accepts bounded pages with minimal fields and rejects unsafe payloads', () => {
+  const account = { id:'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', created_at:'2026-12-01T12:00:00Z', email_confirmed:true, restricted:false };
+  assert.deepEqual(normalizeAdminAccountPage({ accounts:[account], has_next:true }), {
+    accounts:[{ id:account.id, createdAt:'2026-12-01T12:00:00.000Z', emailConfirmed:true, restricted:false }], hasNext:true
+  });
+  assert.deepEqual(normalizeAdminAccountPage({ accounts:[], has_next:false }), { accounts:[], hasNext:false });
+  assert.throws(() => normalizeAdminAccountPage({ accounts:[{ ...account, email:'private@example.test' }], has_next:false }), /Unexpected account fields/);
+  assert.throws(() => normalizeAdminAccountPage({ accounts:Array(26).fill(account), has_next:true }), /Invalid account page/);
+  assert.throws(() => normalizeAdminAccountPage({ accounts:[account, account], has_next:false }), /Duplicate account/);
+  assert.throws(() => normalizeAdminAccountPage({ accounts:[account], has_next:1 }), /Invalid account page/);
+});
+
+test('account directory filters only a loaded page by UUID and approved status fields', () => {
+  const accounts = [
+    { id:'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', createdAt:'2026-12-01T12:00:00Z', emailConfirmed:true, restricted:false },
+    { id:'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', createdAt:'2026-12-02T12:00:00Z', emailConfirmed:false, restricted:true }
+  ];
+  assert.deepEqual(filterAdminAccounts(accounts, 'confirmed').map(account => account.id), [accounts[0].id]);
+  assert.deepEqual(filterAdminAccounts(accounts, 'restricted').map(account => account.id), [accounts[1].id]);
+  assert.deepEqual(filterAdminAccounts(accounts, 'all', ' BBBB ').map(account => account.id), [accounts[1].id]);
+  assert.deepEqual(filterAdminAccounts(accounts, 'unrestricted').map(account => account.id), [accounts[0].id]);
+  assert.throws(() => filterAdminAccounts(accounts, 'invalid'), /Invalid account filter/);
+  assert.throws(() => filterAdminAccounts(accounts, 'all', 'x'.repeat(37)), /Invalid account filter/);
+});
+
+test('Edge Function projects account pages without email, phone, or metadata', () => {
+  const users = [
+    { id:'AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA', created_at:'2026-12-01T12:00:00Z', email_confirmed_at:null, banned_until:'2026-12-10T12:00:00Z', email:'private@example.test', phone:'+000000000', user_metadata:{ name:'private' } },
+    { id:'invalid', created_at:'2026-12-01T12:00:00Z', email_confirmed_at:'2026-12-01T12:00:00Z' }
+  ];
+  assert.equal(ACCOUNT_PAGE_SIZE, 25);
+  assert.deepEqual(projectAdminAccountPage(users, Date.parse('2026-12-02T12:00:00Z')), {
+    accounts:[{ id:'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', created_at:'2026-12-01T12:00:00.000Z', email_confirmed:false, restricted:true }],
+    has_next:false
+  });
+  assert.equal(projectAdminAccountPage(Array(25).fill(users[0]), Date.parse('2026-12-02T12:00:00Z')).has_next, true);
+  assert.throws(() => projectAdminAccountPage(null), /Invalid account page/);
+});
+
 test('USER MANAGEMENT lookup is localized and calls only the protected Edge Function', () => {
   const html = read('admin.html');
   const app = read('admin.js');
   assert.match(html, /admin\.js\?v=admin-support-center-2/);
   assert.match(html, /id="userLookupForm"/);
+  assert.match(html, /id="loadUserDirectory"/);
+  assert.match(html, /id="userDirectorySearch"/);
+  assert.match(html, /id="userDirectoryFilter"/);
+  assert.match(html, /id="userDirectoryPrevious"/);
+  assert.match(html, /id="userDirectoryNext"/);
   assert.match(html, /maxlength="36"/);
   assert.match(app, /client\.functions\.invoke\('user-management'/);
+  assert.match(app, /body:\{ action:'list', page \}/);
+  assert.match(app, /filterUserAccounts\(userDirectoryAccounts/);
+  assert.match(html, /user-directory=1/);
   assert.doesNotMatch(app, /lc_admin_user_metrics/);
   for (const locale of ['kk','ru','en']) assert.match(app, new RegExp(`Object\\.assign\\(copy\\.${locale}, \\{ userManagementTitle:`));
 });
@@ -51,10 +99,18 @@ test('account lookup Edge Function requires a live OWNER session and returns no 
   assert.match(fn, /grant\.role_name === "owner"/);
   assert.match(fn, /grant\.module_slug === "user-management"/);
   assert.match(fn, /auth\.admin\.getUserById\(accountId\)/);
+  assert.match(fn, /auth\.admin\.listUsers\(\{ page: body\.page as number, perPage: ACCOUNT_PAGE_SIZE \}\)/);
+  assert.match(fn, /projectAdminAccountPage\(data\?\.users \?\? \[\]\)/);
+  const projector = read('supabase/functions/user-management/core.mjs');
+  assert.match(projector, /export const ACCOUNT_PAGE_SIZE = 25/);
+  assert.match(projector, /has_next: users\.length === ACCOUNT_PAGE_SIZE/);
+  assert.doesNotMatch(projector, /return \{[^}]*email\s*:|user_metadata|user\.phone/);
+  assert.ok(fn.indexOf('module.slug === "user-management"') < fn.indexOf('auth.admin.listUsers'));
   assert.match(fn, /Cache-Control": "no-store"/);
   assert.match(fn, /email_confirmed: Boolean\(user\.email_confirmed_at\)/);
   assert.match(fn, /restricted: Number\.isFinite\(bannedUntil\)/);
   assert.doesNotMatch(fn, /user\.email[\s,}:]|user\.phone|raw_user_meta_data|user_metadata/);
+  assert.doesNotMatch(fn, /user\.email[\s,}:]|user\.phone|raw_user_meta_data|user_metadata|return \{[^}]*email\s*:/);
 });
 
 test('retiring the public aggregate RPC changes no tables or records', () => {
