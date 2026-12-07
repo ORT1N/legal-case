@@ -11,7 +11,7 @@ const PUBLIC_PAGES = [
   '/simulator',
   '/exam',
 ];
-const MAX_CACHED_PAGES = 40;
+const MAX_CACHED_CASES = 40;
 const MAX_CACHED_ASSETS = 100;
 
 function isPrivatePath(path) {
@@ -29,12 +29,12 @@ async function putPublicResponse(cache, key, response) {
   const path = typeof key === 'string' ? key : new URL(key.url).pathname;
   if (isPublicPage(path)) await cachePageAssets(cache, response);
   const keys = await cache.keys();
-  const pages = keys.filter(request => {
+  const casePages = keys.filter(request => {
     const path = new URL(request.url).pathname;
-    return path !== '/offline.html' && path !== '/icon.svg' && !path.startsWith('/_next/static/');
+    return !PUBLIC_PAGES.includes(path) && /^\/cases\/[A-Za-z0-9_-]{1,80}$/.test(path);
   });
-  while (pages.length > MAX_CACHED_PAGES) {
-    await cache.delete(pages.shift());
+  while (casePages.length > MAX_CACHED_CASES) {
+    await cache.delete(casePages.shift());
   }
   const assets = (await cache.keys()).filter(request => new URL(request.url).pathname.startsWith('/_next/static/'));
   while (assets.length > MAX_CACHED_ASSETS) await cache.delete(assets.shift());

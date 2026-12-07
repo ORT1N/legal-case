@@ -115,6 +115,47 @@ test('public case pages are cached after a successful visit and served offline l
   assert.equal(await (await offline.response()).text(), 'case page');
 });
 
+test('case cache is bounded without evicting the core learning pages', async () => {
+  const worker = workerHarness(async request => new Response(String(request)));
+  const install = worker.eventFor(null);
+  worker.handlers.get('install')(install);
+  await install.response();
+
+  for (let index = 1; index <= 41; index++) {
+    const request = {url: `${origin}/cases/lc-${index}`, method: 'GET', mode: 'navigate', headers: new Headers()};
+    const visit = worker.eventFor(request);
+    worker.handlers.get('fetch')(visit);
+    await visit.response();
+  }
+
+  const cache = worker.stores.get('legal-public-alpha16');
+  const casePaths = [...cache.keys()].filter(path => /^\/cases\/[A-Za-z0-9_-]{1,80}$/.test(path));
+  assert.equal(casePaths.length, 40);
+  assert.ok(!cache.has('/cases/lc-1'));
+  assert.ok(cache.has('/cases/lc-41'));
+  for (const path of ['/', '/academy', '/cases', '/legal', '/study', '/study/dictionary', '/learning', '/simulator', '/exam']) {
+    assert.ok(cache.has(path), `${path} should remain cached`);
+  }
+});
+
+test('static asset cache is capped at one hundred files', async () => {
+  const worker = workerHarness(async request => {
+    const path = typeof request === 'string' ? request : new URL(request.url).pathname;
+    if (path === '/academy') {
+      const assets = Array.from({length: 101}, (_, index) => `<script src="/_next/static/chunks/${index}.js"></script>`).join('');
+      return new Response(assets);
+    }
+    return new Response('asset');
+  });
+  const install = worker.eventFor(null);
+  worker.handlers.get('install')(install);
+  await install.response();
+
+  const assets = [...worker.stores.get('legal-public-alpha16').keys()]
+    .filter(path => path.startsWith('/_next/static/'));
+  assert.equal(assets.length, 100);
+});
+
 test('private account and admin pages are never cached and offline requests use only the generic shell', async () => {
   const worker = workerHarness(async request => {
     const path = typeof request === 'string' ? request : new URL(request.url).pathname;
