@@ -30,7 +30,7 @@ test('card system is loaded consistently and included in the offline shell', () 
   const pages = ['academy-preview.html', 'cases.html', 'en.html', 'faq.html', 'goals.html', 'index.html', 'legal-code.html', 'legal-ai-en.html', 'legal-ai-kk.html', 'legal-ai-ru.html', 'methodology.html', 'project.html', 'team.html'];
   for (const page of pages) assert.match(read(page), /card-system\.css\?v=card-system-2/, `${page} must load the shared card system`);
   const worker = read('sw.js');
-  assert.match(worker, /legal-case-learning-shell-v153/);
+  assert.match(worker, /legal-case-learning-shell-v154/);
   assert.match(worker, /card-system\.css\?v=card-system-2/);
 });
 

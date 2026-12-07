@@ -38,6 +38,21 @@ export function buildAssessment(cases, englishTranslations, locale = 'ru', rando
   return selected;
 }
 
+export function buildAssessmentByIds(cases, englishTranslations, locale = 'ru', requestedIds = []) {
+  if (!Array.isArray(cases) || !Array.isArray(requestedIds)) return [];
+  const wanted = [...new Set(requestedIds.filter(id => typeof id === 'string' && id.length > 0 && id.length <= 100))].slice(0, 50);
+  const eligible = new Map(cases.filter(item => item?.status === 'published'
+    && Number.isInteger(item.correct)
+    && item.correct >= 0
+    && item.correct < (locale === 'en' ? englishTranslations?.[item.id]?.options?.length : item.options?.[localeOf(locale)]?.length)
+    && textForCase(item, locale, englishTranslations)).map(item => [item.id, item]));
+  return wanted.flatMap(id => {
+    const item = eligible.get(id);
+    if (!item) return [];
+    return [{ id: item.id, category: item.category || 'other', correct: item.correct, ...textForCase(item, locale, englishTranslations) }];
+  });
+}
+
 export function scoreAssessment(questions, answers) {
   const total = Array.isArray(questions) ? questions.length : 0;
   if (!total) return { correct: 0, total: 0, score: 0, byCategory: [], weakCategories: [] };
@@ -61,13 +76,27 @@ export function scoreAssessment(questions, answers) {
   };
 }
 
+export function findComparableAssessmentResults(history) {
+  if (!Array.isArray(history)) return null;
+  const records = history.filter(item => item && Number.isFinite(item.score) && Number.isFinite(item.at));
+  const entry = [...records].reverse().find(item => item.kind === 'entry' && Array.isArray(item.questionIds)
+    && item.questionIds.length === 10 && new Set(item.questionIds).size === 10);
+  if (!entry) return null;
+  const final = [...records].reverse().find(item => item.kind === 'final' && Array.isArray(item.questionIds)
+    && item.questionIds.length === 10 && new Set(item.questionIds).size === 10
+    && item.questionIds.every((id, index) => id === entry.questionIds[index]));
+  return final ? { entry, final, change: final.score - entry.score } : null;
+}
+
 export function readAssessmentHistory(storage) {
   try {
     const parsed = JSON.parse(storage?.getItem(HISTORY_KEY) || '[]');
     if (!Array.isArray(parsed)) return [];
     return parsed.filter(item => item && ['entry', 'final'].includes(item.kind)
       && Number.isFinite(item.score) && item.score >= 0 && item.score <= 100
-      && Number.isFinite(item.at) && typeof item.language === 'string')
+      && Number.isFinite(item.at) && typeof item.language === 'string'
+      && (item.questionIds === undefined || (Array.isArray(item.questionIds) && item.questionIds.length <= 50
+        && item.questionIds.every(id => typeof id === 'string' && id.length > 0 && id.length <= 100))))
       .slice(-MAX_HISTORY);
   } catch {
     return [];
@@ -82,7 +111,8 @@ export function saveAssessmentHistory(storage, record) {
       kind: record.kind,
       score: Math.round(record.score),
       at: Number.isFinite(record.at) ? record.at : Date.now(),
-      language: localeOf(record.language)
+      language: localeOf(record.language),
+      ...(Array.isArray(record.questionIds) ? { questionIds: [...new Set(record.questionIds.filter(id => typeof id === 'string' && id.length > 0 && id.length <= 100))].slice(0, 50) } : {})
     }].slice(-MAX_HISTORY);
     storage.setItem(HISTORY_KEY, JSON.stringify(history));
     return true;

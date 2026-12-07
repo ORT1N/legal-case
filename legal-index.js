@@ -1,5 +1,5 @@
 import { filterLegalSources, isOfficialLegalSource, listLegalSources } from './legal-index-core.mjs';
-import { buildAssessment, clearAssessmentHistory, readAssessmentHistory, saveAssessmentHistory, scoreAssessment } from './legal-index-assessment.mjs';
+import { buildAssessment, buildAssessmentByIds, clearAssessmentHistory, findComparableAssessmentResults, readAssessmentHistory, saveAssessmentHistory, scoreAssessment } from './legal-index-assessment.mjs';
 
 (() => {
   'use strict';
@@ -15,6 +15,11 @@ import { buildAssessment, clearAssessmentHistory, readAssessmentHistory, saveAss
       pageTitle: 'LEGAL INDEX · Official legal resources', description: 'Links to official legal information and public services in Kazakhstan.', navLabel: 'Primary navigation', langLabel: 'Language', searchRegion: 'Search official resources', resultsRegion: 'Official resources list', skip: 'Skip to main content', navIndex: 'Legal resources', navShield: 'Digital safety', kicker: 'LEGAL INDEX · KAZAKHSTAN', title: 'Official legal resources', intro: 'Find legislation and public legal services at their official source.', notice: 'Links take you to official websites outside LEGAL CASE. Information you submit there is handled by those service operators. LEGAL CASE does not receive petitions.', searchLabel: 'Search resources', searchPlaceholder: 'For example: legislation, petition, cyber safety', categoryLabel: 'Category', categoryAll: 'All categories', categoryLaw: 'Legislation', categoryServices: 'Public services', categoryRights: 'Rights and protection', categorySafety: 'Digital safety', resultCount: '{count} official resources', open: 'Open official resource', empty: 'No matching resource. Change the search or category.', hostLabel: 'Official website', sourceNote: 'This is a link directory, not legal advice. Check availability and current information with the resource owner.', categories: { law: 'Legislation', 'public-services': 'Public services', rights: 'Rights and protection', 'digital-safety': 'Digital safety' }
     }
   };
+  const assessmentPrivacyText = {
+    kk: { consent: 'Нәтижелер мен сол жарияланған кейстердің ID нөмірлерін тек осы браузерде сақтау; жауаптар сақталмайды.', startFirst: 'Алдымен бастапқы тексеруден өтіңіз. Салыстыру бірдей сұрақтар жиынын пайдаланады.' },
+    ru: { consent: 'Сохранять результаты и ID использованных опубликованных кейсов только в этом браузере; ответы не сохраняются.', startFirst: 'Сначала пройдите начальную проверку. Для сравнения используется тот же набор вопросов.' },
+    en: { consent: 'Save results and IDs of the published cases used in this browser only; answers are not saved.', startFirst: 'Take the starting check first. The comparison uses the same question set.' }
+  };
   const assessmentText = {
     kk: { assessmentKicker: 'Оқу үшін өзін-өзі тексеру', assessmentTitle: 'Практикалық кейстер арқылы біліміңізді тексеріңіз', assessmentIntro: 'Жарияланған оқу кейстерінен 10 сұрақ. Нәтиже оқу бағытын таңдауға арналған, заңгерлік біліктіліктің бағасы немесе ресми емтихан емес.', assessmentEntry: 'Бастапқы тексеру', assessmentFinal: 'Қорытынды тексеру', assessmentHistoryConsent: 'Нәтижелер мен салыстыру тарихын тек осы браузерде сақтау', quizSubmit: 'Нәтижені көру', quizCancel: 'Тоқтату', quizQuestion: 'Сұрақ {number} / {total}', quizNeedAnswers: 'Жалғастыру үшін әр сұраққа жауап беріңіз.', resultTitle: 'Өзін-өзі тексеру нәтижесі', resultScore: 'Оқу бағдары: {score} / 100 · {correct} / {total} дұрыс', resultDisclaimer: 'Бұл қысқа оқу жаттығуы заңгерлік сауаттылықты толық өлшемейді және ресми қорытынды болып саналмайды.', resultWeak: 'Қайталауға ұсынылатын бағыттар', resultGood: 'Жақсы нәтиже. Келесіде басқа сұрақтар жиынтығын байқап көріңіз.', resultSaved: 'Нәтиже осы браузерде сақталды.', resultNotSaved: 'Нәтиже сақталмады. Браузерде сақтау қолжетімсіз болуы мүмкін.', historyTitle: 'Осы браузердегі нәтижелер', historyEmpty: 'Сақталған нәтижелер әзірге жоқ.', historyEntry: 'Бастапқы', historyFinal: 'Қорытынды', historyCompare: 'Өзгеріс: {change} ұпай', historyClear: 'Тарихты өшіру', historyCleared: 'Осы браузердегі тарих өшірілді.', historyConsentRequired: 'Тарихты сақтау үшін құсбелгіні қосыңыз.', category: { labor: 'Еңбек құқығы', civil: 'Азаматтық құқық', consumer: 'Тұтынушылар құқығы', digital: 'Цифрлық құқық', admin: 'Әкімшілік құқық', criminal: 'Қылмыстық құқық', constitutional: 'Конституциялық құқық', roman: 'Рим құқығы', business: 'Бизнес құқығы', environment: 'Экологиялық құқық', family: 'Отбасы құқығы', international: 'Халықаралық құқық', ip: 'Зияткерлік меншік құқығы', land: 'Жер құқығы', procedure: 'Процестік құқық', tax: 'Салық құқығы' } },
     ru: { assessmentKicker: 'Самопроверка для обучения', assessmentTitle: 'Проверьте знания на практических кейсах', assessmentIntro: '10 вопросов из опубликованных учебных кейсов. Результат помогает выбрать направление занятий и не является оценкой юридической квалификации или официальным экзаменом.', assessmentEntry: 'Начальная проверка', assessmentFinal: 'Итоговая проверка', assessmentHistoryConsent: 'Сохранять результаты и историю сравнений только в этом браузере', quizSubmit: 'Показать результат', quizCancel: 'Остановить', quizQuestion: 'Вопрос {number} из {total}', quizNeedAnswers: 'Ответьте на каждый вопрос, чтобы продолжить.', resultTitle: 'Результат самопроверки', resultScore: 'Учебный ориентир: {score} из 100 · правильных ответов: {correct} из {total}', resultDisclaimer: 'Короткая учебная проверка не измеряет юридическую грамотность полностью и не является официальным заключением.', resultWeak: 'Темы для повторения', resultGood: 'Хороший результат. Попробуйте другой набор вопросов в следующий раз.', resultSaved: 'Результат сохранён в этом браузере.', resultNotSaved: 'Не удалось сохранить результат. Возможно, браузер запретил локальное хранение.', historyTitle: 'Результаты в этом браузере', historyEmpty: 'Сохранённых результатов пока нет.', historyEntry: 'Начальная', historyFinal: 'Итоговая', historyCompare: 'Изменение: {change} балл.', historyClear: 'Очистить историю', historyCleared: 'История в этом браузере очищена.', historyConsentRequired: 'Чтобы хранить историю, включите флажок согласия.', category: { labor: 'Трудовое право', civil: 'Гражданское право', consumer: 'Права потребителей', digital: 'Цифровое право', admin: 'Административное право', criminal: 'Уголовное право', constitutional: 'Конституционное право', roman: 'Римское право', business: 'Предпринимательское право', environment: 'Экологическое право', family: 'Семейное право', international: 'Международное право', ip: 'Интеллектуальная собственность', land: 'Земельное право', procedure: 'Процессуальное право', tax: 'Налоговое право' } },
@@ -27,6 +32,7 @@ import { buildAssessment, clearAssessmentHistory, readAssessmentHistory, saveAss
   let activeQuestions = [];
   let activeKind = 'entry';
   let activeAnswers = [];
+  let entryQuestionIds = [];
 
   function browserStorage() {
     try { return window.localStorage; } catch { return null; }
@@ -60,11 +66,10 @@ import { buildAssessment, clearAssessmentHistory, readAssessmentHistory, saveAss
       row.textContent = words.historyEmpty;
       list.append(row);
     }
-    const entry = history.find(record => record.kind === 'entry');
-    const final = [...history].reverse().find(record => record.kind === 'final');
-    if (entry && final) {
+    const comparison = findComparableAssessmentResults(history);
+    if (comparison) {
       const compare = document.createElement('li');
-      compare.textContent = words.historyCompare.replace('{change}', String(final.score - entry.score));
+      compare.textContent = words.historyCompare.replace('{change}', String(comparison.change));
       list.append(compare);
     }
     const clear = document.createElement('button');
@@ -80,8 +85,23 @@ import { buildAssessment, clearAssessmentHistory, readAssessmentHistory, saveAss
 
   function startAssessment(kind, locale) {
     const cases = Array.isArray(window.INITIAL_CASES) ? window.INITIAL_CASES : [];
+    const words = assessmentText[locale] || assessmentText.ru;
     activeKind = kind;
-    activeQuestions = buildAssessment(cases, window.LEGAL_CASE_EN_TRANSLATIONS, locale, Math.random, 10);
+    const history = assessmentConsent.checked ? readAssessmentHistory(browserStorage()) : [];
+    const savedEntry = [...history].reverse().find(item => item.kind === 'entry' && Array.isArray(item.questionIds) && item.questionIds.length === 10);
+    const questionIds = kind === 'final' ? (entryQuestionIds.length === 10 ? entryQuestionIds : savedEntry?.questionIds) : null;
+    if (kind === 'final' && !questionIds) {
+      assessmentHistoryStatus.textContent = assessmentPrivacyText[locale].startFirst;
+      return;
+    }
+    activeQuestions = questionIds
+      ? buildAssessmentByIds(cases, window.LEGAL_CASE_EN_TRANSLATIONS, locale, questionIds)
+      : buildAssessment(cases, window.LEGAL_CASE_EN_TRANSLATIONS, locale, Math.random, 10);
+    if (kind === 'entry') entryQuestionIds = [];
+    if (activeQuestions.length !== 10) {
+      assessmentHistoryStatus.textContent = words.resultNotSaved;
+      return;
+    }
     activeAnswers = Array(activeQuestions.length).fill(null);
     assessmentResult.hidden = true;
     assessment.hidden = false;
@@ -149,6 +169,7 @@ import { buildAssessment, clearAssessmentHistory, readAssessmentHistory, saveAss
   function showAssessmentResult(locale) {
     const words = assessmentText[locale] || assessmentText.ru;
     const outcome = scoreAssessment(activeQuestions, activeAnswers);
+    if (activeKind === 'entry') entryQuestionIds = activeQuestions.map(question => question.id);
     assessment.hidden = true;
     assessmentResult.replaceChildren();
     assessmentResult.hidden = false;
@@ -179,7 +200,7 @@ import { buildAssessment, clearAssessmentHistory, readAssessmentHistory, saveAss
       assessmentResult.append(good);
     }
     if (assessmentConsent.checked) {
-      const saved = saveAssessmentHistory(browserStorage(), { kind: activeKind, score: outcome.score, language: locale });
+      const saved = saveAssessmentHistory(browserStorage(), { kind: activeKind, score: outcome.score, language: locale, questionIds: activeQuestions.map(question => question.id) });
       const notice = document.createElement('p');
       notice.className = 'legal-index-meta';
       notice.textContent = saved ? words.resultSaved : words.resultNotSaved;
@@ -213,6 +234,7 @@ import { buildAssessment, clearAssessmentHistory, readAssessmentHistory, saveAss
     const locale = Object.hasOwn(text, root.lang) ? root.lang : 'ru';
     const words = text[locale];
     renderAssessmentCopy(assessmentText[locale] || assessmentText.ru);
+    document.querySelector('[data-assessment-copy="assessmentHistoryConsent"]')?.replaceChildren(document.createTextNode(assessmentPrivacyText[locale].consent));
     if (assessmentConsent.checked) renderAssessmentHistory(assessmentText[locale] || assessmentText.ru, locale);
     if (activeQuestions.length) { activeQuestions = []; activeAnswers = []; assessment.hidden = true; }
     document.title = words.pageTitle;

@@ -90,5 +90,5 @@ test('local export UI is available without sign-in, describes exclusions, and st
   assert.match(script, /Object\.hasOwn\(COPY, language\)/);
   assert.doesNotMatch(script, /supabase|fetch\(|service_role|secret_key/i);
   assert.match(worker, /local-learning-export\.mjs\?v=1/);
-  assert.match(worker, /legal-case-learning-shell-v153/);
+  assert.match(worker, /legal-case-learning-shell-v154/);
 });
