@@ -179,3 +179,75 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){try{if(!sessionStora
   footer.append(link);
   new MutationObserver(updateLink).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+
+(() => {
+  const panel = document.querySelector('.lc-settings-panel');
+  const root = document.documentElement;
+  const fullscreenSupported = Boolean(
+    document.fullscreenEnabled !== false &&
+    typeof document.documentElement.requestFullscreen === 'function' &&
+    typeof document.exitFullscreen === 'function'
+  );
+  if (!panel || !fullscreenSupported) return;
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'lc-fullscreen-toggle';
+  const status = document.createElement('p');
+  status.className = 'lc-fullscreen-status';
+  status.setAttribute('role', 'status');
+  status.setAttribute('aria-live', 'polite');
+  const designTools = panel.querySelector('.lc-design-tools');
+  if (designTools) panel.insertBefore(button, designTools);
+  else panel.append(button);
+  panel.insertBefore(status, button.nextSibling);
+
+  function getCopy(language) {
+    const copy = {
+      kk: {
+        enter: 'Толық экран режимін қосу',
+        exit: 'Толық экран режимінен шығу',
+        error: 'Толық экран режимін қосу мүмкін болмады. Браузер параметрлерін тексеріңіз.'
+      },
+      ru: {
+        enter: 'Включить полноэкранный режим',
+        exit: 'Выйти из полноэкранного режима',
+        error: 'Не удалось включить полноэкранный режим. Проверьте настройки браузера.'
+      },
+      en: {
+        enter: 'Enter full screen',
+        exit: 'Exit full screen',
+        error: 'Full screen is unavailable. Check your browser settings.'
+      }
+    };
+    return copy[language] || copy.ru;
+  }
+
+  function update() {
+    const copy = getCopy(root.lang);
+    const isFullscreen = Boolean(document.fullscreenElement);
+    button.textContent = isFullscreen ? copy.exit : copy.enter;
+    button.setAttribute('aria-label', button.textContent);
+    button.setAttribute('aria-pressed', String(isFullscreen));
+  }
+
+  function showError() {
+    status.textContent = getCopy(root.lang).error;
+    status.hidden = false;
+  }
+
+  button.addEventListener('click', async () => {
+    status.hidden = true;
+    status.textContent = '';
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch {
+      showError();
+    }
+  });
+  document.addEventListener('fullscreenchange', update);
+  document.addEventListener('fullscreenerror', showError);
+  new MutationObserver(update).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  update();
+})();
