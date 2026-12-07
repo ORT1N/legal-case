@@ -41,10 +41,10 @@
 .academy-cloud-actions{display:flex;flex-wrap:wrap;gap:8px}
 .academy-cloud-actions[hidden],.academy-cloud-progress [hidden]{display:none}
 .academy-cloud-progress .btn{min-height:44px;white-space:normal}
-.academy-lesson{padding:20px}
+.academy-lesson{min-width:0;padding:20px}
 .academy-lesson-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--academy-muted);font-size:12px}
 .academy-badge{display:inline-flex;padding:5px 9px;border-radius:999px;background:rgba(72,201,155,.12);color:#69dfb4;font-weight:700}
-.academy-lesson h3{margin:14px 0 8px;font-size:clamp(19px,2.1vw,26px)}
+.academy-lesson h3{display:block;grid-column:1/-1;min-width:0;width:100%;max-width:100%;margin:14px 0 8px;font-size:clamp(19px,2.1vw,26px);overflow-wrap:anywhere;word-break:normal}
 .academy-lesson-desc{color:#dce5ef;line-height:1.7}
 .academy-law{padding:11px 13px;border-left:3px solid var(--gold);border-radius:0 10px 10px 0;background:rgba(229,184,75,.07);font-size:12px;color:#f0ca70}
 .academy-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:16px}
