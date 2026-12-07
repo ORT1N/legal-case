@@ -2,6 +2,7 @@
   'use strict';
   const MAX_AI_CHATS = 8;
   const MAX_AI_MESSAGES_PER_CHAT = 20;
+  const IIN_LIKE_SEQUENCE = /(?:^|[^\p{Nd}])\p{Nd}(?:[\s\p{P}\p{Cf}]{0,2}\p{Nd}){11}(?!\p{Nd})/u;
 
   const copy = {
     kk: {
@@ -248,7 +249,7 @@
     event.preventDefault();
     if (!form.reportValidity() || submit.disabled) return;
     const question = textarea.value.trim();
-    if (/(?:^|\D)\d(?:[\s-]*\d){11}(?!\d)/u.test(question)) {
+    if (IIN_LIKE_SEQUENCE.test(question)) {
       setStatus('iin', 'error');
       textarea.focus();
       return;

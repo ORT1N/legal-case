@@ -29,7 +29,7 @@ export function summarizeResponsibleUse({ aiPages = {}, aiClient = '', shieldPag
   const guardIndex = aiClient.indexOf("setStatus('iin', 'error')", submitStart);
   const invokeIndex = aiClient.indexOf("client.functions.invoke('legal-ai'", submitStart);
   const guardCode = guardIndex < 0 || invokeIndex < 0 ? '' : aiClient.slice(guardIndex, invokeIndex);
-  const digitPattern = String.raw`/(?:^|\D)\d(?:[\s-]*\d){11}(?!\d)/u`;
+  const digitPattern = String.raw`/(?:^|[^\p{Nd}])\p{Nd}(?:[\s\p{P}\p{Cf}]{0,2}\p{Nd}){11}(?!\p{Nd})/u`;
   const aiIinGuard = aiClient.includes(digitPattern)
     && guardIndex > submitStart
     && invokeIndex > guardIndex

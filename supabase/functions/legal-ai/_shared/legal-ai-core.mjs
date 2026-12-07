@@ -1,4 +1,4 @@
-export const IIN_LIKE_SEQUENCE = /(?:^|\D)\d(?:[\s-]*\d){11}(?!\d)/u;
+export const IIN_LIKE_SEQUENCE = /(?:^|[^\p{Nd}])\p{Nd}(?:[\s\p{P}\p{Cf}]{0,2}\p{Nd}){11}(?!\p{Nd})/u;
 export const QUESTION_MAX_LENGTH = 1400;
 export const ANSWER_MAX_LENGTH = 12000;
 
