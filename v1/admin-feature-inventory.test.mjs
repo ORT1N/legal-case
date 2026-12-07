@@ -27,8 +27,14 @@ test('feature control reads server state and exposes guarded module actions in a
   assert.match(sql, /for share/);
   assert.match(sql, /p_module_slug in \('admin-dashboard', 'feature-control'\)/);
   assert.match(sql, /legal_case_private\.can_manage_module_availability\(\)/);
+  assert.match(sql, /select auth\.uid\(\) is not null/);
   assert.match(sql, /auth\.jwt\(\)->>'aal' = 'aal2'/);
   assert.match(sql, /has_active_learner_session\(\)/);
+  assert.match(sql, /u\.banned_until is null or u\.banned_until <= now\(\)/);
+  assert.match(sql, /g\.role_name = 'owner'/);
+  assert.match(sql, /g\.module_slug = 'feature-control'/);
+  assert.match(sql, /g\.expires_at > now\(\)/);
+  assert.match(sql, /revoke all on function legal_case_private\.can_manage_module_availability\(\) from public, anon, authenticated/);
   assert.match(sql, /create trigger admin_grant_requires_enabled_module/);
   assert.match(sql, /where m\.is_enabled/);
   assert.match(rollback, /module_availability_events/);
