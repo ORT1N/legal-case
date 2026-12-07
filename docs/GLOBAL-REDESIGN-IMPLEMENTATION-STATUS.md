@@ -1,8 +1,8 @@
 ## Current verified release and remaining delivery limits — 7 December 2026
 
-### CASE PRO consumer-rights branches — implementation in review
+### CASE PRO consumer-rights branches — merged and live (PR #464; 7 December 2026)
 
-The case-specific branching engine now also provides two fictional follow-ups for `lc-3` (consumer return/exchange). The prompts ask the learner to record seller terms and item/purchase facts, then verify the current official source; feedback avoids deciding a real dispute. KZ/RU/EN copy stays in the existing per-case local CASE PRO record. `lc-3` catalog metadata identifies branching. Case narratives, options, translations, learner progress, and Supabase are unchanged; the format metadata is expanded. This remains a partial practice suite.
+PR #464 adds two fictional follow-ups for `lc-3` (consumer return/exchange). The prompts ask learners to record seller terms and item/purchase facts, then verify the current official source; feedback avoids deciding a real dispute. KZ/RU/EN copy stays in the existing per-case local CASE PRO record. `lc-3` catalog metadata identifies guided analysis and branching. All 439 local public-site tests passed; focused coverage was 10/10; JavaScript syntax checks and `git diff --check` passed. All five PR workflows passed, followed by both post-merge LEGAL CASE v1 validation and LEGAL ADMIN safety workflows. PR #464 merged as `4015ea95cabf95ec32ba12fbe661f709ebad3a3f`; Pages `build-info.json` reports that exact revision, and the catalog, versioned catalog script, app script, and service worker return HTTP 200 with the new case data and cache keys. Case narratives, options, translations, learner progress, and Supabase are unchanged; the format metadata is expanded. No paid service or real Campus intake was involved. This remains a partial CASE PRO practice suite: broader branch authoring, role-play, other requested practice formats, and a browser interaction walkthrough for `lc-3` remain outstanding.
 
 ### CASE PRO branching practice expanded — merged and live (PR #462; 7 December 2026)
 
