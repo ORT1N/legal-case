@@ -6,8 +6,7 @@
     "predev": "node scripts/generate-case-catalog.mjs",
     "dev": "next dev",
     "prebuild": "node scripts/generate-case-catalog.mjs",
-    "build": "next build",
-    "start": "next start",
+    "build": "next build && node scripts/verify-static-export.mjs",
     "typecheck": "tsc --noEmit",
     "pretest": "node scripts/generate-case-catalog.mjs",
     "test": "node --test tests/*.test.mjs"

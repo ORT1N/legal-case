@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {existsSync, readFileSync} from 'node:fs';
+
+const root = new URL('../out/', import.meta.url);
+const required = [
+  'index.html',
+  'cases/index.html',
+  'cases/lc-1/index.html',
+  'academy/index.html',
+  'account/index.html',
+  'profile/index.html',
+  'legal/index.html',
+  'manifest.webmanifest',
+  'sw.js',
+  'offline.html',
+];
+
+for (const path of required) {
+  assert.ok(existsSync(new URL(path, root)), `static export is missing ${path}`);
+}
+
+const home = readFileSync(new URL('index.html', root), 'utf8');
+assert.match(home, /\/legal-case\/_next\//, 'Next assets must resolve beneath the GitHub Pages project path');
+assert.match(home, /\/legal-case\/manifest\.webmanifest/, 'PWA manifest must resolve beneath the project path');
+assert.doesNotMatch(home, /(?:src|href)="\/(?:_next|manifest\.webmanifest|sw\.js)/, 'the export must not point to origin-root assets');
+console.log(`Verified ${required.length} required static files and GitHub Pages base-path references.`);

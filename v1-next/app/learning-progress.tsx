@@ -2,10 +2,11 @@
 
 import Link from 'next/link';
 import {useCallback, useEffect, useRef, useState, type ReactNode} from 'react';
-import type {Session} from '@supabase/supabase-js';
+import type {Session, SupabaseClient} from '@supabase/supabase-js';
 import {useLocale} from './locale';
 import {hasConfirmedEmail, useAccount} from './account/auth-client';
 import {accountCopy, type AccountMessage} from './account/copy';
+import {isVerifiedLearner, validLearningPosition} from '../lib/learning-progress-core.mjs';
 
 type ProgressItem = {
   module: 'academy' | 'cases' | 'simulator' | 'exam' | 'study';
@@ -20,14 +21,16 @@ type Props = ProgressItem & {
 export function LearningProgress(props: Props) {
   const {state, reload} = useAccount();
   const session = state.status === 'ready' && hasConfirmedEmail(state.session) ? state.session : null;
+  const client = session && state.status === 'ready' ? state.client : null;
   const workspaceKey = [session?.user.id ?? 'guest', props.module, props.item].join(':');
   return <LearningWorkspace key={workspaceKey} {...props}
-    status={state.status} session={session} reload={reload}/>;
+    status={state.status} session={session} client={client} reload={reload}/>;
 }
 
-function LearningWorkspace({module, item, maximum, children, status, session, reload}: Props & {
+function LearningWorkspace({module, item, maximum, children, status, session, client, reload}: Props & {
   status: ReturnType<typeof useAccount>['state']['status'];
   session: Session | null;
+  client: SupabaseClient | null;
   reload: () => void;
 }) {
   const t = accountCopy[useLocale()];
@@ -37,46 +40,52 @@ function LearningWorkspace({module, item, maximum, children, status, session, re
   const active = useRef<AbortController | null>(null);
   const revision = useRef(0);
   const attemptedResume = useRef(false);
-  const accessToken = session?.access_token;
-
   useEffect(() => () => active.current?.abort(), []);
 
   const sync = useCallback(async (action: 'save' | 'restore', position?: number) => {
-    if (!accessToken || active.current) return;
+    if (!client || !session || active.current) return;
     const controller = new AbortController();
     active.current = controller;
     const save = action === 'save';
     const before = revision.current;
     const failure = save ? 'saveFailed' : 'restoreFailed';
-    const headers = {Authorization: 'Bearer ' + accessToken};
     setNotice(null);
     setBusy(true);
     try {
-      const response = await fetch(save ? '/api/progress' : '/api/progress?' + new URLSearchParams({module, item}), {
-        method: save ? 'POST' : 'GET',
-        headers: save ? {...headers, 'Content-Type': 'application/json'} : headers,
-        body: save ? JSON.stringify({module, item, position}) : undefined,
-        cache: 'no-store',
-        signal: controller.signal,
-      });
+      const {data: {user}, error: authError} = await client.auth.getUser();
       if (controller.signal.aborted) return;
-      if (response.status === 401 || response.status === 403) {
+      if (authError || !isVerifiedLearner(user, session.user.id)) {
         setNotice('sessionExpired');
-      } else if (!response.ok) {
-        setNotice(failure);
-      } else if (save) {
-        if (revision.current === before) setNotice('saved');
       } else {
-        const rows = await response.json();
-        if (controller.signal.aborted || revision.current !== before) return;
-        const saved = rows[0]?.position;
-        if (saved === undefined) {
-          setNotice('empty');
-        } else if (!Number.isInteger(saved) || saved < 0 || saved > maximum) {
-          setNotice('restoreFailed');
+        if (save) {
+          if (!validLearningPosition({module, item, position, maximum})) {
+            setNotice('saveFailed');
+            return;
+          }
+          const {error} = await client.from('v1_learning_position').upsert({
+            user_id: user.id, module, item, position,
+          }, {onConflict: 'user_id,module,item'});
+          if (controller.signal.aborted) return;
+          if (error) setNotice(error.code === '42501' ? 'sessionExpired' : failure);
+          else if (revision.current === before) setNotice('saved');
         } else {
-          setPosition(saved);
-          setNotice('restored');
+          const {data, error} = await client.from('v1_learning_position')
+            .select('position')
+            .eq('user_id', user.id)
+            .eq('module', module)
+            .eq('item', item)
+            .maybeSingle();
+          if (controller.signal.aborted || revision.current !== before) return;
+          if (error) {
+            setNotice(error.code === '42501' ? 'sessionExpired' : failure);
+          } else if (data?.position === undefined || data.position === null) {
+            setNotice('empty');
+          } else if (!Number.isInteger(data.position) || data.position < 0 || data.position > maximum) {
+            setNotice('restoreFailed');
+          } else {
+            setPosition(data.position);
+            setNotice('restored');
+          }
         }
       }
     } catch {
@@ -85,17 +94,17 @@ function LearningWorkspace({module, item, maximum, children, status, session, re
       if (active.current === controller) active.current = null;
       if (!controller.signal.aborted) setBusy(false);
     }
-  }, [accessToken, module, item, maximum]);
+  }, [client, session, module, item, maximum]);
 
   useEffect(() => {
-    if (!accessToken || new URLSearchParams(window.location.search).get('resume') !== '1') return;
+    if (!client || !session || new URLSearchParams(window.location.search).get('resume') !== '1') return;
     const timer = window.setTimeout(() => {
       if (attemptedResume.current || revision.current > 0 || active.current) return;
       attemptedResume.current = true;
       void sync('restore');
     }, 0);
     return () => window.clearTimeout(timer);
-  }, [accessToken, sync]);
+  }, [client, session, sync]);
 
   return <>
     {children(position, value => {

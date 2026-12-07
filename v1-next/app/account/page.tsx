@@ -6,6 +6,7 @@ import type {Session, SupabaseClient} from '@supabase/supabase-js';
 import {LanguageSelect, useLocale} from '../locale';
 import {hasConfirmedEmail, useAccount} from './auth-client';
 import {accountCopy, type AccountMessage} from './copy';
+import {sitePath} from '../../lib/site-path';
 
 type Mode = 'login' | 'signup' | 'sendRecovery' | 'resend';
 
@@ -72,7 +73,7 @@ function AccountForm({client, session, callbackError, recoveredUser}: {
       }
 
       const address = email.trim();
-      const redirectTo = new URL('/account', window.location.origin).href;
+    const redirectTo = new URL(sitePath('/account'), window.location.origin).href;
       if (mode === 'sendRecovery') {
         const {error} = await client.auth.resetPasswordForEmail(address, {redirectTo});
         if (error) throw error;

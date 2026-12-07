@@ -1,7 +1,9 @@
 'use client';
 
-import {createClient, type Session, type SupabaseClient} from '@supabase/supabase-js';
+import type {Session, SupabaseClient} from '@supabase/supabase-js';
 import {useEffect, useState} from 'react';
+import {isAccountPath} from '../../lib/site-path';
+import {getSupabaseBrowserClient} from '../../lib/supabase-browser';
 
 type Connection = {
   client: SupabaseClient;
@@ -13,14 +15,12 @@ let connection: Promise<Connection | null> | undefined;
 
 function connect() {
   connection ??= (async () => {
-    const response = await fetch('/api/account/config', {cache: 'no-store'});
-    if (response.status === 503) return null;
-    if (!response.ok) throw new Error('Account config unavailable');
-    const {url, key} = await response.json();
+    const client = getSupabaseBrowserClient();
+    if (!client) return null;
 
     const current = new URL(window.location.href);
     const fragment = new URLSearchParams(current.hash.slice(1));
-    const isAccount = current.pathname === '/account';
+    const isAccount = isAccountPath(current.pathname);
     let callbackError = isAccount
       ? current.searchParams.get('error_code') ?? fragment.get('error_code')
       : null;
@@ -34,9 +34,6 @@ function connect() {
       window.history.replaceState(null, '', current);
     }
 
-    const client = createClient(url, key, {
-      auth: {flowType: 'pkce', detectSessionInUrl: false},
-    });
     if (code) {
       const {data: {subscription}} = client.auth.onAuthStateChange((event, session) => {
         if (event === 'PASSWORD_RECOVERY') recoveredUser = session?.user.id ?? null;
