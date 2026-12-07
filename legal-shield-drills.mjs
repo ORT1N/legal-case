@@ -86,3 +86,20 @@ export function evaluateLegalShieldDrill(id, selectedIndex, language = 'ru') {
   if (!drill || !Number.isInteger(selectedIndex) || selectedIndex < 0 || selectedIndex >= drill.options.length) return null;
   return { correct: selectedIndex === drill.correct, feedback: drill.feedback };
 }
+
+export function evaluateLegalShieldAssessment(answers, language = 'ru') {
+  const selected = answers && typeof answers === 'object' ? answers : {};
+  const answeredIds = LEGAL_SHIELD_DRILL_IDS.filter(id => {
+    const drill = getLegalShieldDrill(id, language);
+    return Number.isInteger(selected[id]) && selected[id] >= 0 && selected[id] < drill.options.length;
+  });
+  if (answeredIds.length !== LEGAL_SHIELD_DRILL_IDS.length) {
+    return { complete:false, answered:answeredIds.length, total:LEGAL_SHIELD_DRILL_IDS.length };
+  }
+  const missed = LEGAL_SHIELD_DRILL_IDS.flatMap(id => {
+    const drill = getLegalShieldDrill(id, language);
+    return selected[id] === drill.correct ? [] : [{ id, title:drill.title, feedback:drill.feedback }];
+  });
+  const correct = LEGAL_SHIELD_DRILL_IDS.length - missed.length;
+  return { complete:true, correct, total:LEGAL_SHIELD_DRILL_IDS.length, percentage:Math.round(correct / LEGAL_SHIELD_DRILL_IDS.length * 100), missed };
+}

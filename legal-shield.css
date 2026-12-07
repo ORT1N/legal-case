@@ -33,4 +33,11 @@
 .shield-drill-answer input { width: 20px; height: 20px; flex: 0 0 20px; margin: 0; accent-color: var(--gold); }
 .shield-drill-answer:focus-within, .shield-drill-panel button:focus-visible, .shield-drill-panel select:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .shield-drill-result { padding: 12px; border-inline-start: 3px solid var(--gold); border-radius: 8px; background: var(--surface-hover); }
+.shield-assessment-question { display: grid; gap: 10px; min-width: 0; margin: 14px 0; padding: 16px; border: 1px solid var(--line); border-radius: 12px; }
+.shield-assessment-question legend { padding-inline: 6px; color: var(--ink); font-weight: 750; }
+.shield-assessment-question p { margin: 0; }
+.shield-assessment-panel button { min-height: 48px; max-width: 100%; padding: 10px 16px; font: inherit; white-space: normal; }
+.shield-assessment-panel button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.shield-assessment-advice { display: grid; gap: 8px; padding-inline-start: 1.4rem; color: var(--ink); }
+.shield-assessment-advice li { line-height: 1.55; overflow-wrap: anywhere; }
 @media (max-width: 600px) { .shield-layout { gap: 12px; } .shield-panel { padding: 16px; } .shield-check { gap: 9px; padding: 10px; } }
