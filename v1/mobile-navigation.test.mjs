@@ -25,7 +25,7 @@ test('mobile homepage navigation stays available and supports keyboard and outsi
 
 test('academy mobile navigation avoids duplicate routes and keeps search available without a horizontal bar', () => {
   const academy = read('academy-preview.html');
-  const academyStyles = read('academy-preview.css');
+  const academyStyles = read('academy-preview-v1.1.15.css');
   const visual = read('visual.js');
   assert.match(visual, /hasNavPath\('academy-preview\.html'\)/);
   assert.match(visual, /hasNavPath\('legal-code\.html'\)/);
@@ -33,7 +33,7 @@ test('academy mobile navigation avoids duplicate routes and keeps search availab
   assert.match(academyStyles, /\.academy-page \.academy-nav \.lc-search-trigger\{width:auto;flex:0 0 auto;min-width:max-content;white-space:nowrap/);
   assert.match(academyStyles, /@media\(max-width:620px\)\{\.academy-page \.academy-nav\{[^}]*overflow:visible[^}]*scrollbar-width:none[^}]*\}\.academy-page \.academy-nav a\{display:none\}/);
   assert.match(academyStyles, /@media\(max-width:360px\)\{\.academy-page \.academy-actions\.header-actions\{[^}]*flex:1 1 100%[^}]*max-width:100%/);
-  assert.match(academy, /academy-preview\.css\?v=v1\.1\.15/);
+  assert.match(academy, /academy-preview-v1\.1\.15\.css\?v=v1\.1\.15/);
   assert.match(academy, /visual\.js\?v=design-system-10/);
 });
 

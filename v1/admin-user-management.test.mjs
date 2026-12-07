@@ -74,7 +74,7 @@ test('Edge Function projects account pages without email, phone, or metadata', (
 test('USER MANAGEMENT lookup is localized and calls only the protected Edge Function', () => {
   const html = read('admin.html');
   const app = read('admin.js');
-  assert.match(html, /admin\.js\?v=admin-support-center-2/);
+  assert.match(html, /admin\.js\?v=admin-academy-source-v3/);
   assert.match(html, /id="userLookupForm"/);
   assert.match(html, /id="loadUserDirectory"/);
   assert.match(html, /id="userDirectorySearch"/);

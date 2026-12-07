@@ -43,7 +43,7 @@ test('campus-management provides a protected read-only public-source review with
   assert.match(script, /credentials:'omit'/);
   assert.match(script, /admin-campus-core\.mjs/);
   assert.match(html, /id="campusReviewPanel"/);
-  assert.match(html, /admin\.js\?v=admin-support-center-2/);
+  assert.match(html, /admin\.js\?v=admin-academy-source-v3/);
   const start = script.indexOf('async function loadCampusReview');
   const end = script.indexOf('\n  async function openRoleCatalog', start);
   assert.ok(start >= 0 && end > start);

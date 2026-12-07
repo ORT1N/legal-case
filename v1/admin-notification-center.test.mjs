@@ -13,7 +13,7 @@ test('notification center is wired to a translated, explicit admin workflow', ()
   assert.match(html, /notificationTitleRu/);
   assert.match(html, /notificationTitleEn/);
   assert.match(html, /data-notification-action="publish"/);
-  assert.match(html, /admin\.js\?v=admin-support-center-2/);
+  assert.match(html, /admin\.js\?v=admin-academy-source-v3/);
   assert.match(js, /notification-center/);
   assert.match(js, /lc_admin_notification_list/);
   assert.match(js, /lc_admin_notification_save/);
@@ -96,7 +96,7 @@ test('public notifications are localized, text-only, and loaded without user cre
   assert.match(visual, /message\.textContent = String\(row\[`body_\$\{language\}`\]/);
   assert.doesNotMatch(visual, /innerHTML\s*=.*row|Authorization:\s*`Bearer/);
   assert.match(css, /\.lc-public-notification-list/);
-  assert.match(worker, /legal-case-learning-shell-v160/);
+  assert.match(worker, /legal-case-learning-shell-v161/);
   assert.match(worker, /visual\.js\?v=design-system-10/);
   assert.match(worker, /visual\.css\?v=global-redesign-10/);
 });

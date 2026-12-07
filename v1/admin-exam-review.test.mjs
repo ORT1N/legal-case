@@ -4,7 +4,7 @@ import test from 'node:test';
 import { summarizePracticeExam } from '../admin-exam-core.mjs';
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
-const sources = () => ({ page: read('academy-preview.html'), script: read('academy-preview.js'), stylesheet: read('academy-preview.css') });
+const sources = () => ({ page: read('academy-preview.html'), script: read('academy-preview-v1.5.3.mjs'), stylesheet: read('academy-preview-v1.1.15.css') });
 
 test('practice-exam review confirms locales, bounded published cases, privacy notices, and accessible controls', () => {
   const result = summarizePracticeExam(sources());
@@ -38,11 +38,11 @@ test('EXAM MANAGEMENT rechecks its protected grant and only downloads fixed publ
   assert.match(migration, /\('exam-management', 'EXAM MANAGEMENT'\)/);
   assert.match(script, /module\.slug === 'exam-management'/);
   assert.match(script, /data\.some\(module => module\.slug === 'exam-management'\)/);
-  assert.match(script, /const examReviewSourceNames = new Set\(\['academy-preview\.html', 'academy-preview\.js', 'academy-preview\.css'\]\)/);
+  assert.match(script, /const examReviewSourceNames = new Set\(\['academy-preview\.html', 'academy-preview-v1\.5\.3\.mjs', 'academy-preview-v1\.1\.15\.css'\]\)/);
   assert.match(script, /admin-exam-core\.mjs/);
   assert.match(html, /id="examReviewPanel"[^>]*hidden/);
-  assert.match(html, /admin\.js\?v=admin-support-center-2/);
-  assert.match(read('academy-preview.html'), /academy-preview\.css\?v=v1\.1\.15/);
+  assert.match(html, /admin\.js\?v=admin-academy-source-v3/);
+  assert.match(read('academy-preview.html'), /academy-preview-v1\.1\.15\.css\?v=v1\.1\.15/);
   const start = script.indexOf('async function loadExamReview');
   const end = script.indexOf('\n  let resourceReviewBackFocus', start);
   assert.ok(start >= 0 && end > start);

@@ -42,7 +42,7 @@ test('restoring cloud exam results merges without removing existing local record
 test('cloud results are opt-in and the RLS table stores only minimal result fields', () => {
   const html = read('academy-preview.html');
   const script = read('academy-cloud-progress.mjs');
-  const page = read('academy-preview.js');
+  const page = read('academy-preview-v1.5.3.mjs');
   const migration = read('supabase/migrations/20261203180000_v1_academy_exam_results.sql');
   const rollback = read('supabase/rollback/20261203180000_v1_academy_exam_results.rollback.sql');
   assert.match(html, /id="academyExamSyncSave"/);

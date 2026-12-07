@@ -52,5 +52,5 @@ test('University page is localized, keyboard reachable, responsive, and makes no
   assert.match(client, /textContent =/);
   assert.match(client, /localStorage\.setItem\('lc_lang'/);
   for (const phrase of ['аккредиттелген ЖОО', 'не аккредитованный вуз', 'not an accredited university']) assert.ok(client.includes(phrase));
-  assert.match(read('academy-preview.js'), /new URLSearchParams\(location\.search\)\.get\('category'\)/);
+  assert.match(read('academy-preview-v1.5.3.mjs'), /new URLSearchParams\(location\.search\)\.get\('category'\)/);
 });

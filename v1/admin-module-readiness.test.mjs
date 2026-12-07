@@ -76,7 +76,7 @@ test('admin module readiness inventory matches the connected module entry points
     assert.match(script, new RegExp(`Object\\.assign\\(copy\\.${language}, \\{ moduleStatusReady:`));
   }
   assert.match(html, /admin\.css\?v=admin-notifications-1/);
-  assert.match(html, /admin\.js\?v=admin-support-center-2&amp;feature-inventory=1/);
+  assert.match(html, /admin\.js\?v=admin-academy-source-v3&amp;feature-inventory=1/);
   assert.match(html, /admin-analytics-copy\.js\?v=1/);
   assert.match(html, /id="analyticsPanel"/);
   assert.match(html, /id="caseProReviewPanel"/);
