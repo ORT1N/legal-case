@@ -100,6 +100,57 @@
       }
     ]
   };
+  const CASE_PRO_ROLEPLAY_DEFAULT = {
+    counterpart: {
+      ru: 'Участник учебной ситуации спрашивает: «Я не уверен, какие сведения здесь важны. Что проверить в первую очередь?»',
+      kk: 'Оқу жағдайына қатысушы: «Қандай мәліметтер маңызды екенін білмеймін. Алдымен нені тексеру керек?» деп сұрайды.',
+      en: 'A participant in the learning scenario asks: “I am not sure which facts matter here. What should I check first?”'
+    },
+    followUp: {
+      ru: 'Понял. Какие факты установлены, а какие пока нужно подтвердить?',
+      kk: 'Түсіндім. Қандай фактілер анықталды, ал қайсысын әлі растау керек?',
+      en: 'Understood. Which facts are established, and which still need to be verified?'
+    }
+  };
+  const CASE_PRO_ROLEPLAYS_BY_CASE = {
+    'lc-1': {
+      counterpart: {
+        ru: 'Работодатель в учебной ситуации говорит: «Мы пока не можем подтвердить, за какие даты начислена оплата. Что именно вы просите проверить?»',
+        kk: 'Оқу жағдайындағы жұмыс беруші: «Әзірге төлем қай күндер үшін есептелгенін растай алмаймыз. Нені нақты тексеруді сұрайсыз?» дейді.',
+        en: 'The employer in the learning scenario says: “We cannot yet confirm which dates the payment covers. What exactly would you like us to check?”'
+      },
+      followUp: {
+        ru: 'Представитель отвечает: «Мы сверим расчётные сведения и подготовим письменное объяснение». Что вы попросите сохранить или уточнить?',
+        kk: 'Өкіл: «Есеп айырысу мәліметтерін салыстырып, жазбаша түсініктеме дайындаймыз» деп жауап береді. Нені сақтауды немесе нақтылауды сұрайсыз?',
+        en: 'The representative replies: “We will compare the payroll records and prepare a written explanation.” What would you ask them to keep or clarify?'
+      }
+    },
+    'lc-2': {
+      counterpart: {
+        ru: 'Менеджер в учебной ситуации говорит 16-летнему ученику: «Выйди на пробную смену, а график и условия оформим потом». Как вы ответите?',
+        kk: 'Оқу жағдайындағы менеджер 16 жастағы оқушыға: «Алдымен сынақ ауысымына шық, кесте мен шарттарды кейін рәсімдейміз» дейді. Қалай жауап бересіз?',
+        en: 'The manager in the learning scenario tells a 16-year-old student: “Start a trial shift; we will put the schedule and terms in writing later.” How would you respond?'
+      },
+      followUp: {
+        ru: 'Менеджер отвечает: «Хорошо, отправлю письменные условия». Что нужно проверить до начала работы?',
+        kk: 'Менеджер: «Жақсы, жазбаша шарттарды жіберемін» деп жауап береді. Жұмыс басталғанға дейін нені тексеру керек?',
+        en: 'The manager replies: “All right, I will send the terms in writing.” What should be checked before work begins?'
+      }
+    },
+    'lc-3': {
+      counterpart: {
+        ru: 'Продавец в учебной ситуации говорит: «Обменять размер не можем, вот сертификат магазина. Других вариантов нет». Какой спокойный уточняющий вопрос вы зададите?',
+        kk: 'Оқу жағдайындағы сатушы: «Өлшемді айырбастай алмаймыз, міне дүкен сертификаты. Басқа нұсқа жоқ» дейді. Қандай сабырлы нақтылау сұрағын қоясыз?',
+        en: 'The seller in the learning scenario says: “We cannot exchange the size; here is store credit. There are no other options.” What calm clarifying question would you ask?'
+      },
+      followUp: {
+        ru: 'Продавец отвечает: «Нужного размера сейчас нет». Какие документы, условия и действующий официальный источник вы проверите?',
+        kk: 'Сатушы: «Қажетті өлшем қазір жоқ» деп жауап береді. Қандай құжаттарды, шарттарды және қолданыстағы ресми дереккөзді тексересіз?',
+        en: 'The seller replies: “That size is not currently available.” Which records, terms, and current official source would you check?'
+      }
+    }
+  };
+  function caseProRolePlayFor(caseId) { return CASE_PRO_ROLEPLAYS_BY_CASE[caseId] || CASE_PRO_ROLEPLAY_DEFAULT; }
   function caseProBranchesFor(caseId) { return CASE_PRO_BRANCHES_BY_CASE[caseId] || []; }
   const EXAM_SESSION_KEY = 'lc_exam_attempt_v1';
   const EXAM_DURATION_MS = 10 * 60 * 1000;
@@ -1007,7 +1058,7 @@
     try {
       const key = caseProStorageKey(caseId);
       const saved = key ? safeParse(localStorage.getItem(key), null) : null;
-      if (!saved || saved.version !== 1 || !Array.isArray(saved.answers)) return { step: 0, answers: Array(CASE_PRO_STEPS.length).fill(''), documentDraft: '', branchPath: '', branchChoice: null };
+      if (!saved || saved.version !== 1 || !Array.isArray(saved.answers)) return { step: 0, answers: Array(CASE_PRO_STEPS.length).fill(''), documentDraft: '', branchPath: '', branchChoice: null, rolePlayDraft: '' };
       const branches = caseProBranchesFor(caseId);
       const validBranch = branches.some((branch) => branch.id === saved.branchPath);
       const choiceCount = branches.find((branch) => branch.id === saved.branchPath)?.options.length || 0;
@@ -1016,9 +1067,10 @@
         answers: CASE_PRO_STEPS.map((_, index) => typeof saved.answers[index] === 'string' ? saved.answers[index].slice(0, CASE_PRO_MAX_LENGTH) : ''),
         documentDraft: typeof saved.documentDraft === 'string' ? saved.documentDraft.slice(0, CASE_PRO_DOC_MAX_LENGTH) : '',
         branchPath: validBranch ? saved.branchPath : '',
-        branchChoice: Number.isInteger(saved.branchChoice) && saved.branchChoice >= 0 && saved.branchChoice < choiceCount ? saved.branchChoice : null
+        branchChoice: Number.isInteger(saved.branchChoice) && saved.branchChoice >= 0 && saved.branchChoice < choiceCount ? saved.branchChoice : null,
+        rolePlayDraft: typeof saved.rolePlayDraft === 'string' ? saved.rolePlayDraft.slice(0, CASE_PRO_MAX_LENGTH) : ''
       };
-    } catch (_) { return { step: 0, answers: Array(CASE_PRO_STEPS.length).fill(''), documentDraft: '', branchPath: '', branchChoice: null }; }
+    } catch (_) { return { step: 0, answers: Array(CASE_PRO_STEPS.length).fill(''), documentDraft: '', branchPath: '', branchChoice: null, rolePlayDraft: '' }; }
   }
   function writeCasePro(caseId, value) {
     try {
@@ -1030,9 +1082,10 @@
         answers: CASE_PRO_STEPS.map((_, index) => String(value.answers?.[index] || '').slice(0, CASE_PRO_MAX_LENGTH)),
         documentDraft: String(value.documentDraft || '').slice(0, CASE_PRO_DOC_MAX_LENGTH),
         branchPath: caseProBranchesFor(caseId).some((branch) => branch.id === value.branchPath) ? value.branchPath : '',
-        branchChoice: Number.isInteger(value.branchChoice) && value.branchChoice >= 0 && value.branchChoice < (caseProBranchesFor(caseId).find((branch) => branch.id === value.branchPath)?.options.length || 0) ? value.branchChoice : null
+        branchChoice: Number.isInteger(value.branchChoice) && value.branchChoice >= 0 && value.branchChoice < (caseProBranchesFor(caseId).find((branch) => branch.id === value.branchPath)?.options.length || 0) ? value.branchChoice : null,
+        rolePlayDraft: String(value.rolePlayDraft || '').slice(0, CASE_PRO_MAX_LENGTH)
       };
-      if (data.answers.some((answer) => answer.trim()) || data.documentDraft.trim() || data.branchPath) localStorage.setItem(key, JSON.stringify(data));
+      if (data.answers.some((answer) => answer.trim()) || data.documentDraft.trim() || data.branchPath || data.rolePlayDraft.trim()) localStorage.setItem(key, JSON.stringify(data));
       else localStorage.removeItem(key);
       return true;
     } catch (_) { return false; }
@@ -1812,6 +1865,7 @@
     const caseDraft = readCaseDraft(current.id);
     const casePro = readCasePro(current.id);
     const caseProBranches = caseProBranchesFor(current.id);
+    const caseProRolePlay = caseProRolePlayFor(current.id);
 
     const currentTitle = localizeCase(current.title, current, 'title');
     const currentDescription = localizeCase(current.desc, current, 'desc');
@@ -1893,6 +1947,21 @@
         <textarea id="caseProDocumentDraft" maxlength="${CASE_PRO_DOC_MAX_LENGTH}" rows="8" aria-describedby="caseProDocumentStatus" placeholder="${L('Кейс / версия источника:\nФакты:\nВопрос и правило:\nЧто нужно проверить:\nНедостающие сведения и предел вывода:','Кейс / дереккөз нұсқасы:\nФактілер:\nМәселе мен норма:\nНені тексеру керек:\nЖетіспейтін мәліметтер мен қорытынды шегі:','Case / source version:\nFacts:\nIssue and rule:\nWhat to verify:\nMissing information and limits:')}">${escapeHtml(casePro.documentDraft)}</textarea>
         <p id="caseProDocumentStatus" class="case-pro-status" role="status" aria-live="polite">${L('Черновик сохраняется только в этом браузере.','Черновик тек осы браузерде сақталады.','Draft is saved only in this browser.')}</p>
         <button type="button" class="btn btn-outline btn-sm" id="caseProDocumentClear" ${casePro.documentDraft ? '' : 'hidden'}>${L('Очистить документный черновик','Құжат черновигін тазарту','Clear document draft')}</button>
+      </details>
+      <details class="case-pro-roleplay" id="caseProRolePlayPanel" ${casePro.rolePlayDraft ? 'open' : ''}>
+        <summary><strong>${L('Ролевая практика','Рөлдік жаттығу','Role-play practice')}</strong> · ${L('Ответьте участнику учебной ситуации','Оқу жағдайына қатысушыға жауап беріңіз','Respond to a participant in the learning scenario')}</summary>
+        <p>${L('Все реплики вымышлены. Вы выступаете в роли учебного помощника: задайте нейтральный вопрос, отделите факты от предположений и назовите, что нужно проверить. Это не консультация; текст не отправляется. Не вводите ИИН и конфиденциальные сведения.','Барлық сөздер ойдан шығарылған. Сіз оқу көмекшісі рөліндесіз: бейтарап сұрақ қойып, фактілерді болжамдардан бөліп, нені тексеру керегін атаңыз. Бұл кеңес емес; мәтін жіберілмейді. ЖСН және құпия мәліметтерді енгізбеңіз.','All dialogue is fictional. You are a learning peer: ask a neutral question, separate facts from assumptions, and say what needs verification. This is not advice; nothing is sent. Do not enter IIN or confidential information.')}</p>
+        <div class="case-pro-roleplay-turn"><strong>${L('Собеседник','Әңгімелесуші','Other participant')}</strong><blockquote>${escapeHtml(state.lang === 'kk' ? caseProRolePlay.counterpart.kk : state.lang === 'en' ? caseProRolePlay.counterpart.en : caseProRolePlay.counterpart.ru)}</blockquote></div>
+        <label class="case-pro-label" for="caseProRolePlayDraft">${L('Ваш ответ в учебной роли','Оқу рөліндегі жауабыңыз','Your response in the learning role')}</label>
+        <textarea id="caseProRolePlayDraft" maxlength="${CASE_PRO_MAX_LENGTH}" rows="4" aria-describedby="caseProRolePlayStatus" placeholder="${L('Напишите нейтральный ответ и укажите, что нужно уточнить…','Бейтарап жауап жазып, нені нақтылау керегін көрсетіңіз…','Write a neutral response and say what needs clarification…')}">${escapeHtml(casePro.rolePlayDraft)}</textarea>
+        <p id="caseProRolePlayStatus" class="case-pro-status" role="status" aria-live="polite">${casePro.rolePlayDraft ? L('Ответ сохранён только в этом браузере.','Жауап тек осы браузерде сақталды.','Response saved only in this browser.') : L('Автосохранение в этом браузере.','Осы браузерде автоматты сақталады.','Autosaved in this browser.')}</p>
+        <section class="case-pro-roleplay-followup" id="caseProRolePlayFollowup" ${casePro.rolePlayDraft.trim() ? '' : 'hidden'} aria-live="polite"><strong>${L('Собеседник отвечает','Әңгімелесуші жауап береді','Other participant replies')}</strong><p>${escapeHtml(state.lang === 'kk' ? caseProRolePlay.followUp.kk : state.lang === 'en' ? caseProRolePlay.followUp.en : caseProRolePlay.followUp.ru)}</p></section>
+        <ul class="case-pro-roleplay-checklist">
+          <li>${L('Назовите подтверждённые факты отдельно от предположений.','Расталған фактілерді болжамдардан бөлек атаңыз.','State verified facts separately from assumptions.')}</li>
+          <li>${L('Попросите недостающие сведения и проверьте актуальный официальный источник.','Жетіспейтін мәліметтерді сұрап, қолданыстағы ресми дереккөзді тексеріңіз.','Ask for missing information and check the current official source.')}</li>
+          <li>${L('Не обещайте исход и не передавайте настоящие персональные данные.','Нәтижеге уәде бермеңіз және нақты дербес деректерді бермеңіз.','Do not promise an outcome or share real personal data.')}</li>
+        </ul>
+        <button type="button" class="btn btn-outline btn-sm" id="caseProRolePlayClear" ${casePro.rolePlayDraft.trim() ? '' : 'hidden'}>${L('Очистить ответ','Жауапты тазарту','Clear response')}</button>
       </details>
       ${caseProBranches.length ? `
       <details class="case-pro-branch" id="caseProBranchPanel" ${casePro.branchPath ? 'open' : ''}>
@@ -2010,6 +2079,28 @@
       documentDraftClear.hidden = true;
       documentDraftStatus.textContent = saved
         ? L('Черновик очищен.','Черновик тазартылды.','Draft cleared.')
+        : L('Не удалось сохранить изменение.','Өзгерісті сақтау мүмкін болмады.','Could not save the change.');
+    };
+    const rolePlayInput = document.getElementById('caseProRolePlayDraft');
+    const rolePlayStatus = document.getElementById('caseProRolePlayStatus');
+    const rolePlayFollowup = document.getElementById('caseProRolePlayFollowup');
+    const rolePlayClear = document.getElementById('caseProRolePlayClear');
+    if (rolePlayInput && rolePlayStatus) rolePlayInput.addEventListener('input', () => {
+      casePro.rolePlayDraft = rolePlayInput.value.slice(0, CASE_PRO_MAX_LENGTH);
+      rolePlayStatus.textContent = persistCasePro()
+        ? L('Ответ сохранён только в этом браузере.','Жауап тек осы браузерде сақталды.','Response saved only in this browser.')
+        : L('Не удалось сохранить. Скопируйте текст, чтобы не потерять его.','Сақтау мүмкін болмады. Мәтінді жоғалтпау үшін көшіріп алыңыз.','Could not save. Copy the text to avoid losing it.');
+      if (rolePlayFollowup) rolePlayFollowup.hidden = !casePro.rolePlayDraft.trim();
+      if (rolePlayClear) rolePlayClear.hidden = !casePro.rolePlayDraft.trim();
+    });
+    if (rolePlayClear && rolePlayInput && rolePlayStatus) rolePlayClear.onclick = () => {
+      casePro.rolePlayDraft = '';
+      const saved = persistCasePro();
+      rolePlayInput.value = '';
+      rolePlayClear.hidden = true;
+      if (rolePlayFollowup) rolePlayFollowup.hidden = true;
+      rolePlayStatus.textContent = saved
+        ? L('Ответ очищен.','Жауап тазартылды.','Response cleared.')
         : L('Не удалось сохранить изменение.','Өзгерісті сақтау мүмкін болмады.','Could not save the change.');
     };
     const caseProBranchPanel = document.getElementById('caseProBranchPanel');

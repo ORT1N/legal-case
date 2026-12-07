@@ -48,6 +48,17 @@
 .case-pro-branch-option.is-correct{border-color:#198754;background:rgba(25,135,84,.12)}
 .case-pro-branch-option.is-wrong{border-color:#b42318;background:rgba(180,35,24,.1)}
 .case-pro-branch button:focus-visible{outline:3px solid #e7bc56;outline-offset:2px}
+.case-pro-roleplay{margin:16px 0;padding:16px;border:1px solid #a58a50;border-radius:14px;background:linear-gradient(145deg,rgba(196,157,63,.06),var(--surface))}
+.case-pro-roleplay>summary{cursor:pointer;font-weight:750;color:var(--ink);padding:4px 0}
+.case-pro-roleplay>p,.case-pro-roleplay-turn,.case-pro-roleplay-followup,.case-pro-roleplay-checklist{color:var(--ink-muted);font-size:13px;line-height:1.6}
+.case-pro-roleplay blockquote{margin:8px 0 14px;padding:10px 14px;border-inline-start:3px solid #c49d3f;background:rgba(196,157,63,.08);color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.case-pro-roleplay textarea{box-sizing:border-box;width:100%;min-height:108px;resize:vertical;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg-dark);color:var(--ink);font:inherit;line-height:1.55}
+.case-pro-roleplay button{min-height:44px}
+.case-pro-roleplay-followup{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg-dark)}
+.case-pro-roleplay-followup p{margin:6px 0 0;color:var(--ink)}
+.case-pro-roleplay-followup[hidden],.case-pro-roleplay button[hidden]{display:none!important}
+.case-pro-roleplay button:focus-visible{outline:3px solid #e7bc56;outline-offset:2px}
+.case-pro-roleplay-checklist{padding-inline-start:22px}
 .case-filter-note{grid-column:1/-1;margin:0;color:var(--ink-muted);font-size:.82rem;line-height:1.45}
 .case-explorer-metadata{display:flex;flex-wrap:wrap;gap:6px;color:var(--ink-muted);font-size:.78rem;line-height:1.35}
 .case-explorer-metadata span{padding:4px 8px;border:1px solid var(--line);border-radius:999px;background:var(--bg-dark)}
@@ -242,7 +253,7 @@
   <script src="glossary.js?v=5.0"></script>
 <script src="cloud-config.js?v=production-1"></script>
 <script src="case-publication-client.js?v=1"></script>
-<script src="app.js?v=global-redesign-38-case-format-filters"></script>
+<script src="app.js?v=global-redesign-39-case-pro-roleplay"></script>
 <script>
 (()=>{const b=document.body;try{b.classList.toggle('clean-light',localStorage.getItem('lc_clean_theme')==='light')}catch(e){}document.getElementById('cleanTheme').onclick=()=>{b.classList.toggle('clean-light');try{localStorage.setItem('lc_clean_theme',b.classList.contains('clean-light')?'light':'dark')}catch(e){}};document.getElementById('cleanFull').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await b.requestFullscreen()}catch(e){}}})();
 </script><script src="legal-icons.js?v=icons-1"></script>

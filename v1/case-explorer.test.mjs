@@ -69,7 +69,7 @@ test('trainer drafts recover per local profile without leaving the browser', () 
   assert.match(app, /Сохраняется только в этом браузере\. Не вводите ИИН и конфиденциальные данные\./);
   assert.match(app, /caseDraftStorageKey\(caseId, true\)/);
   assert.doesNotMatch(app.slice(app.indexOf('function readCaseDraft(caseId)'), app.indexOf('function bookmarkKey()')), /fetch\(|supabase|cloud|email|iin/i);
-  assert.match(page, /app\.js\?v=global-redesign-38-case-format-filters/);
-  assert.match(worker, /legal-case-learning-shell-v150/);
-  assert.match(worker, /app\.js\?v=global-redesign-38-case-format-filters/);
+  assert.match(page, /app\.js\?v=global-redesign-39-case-pro-roleplay/);
+  assert.match(worker, /legal-case-learning-shell-v151/);
+  assert.match(worker, /app\.js\?v=global-redesign-39-case-pro-roleplay/);
 });
