@@ -22,9 +22,9 @@ test('CASE PRO provides a localized five-step analysis without replacing learner
   assert.match(workspace, /escapeHtml\(casePro\.answers\[index\]\)/);
   assert.match(workspace, /Не вводите ИИН или конфиденциальные сведения/);
   assert.doesNotMatch(workspace.slice(workspace.indexOf('const caseProInput'), workspace.indexOf('const hintBtn')), /fetch\(|supabase|saveProgress\(|saveCaseStats\(/i);
-  assert.match(page, /app\.js\?v=global-redesign-38-case-format-filters/);
-  assert.match(worker, /app\.js\?v=global-redesign-38-case-format-filters/);
-  assert.match(worker, /legal-case-learning-shell-v150/);
+  assert.match(page, /app\.js\?v=global-redesign-39-case-pro-roleplay/);
+  assert.match(worker, /app\.js\?v=global-redesign-39-case-pro-roleplay/);
+  assert.match(worker, /legal-case-learning-shell-v151/);
   assert.match(page, /case-pro-panel/);
 });
 
@@ -61,6 +61,53 @@ test('the generic case memo is localized for all cases and keeps its draft in th
   assert.match(app, /url\.hostname !== 'adilet\.zan\.kz'/);
   assert.match(app, /Официальный текст кодекса \(англ\.\)/);
   assert.match(page, /\.case-pro-document/);
+});
+
+test('CASE PRO role-play supplies localized fictional dialogue for current and general cases', () => {
+  const app = read('app.js');
+  const page = read('cases.html');
+  const worker = read('sw.js');
+  const start = app.indexOf('const CASE_PRO_ROLEPLAY_DEFAULT = {');
+  const end = app.indexOf('const EXAM_SESSION_KEY', start);
+  const sandbox = {};
+  vm.runInNewContext(`${app.slice(start, end)}\nglobalThis.roleplays = CASE_PRO_ROLEPLAYS_BY_CASE; globalThis.roleplayFor = caseProRolePlayFor;`, sandbox);
+
+  for (const caseId of ['lc-1', 'lc-2', 'lc-3', 'other']) {
+    const entry = sandbox.roleplayFor(caseId);
+    for (const field of ['counterpart', 'followUp']) assert.deepEqual(Object.keys(entry[field]).sort(), ['en', 'kk', 'ru']);
+  }
+  assert.ok(sandbox.roleplayFor('lc-1').counterpart.ru.includes('Работодатель'));
+  assert.ok(sandbox.roleplayFor('lc-2').counterpart.en.includes('trial shift'));
+  assert.ok(sandbox.roleplayFor('lc-3').counterpart.kk.toLowerCase().includes('сатушы'));
+  assert.equal(sandbox.roleplayFor('other'), sandbox.roleplays.__default__ || sandbox.roleplayFor('unknown'));
+
+  const workspace = app.slice(app.indexOf('function renderWorkspace()'), app.indexOf('function updateScoreDisplay()'));
+  const handlers = workspace.slice(workspace.indexOf('const rolePlayInput'), workspace.indexOf('const caseProBranchPanel'));
+  assert.match(workspace, /id="caseProRolePlayPanel"/);
+  assert.match(workspace, /id="caseProRolePlayDraft"/);
+  assert.match(workspace, /id="caseProRolePlayFollowup"/);
+  assert.match(workspace, /escapeHtml\(casePro\.rolePlayDraft\)/);
+  assert.match(app, /CASE_PRO_ROLEPLAY_DEFAULT/);
+  assert.match(handlers, /casePro\.rolePlayDraft = rolePlayInput\.value\.slice\(0, CASE_PRO_MAX_LENGTH\)/);
+  assert.match(handlers, /rolePlayFollowup\.hidden = !casePro\.rolePlayDraft\.trim\(\)/);
+  assert.match(handlers, /casePro\.rolePlayDraft = ''/);
+  assert.doesNotMatch(handlers, /fetch\(|supabase|saveProgress\(|saveCaseStats\(|sendBeacon/i);
+  assert.match(page, /case-pro-roleplay/);
+  assert.match(page, /\.case-pro-roleplay button\{min-height:44px\}/);
+  assert.match(page, /app\.js\?v=global-redesign-39-case-pro-roleplay/);
+  assert.match(worker, /legal-case-learning-shell-v151/);
+  assert.match(worker, /app\.js\?v=global-redesign-39-case-pro-roleplay/);
+});
+
+test('role-play draft extends only the existing local CASE PRO record and is bounded', () => {
+  const app = read('app.js');
+  const storage = app.slice(app.indexOf('function readCasePro(caseId)'), app.indexOf('function clearCasePro(caseId)'));
+  assert.match(storage, /rolePlayDraft: typeof saved\.rolePlayDraft === 'string' \? saved\.rolePlayDraft\.slice\(0, CASE_PRO_MAX_LENGTH\) : ''/);
+  assert.match(storage, /rolePlayDraft: String\(value\.rolePlayDraft \|\| ''\)\.slice\(0, CASE_PRO_MAX_LENGTH\)/);
+  assert.match(storage, /data\.branchPath \|\| data\.rolePlayDraft\.trim\(\)/);
+  assert.match(storage, /version: 1/);
+  assert.match(app, /function writeCasePro\(caseId, value\)/);
+  assert.doesNotMatch(storage, /sessionStorage|supabase|fetch\(/i);
 });
 
 test('the branching wage-delay exercise keeps fictional paths and choices local without changing official progress', () => {

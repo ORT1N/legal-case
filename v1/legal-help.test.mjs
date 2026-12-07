@@ -40,8 +40,8 @@ test('answers use native keyboard-operable disclosure and preserve text-safe ren
 });
 
 test('the offline shell caches the updated FAQ code and styles', () => {
-  assert.match(worker, /legal-case-learning-shell-v150/);
-  assert.match(worker, /app\.js\?v=global-redesign-38-case-format-filters/);
+  assert.match(worker, /legal-case-learning-shell-v151/);
+  assert.match(worker, /app\.js\?v=global-redesign-39-case-pro-roleplay/);
   assert.match(worker, /legal-help-data\.js\?v=1/);
   assert.match(worker, /legal-help\.js\?v=3/);
   assert.match(worker, /legal-help\.css\?v=2/);
