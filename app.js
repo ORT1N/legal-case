@@ -2052,12 +2052,9 @@
     if (caseProNext && casePro.step < CASE_PRO_STEPS.length - 1) caseProNext.onclick = () => { casePro.answers[casePro.step] = caseProInput?.value || ''; casePro.step += 1; persistCasePro(); renderWorkspace(); document.getElementById('caseProAnswer')?.focus(); };
     const caseProClear = document.getElementById('caseProClear');
     if (caseProClear) caseProClear.onclick = () => {
-      clearCasePro(current.id);
       casePro.answers = Array(CASE_PRO_STEPS.length).fill('');
       casePro.step = 0;
-      casePro.documentDraft = '';
-      casePro.branchPath = '';
-      casePro.branchChoice = null;
+      persistCasePro();
       renderWorkspace();
       document.getElementById('caseProPanel')?.setAttribute('open', '');
       document.getElementById('caseProAnswer')?.focus();

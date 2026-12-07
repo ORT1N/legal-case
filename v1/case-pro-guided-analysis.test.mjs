@@ -110,6 +110,49 @@ test('role-play draft extends only the existing local CASE PRO record and is bou
   assert.doesNotMatch(storage, /sessionStorage|supabase|fetch\(/i);
 });
 
+test('clearing guided analysis preserves the independent document, branch, and role-play drafts', () => {
+  const app = read('app.js');
+  const workspace = app.slice(app.indexOf('function renderWorkspace()'), app.indexOf('function updateScoreDisplay()'));
+  const start = workspace.indexOf('const caseProClear = document.getElementById');
+  const end = workspace.indexOf('const documentDraftInput', start);
+  const steps = [1, 2, 3, 4, 5].map(String);
+  const casePro = {
+    answers: ['one', 'two', 'three', 'four', 'five'],
+    step: 3,
+    documentDraft: 'keep document',
+    branchPath: 'payment-claimed',
+    branchChoice: 1,
+    rolePlayDraft: 'keep role-play'
+  };
+  let saved = false;
+  let rendered = false;
+  const nodes = {
+    caseProClear: { onclick: null },
+    caseProPanel: { setAttribute() {} },
+    caseProAnswer: { focus() {} }
+  };
+  const sandbox = {
+    CASE_PRO_STEPS: steps,
+    casePro,
+    current: { id: 'lc-1' },
+    document: { getElementById: (id) => nodes[id] || null },
+    persistCasePro: () => { saved = true; return true; },
+    renderWorkspace: () => { rendered = true; }
+  };
+
+  vm.runInNewContext(workspace.slice(start, end), sandbox);
+  nodes.caseProClear.onclick();
+
+  assert.deepEqual(Array.from(casePro.answers), ['', '', '', '', '']);
+  assert.equal(casePro.step, 0);
+  assert.equal(casePro.documentDraft, 'keep document');
+  assert.equal(casePro.branchPath, 'payment-claimed');
+  assert.equal(casePro.branchChoice, 1);
+  assert.equal(casePro.rolePlayDraft, 'keep role-play');
+  assert.equal(saved, true);
+  assert.equal(rendered, true);
+});
+
 test('the branching wage-delay exercise keeps fictional paths and choices local without changing official progress', () => {
   const app = read('app.js');
   const page = read('cases.html');
