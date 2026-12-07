@@ -1,5 +1,9 @@
 ## Current verified release and remaining delivery limits — 7 December 2026
 
+### LEGAL ACADEMY lesson heading wrap fix — deployed (PR #490; 7 December 2026)
+
+The Academy lesson title now has explicit full-width sizing and safe wrapping so long titles cannot collapse into a narrow, letter-by-letter column. The page and offline service-worker shell reference stylesheet `v1.1.12`. The focused Academy layout tests pass, the full local suite passes 460/460, and the PR's three GitHub workflows passed after updating the workflow's stylesheet-version assertion. PR #490 merged as `605a4ba6c87ebd00479b1a8ccea6c6dbc16760db`; post-merge LEGAL CASE v1 validation and LEGAL ADMIN safety checks passed. Live Pages `build-info.json` reports that revision; the Academy page, stylesheet, and service worker return HTTP 200 and contain the new asset markers. No database, account, learner progress, or browser-stored learning data changed.
+
 ### HOMEPAGE CONTROL — production release and follow-up (7 December 2026)
 
 The protected `homepage-control` module now edits the order and visibility of all 24 homepage blocks, with Kazakh, Russian, and English labels. Site defaults are separate from each visitor's device-local preferences; the case catalog and Academy cannot be hidden. Saves use a revision check and produce an admin audit event. The public page reads only the published configuration through a narrow read-only view; direct table writes are denied, while administrator changes require the existing authenticated account, AAL2, active session, and `homepage-control` grant. A reversible migration adds the default configuration and audit tables without touching accounts, grants, cases, or learner progress.
