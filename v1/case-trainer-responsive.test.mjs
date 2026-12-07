@@ -10,7 +10,7 @@ test('case trainer responsive layer is linked and included in the offline shell'
   const styles = read('trainer-responsive.css');
   const worker = read('sw.js');
   assert.match(page, /trainer-responsive\.css\?v=1/);
-  assert.match(worker, /legal-case-learning-shell-v158/);
+  assert.match(worker, /legal-case-learning-shell-v159/);
   assert.match(worker, /trainer-responsive\.css\?v=1/);
   assert.match(styles, /grid-template-columns:\s*repeat\(auto-fit, minmax\(min\(100%, 260px\), 1fr\)\)/);
   assert.match(styles, /@media \(max-width: 680px\)/);

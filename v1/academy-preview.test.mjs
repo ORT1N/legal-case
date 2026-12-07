@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { LESSON_GUIDES, renderLessonGuide } from '../academy-lesson-guide.mjs';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
@@ -30,7 +31,7 @@ test('academy explains local-by-default practice history and account sync in all
 test('academy uses verified English case translations when a published case has them', () => {
   const html = read('academy-preview.html');
   const script = read('academy-preview.js');
-  assert.ok(html.indexOf('case-translations.en.js?v=25') < html.indexOf('academy-preview.js?v=v1.5.1'));
+  assert.ok(html.indexOf('case-translations.en.js?v=25') < html.indexOf('academy-preview.js?v=v1.5.2'));
   assert.match(script, /function caseField\(obj,item=null,field=''/);
   assert.match(script, /caseField\(current\.title,current,'title'\)/);
   assert.match(script, /caseField\(current\.desc,current,'desc'\)/);
@@ -42,4 +43,31 @@ test('academy uses verified English case translations when a published case has 
   assert.doesNotMatch(script, /English case texts are being added after legal review/);
   assert.doesNotMatch(script, /Ағылшын тіліндегі интерфейс дайындалуда/);
   assert.doesNotMatch(script, /Английский интерфейс готовится/);
+});
+
+test('academy lesson guide covers five reasoning steps in Kazakh, Russian, and English without persistence', () => {
+  assert.deepEqual(Object.keys(LESSON_GUIDES), ['kk', 'ru', 'en']);
+  for (const guide of Object.values(LESSON_GUIDES)) {
+    assert.equal(guide.steps.length, 5);
+    assert.ok(guide.note.length > 40);
+    assert.ok(guide.steps.every((step) => step.length > 25));
+  }
+  const html = read('academy-preview.html');
+  const script = read('academy-preview.js');
+  const worker = read('sw.js');
+  const moduleSource = read('academy-lesson-guide.mjs');
+  assert.match(html, /<details id="lessonGuide"[\s\S]*?<summary id="lessonGuideTitle"><\/summary>[\s\S]*?<ol id="lessonGuideSteps"><\/ol>[\s\S]*?<\/details>/);
+  assert.match(html, /academy-preview\.css\?v=v1\.1\.14/);
+  assert.match(html, /academy-preview\.js\?v=v1\.5\.2/);
+  assert.match(worker, /academy-lesson-guide\.mjs/);
+  assert.match(script, /renderLessonGuide\(document,lang\)/);
+  assert.doesNotMatch(moduleSource, /localStorage|sessionStorage|fetch\(/);
+  for (const language of ['kk', 'ru', 'en']) {
+    const elements = Object.fromEntries(['lessonGuide', 'lessonGuideTitle', 'lessonGuideNote', 'lessonGuideSteps'].map((id) => [id, { children: [], replaceChildren() { this.children = []; }, append(item) { this.children.push(item); } }]));
+    const document = { getElementById: (id) => elements[id] || null, createElement: () => ({ textContent: '' }) };
+    assert.equal(renderLessonGuide(document, language), true);
+    assert.equal(elements.lessonGuideTitle.textContent, LESSON_GUIDES[language].title);
+    assert.equal(elements.lessonGuideSteps.children.length, 5);
+    assert.deepEqual(elements.lessonGuideSteps.children.map((item) => item.textContent), LESSON_GUIDES[language].steps);
+  }
 });

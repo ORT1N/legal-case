@@ -33,7 +33,7 @@ test('academy mobile navigation avoids duplicate routes and keeps search availab
   assert.match(academyStyles, /\.academy-page \.academy-nav \.lc-search-trigger\{width:auto;flex:0 0 auto;min-width:max-content;white-space:nowrap/);
   assert.match(academyStyles, /@media\(max-width:620px\)\{\.academy-page \.academy-nav\{[^}]*overflow:visible[^}]*scrollbar-width:none[^}]*\}\.academy-page \.academy-nav a\{display:none\}/);
   assert.match(academyStyles, /@media\(max-width:360px\)\{\.academy-page \.academy-actions\.header-actions\{[^}]*flex:1 1 100%[^}]*max-width:100%/);
-  assert.match(academy, /academy-preview\.css\?v=v1\.1\.13/);
+  assert.match(academy, /academy-preview\.css\?v=v1\.1\.14/);
   assert.match(academy, /visual\.js\?v=design-system-10/);
 });
 

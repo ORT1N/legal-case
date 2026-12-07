@@ -1,4 +1,5 @@
 import { academyProgressKey, academyScopeFor, hasLegacyAcademyProgress, hasMigratedLegacyAcademyProgress, migrateLegacyAcademyProgress, mergeAcademyProgress, readAcademyProgress, storedCloudUserId } from './academy-local-progress-core.mjs';
+import { renderLessonGuide } from './academy-lesson-guide.mjs';
 import { mergeAcademyAnswers } from './academy-answer-sync-core.mjs';
 import { clearActiveAcademyExam, readActiveAcademyExam, writeActiveAcademyExam } from './academy-active-exam-core.mjs';
 (()=>{'use strict';
@@ -75,7 +76,8 @@ function renderCourse(){
  const list=casesFor(category),c=categoryData(category),rec=recordFor(category),done=rec.done.filter(id=>list.some(x=>x.id===id)).length,pct=list.length?Math.round(done*100/list.length):0;
  setText('courseHeading',catName(c));setText('courseMeta',done+' / '+list.length+' '+t('lessons')+' · '+pct+'%');$('courseProgress').value=pct;
  const current=list[Math.min(lessonIndex,Math.max(0,list.length-1))];
- if(!current){setText('lessonTitle',t('examEmpty'));setText('lessonDesc','');setText('lessonLaw','');$('lessonChoices').replaceChildren();return}
+ if(!current){setText('lessonTitle',t('examEmpty'));setText('lessonDesc','');setText('lessonLaw','');$('lessonGuide').hidden=true;$('lessonChoices').replaceChildren();return}
+ $('lessonGuide').hidden=false;renderLessonGuide(document,lang);
  setText('lessonBadge',t('lesson'));setText('lessonNumber',(lessonIndex+1)+' / '+list.length);setText('lessonTitle',caseField(current.title,current,'title'));setText('lessonDesc',caseField(current.desc,current,'desc'));setText('lessonLaw',caseField(current.law,current,'law'));
  const choices=$('lessonChoices');choices.replaceChildren();const options=caseField(current.options,current,'options')||[];
  options.forEach((option,index)=>{const b=document.createElement('button');b.type='button';b.className='academy-choice';b.textContent=option;if(lessonAnswered){b.disabled=true;if(index===current.correct)b.dataset.result='correct';else if(index===lessonAnswer)b.dataset.result='wrong'}else b.onclick=()=>answerLesson(current,index);choices.append(b)});
