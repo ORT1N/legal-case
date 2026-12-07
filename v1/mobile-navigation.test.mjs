@@ -23,7 +23,7 @@ test('mobile homepage navigation stays available and supports keyboard and outsi
   assert.match(read('index.html'), /id="statBranches">16</);
 });
 
-test('academy responsive navigation avoids duplicate routes and keeps search scrollable', () => {
+test('academy mobile navigation avoids duplicate routes and keeps search available without a horizontal bar', () => {
   const academy = read('academy-preview.html');
   const academyStyles = read('academy-preview.css');
   const visual = read('visual.js');
@@ -31,8 +31,9 @@ test('academy responsive navigation avoids duplicate routes and keeps search scr
   assert.match(visual, /hasNavPath\('legal-code\.html'\)/);
   assert.match(academyStyles, /@media\(max-width:1280px\)\{\.academy-header\{flex-wrap:wrap\}\.academy-nav\{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto/);
   assert.match(academyStyles, /\.academy-page \.academy-nav \.lc-search-trigger\{width:auto;flex:0 0 auto;min-width:max-content;white-space:nowrap/);
+  assert.match(academyStyles, /@media\(max-width:620px\)\{\.academy-page \.academy-nav\{[^}]*overflow:visible[^}]*scrollbar-width:none[^}]*\}\.academy-page \.academy-nav a\{display:none\}/);
   assert.match(academyStyles, /@media\(max-width:360px\)\{\.academy-page \.academy-actions\.header-actions\{[^}]*flex:1 1 100%[^}]*max-width:100%/);
-  assert.match(academy, /academy-preview\.css\?v=v1\.1\.12/);
+  assert.match(academy, /academy-preview\.css\?v=v1\.1\.13/);
   assert.match(academy, /visual\.js\?v=design-system-10/);
 });
 
