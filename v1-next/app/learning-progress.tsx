@@ -52,16 +52,43 @@ function LearningWorkspace({module, item, maximum, children, status, session, re
     setNotice(null);
     setBusy(true);
     try {
+      let expectedUpdatedAt: string | null = null;
+      if (save) {
+        const lookup = await fetch('/api/progress?' + new URLSearchParams({module, item}), {
+          headers, cache: 'no-store', signal: controller.signal,
+        });
+        if (controller.signal.aborted) return;
+        if (lookup.status === 401 || lookup.status === 403) {
+          setNotice('sessionExpired');
+          return;
+        }
+        if (!lookup.ok) {
+          setNotice('saveFailed');
+          return;
+        }
+        const rows = await lookup.json();
+        if (controller.signal.aborted || revision.current !== before) return;
+        const current = rows[0];
+        expectedUpdatedAt = current?.updated_at ?? null;
+        if (current && current.position !== position &&
+            !window.confirm(t.confirmOverwrite)) return;
+        if (current && current.position === position) {
+          setNotice('saved');
+          return;
+        }
+      }
       const response = await fetch(save ? '/api/progress' : '/api/progress?' + new URLSearchParams({module, item}), {
         method: save ? 'POST' : 'GET',
         headers: save ? {...headers, 'Content-Type': 'application/json'} : headers,
-        body: save ? JSON.stringify({module, item, position}) : undefined,
+        body: save ? JSON.stringify({module, item, position, expectedUpdatedAt}) : undefined,
         cache: 'no-store',
         signal: controller.signal,
       });
       if (controller.signal.aborted) return;
       if (response.status === 401 || response.status === 403) {
         setNotice('sessionExpired');
+      } else if (response.status === 409) {
+        setNotice('progressConflict');
       } else if (!response.ok) {
         setNotice(failure);
       } else if (save) {
