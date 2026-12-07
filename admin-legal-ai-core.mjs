@@ -29,7 +29,7 @@ export function summarizeLegalAiControl({ pages = {}, client = '', server = '', 
   const userAuth = /withSupabase\(\{ auth: "user" \}/.test(server)
     && /context\.userClaims\?\.sub/.test(server);
   const boundedAndGuarded = /raw\.length > 5000/.test(server)
-    && server.indexOf('validateLegalAiQuestion(body.question)') > server.indexOf('body.action !== "ask"')
+    && server.indexOf('validateLegalAiQuestion(body.question)') > Math.max(server.indexOf('body.action !== "ask"'), server.indexOf("body.action !== 'ask'"))
     && server.indexOf('validateLegalAiQuestion(body.question)') < server.indexOf('https://api.openai.com/v1/responses')
     && /LEGAL_AI_WEB_SEARCH_ENABLED/.test(server)
     && /isOfficialSourceSearchEnabled\(/.test(server)
@@ -46,9 +46,9 @@ export function summarizeLegalAiControl({ pages = {}, client = '', server = '', 
   const boundedOutput = /max_output_tokens:\s*400/.test(core)
     && /upstreamTimeout = setTimeout\(\(\) => upstreamController\.abort\(\), 25_000\)/.test(server);
   const abortPropagation = /signal:controller\.signal/.test(client)
-    && /request\.signal\.addEventListener\("abort", abortUpstream/.test(server)
+    && /request\.signal\.addEventListener\(["']abort["'], abortUpstream/.test(server)
     && /signal: upstreamController\.signal/.test(server)
-    && /request\.signal\.removeEventListener\("abort", abortUpstream\)/.test(server);
+    && /request\.signal\.removeEventListener\(["']abort["'], abortUpstream\)/.test(server);
   const checks = [
     { id:'notices', passed:Object.values(noticeLocales).every(Boolean), value:`${Object.values(noticeLocales).filter(Boolean).length}/${LOCALES.length}` },
     { id:'consent', passed:Object.values(consentLocales).every(Boolean), value:`${Object.values(consentLocales).filter(Boolean).length}/${LOCALES.length}` },

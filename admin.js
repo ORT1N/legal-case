@@ -1968,7 +1968,7 @@
 
   let legalAiReviewBackFocus = null;
   let summarizeLegalAiControl = null;
-  const legalAiReviewSourceNames = new Set(['legal-ai-kk.html','legal-ai-ru.html','legal-ai-en.html','legal-ai-client.js','supabase/functions/legal-ai/index.ts','supabase/functions/legal-ai/_shared/legal-ai-core.mjs']);
+  const legalAiReviewSourceNames = new Set(['legal-ai-kk.html','legal-ai-ru.html','legal-ai-en.html','legal-ai-client.js','supabase/functions/legal-ai/index.ts','supabase/functions/legal-ai/_shared/legal-ai-handler.mjs','supabase/functions/legal-ai/_shared/legal-ai-core.mjs']);
   async function fetchLegalAiReviewSource(path) {
     if (!legalAiReviewSourceNames.has(path)) throw new Error('path');
     const url = new URL(path, location.href);
@@ -2001,7 +2001,8 @@
     try {
       const { data, error } = await client.rpc('lc_my_admin_modules');
       if (error || !Array.isArray(data) || !data.some(module => module.slug === 'legal-ai-control')) throw new Error('permission');
-      const [kk, ru, en, clientSource, server, core] = await Promise.all(['legal-ai-kk.html','legal-ai-ru.html','legal-ai-en.html','legal-ai-client.js','supabase/functions/legal-ai/index.ts','supabase/functions/legal-ai/_shared/legal-ai-core.mjs'].map(fetchLegalAiReviewSource));
+      const [kk, ru, en, clientSource, serverEntry, serverHandler, core] = await Promise.all(['legal-ai-kk.html','legal-ai-ru.html','legal-ai-en.html','legal-ai-client.js','supabase/functions/legal-ai/index.ts','supabase/functions/legal-ai/_shared/legal-ai-handler.mjs','supabase/functions/legal-ai/_shared/legal-ai-core.mjs'].map(fetchLegalAiReviewSource));
+      const server = `${serverEntry}\n${serverHandler}`;
       if (!summarizeLegalAiControl) summarizeLegalAiControl = (await import('./admin-legal-ai-core.mjs')).summarizeLegalAiControl;
       const summary = summarizeLegalAiControl({ pages:{ kk,ru,en }, client:clientSource, server, core });
       const labels = { notices:'aiNotices', consent:'aiConsent', clientIin:'aiIin', clientAuth:'aiAuth', noBrowserKeyOrStorage:'aiClientSafety', userAuth:'aiServerAuth', boundedAndGuarded:'aiInputBounds', serverConfigured:'aiSecretGate', noAnswerStorage:'aiNoStorage', boundedOutput:'aiBudget' };
