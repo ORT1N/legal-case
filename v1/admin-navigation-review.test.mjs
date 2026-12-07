@@ -99,7 +99,7 @@ test('navigation-control is localized, rechecks server permissions, and only rea
   assert.match(script, /credentials:\s*'omit'/);
   for (const language of ['kk', 'ru', 'en']) assert.match(script, new RegExp(`Object\\.assign\\(copy\\.${language}, \\{ navigationReviewTitle:`));
   const start = script.indexOf('async function loadNavigationReview');
-  const end = script.indexOf('let designReviewBackFocus = null;', start);
+  const end = script.indexOf('let homeReviewBackFocus = null;', start);
   assert.ok(start >= 0 && end > start);
   assert.doesNotMatch(script.slice(start, end), /\.from\(|\.update\(|\.insert\(|\.delete\(/);
   assert.match(readiness, /navigation-control/);

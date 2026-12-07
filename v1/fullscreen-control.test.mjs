@@ -28,7 +28,7 @@ test('shared settings expose a localized accessible full-screen control only whe
   assert.match(styles, /\.lc-fullscreen-toggle:focus-visible/);
   assert.match(styles, /\.lc-fullscreen-toggle\[hidden\]/);
   assert.match(worker, /visual\.css\?v=global-redesign-10/);
-  assert.match(worker, /legal-case-learning-shell-v156/);
+  assert.match(worker, /legal-case-learning-shell-v157/);
 });
 
 test('every public page that loads shared settings also loads the versioned full-screen styles', () => {
