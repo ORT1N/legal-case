@@ -195,6 +195,11 @@
   const ADMIN_THEME_KEY = 'lc_admin_theme_v1';
   const ADMIN_MOTION_KEY = 'lc_admin_motion_v1';
   const ADMIN_TABLE_DENSITY_KEY = 'lc_admin_table_density_v1';
+  const MAX_ADMIN_GRANT_TERM_MS = 365 * 24 * 60 * 60 * 1000;
+  const ADMIN_GRANT_SAFETY_MARGIN_MS = 15 * 60 * 1000;
+  Object.assign(copy.kk, { roleAccessExpiryMax:'Әкімшілік қолжетімділік мерзімі 365 күннен аспауға тиіс.' });
+  Object.assign(copy.ru, { roleAccessExpiryMax:'Срок выдаваемого административного доступа не может превышать 365 дней.' });
+  Object.assign(copy.en, { roleAccessExpiryMax:'An administrator access grant can last no longer than 365 days.' });
   const views = ['loginView','mfaView','deniedView','loadingView','dashboardView'];
   let lang = 'ru';
   let client;
@@ -2426,11 +2431,12 @@
       moduleSelect.append(option);
     }
     const expiry = byId('roleAccessExpiry');
-    const defaultExpiry = new Date();
-    defaultExpiry.setFullYear(defaultExpiry.getFullYear() + 1);
+    const maxExpiry = new Date(Date.now() + MAX_ADMIN_GRANT_TERM_MS - ADMIN_GRANT_SAFETY_MARGIN_MS);
+    const defaultExpiry = new Date(maxExpiry);
     expiry.value = localDateTimeValue(defaultExpiry);
     const now = new Date();
     expiry.min = localDateTimeValue(now);
+    expiry.max = localDateTimeValue(maxExpiry);
     updateRoleAccessActionFields();
   }
   function updateRoleAccessActionFields() {
@@ -2545,8 +2551,12 @@
     let expiresAt = null;
     if (action === 'grant') {
       const date = new Date(byId('roleAccessExpiry').value);
-      if (Number.isNaN(date.getTime()) || date <= new Date()) {
-        byId('roleAccessStatus').textContent = t('roleAccessExpiryRequired');
+      const now = Date.now();
+      const maxExpiry = now + MAX_ADMIN_GRANT_TERM_MS - ADMIN_GRANT_SAFETY_MARGIN_MS;
+      if (Number.isNaN(date.getTime()) || date.getTime() <= now || date.getTime() > maxExpiry) {
+        byId('roleAccessStatus').textContent = Number.isNaN(date.getTime()) || date.getTime() <= now
+          ? t('roleAccessExpiryRequired')
+          : t('roleAccessExpiryMax');
         byId('roleAccessExpiry').focus();
         return;
       }

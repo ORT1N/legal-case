@@ -20,13 +20,13 @@
       } catch { document.documentElement.dataset.theme = 'system'; }
     })();
   </script>
-  <link rel="stylesheet" href="admin.css?v=admin-notifications-1&amp;revision=case-draft-editor-2&amp;publication=1&amp;pins=1&amp;density=1&amp;quick-search=1&amp;saved-filters=1">
+  <link rel="stylesheet" href="admin.css?v=admin-notifications-1&amp;revision=case-draft-editor-2&amp;publication=1&amp;pins=1&amp;density=1&amp;quick-search=1&amp;saved-filters=1&amp;grant-term-365d=1">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="legal-icons.js?v=icons-1"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="legal-help-data.js?v=1"></script>
   <script defer src="admin-analytics-copy.js?v=1"></script>
-  <script defer src="admin.js?v=admin-support-center-2&amp;feature-inventory=1&amp;platform-review=1&amp;moderation=1&amp;ai-runtime=1&amp;revision=backup-center-1&amp;case-export=1&amp;case-import=1&amp;case-publication=1&amp;module-copy=1&amp;pins=1&amp;density=1&amp;quick-search=1&amp;saved-filters=1"></script>
+  <script defer src="admin.js?v=admin-support-center-2&amp;feature-inventory=1&amp;platform-review=1&amp;moderation=1&amp;ai-runtime=1&amp;revision=backup-center-1&amp;case-export=1&amp;case-import=1&amp;case-publication=1&amp;module-copy=1&amp;pins=1&amp;density=1&amp;quick-search=1&amp;saved-filters=1&amp;grant-term-365d=1"></script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
@@ -589,7 +589,7 @@
             <div><label for="roleAccessAction" data-copy="roleAccessAction">Действие</label><select id="roleAccessAction" name="action"><option value="grant" data-copy="roleAccessGrant">Запросить выдачу</option><option value="revoke" data-copy="roleAccessRevoke">Запросить отзыв</option></select></div>
             <div><label for="roleAccessRole" data-copy="roleAccessRole">Роль</label><select id="roleAccessRole" name="roleName" required></select></div>
             <div><label for="roleAccessModule" data-copy="roleAccessModule">Модуль в пределах ваших прав</label><select id="roleAccessModule" name="moduleSlug" required></select></div>
-            <div id="roleAccessExpiryField"><label for="roleAccessExpiry" data-copy="roleAccessExpiry">Доступ до</label><input id="roleAccessExpiry" name="expiresAt" type="datetime-local" required></div>
+            <div id="roleAccessExpiryField"><label for="roleAccessExpiry" data-copy="roleAccessExpiry">Доступ до</label><input id="roleAccessExpiry" name="expiresAt" type="datetime-local" required><small class="field-hint" data-copy="roleAccessExpiryMax">Срок выдаваемого административного доступа не может превышать 365 дней.</small></div>
             <div><label for="roleAccessReason" data-copy="roleAccessReason">Основание</label><select id="roleAccessReason" name="reasonCode" required><option value="role_delegation" data-copy="roleReasonDelegation">Делегирование роли</option><option value="temporary_access" data-copy="roleReasonTemporary">Временный доступ</option><option value="role_change" data-copy="roleReasonChange">Изменение доступа</option></select></div>
             <label class="role-access-confirm"><input id="roleAccessIdentityConfirmed" type="checkbox" required><span data-copy="roleAccessIdentityConfirm">Я отдельно сверил(а) UUID с нужным аккаунтом. ИИН для этого не используется.</span></label>
             <button class="button primary" type="submit" data-copy="roleAccessSubmit">Отправить на независимое подтверждение</button>
