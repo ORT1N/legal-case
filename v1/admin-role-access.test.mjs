@@ -7,6 +7,7 @@ const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'
 test('role access writes use dedicated localized UI controls and delegated handlers', () => {
   const html = read('admin.html');
   const script = read('admin.js');
+  const styles = read('admin.css');
   assert.match(html, /id="roleAccessForm"/);
   assert.match(html, /id="roleAccessIdentityConfirmed" type="checkbox" required/);
   assert.match(html, /admin\.js\?v=admin-support-center-2/);
@@ -67,4 +68,21 @@ test('rollback disables only API functions and keeps request/audit data intact',
   assert.match(rollback, /drop function if exists public\.lc_role_access_submit/);
   assert.doesNotMatch(rollback, /drop table|truncate|delete from/i);
   assert.match(rollback, /Keep lc_admin\.access_requests, lc_admin\.access_events/);
+});
+
+test('administrative grants are limited to 365 days in the database and interface', () => {
+  const migration = read('supabase/migrations/20261207062759_admin_access_expiry_limit.sql');
+  const rollback = read('supabase/rollback/20261207062759_admin_access_expiry_limit.rollback.sql');
+  const html = read('admin.html');
+  const script = read('admin.js');
+  const styles = read('admin.css');
+  assert.match(migration, /check\s*\(\s*action <> 'grant'\s+or expires_at <= requested_at \+ interval '365 days'\s*\)/i);
+  assert.match(rollback, /drop constraint if exists access_request_grant_max_365_days/i);
+  assert.match(html, /id="roleAccessExpiry"[^>]*type="datetime-local"[^>]*required[^>]*><small[^>]*data-copy="roleAccessExpiryMax"/);
+  assert.match(html, /admin\.css\?[^\n]*grant-term-365d=1/);
+  assert.match(styles, /\.role-access-form \.field-hint\s*\{[^}]*color: var\(--muted\)/);
+  assert.match(script, /const MAX_ADMIN_GRANT_TERM_MS = 365 \* 24 \* 60 \* 60 \* 1000/);
+  assert.match(script, /expiry\.max = localDateTimeValue\(maxExpiry\)/);
+  assert.match(script, /date\.getTime\(\) > maxExpiry/);
+  for (const locale of ['kk', 'ru', 'en']) assert.match(script, new RegExp(`Object\\.assign\\(copy\\.${locale}, \\{ roleAccessExpiryMax:`));
 });
