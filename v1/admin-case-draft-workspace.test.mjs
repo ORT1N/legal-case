@@ -15,7 +15,7 @@ const sample = {
 test('published case maps to a draft without changing its source', () => {
   const before = structuredClone(sample);
   const draft = caseToDraftPayload(sample);
-  assert.deepEqual(draft, { ...sample, title: { kk: 'KZ', ru: 'RU' }, desc: { kk: 'Story', ru: 'Сюжет' }, options: { kk: ['a', 'b', 'c', 'd'], ru: ['а', 'б', 'в', 'г'] }, explanation: { kk: 'Жауап', ru: 'Ответ' } });
+  assert.deepEqual(draft, { ...sample, lawUrl:'', title: { kk: 'KZ', ru: 'RU' }, desc: { kk: 'Story', ru: 'Сюжет' }, options: { kk: ['a', 'b', 'c', 'd'], ru: ['а', 'б', 'в', 'г'] }, explanation: { kk: 'Жауап', ru: 'Ответ' } });
   assert.deepEqual(sample, before);
   assert.equal(validateCaseDraftPayload(draft), '');
 });
@@ -40,20 +40,21 @@ test('draft readiness identifies missing shared and per-language fields without 
   const readiness = summarizeCaseDraftReadiness(draft);
   assert.equal(readiness.complete, false);
   assert.equal(readiness.completeLocales, 2);
-  assert.deepEqual(readiness.commonMissing, []);
+  assert.deepEqual(readiness.commonMissing, ['lawUrl']);
   assert.deepEqual(readiness.locales.kk, []);
   assert.deepEqual(readiness.locales.ru, []);
   assert.deepEqual(readiness.locales.en, ['title', 'desc', 'options', 'explanation']);
 
   const complete = structuredClone(draft);
   complete.title.en = 'Title';
+  complete.lawUrl = 'https://adilet.zan.kz/rus/docs/K1500000414';
   complete.desc.en = 'Scenario';
   complete.explanation.en = 'Explanation';
   complete.options.en = ['A', 'B', 'C', 'D'];
   assert.equal(summarizeCaseDraftReadiness(complete).complete, true);
   assert.equal(validateCaseDraftPayload(complete), '');
   assert.equal(summarizeCaseDraftReadiness({}).completeLocales, 0);
-  assert.deepEqual(summarizeCaseDraftReadiness({}).commonMissing, ['category', 'law', 'formats']);
+  assert.deepEqual(summarizeCaseDraftReadiness({}).commonMissing, ['category', 'law', 'lawUrl', 'formats']);
 });
 
 test('draft revision comparison reports changed fields across locales without mutating drafts', () => {
@@ -70,9 +71,10 @@ test('draft revision comparison reports changed fields across locales without mu
   assert.deepEqual(compareCaseDraftPayloads(previous, previous), []);
 });
 
-test('case draft UI only uses guarded draft RPCs and has no publication path', () => {
+test('case draft and publication UI only use guarded RPC workflows', () => {
   const script = read('admin.js');
   const migration = read('supabase/migrations/20261205220728_case_draft_workspace.sql');
+  const publication = read('supabase/migrations/20261207060045_case_publication_workflow.sql');
   const html = read('admin.html');
   for (const rpc of ['lc_admin_case_draft_list', 'lc_admin_case_draft_history', 'lc_admin_case_draft_save', 'lc_admin_case_draft_archive', 'lc_admin_case_draft_restore']) assert.match(script, new RegExp(`rpc\\('${rpc}'`));
   assert.match(migration, /auth\.jwt\(\)->>'aal' is distinct from 'aal2'/);
@@ -81,13 +83,15 @@ test('case draft UI only uses guarded draft RPCs and has no publication path', (
   assert.match(migration, /revoke all on lc_admin\.case_draft_revisions from public, anon, authenticated/);
   assert.doesNotMatch(migration, /references auth\.users\(id\)/);
   assert.match(html, /id="caseDraftWorkspace"[^>]*hidden/);
-  for (const field of ['caseDraftCategory','caseDraftLaw','caseDraftLocaleTabs','caseDraftTitleText','caseDraftDescription','caseDraftOption0','caseDraftExplanation','caseDraftReadinessStatus','caseDraftReadinessLocales','caseDraftPreviewHeading']) assert.match(html, new RegExp(`id="${field}"`));
+  for (const field of ['caseDraftCategory','caseDraftLaw','caseDraftLawUrl','caseDraftPublishAt','caseDraftPublicationList','caseDraftLocaleTabs','caseDraftTitleText','caseDraftDescription','caseDraftOption0','caseDraftExplanation','caseDraftReadinessStatus','caseDraftReadinessLocales','caseDraftPreviewHeading']) assert.match(html, new RegExp(`id="${field}"`));
   assert.match(script, /summarizeCaseDraftReadiness/);
   assert.match(script, /compareCaseDraftPayloads/);
   assert.match(html, /id="caseDraftComparePanel"[^>]*hidden/);
   assert.match(html, /backup-center-1/);
   assert.doesNotMatch(html, /id="caseDraftPayload"/);
   const block = script.slice(script.indexOf('let caseDraftBackFocus'), script.indexOf('let caseProReviewBackFocus'));
-  assert.doesNotMatch(block, /client\.from\(|localStorage|sessionStorage|lc_admin_case_draft_publish/i);
+  assert.doesNotMatch(block, /client\.from\(|localStorage|sessionStorage/);
+  assert.match(block, /lc_admin_case_draft_publish/);
+  assert.match(publication, /lc_admin_case_draft_publish/);
   for (const locale of ['kk', 'ru', 'en']) assert.match(script, new RegExp(`Object\\.assign\\(copy\\.${locale}, \\{ caseDraftOpen:`));
 });

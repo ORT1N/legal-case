@@ -241,6 +241,9 @@
   Object.assign(copy.kk, { caseDraftReviewQueueTitle:'Сарапшы тексеру кезегі',caseDraftReviewQueueIntro:'Тек өз нұсқасын жібермеген сарапшыларға арналған соңғы нұсқалар көрсетіледі.',caseDraftReviewQueueEmpty:'Тексеруді күтіп тұрған кейстер жоқ.',caseDraftReviewQueueUnavailable:'Тексеру кезегін жүктеу мүмкін болмады.',caseDraftReviewQueueOpen:'Кейсті ашу',caseDraftReviewQueueCategory:'Санат: {category} · нұсқа {revision}',caseDraftApprovedExport:'Мақұлданған JSON файлын жүктеу',caseDraftApprovedExportReady:'Мақұлданған нұсқа жергілікті JSON файлы ретінде жүктелді.',caseDraftApprovedExportUnavailable:'Соңғы мақұлданған нұсқаны жүктеу мүмкін болмады.' });
   Object.assign(copy.ru, { caseDraftReviewQueueTitle:'Очередь экспертной проверки',caseDraftReviewQueueIntro:'Показываются последние версии, кроме отправленных самим проверяющим.',caseDraftReviewQueueEmpty:'Нет кейсов, ожидающих проверки.',caseDraftReviewQueueUnavailable:'Не удалось загрузить очередь проверки.',caseDraftReviewQueueOpen:'Открыть кейс',caseDraftReviewQueueCategory:'Категория: {category} · версия {revision}',caseDraftApprovedExport:'Скачать согласованный JSON',caseDraftApprovedExportReady:'Согласованная версия скачана как локальный JSON-файл.',caseDraftApprovedExportUnavailable:'Не удалось скачать последнюю одобренную версию.' });
   Object.assign(copy.en, { caseDraftReviewQueueTitle:'Expert review queue',caseDraftReviewQueueIntro:'Shows current revisions that were not submitted by the reviewer.',caseDraftReviewQueueEmpty:'No cases are waiting for review.',caseDraftReviewQueueUnavailable:'Could not load the review queue.',caseDraftReviewQueueOpen:'Open case',caseDraftReviewQueueCategory:'Category: {category} · revision {revision}',caseDraftApprovedExport:'Download approved JSON',caseDraftApprovedExportReady:'The approved revision was downloaded as a local JSON file.',caseDraftApprovedExportUnavailable:'Could not download the current approved revision.' });
+  Object.assign(copy.kk, { caseDraftReviewIntro:'Жариялау тек соңғы нұсқаны сарапшы мақұлдап, үш тіл мен Adilet дереккөзі толтырылғаннан кейін қолжетімді.',caseDraftOfficialSource:'Adilet-тегі ресми дереккөз',caseDraftPublishAt:'Жариялау күні мен уақыты',caseDraftPublishHelp:'Дереу жариялау үшін бос қалдырыңыз. Үш тілдегі мәтін мен Adilet сілтемесі міндетті.',caseDraftPublishNow:'Қазір жариялау',caseDraftSchedule:'Жоспарлау',caseDraftPublishConfirm:'Осы сарапшы мақұлдаған нұсқаны жариялау керек пе?',caseDraftScheduleConfirm:'Осы мақұлданған нұсқаны көрсетілген уақытта жоспарлау керек пе?',caseDraftScheduleTimeInvalid:'Жоспарлау үшін болашақтағы уақытты таңдаңыз.',caseDraftArchiveRelease:'Сайттан мұрағаттау',caseDraftArchiveReleaseConfirm:'Бұл кейсті сайт каталогынан мұрағаттау керек пе?',caseDraftPublicationTitle:'Жарияланымдар мен тарих',caseDraftPublicationNone:'Жарияланымдар жоқ.',caseDraftPublicationUnavailable:'Жарияланым тарихын жүктеу мүмкін болмады.',caseDraftPublicationCancel:'Жоспардан алу',caseDraftPublicationScheduled:'Жариялау жоспарланды.',caseDraftPublicationPublished:'Кейс жарияланды.',caseDraftPublicationArchived:'Кейс сайттан мұрағатталды.',caseDraftPublicationCancelled:'Жоспарланған жариялау жойылды.',caseDraftPublicationIncomplete:'Жариялау үшін үш тілдің барлық өрісін және Adilet сілтемесін толтырыңыз.',caseDraftPublicationError:'Жариялау әрекеті орындалмады. Рұқсат пен ағымдағы сарапшылық мақұлдауды тексеріңіз.' });
+  Object.assign(copy.ru, { caseDraftReviewIntro:'Публикация доступна после одобрения экспертом актуальной версии, заполнения трёх языков и добавления источника Adilet.',caseDraftOfficialSource:'Официальный источник на Adilet',caseDraftPublishAt:'Дата и время публикации',caseDraftPublishHelp:'Оставьте пустым для немедленной публикации. Нужны три языка и ссылка на Adilet.',caseDraftPublishNow:'Опубликовать сейчас',caseDraftSchedule:'Запланировать',caseDraftPublishConfirm:'Опубликовать эту одобренную экспертом версию?',caseDraftScheduleConfirm:'Запланировать эту одобренную версию на указанное время?',caseDraftScheduleTimeInvalid:'Выберите время в будущем для планирования.',caseDraftArchiveRelease:'Убрать с сайта в архив',caseDraftArchiveReleaseConfirm:'Переместить этот кейс из каталога сайта в архив?',caseDraftPublicationTitle:'Публикации и история',caseDraftPublicationNone:'Публикаций пока нет.',caseDraftPublicationUnavailable:'Не удалось загрузить историю публикаций.',caseDraftPublicationCancel:'Отменить расписание',caseDraftPublicationScheduled:'Публикация запланирована.',caseDraftPublicationPublished:'Кейс опубликован.',caseDraftPublicationArchived:'Кейс перемещён в архив сайта.',caseDraftPublicationCancelled:'Запланированная публикация отменена.',caseDraftPublicationIncomplete:'Для публикации заполните все поля на трёх языках и добавьте ссылку Adilet.',caseDraftPublicationError:'Не удалось выполнить публикацию. Проверьте доступ и актуальное экспертное одобрение.' });
+  Object.assign(copy.en, { caseDraftReviewIntro:'Publishing is available after an expert approves the current revision, all three languages are complete, and an Adilet source is added.',caseDraftOfficialSource:'Official Adilet source',caseDraftPublishAt:'Publication date and time',caseDraftPublishHelp:'Leave empty to publish now. All three languages and an Adilet link are required.',caseDraftPublishNow:'Publish now',caseDraftSchedule:'Schedule',caseDraftPublishConfirm:'Publish this expert-approved revision?',caseDraftScheduleConfirm:'Schedule this approved revision for the selected time?',caseDraftScheduleTimeInvalid:'Choose a future time to schedule publication.',caseDraftArchiveRelease:'Archive from the site',caseDraftArchiveReleaseConfirm:'Remove this case from the public catalog and archive it?',caseDraftPublicationTitle:'Publications and history',caseDraftPublicationNone:'No publications yet.',caseDraftPublicationUnavailable:'Could not load publication history.',caseDraftPublicationCancel:'Cancel schedule',caseDraftPublicationScheduled:'Publication scheduled.',caseDraftPublicationPublished:'Case published.',caseDraftPublicationArchived:'Case archived from the site.',caseDraftPublicationCancelled:'Scheduled publication cancelled.',caseDraftPublicationIncomplete:'Fill every field in all three languages and add an Adilet link before publishing.',caseDraftPublicationError:'Publication failed. Check access and current expert approval.' });
   function t(key) { return statusCopy[lang]?.[key] || copy[lang][key] || copy.ru[key] || key; }
   function createAdminIcon(name, size = 20) {
     const icons = window.LEGAL_CASE_ICONS;
@@ -3160,7 +3163,8 @@
   let caseDraftCore = null;
   let caseDraftWorkingPayload = null;
   let caseDraftLocale = 'kk';
-  let caseDraftReviewCaps = { can_submit: false, can_review: false };
+  let caseDraftReviewCaps = { can_submit: false, can_review: false, can_publish: false };
+  let caseDraftPublicationRows = [];
   function draftSourceLabel(item) { return String(item.title?.[lang] || item.title?.ru || item.id); }
   function populateCaseDraftSources() {
     const categorySelect = byId('caseDraftCategory');
@@ -3198,7 +3202,7 @@
   }
   function blankCaseDraftPayload() {
     const firstCategory = window.LEGAL_CASE_PUBLIC_CATEGORIES?.[0]?.id || 'labor';
-    return { category:firstCategory, law:'', title:{kk:'',ru:'',en:''}, desc:{kk:'',ru:'',en:''}, options:{kk:['','','',''],ru:['','','',''],en:['','','','']}, formats:['multiple-choice'], correct:0, explanation:{kk:'',ru:'',en:''} };
+    return { category:firstCategory, law:'', lawUrl:'', title:{kk:'',ru:'',en:''}, desc:{kk:'',ru:'',en:''}, options:{kk:['','','',''],ru:['','','',''],en:['','','','']}, formats:['multiple-choice'], correct:0, explanation:{kk:'',ru:'',en:''} };
   }
   function setCaseDraftLocale(locale, syncCurrent = true) {
     if (!['kk','ru','en'].includes(locale) || !caseDraftWorkingPayload) return;
@@ -3225,6 +3229,7 @@
     }
     byId('caseDraftCategory').value = caseDraftWorkingPayload.category || '';
     byId('caseDraftLaw').value = caseDraftWorkingPayload.law || '';
+    byId('caseDraftLawUrl').value = caseDraftWorkingPayload.lawUrl || '';
     byId('caseDraftCorrect').value = String(caseDraftWorkingPayload.correct ?? 0);
     for (const checkbox of byId('caseDraftForm').querySelectorAll('[data-draft-format]')) checkbox.checked = (caseDraftWorkingPayload.formats || []).includes(checkbox.value);
     setCaseDraftLocale(caseDraftLocale, false);
@@ -3234,6 +3239,7 @@
     const locale = caseDraftLocale;
     caseDraftWorkingPayload.category = byId('caseDraftCategory').value;
     caseDraftWorkingPayload.law = byId('caseDraftLaw').value;
+    caseDraftWorkingPayload.lawUrl = byId('caseDraftLawUrl').value.trim();
     caseDraftWorkingPayload.correct = Number(byId('caseDraftCorrect').value);
     caseDraftWorkingPayload.formats = [...byId('caseDraftForm').querySelectorAll('[data-draft-format]:checked')].map(input => input.value);
     caseDraftWorkingPayload.title[locale] = byId('caseDraftTitleText').value;
@@ -3265,7 +3271,7 @@
       const message = missing.length ? `${t('caseDraftMissingPrefix')}${missing.map(key => t(fieldKeys[key])).join(', ')}` : t('caseDraftFieldsComplete');
       return `${t(localeKeys[locale])}: ${message}`;
     });
-    const commonKeys = { category:'caseDraftCategory', law:'caseDraftLaw', formats:'caseDraftFormats' };
+    const commonKeys = { category:'caseDraftCategory', law:'caseDraftLaw', lawUrl:'caseDraftOfficialSource', formats:'caseDraftFormats' };
     const common = result.commonMissing.length
       ? `${t('caseDraftCommonLabel')}: ${t('caseDraftCommonIncomplete')}${result.commonMissing.map(key => t(commonKeys[key])).join(', ')}`
       : `${t('caseDraftCommonLabel')}: ${t('caseDraftCommonComplete')}`;
@@ -3308,12 +3314,13 @@
       if (caseDraftComparePayloads) caseDraftComparePayloads.set(String(row.revision), row.payload);
     }
     byId('caseDraftHistoryList').replaceChildren(fragment);
+    await loadCaseDraftPublicationReleases(id);
     await loadCaseDraftReviews(id);
   }
   async function loadCaseDraftReviewCapabilities() {
     const { data, error } = await client.rpc('lc_admin_case_draft_review_capabilities');
     if (error || !Array.isArray(data) || !data[0]) throw error || new Error('Draft review permissions unavailable');
-    caseDraftReviewCaps = { can_submit: data[0].can_submit === true, can_review: data[0].can_review === true };
+    caseDraftReviewCaps = { can_submit: data[0].can_submit === true, can_review: data[0].can_review === true, can_publish: data[0].can_publish === true };
   }
   async function loadCaseDraftReviews(id) {
     const { data, error } = await client.rpc('lc_admin_case_draft_review_list', { p_draft_id:id });
@@ -3341,10 +3348,49 @@
         exportButton.dataset.exportApprovedRevision = String(row.revision); exportButton.textContent = t('caseDraftApprovedExport');
         item.append(exportButton);
       }
+      if (row.status === 'approved' && row.is_latest === true && selectedDraft?.state === 'draft' && caseDraftReviewCaps.can_publish) {
+        const publish = document.createElement('button'); publish.type = 'button'; publish.className = 'button primary';
+        publish.dataset.publishApprovedRevision = String(row.revision); publish.textContent = t('caseDraftPublishNow');
+        const schedule = document.createElement('button'); schedule.type = 'button'; schedule.className = 'button secondary';
+        schedule.dataset.scheduleApprovedRevision = String(row.revision); schedule.textContent = t('caseDraftSchedule');
+        item.append(publish, schedule);
+        if (caseDraftPublicationRows.some(release => release.status === 'published')) {
+          const archive = document.createElement('button'); archive.type = 'button'; archive.className = 'button secondary';
+          archive.dataset.archiveApprovedRevision = String(row.revision); archive.textContent = t('caseDraftArchiveRelease'); item.append(archive);
+        }
+      }
       fragment.append(item);
     }
     byId('caseDraftReviewList').replaceChildren(fragment);
     byId('caseDraftReviewPanel').hidden = false;
+  }
+  async function loadCaseDraftPublicationReleases(id) {
+    const panel = byId('caseDraftPublicationPanel');
+    const list = byId('caseDraftPublicationList');
+    const { data, error } = await client.rpc('lc_admin_case_publication_list', { p_draft_id:id });
+    caseDraftPublicationRows = !error && Array.isArray(data) ? data : [];
+    const fragment = document.createDocumentFragment();
+    if (error || !Array.isArray(data)) {
+      const item = document.createElement('li'); item.textContent = t('caseDraftPublicationUnavailable'); fragment.append(item);
+    } else if (!data.length) {
+      const item = document.createElement('li'); item.textContent = t('caseDraftPublicationNone'); fragment.append(item);
+    } else {
+      const statusKeys = { scheduled:'caseDraftPublicationScheduled',published:'caseDraftPublicationPublished',archived:'caseDraftPublicationArchived',cancelled:'caseDraftPublicationCancelled' };
+      for (const release of data) {
+        const item = document.createElement('li');
+        const time = document.createElement('time'); time.dateTime = release.publish_at;
+        time.textContent = new Date(release.publish_at).toLocaleString(lang === 'kk' ? 'kk-KZ' : lang === 'en' ? 'en' : 'ru-RU');
+        const detail = document.createElement('span'); detail.textContent = `${release.case_id} · ${t('caseDraftRevision')} ${release.revision} · ${t(statusKeys[release.status] || 'caseDraftPublicationUnavailable')} · `;
+        item.append(detail, time);
+        if (release.status === 'scheduled' && caseDraftReviewCaps.can_publish) {
+          const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'button secondary';
+          cancel.dataset.cancelPublication = release.release_id; cancel.textContent = t('caseDraftPublicationCancel'); item.append(cancel);
+        }
+        fragment.append(item);
+      }
+    }
+    list.replaceChildren(fragment);
+    panel.hidden = false;
   }
   async function loadCaseDraftReviewQueue() {
     const section = byId('caseDraftReviewQueue');
@@ -3416,7 +3462,7 @@
     byId('caseDraftWorkspace').hidden = false;
     byId('caseDraftCategory').focus();
     try {
-      if (!caseDraftCore) caseDraftCore = await import('./admin-case-draft-core.mjs');
+      if (!caseDraftCore) caseDraftCore = await import('./admin-case-draft-core.mjs?publication=1');
       populateCaseDraftSources();
       await loadCaseDraftReviewCapabilities();
       await loadCaseDrafts(null);
@@ -3503,6 +3549,47 @@
     link.hidden = true; document.body.append(link); link.click(); link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 0);
     byId('caseDraftStatus').textContent = t('caseDraftApprovedExportReady');
+  }
+  async function publishApprovedCaseDraft(revision, scheduled = false) {
+    const selected = caseDraftRows.find(row => row.draft_id === caseDraftSelectedId);
+    if (!caseDraftReviewCaps.can_publish || !selected || selected.state !== 'draft' || selected.revision !== Number(revision)) return;
+    const payload = readCaseDraftEditor();
+    if (JSON.stringify(payload) !== JSON.stringify(selected.payload)) { byId('caseDraftStatus').textContent = t('caseDraftReviewSaveFirst'); return; }
+    let publishAt = null;
+    if (scheduled) {
+      const value = byId('caseDraftPublishAt').value;
+      const date = new Date(value);
+      if (!value || !Number.isFinite(date.getTime()) || date.getTime() <= Date.now()) {
+        byId('caseDraftStatus').textContent = t('caseDraftScheduleTimeInvalid'); return;
+      }
+      publishAt = date.toISOString();
+    }
+    if (!window.confirm(t(scheduled ? 'caseDraftScheduleConfirm' : 'caseDraftPublishConfirm'))) return;
+    const { data, error } = await client.rpc('lc_admin_case_draft_publish', {
+      p_draft_id:caseDraftSelectedId, p_revision:Number(revision), p_publish_at:publishAt
+    });
+    if (error || !Array.isArray(data) || !data[0]) {
+      byId('caseDraftStatus').textContent = error?.message?.includes('Adilet') ? t('caseDraftPublicationIncomplete') : t('caseDraftPublicationError'); return;
+    }
+    byId('caseDraftStatus').textContent = data[0].status === 'scheduled' ? t('caseDraftPublicationScheduled') : t('caseDraftPublicationPublished');
+    await loadCaseDraftHistory(caseDraftSelectedId);
+  }
+  async function archiveApprovedCaseDraft(revision) {
+    const selected = caseDraftRows.find(row => row.draft_id === caseDraftSelectedId);
+    if (!caseDraftReviewCaps.can_publish || !selected || selected.state !== 'draft' || selected.revision !== Number(revision)) return;
+    if (JSON.stringify(readCaseDraftEditor()) !== JSON.stringify(selected.payload)) { byId('caseDraftStatus').textContent = t('caseDraftReviewSaveFirst'); return; }
+    if (!window.confirm(t('caseDraftArchiveReleaseConfirm'))) return;
+    const { data, error } = await client.rpc('lc_admin_case_draft_archive_release', { p_draft_id:caseDraftSelectedId, p_revision:Number(revision) });
+    if (error || !Array.isArray(data) || !data[0]) { byId('caseDraftStatus').textContent = t('caseDraftPublicationError'); return; }
+    byId('caseDraftStatus').textContent = t('caseDraftPublicationArchived');
+    await loadCaseDraftHistory(caseDraftSelectedId);
+  }
+  async function cancelScheduledCasePublication(releaseId) {
+    if (!caseDraftReviewCaps.can_publish || !releaseId) return;
+    const { data, error } = await client.rpc('lc_admin_case_publication_cancel', { p_release_id:releaseId });
+    if (error || data !== true) { byId('caseDraftStatus').textContent = t('caseDraftPublicationError'); return; }
+    byId('caseDraftStatus').textContent = t('caseDraftPublicationCancelled');
+    await loadCaseDraftHistory(caseDraftSelectedId);
   }
   async function importCaseDraftFile(file) {
     if (!file) return;
@@ -4550,6 +4637,16 @@
       if (button && caseDraftSelectedId) void decideCaseDraftReview(button.dataset.reviewRevision, button.dataset.reviewDecision);
       const exportButton = event.target.closest('[data-export-approved-revision]');
       if (exportButton && caseDraftSelectedId) void exportApprovedCaseDraft(exportButton.dataset.exportApprovedRevision);
+      const publishButton = event.target.closest('[data-publish-approved-revision]');
+      if (publishButton && caseDraftSelectedId) void publishApprovedCaseDraft(publishButton.dataset.publishApprovedRevision, false);
+      const scheduleButton = event.target.closest('[data-schedule-approved-revision]');
+      if (scheduleButton && caseDraftSelectedId) void publishApprovedCaseDraft(scheduleButton.dataset.scheduleApprovedRevision, true);
+      const archiveButton = event.target.closest('[data-archive-approved-revision]');
+      if (archiveButton && caseDraftSelectedId) void archiveApprovedCaseDraft(archiveButton.dataset.archiveApprovedRevision);
+    });
+    byId('caseDraftPublicationList').addEventListener('click', event => {
+      const button = event.target.closest('[data-cancel-publication]');
+      if (button && caseDraftSelectedId) void cancelScheduledCasePublication(button.dataset.cancelPublication);
     });
     byId('closeCaseProReview').addEventListener('click', closeCaseProReview);
     byId('closeFeatureInventory').addEventListener('click', closeFeatureInventory);

@@ -6,6 +6,7 @@ export function caseToDraftPayload(item) {
   return {
     category: String(item.category || ''),
     law: String(item.law || ''),
+    lawUrl: String(item.lawUrl || ''),
     title: localized(item.title),
     desc: localized(item.desc),
     options: Object.fromEntries(CASE_DRAFT_LOCALES.filter(locale => Array.isArray(item.options?.[locale])).map(locale => [locale, item.options[locale].slice(0, 4).map(String)])),
@@ -21,9 +22,11 @@ function localized(value) {
 
 export function validateCaseDraftPayload(payload) {
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return 'object';
-  if (Object.keys(payload).some(key => !['category', 'law', 'title', 'desc', 'options', 'formats', 'correct', 'explanation'].includes(key))) return 'object';
+  if (Object.keys(payload).some(key => !['category', 'law', 'lawUrl', 'title', 'desc', 'options', 'formats', 'correct', 'explanation'].includes(key))) return 'object';
   if (!/^[a-z][a-z0-9_-]{0,59}$/.test(payload.category || '')) return 'category';
   if (typeof payload.law !== 'string' || payload.law.length > 1000) return 'law';
+  if (payload.lawUrl !== undefined && (typeof payload.lawUrl !== 'string' || payload.lawUrl.length > 1000
+    || (payload.lawUrl !== '' && !safeAdiletUrl(payload.lawUrl)))) return 'lawUrl';
   if (!Array.isArray(payload.formats) || !payload.formats.length || payload.formats.some(format => !CASE_DRAFT_FORMATS.includes(format))) return 'formats';
   if (!Number.isInteger(payload.correct) || payload.correct < 0 || payload.correct > 3) return 'correct';
   for (const key of ['title', 'desc', 'explanation']) {
@@ -69,6 +72,7 @@ export function summarizeCaseDraftReadiness(payload) {
   const commonMissing = [];
   if (typeof value.category !== 'string' || !value.category.trim()) commonMissing.push('category');
   if (typeof value.law !== 'string' || !value.law.trim()) commonMissing.push('law');
+  if (!safeAdiletUrl(value.lawUrl)) commonMissing.push('lawUrl');
   if (!Array.isArray(value.formats) || value.formats.length === 0) commonMissing.push('formats');
 
   const locales = Object.fromEntries(CASE_DRAFT_LOCALES.map(locale => {
@@ -93,7 +97,7 @@ export function summarizeCaseDraftReadiness(payload) {
 
 export function compareCaseDraftPayloads(previous, current) {
   const fields = [
-    ['category', 'category'], ['law', 'law'], ['correct', 'correct'], ['formats', 'formats'],
+    ['category', 'category'], ['law', 'law'], ['lawUrl', 'lawUrl'], ['correct', 'correct'], ['formats', 'formats'],
     ...CASE_DRAFT_LOCALES.flatMap(locale => [
       [`title.${locale}`, `title.${locale}`], [`desc.${locale}`, `desc.${locale}`],
       ...[0, 1, 2, 3].map(index => [`options.${locale}.${index}`, `options.${locale}[${index}]`]),
@@ -113,4 +117,12 @@ export function compareCaseDraftPayloads(previous, current) {
 function localizedObject(value, limit) {
   return Boolean(value && typeof value === 'object' && !Array.isArray(value)
     && Object.keys(value).every(locale => CASE_DRAFT_LOCALES.includes(locale) && typeof value[locale] === 'string' && value[locale].length <= limit));
+}
+
+function safeAdiletUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && url.hostname === 'adilet.zan.kz' && !url.username && !url.password
+      && /^\/(?:rus|kaz|eng)\/docs\/[A-Za-z0-9_/-]+$/.test(url.pathname) && !url.search && !url.hash;
+  } catch { return false; }
 }
