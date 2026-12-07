@@ -1,5 +1,5 @@
 import { getSafetyProgress, normalizeScenario } from './legal-shield-core.mjs';
-import { evaluateLegalShieldDrill, getLegalShieldDrill } from './legal-shield-drills.mjs';
+import { evaluateLegalShieldAssessment, evaluateLegalShieldDrill, getLegalShieldDrill, LEGAL_SHIELD_DRILL_IDS } from './legal-shield-drills.mjs?v=assessment-1';
 
 (() => {
   'use strict';
@@ -54,6 +54,11 @@ import { evaluateLegalShieldDrill, getLegalShieldDrill } from './legal-shield-dr
     ru: { title: 'Тренажёр цифровой безопасности', intro: 'Выберите учебную ситуацию и отметьте ответ. Не вводите личные данные.', selectLabel: 'Тема', checkAnswer: 'Проверить ответ', chooseAnswer: 'Выберите один ответ, чтобы продолжить.', correct: 'Верный выбор.', retry: 'Этот вариант небезопасен.', nextHabit: 'В следующей практике уделите внимание этой привычке безопасности:', nextScenario: 'Для следующей практики выберите другую ситуацию.', review: 'Изучите безопасный шаг и попробуйте эту ситуацию ещё раз.' },
     en: { title: 'Digital safety practice', intro: 'Choose a learning scenario and select an answer. Do not enter personal data.', selectLabel: 'Topic', checkAnswer: 'Check answer', chooseAnswer: 'Select one answer to continue.', correct: 'Good choice.', retry: 'This option is not safe.', nextHabit: 'In your next practice, focus on this safety habit:', nextScenario: 'Choose another situation for your next practice.', review: 'Review the safer step and try this scenario again.' }
   };
+  const assessmentUi = {
+    kk: { title:'Қорытынды өзіндік тексеру', intro:'Сегіз оқу жағдайының әрқайсысына жауап беріңіз. Нәтиже осы бетте ғана есептеледі және ресми емтихан емес.', submit:'Нәтижені есептеу', incomplete:'Алдымен барлық 8 жағдайға жауап беріңіз.', score:'Нәтиже: {correct}/{total} ({percent}%).', perfect:'Керемет нәтиже. Қауіпсіздік әдеттерін қолданып, ресми дереккөздерді тексеруді жалғастырыңыз.', gaps:'Қайталауға ұсынылатын тақырыптар:', adviceLabel:'Қайталауға арналған пайдалы кеңестер', none:'Барлық жағдайға жауап берілді. Нәтиже серверге жіберілмейді және бет жабылғанда өшеді.' },
+    ru: { title:'Итоговая самопроверка', intro:'Ответьте на все восемь учебных ситуаций. Результат считается только на этой странице и не является официальным экзаменом.', submit:'Подсчитать результат', incomplete:'Сначала ответьте на все 8 ситуаций.', score:'Результат: {correct}/{total} ({percent}%).', perfect:'Отличный результат. Продолжайте применять привычки безопасности и сверяться с официальными источниками.', gaps:'Темы, которые стоит повторить:', adviceLabel:'Полезные рекомендации по темам', none:'Все ситуации отвечены. Результат не отправляется на сервер и исчезнет после закрытия страницы.' },
+    en: { title:'Digital safety self-assessment', intro:'Answer all eight learning scenarios. Your result is calculated on this page only and is not an official exam.', submit:'Calculate result', incomplete:'Answer all 8 scenarios first.', score:'Result: {correct}/{total} ({percent}%).', perfect:'Great result. Keep using safe habits and checking official sources.', gaps:'Topics to review:', adviceLabel:'Helpful topic recommendations', none:'All scenarios are answered. The result is not sent to a server and disappears when you close this page.' }
+  };
   const scenarios = {
     'suspicious-message': ['stepSuspicious1', 'stepSuspicious2', 'stepSuspicious3'],
     'shared-data': ['stepShared1', 'stepShared2', 'stepShared3'],
@@ -63,6 +68,8 @@ import { evaluateLegalShieldDrill, getLegalShieldDrill } from './legal-shield-dr
   const drillSelect = document.getElementById('shieldDrillSelect');
   let drillAnswer = null;
   let drillSubmitted = false;
+  let assessmentSubmitted = false;
+  const assessmentAnswers = Object.create(null);
   const t = key => labels[root.lang] && labels[root.lang][key] || labels.ru[key];
   const format = (value, replacements) => Object.entries(replacements).reduce((out, [key, part]) => out.replaceAll(`{${key}}`, String(part)), value);
 
@@ -140,6 +147,81 @@ import { evaluateLegalShieldDrill, getLegalShieldDrill } from './legal-shield-dr
     showDrillResult(language);
   }
 
+  function renderAssessment(language) {
+    const words = assessmentUi[language] || assessmentUi.ru;
+    const form = document.getElementById('shieldAssessmentForm');
+    const groups = document.getElementById('shieldAssessmentQuestions');
+    groups.replaceChildren();
+    for (const id of LEGAL_SHIELD_DRILL_IDS) {
+      const drill = getLegalShieldDrill(id, language);
+      const fieldset = document.createElement('fieldset');
+      fieldset.id = `shieldAssessmentGroup-${id}`;
+      fieldset.className = 'shield-assessment-question';
+      fieldset.setAttribute('aria-describedby', `shieldAssessmentPrompt-${id}`);
+      const legend = document.createElement('legend');
+      legend.textContent = drill.title;
+      const prompt = document.createElement('p');
+      prompt.id = `shieldAssessmentPrompt-${id}`;
+      prompt.textContent = drill.question;
+      fieldset.append(legend, prompt);
+      drill.options.forEach((answer, index) => {
+        const label = document.createElement('label');
+        label.className = 'shield-drill-answer';
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = `shieldAssessment-${id}`;
+        input.value = String(index);
+        input.checked = assessmentAnswers[id] === index;
+        input.addEventListener('change', () => {
+          assessmentAnswers[id] = index;
+          assessmentSubmitted = false;
+          document.getElementById('shieldAssessmentResult').textContent = '';
+          document.getElementById('shieldAssessmentAdvice').replaceChildren();
+        });
+        const copy = document.createElement('span');
+        copy.textContent = answer;
+        label.append(input, copy);
+        fieldset.append(label);
+      });
+      groups.append(fieldset);
+    }
+    document.getElementById('shieldAssessmentTitle').textContent = words.title;
+    document.getElementById('shieldAssessmentIntro').textContent = words.intro;
+    document.getElementById('shieldAssessmentSubmit').textContent = words.submit;
+    document.getElementById('shieldAssessmentAdvice').setAttribute('aria-label', words.adviceLabel);
+    if (assessmentSubmitted) showAssessmentResult(language);
+  }
+
+  function showAssessmentResult(language) {
+    if (!assessmentSubmitted) return;
+    const words = assessmentUi[language] || assessmentUi.ru;
+    const result = evaluateLegalShieldAssessment(assessmentAnswers, language);
+    const status = document.getElementById('shieldAssessmentResult');
+    const advice = document.getElementById('shieldAssessmentAdvice');
+    advice.replaceChildren();
+    if (!result.complete) {
+      status.textContent = words.incomplete;
+      return;
+    }
+    status.textContent = `${format(words.score, { correct:result.correct, total:result.total, percent:result.percentage })} ${words.none}`;
+    const fragment = document.createDocumentFragment();
+    if (result.missed.length === 0) {
+      const item = document.createElement('li');
+      item.textContent = words.perfect;
+      fragment.append(item);
+    } else {
+      const heading = document.createElement('li');
+      heading.textContent = words.gaps;
+      fragment.append(heading);
+      for (const missed of result.missed) {
+        const item = document.createElement('li');
+        item.textContent = `${missed.title}: ${missed.feedback}`;
+        fragment.append(item);
+      }
+    }
+    advice.append(fragment);
+  }
+
   function renderProgress() {
     const progress = getSafetyProgress(checks.map(input => input.checked), checks.length);
     const bar = document.getElementById('shieldProgress');
@@ -163,6 +245,7 @@ import { evaluateLegalShieldDrill, getLegalShieldDrill } from './legal-shield-dr
     });
     renderScenario();
     renderDrill(language);
+    renderAssessment(language);
     renderProgress();
   }
 
@@ -186,6 +269,15 @@ import { evaluateLegalShieldDrill, getLegalShieldDrill } from './legal-shield-dr
     }
     drillSubmitted = true;
     showDrillResult(labels[root.lang] ? root.lang : 'ru');
+  });
+  document.getElementById('shieldAssessmentForm').addEventListener('submit', event => {
+    event.preventDefault();
+    assessmentSubmitted = true;
+    showAssessmentResult(labels[root.lang] ? root.lang : 'ru');
+    if (!evaluateLegalShieldAssessment(assessmentAnswers, labels[root.lang] ? root.lang : 'ru').complete) {
+    const missing = LEGAL_SHIELD_DRILL_IDS.find(id => !Object.prototype.hasOwnProperty.call(assessmentAnswers, id));
+      if (missing) document.querySelector(`#shieldAssessmentGroup-${missing} input`)?.focus();
+    }
   });
   document.getElementById('shieldReset').addEventListener('click', () => {
     checks.forEach(input => { input.checked = false; });

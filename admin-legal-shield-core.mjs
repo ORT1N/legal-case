@@ -17,6 +17,7 @@ const REQUIRED_CHECKS = Object.freeze([
   'checklist',
   'scenarios',
   'drills',
+  'assessment',
   'sources',
   'privacyBoundary',
   'accessibility'
@@ -52,10 +53,25 @@ export function summarizeLegalShield({ page = '', script = '', stylesheet = '', 
     const match = block.match(new RegExp(`${field}: Object\\.freeze\\(\\{([\\s\\S]*?)\\}\\)`));
     return match && LOCALES.every(locale => new RegExp(`\\b${locale}:\\s*`).test(match[1]));
   }));
+  const assessmentRequiredKeys = ['title', 'intro', 'submit', 'incomplete', 'score', 'perfect', 'gaps', 'adviceLabel', 'none'];
+  const assessmentBlock = script.match(/const assessmentUi = \{([\s\S]*?)\n  \};/)?.[1] || '';
+  const assessmentLocaleCoverage = Object.fromEntries(LOCALES.map(locale => {
+    const localeLine = assessmentBlock.split('\n').find(line => line.trimStart().startsWith(`${locale}: {`)) || '';
+    return [locale, hasCopyKeys(localeLine, assessmentRequiredKeys)];
+  }));
+  const assessmentMarkup = ['shieldAssessmentTitle', 'shieldAssessmentIntro', 'shieldAssessmentForm', 'shieldAssessmentQuestions', 'shieldAssessmentSubmit', 'shieldAssessmentResult', 'shieldAssessmentAdvice']
+    .every(id => page.includes(`id="${id}"`))
+    && /id="shieldAssessmentResult" role="status" aria-live="polite"/.test(page);
+  const assessmentComplete = assessmentMarkup
+    && Object.values(assessmentLocaleCoverage).every(Boolean)
+    && /evaluateLegalShieldAssessment/.test(script)
+    && /export function evaluateLegalShieldAssessment/.test(drills)
+    && /showAssessmentResult\(language\)/.test(script)
+    && /const assessmentAnswers = Object\.create\(null\)/.test(script);
   const links = [...page.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/gi)].filter(match => /^https:\/\//i.test(match[1]));
   const safeExternalLinks = links.length > 0 && links.every(match => /target="_blank"/.test(match[0]) && /rel="noopener noreferrer"/.test(match[0]));
   const freeTextInputs = /<textarea\b|<input\b[^>]*type=["'](?:text|email|tel|number|password)["']/i.test(page);
-  const networkOrStorage = /\bfetch\s*\(|sendBeacon|localStorage|sessionStorage|indexedDB|supabase|\.rpc\s*\(/i.test(script);
+  const networkOrStorage = /\bfetch\s*\(|sendBeacon|localStorage|sessionStorage|indexedDB|supabase|\.rpc\s*\(/i.test(`${script}\n${drills}`);
   const privacyNotice = /data-shield-copy="privacy"/.test(page)
     && /не отправляет|жібермейді|does not send/i.test(script)
     && /не сохраня|сақтамай|does not save/i.test(script);
@@ -72,6 +88,7 @@ export function summarizeLegalShield({ page = '', script = '', stylesheet = '', 
     { id: 'checklist', passed: checklistCount === 4, value: String(checklistCount) },
     { id: 'scenarios', passed: scenarioComplete && REQUIRED_SCENARIOS.length === 3, value: `${REQUIRED_SCENARIOS.filter(id => scenarioIds.includes(id)).length}/${REQUIRED_SCENARIOS.length}` },
     { id: 'drills', passed: drillComplete, value: `${drillBlocks.filter(Boolean).length}/${REQUIRED_DRILLS.length}` },
+    { id: 'assessment', passed: assessmentComplete, value: `${Object.values(assessmentLocaleCoverage).filter(Boolean).length}/${LOCALES.length}` },
     { id: 'sources', passed: safeExternalLinks && links.length === 3, value: String(links.length) },
     { id: 'privacyBoundary', passed: !freeTextInputs && !networkOrStorage && privacyNotice, value: freeTextInputs || networkOrStorage || !privacyNotice ? 'review' : 'ready' },
     { id: 'accessibility', passed: accessibleControls && layout, value: accessibleControls && layout ? 'ready' : 'incomplete' }
@@ -82,6 +99,8 @@ export function summarizeLegalShield({ page = '', script = '', stylesheet = '', 
     checklistCount,
     scenarioCount: REQUIRED_SCENARIOS.filter(id => scenarioIds.includes(id)).length,
     drillCount: drillBlocks.filter(Boolean).length,
+    assessmentLocaleCoverage,
+    assessmentComplete,
     sourceCount: links.length,
     noFreeText: !freeTextInputs,
     noNetworkOrStorage: !networkOrStorage,
