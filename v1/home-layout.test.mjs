@@ -61,7 +61,7 @@ test('KZ/RU and EN homes expose each of the 24 blocks exactly once', () => {
   for (const file of ['index.html', 'en.html']) {
     const html = read(file);
     assert.match(html, /id="homeCustomizeButton"/);
-    assert.match(html, /home-layout-controls\.mjs\?v=11/);
+    assert.match(html, /home-layout-controls\.mjs\?v=12/);
     for (const id of HOME_BLOCK_IDS) assert.equal((html.match(new RegExp(`data-home-block="${id}"`, 'g')) || []).length, 1, `${file}: ${id}`);
     assert.match(html, /id="homeRecentItems"/);
     assert.match(html, /home-feedback\.mjs/);

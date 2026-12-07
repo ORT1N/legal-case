@@ -1,3 +1,5 @@
+import { canonicalRecentPath, normalizeRecentPaths } from './recent-pages-core.mjs';
+
 (() => {
   'use strict';
 
@@ -49,13 +51,14 @@
   function readRecent() {
     try {
       const saved = JSON.parse(localStorage.getItem(recentStorageKey) || '[]');
-      return Array.isArray(saved) ? saved.filter((path) => typeof path === 'string' && knownRecentPaths.has(path)).slice(0, 5) : [];
+      return normalizeRecentPaths(saved, knownRecentPaths);
     } catch { return []; }
   }
 
   function recordCurrentPage() {
-    const path = location.pathname.split('/').pop();
-    if (!knownRecentPaths.has(path)) return;
+    const currentPath = location.pathname.split('/').pop();
+    if (!knownRecentPaths.has(currentPath)) return;
+    const path = canonicalRecentPath(currentPath);
     const recent = [path, ...readRecent().filter((item) => item !== path)].slice(0, 5);
     try {
       localStorage.setItem(recentStorageKey, JSON.stringify(recent));
