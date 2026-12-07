@@ -123,6 +123,7 @@
 .home-layout-dialog h2{margin:0 0 8px;font-size:clamp(1.2rem,3vw,1.6rem)}
 .home-layout-intro{margin:0;color:var(--ink-muted);line-height:1.55}
 .home-layout-rows{display:grid;gap:8px;margin-top:18px}
+.home-layout-group-title{margin:14px 0 2px;font-size:.95rem}
 .home-layout-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px}
 .home-layout-row-controls{display:flex;gap:6px;align-items:center}
 .home-layout-control{min-width:44px;min-height:44px;padding:8px 10px!important}

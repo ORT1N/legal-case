@@ -37,9 +37,9 @@ test('public homepage fetch is read-only, bounded, and sends no user session', (
   assert.match(control, /AbortController/);
   assert.doesNotMatch(control, /method:\s*'POST'|Authorization|iin|email/i);
   assert.match(pages, /cloud-config\.js/);
-  assert.match(pages, /home-layout-controls\.mjs\?v=10/);
-  assert.match(shell, /legal-case-learning-shell-v157/);
-  assert.match(shell, /home-layout-controls\.mjs\?v=10/);
+  assert.match(pages, /home-layout-controls\.mjs\?v=11/);
+  assert.match(shell, /legal-case-learning-shell-v158/);
+  assert.match(shell, /home-layout-controls\.mjs\?v=11/);
 });
 
 test('protected homepage editor checks its module and uses optimistic-save RPCs', () => {
@@ -53,6 +53,9 @@ test('protected homepage editor checks its module and uses optimistic-save RPCs'
   assert.match(html, /id="homeLayoutAdminSave"[^>]*disabled/);
   assert.match(flow, /client\.rpc\('lc_admin_homepage_layout_get'/);
   assert.match(flow, /client\.rpc\('lc_admin_homepage_layout_save'/);
+  assert.match(flow, /HOME_DASHBOARD_IDS/);
+  assert.match(flow, /HOME_MODULE_IDS/);
+  assert.match(flow, /moveHomeBlock\(adminHomeLayout\.order/);
   assert.match(flow, /p_expected_revision:\s*adminHomeRevision/);
   assert.match(flow, /HOME_BLOCK_LABELS\[id\]\?\.\[lang\]/);
   assert.match(flow, /id === 'legal-case' \|\| id === 'academy'/);
