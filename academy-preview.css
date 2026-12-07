@@ -30,7 +30,10 @@
 .academy-course-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px}
 .academy-course-heading h2{font-size:clamp(20px,2.4vw,28px)}
 .academy-course-heading p{margin:6px 0 0;color:var(--academy-muted);font-size:13px}
-.academy-cloud-progress{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:16px 20px}
+.academy-cloud-progress{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 16px;align-items:center;padding:16px 20px}
+.academy-cloud-progress>div:first-child,.academy-cloud-progress>.academy-empty{grid-column:1/-1;min-width:0}
+.academy-cloud-progress>div:first-child h2,.academy-cloud-progress>div:first-child p{max-width:100%;overflow-wrap:break-word;word-break:normal}
+.academy-cloud-progress>#academyCloudSignIn,.academy-cloud-progress>#academyLegacyImport{justify-self:start}
 .academy-cloud-progress h2{font-size:16px}
 .academy-cloud-progress p{margin:5px 0 0;color:var(--academy-muted);font-size:12px;line-height:1.6}
 .academy-cloud-progress .academy-empty{grid-column:1/-1;min-height:1.2em}

@@ -8,6 +8,7 @@ on:
       - "pwa.js"
       - "sw.js"
       - "academy-local-progress-core.mjs"
+      - "academy-active-exam-core.mjs"
       - "v1/pwa.test.mjs"
       - "academy-preview.css"
       - "academy-preview.js"
@@ -34,6 +35,7 @@ jobs:
           const html = readFileSync('academy-preview.html', 'utf8');
           const js = readFileSync('academy-preview.js', 'utf8');
           const progressCore = readFileSync('academy-local-progress-core.mjs', 'utf8');
+          const activeExamCore = readFileSync('academy-active-exam-core.mjs', 'utf8');
           const ids = new Set([...html.matchAll(/id="([^"]+)"/g)].map(m => m[1]));
           for (const [, id] of js.matchAll(/\$\('([^']+)'\)/g)) {
             if (!ids.has(id)) throw new Error('Academy script expects missing element #' + id);
@@ -43,7 +45,7 @@ jobs:
             const asset = raw.split(/[?#]/, 1)[0];
             if (asset && !existsSync(asset)) throw new Error('Missing local Academy asset: ' + asset);
           }
-          for (const required of ['data-lang="kk"', 'data-lang="ru"', 'data-lang="en"', 'id="courseCatalog"', 'id="lessonChoices"', 'id="courseProgress"', 'v1.1.7']) {
+          for (const required of ['data-lang="kk"', 'data-lang="ru"', 'data-lang="en"', 'id="courseCatalog"', 'id="lessonChoices"', 'id="courseProgress"', 'v1.1.8']) {
             if (!html.includes(required)) throw new Error('Missing Academy control: ' + required);
           }
           if (!/case-translations\.en\.js\?v=\d+/.test(html)) throw new Error('Missing versioned English case translations');
@@ -51,8 +53,11 @@ jobs:
           const visual = readFileSync('visual.js', 'utf8');
           if (!css.includes('grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr))')) throw new Error('Academy navigation must wrap on tablet and mobile');
           if (!visual.includes("hasNavPath('academy-preview.html')") || !visual.includes("hasNavPath('legal-code.html')")) throw new Error('Navigation injection must skip routes already present in markup');
-          for (const required of ['English case texts', 'function finishExam']) {
+          for (const required of ['English case texts', 'function finishExam', 'function restoreActiveExam', 'sessionStorage']) {
             if (!js.includes(required)) throw new Error('Missing Academy behavior: ' + required);
+          }
+          if (!activeExamCore.includes('normalizeActiveAcademyExam') || !activeExamCore.includes("item?.status === 'published'")) {
+            throw new Error('Active exam restoration must validate only published cases');
           }
           if (!progressCore.includes('lc_academy_progress_v1') || !progressCore.includes('lc_academy_progress_v2:')) {
             throw new Error('Academy progress must preserve the legacy source and use profile-scoped storage');

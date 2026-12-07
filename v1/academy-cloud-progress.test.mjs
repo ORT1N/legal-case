@@ -57,12 +57,12 @@ test('Academy sync UI uses verified Auth, explicit actions and conditional updat
   assert.match(html, /id="academyCloudStatus"[^>]*aria-live="polite"/);
   assert.match(html, /vendor\/supabase-js-2\.120\.0\.js/);
   assert.match(html, /type="module" src="academy-cloud-progress\.mjs\?v=v1\.2\.0"/);
-  assert.ok(html.indexOf('vendor/supabase-js-2.120.0.js') < html.indexOf('academy-preview.js?v=v1.5.0'));
-  assert.ok(html.indexOf('academy-preview.js?v=v1.5.0') < html.indexOf('academy-cloud-progress.mjs?v=v1.2.0'));
+  assert.ok(html.indexOf('vendor/supabase-js-2.120.0.js') < html.indexOf('academy-preview.js?v=v1.5.1'));
+  assert.ok(html.indexOf('academy-preview.js?v=v1.5.1') < html.indexOf('academy-cloud-progress.mjs?v=v1.2.0'));
   assert.match(pageCopy, /cloudIntro:.*оқу жазбасына қосылмайды/);
   assert.match(pageCopy, /cloudIntro:.*ИИН, ответы, email и контакты не включаются/);
   assert.match(pageCopy, /cloudIntro:.*IIN, answers, email, and contact details are not included/);
-  assert.match(worker, /legal-case-learning-shell-v140/);
+  assert.match(worker, /legal-case-learning-shell-v141/);
   assert.match(worker, /vendor\/supabase-js-2\.120\.0\.js/);
   assert.match(worker, /cloud-config\.js\?v=production-1/);
   assert.match(worker, /academy-cloud-progress-core\.mjs/);

@@ -21,7 +21,7 @@ test('practice-exam review confirms locales, bounded published cases, privacy no
 
 test('practice-exam review fails closed when bounds, truthful result notices, or tap targets regress', () => {
   const input = sources();
-  input.script = input.script.replace('Date.now()+600000', 'Date.now()+6000000');
+  input.script = input.script.replace('examStartedAt+600000', 'examStartedAt+6000000');
   input.script = input.script.replaceAll('They are not official grades or certificates.', 'They are official grades and certificates.');
   input.stylesheet = input.stylesheet.replace('.academy-exam-controls button{grid-column:1/-1;min-height:44px}', '.academy-exam-controls button{grid-column:1/-1}');
   const result = summarizePracticeExam(input);
@@ -42,7 +42,7 @@ test('EXAM MANAGEMENT rechecks its protected grant and only downloads fixed publ
   assert.match(script, /admin-exam-core\.mjs/);
   assert.match(html, /id="examReviewPanel"[^>]*hidden/);
   assert.match(html, /admin\.js\?v=admin-support-center-2/);
-  assert.match(read('academy-preview.html'), /academy-preview\.css\?v=v1\.1\.7/);
+  assert.match(read('academy-preview.html'), /academy-preview\.css\?v=v1\.1\.8/);
   const start = script.indexOf('async function loadExamReview');
   const end = script.indexOf('\n  let resourceReviewBackFocus', start);
   assert.ok(start >= 0 && end > start);
