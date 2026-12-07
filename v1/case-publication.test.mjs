@@ -68,12 +68,12 @@ test('public site loader uses only the publishable key, omits credentials, and b
 
 test('every page that runs the case app loads cloud configuration and its publication feed first', () => {
   const files = readdirSync(new URL('../', import.meta.url)).filter(name => name.endsWith('.html'));
-  const appPages = files.filter(name => read(name).includes('app.js?v=global-redesign-35-progress-reset-locale'));
+  const appPages = files.filter(name => read(name).includes('app.js?v=global-redesign-36-case-pro-branching'));
   assert.equal(appPages.length, 11);
   for (const page of appPages) {
     const html = read(page);
     assert.ok(html.indexOf('cloud-config.js') < html.indexOf('case-publication-client.js'), page);
-    assert.ok(html.indexOf('case-publication-client.js') < html.indexOf('app.js?v=global-redesign-35-progress-reset-locale'), page);
+    assert.ok(html.indexOf('case-publication-client.js') < html.indexOf('app.js?v=global-redesign-36-case-pro-branching'), page);
   }
   const worker = read('sw.js');
   for (const asset of ['case-publication-client.js?v=1','case-publication-core.mjs','admin-case-draft-core.mjs']) assert.ok(worker.includes(asset));

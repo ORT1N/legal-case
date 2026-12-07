@@ -47,7 +47,7 @@ test('report module is permission-gated, accessible and reads only public bundle
   assert.match(reportCode, /window\.LEGAL_CASE_PUBLIC_CATEGORIES/);
   assert.match(reportCode, /window\.LEGAL_CASE_GLOSSARY/);
   assert.match(reportCode, /function ensureReportAssets\(\)/);
-  assert.match(reportCode, /cases\.js\?v=5\.1\.8/);
+  assert.match(reportCode, /cases\.js\?v=5\.2\.3/);
   assert.doesNotMatch(reportCode, /\.from\(|fetch\(|localStorage|email|iin/i);
   assert.match(html, /id="reportStatus"[^>]*role="status"/);
   assert.match(html, /id="reportPanel"[^>]*hidden/);

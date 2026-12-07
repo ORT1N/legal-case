@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import vm from 'node:vm';
 
 const root = new URL('../', import.meta.url);
 const read = (file) => readFileSync(new URL(file, root), 'utf8');
@@ -21,9 +22,9 @@ test('CASE PRO provides a localized five-step analysis without replacing learner
   assert.match(workspace, /escapeHtml\(casePro\.answers\[index\]\)/);
   assert.match(workspace, /Не вводите ИИН или конфиденциальные сведения/);
   assert.doesNotMatch(workspace.slice(workspace.indexOf('const caseProInput'), workspace.indexOf('const hintBtn')), /fetch\(|supabase|saveProgress\(|saveCaseStats\(/i);
-  assert.match(page, /app\.js\?v=global-redesign-35-progress-reset-locale/);
-  assert.match(worker, /app\.js\?v=global-redesign-35-progress-reset-locale/);
-  assert.match(worker, /legal-case-learning-shell-v147/);
+  assert.match(page, /app\.js\?v=global-redesign-36-case-pro-branching/);
+  assert.match(worker, /app\.js\?v=global-redesign-36-case-pro-branching/);
+  assert.match(worker, /legal-case-learning-shell-v148/);
   assert.match(page, /case-pro-panel/);
 });
 
@@ -70,17 +71,47 @@ test('the branching wage-delay exercise keeps fictional paths and choices local 
   const storage = app.slice(app.indexOf('function readCasePro(caseId)'), app.indexOf('function clearCasePro(caseId)'));
 
   assert.equal((app.match(/id: '(?:payment-claimed|period-disputed)'/g) || []).length, 2);
-  assert.match(workspace, /Оба продолжения вымышлены/);
+  assert.match(workspace, /Все продолжения вымышлены/);
   assert.match(workspace, /id="caseProBranchPanel"/);
   assert.match(workspace, /data-case-pro-branch/);
   assert.match(workspace, /data-case-pro-choice/);
   assert.match(workspace, /casePro\.branchChoice === 0 \? localized\(branch\.feedback\)/);
-  assert.match(handlers, /casePro\.branchPath = CASE_PRO_BRANCHES\.some/);
+  assert.match(handlers, /casePro\.branchPath = caseProBranchesFor\(current\.id\)\.some/);
   assert.match(handlers, /casePro\.branchChoice = null/);
   assert.match(handlers, /data-case-pro-choice/);
   assert.doesNotMatch(handlers, /fetch\(|supabase|saveProgress\(|saveCaseStats\(/i);
+  assert.match(storage, /const branches = caseProBranchesFor\(caseId\)/);
   assert.match(storage, /branchPath: validBranch \? saved\.branchPath/);
   assert.match(storage, /branchChoice: Number\.isInteger\(saved\.branchChoice\)/);
   assert.match(storage, /\|\| data\.branchPath/);
   assert.match(page, /\.case-pro-branch-options/);
+});
+
+test('branching practice is isolated by case and localized in all supported languages', () => {
+  const app = read('app.js');
+  const start = app.indexOf('const CASE_PRO_BRANCHES = [');
+  const end = app.indexOf('const EXAM_SESSION_KEY', start);
+  const data = app.slice(start, end);
+  const sandbox = {};
+  vm.runInNewContext(`${data}\nglobalThis.branchData = CASE_PRO_BRANCHES_BY_CASE; globalThis.branchesFor = caseProBranchesFor;`, sandbox);
+  const caseOne = Array.from(sandbox.branchesFor('lc-1'), branch => branch.id).sort();
+  const caseTwo = Array.from(sandbox.branchesFor('lc-2'), branch => branch.id).sort();
+
+  assert.deepEqual(caseOne, ['payment-claimed', 'period-disputed']);
+  assert.deepEqual(caseTwo, ['minor-contract-later', 'minor-late-shift']);
+  assert.deepEqual(Array.from(sandbox.branchesFor('unknown')), []);
+  for (const branches of Object.values(sandbox.branchData)) {
+    for (const branch of branches) {
+      for (const field of ['title', 'reply', 'question', 'feedback', ...(branch.retryFeedback ? ['retryFeedback'] : [])]) {
+        assert.deepEqual(Object.keys(branch[field]).sort(), ['en', 'kk', 'ru']);
+      }
+      for (const option of branch.options) assert.deepEqual(Object.keys(option).sort(), ['en', 'kk', 'ru']);
+    }
+  }
+  assert.match(app, /localized\(branch\.retryFeedback \|\| \{/);
+  assert.doesNotMatch(data, /fetch\(|supabase/i);
+
+  const cases = read('cases.js');
+  const caseTwoSource = cases.slice(cases.indexOf("id: 'lc-2'"), cases.indexOf("id: 'lc-3'"));
+  assert.match(caseTwoSource, /formats: \['multiple-choice', 'guided-analysis', 'branching'\]/);
 });

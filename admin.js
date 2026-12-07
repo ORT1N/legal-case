@@ -2984,7 +2984,7 @@
   function ensureReportAssets() {
     if (!reportAssetsPromise) {
       reportAssetsPromise = (async () => {
-        await loadReportAsset('cases.js?v=5.1.8');
+        await loadReportAsset('cases.js?v=5.2.3');
         await loadReportAsset('case-translations.en.js?v=25');
         await loadReportAsset('glossary.js?v=6.0');
       })().catch(error => { reportAssetsPromise = null; throw error; });
