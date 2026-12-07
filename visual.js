@@ -48,6 +48,12 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){try{if(!sessionStora
   const translations = {
     kk: { title: 'Хабарландырулар' }, ru: { title: 'Уведомления' }, en: { title: 'Notifications' }
   };
+  function resolveNotificationHref(path) {
+    if (typeof path !== 'string' || !/^\/(?!\/)[A-Za-z0-9._/-]*$/.test(path)) return null;
+    if (path.split('/').some(segment => segment === '.' || segment === '..')) return null;
+    const destination = new URL(path.slice(1) || './', window.location.href);
+    return destination.origin === window.location.origin ? destination.href : null;
+  }
   function render() {
     const language = locale();
     heading.textContent = translations[language].title;
@@ -60,9 +66,10 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){try{if(!sessionStora
       const message = document.createElement('p');
       message.textContent = String(row[`body_${language}`] || row.body_ru || '');
       item.append(title, message);
-      if (typeof row.link_path === 'string' && /^\/[A-Za-z0-9/_-]*(\?[A-Za-z0-9_=&%-]*)?(#[A-Za-z0-9_-]*)?$/.test(row.link_path)) {
+      const href = resolveNotificationHref(row.link_path);
+      if (href) {
         const link = document.createElement('a');
-        link.href = row.link_path;
+        link.href = href;
         link.textContent = language === 'en' ? 'Open' : language === 'kk' ? 'Ашу' : 'Открыть';
         item.append(link);
       }

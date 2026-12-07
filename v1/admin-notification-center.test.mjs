@@ -67,6 +67,25 @@ test('same-site notice links support HTML routes without allowing external or tr
   assert.match(sql, /grant execute on function public\.lc_admin_notification_save/);
 });
 
+test('public notice link validation accepts local HTML pages and blocks external or traversal links', () => {
+  const visual = read('visual.js');
+  const match = visual.match(/function resolveNotificationHref\(path\) \{[\s\S]*?\n  \}/);
+  assert.ok(match, 'public notification path validator is present');
+  const resolveNotificationHref = new Function('window', `${match[0]}; return resolveNotificationHref;`)({
+    location: { href: 'https://ort1n.github.io/legal-case/en.html', origin: 'https://ort1n.github.io' }
+  });
+  for (const [path, expected] of [
+    ['/faq.html', 'https://ort1n.github.io/legal-case/faq.html'],
+    ['/index.html', 'https://ort1n.github.io/legal-case/index.html'],
+    ['/folder/page-v2.html', 'https://ort1n.github.io/legal-case/folder/page-v2.html']
+  ]) {
+    assert.equal(resolveNotificationHref(path), expected, `should resolve ${path}`);
+  }
+  for (const path of ['https://example.com/faq.html', '//example.com/faq.html', '/../../admin.html', '/./index.html', '/\\\\example.com/page', null, 42]) {
+    assert.equal(resolveNotificationHref(path), null, `should reject ${path}`);
+  }
+});
+
 test('public notifications are localized, text-only, and loaded without user credentials', () => {
   const visual = read('visual.js');
   const css = read('visual.css');
@@ -77,7 +96,7 @@ test('public notifications are localized, text-only, and loaded without user cre
   assert.match(visual, /message\.textContent = String\(row\[`body_\$\{language\}`\]/);
   assert.doesNotMatch(visual, /innerHTML\s*=.*row|Authorization:\s*`Bearer/);
   assert.match(css, /\.lc-public-notification-list/);
-  assert.match(worker, /legal-case-learning-shell-v144/);
-  assert.match(worker, /visual\.js\?v=design-system-9/);
+  assert.match(worker, /legal-case-learning-shell-v145/);
+  assert.match(worker, /visual\.js\?v=design-system-10/);
   assert.match(worker, /visual\.css\?v=global-redesign-9/);
 });
