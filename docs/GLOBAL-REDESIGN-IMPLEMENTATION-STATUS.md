@@ -1,5 +1,11 @@
 ## Current verified release and remaining delivery limits — 7 December 2026
 
+### Consolidated live baseline — current `main` (7 December 2026)
+
+The checkout is clean at `main` revision `5748b7a28850a2f9540b38fadf2c5e8ac15c738e` (PR #493); the published GitHub Pages `build-info.json` reports the same revision. A fresh local run of `node --test v1/*.test.mjs` passes **460/460**. PR #493 adds regression assertions for the private feature-control authorization guard; it does not change the live UI or database. The last live Academy responsive fix (PR #492) is also present in the deployed source. No code, account, learning record, local preference, or Supabase data was changed during this baseline check.
+
+The 20-block implementation matrix below remains the current scope assessment: it records partial completion where a block has working pieces but unmet acceptance criteria. Forty connected ADMIN entry points are not equivalent to forty completed modules. A real signed-in OWNER/MFA browser session was unavailable during this check, so protected-owner success paths are still unverified. Some requirements are deliberately left open where the approved TЗ does not define operational rules (for example, the role/action threshold for an additional third-person approval); no such policy is inferred here.
+
 ### LEGAL ACADEMY lesson heading wrap fix — deployed (PR #490; 7 December 2026)
 
 The Academy lesson title now has explicit full-width sizing and safe wrapping so long titles cannot collapse into a narrow, letter-by-letter column. The page and offline service-worker shell reference stylesheet `v1.1.12`. The focused Academy layout tests pass, the full local suite passes 460/460, and the PR's three GitHub workflows passed after updating the workflow's stylesheet-version assertion. PR #490 merged as `605a4ba6c87ebd00479b1a8ccea6c6dbc16760db`; post-merge LEGAL CASE v1 validation and LEGAL ADMIN safety checks passed. Live Pages `build-info.json` reports that revision; the Academy page, stylesheet, and service worker return HTTP 200 and contain the new asset markers. No database, account, learner progress, or browser-stored learning data changed.
