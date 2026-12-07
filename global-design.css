@@ -94,6 +94,10 @@ body.theme-navy:not(.site-light) {
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .ed-home .ed-module:hover { transform: translateY(-2px); }
 }
+@media (min-width: 701px) and (max-width: 860px) {
+  .ed-home .ed-welcome p { max-width: min(42ch, calc(100% - 190px)); }
+  .theme-navy .ed-welcome::after { width: 112px; inset-inline-end: 24px; opacity: .24; }
+}
 @media (max-width: 700px) {
   .theme-navy .ed-welcome { min-height: 0; }
   .theme-navy .ed-welcome::after { display: none; }

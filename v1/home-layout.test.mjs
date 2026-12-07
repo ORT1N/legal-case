@@ -66,5 +66,6 @@ test('home settings remain local-only and work responsively', () => {
   assert.match(css, /\[data-home-block\]\[hidden\]\{display:none!important\}/);
   const design = read('global-design.css');
   assert.match(design, /\.theme-navy \.ed-welcome::after[\s\S]*background: url\("logo\.png"\)/);
+  assert.match(design, /@media \(min-width: 701px\) and \(max-width: 860px\)[\s\S]*?\.ed-home \.ed-welcome p \{ max-width: min\(42ch, calc\(100% - 190px\)\); \}[\s\S]*?\.theme-navy \.ed-welcome::after \{ width: 112px; inset-inline-end: 24px; opacity: \.24; \}/);
   assert.match(design, /@media \(max-width: 700px\)[\s\S]*?\.theme-navy \.ed-welcome::after \{ display: none; \}/);
 });
