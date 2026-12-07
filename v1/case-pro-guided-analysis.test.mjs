@@ -22,9 +22,9 @@ test('CASE PRO provides a localized five-step analysis without replacing learner
   assert.match(workspace, /escapeHtml\(casePro\.answers\[index\]\)/);
   assert.match(workspace, /Не вводите ИИН или конфиденциальные сведения/);
   assert.doesNotMatch(workspace.slice(workspace.indexOf('const caseProInput'), workspace.indexOf('const hintBtn')), /fetch\(|supabase|saveProgress\(|saveCaseStats\(/i);
-  assert.match(page, /app\.js\?v=global-redesign-36-case-pro-branching/);
-  assert.match(worker, /app\.js\?v=global-redesign-36-case-pro-branching/);
-  assert.match(worker, /legal-case-learning-shell-v148/);
+  assert.match(page, /app\.js\?v=global-redesign-37-consumer-case-branching/);
+  assert.match(worker, /app\.js\?v=global-redesign-37-consumer-case-branching/);
+  assert.match(worker, /legal-case-learning-shell-v149/);
   assert.match(page, /case-pro-panel/);
 });
 
@@ -96,9 +96,11 @@ test('branching practice is isolated by case and localized in all supported lang
   vm.runInNewContext(`${data}\nglobalThis.branchData = CASE_PRO_BRANCHES_BY_CASE; globalThis.branchesFor = caseProBranchesFor;`, sandbox);
   const caseOne = Array.from(sandbox.branchesFor('lc-1'), branch => branch.id).sort();
   const caseTwo = Array.from(sandbox.branchesFor('lc-2'), branch => branch.id).sort();
+  const caseThree = Array.from(sandbox.branchesFor('lc-3'), branch => branch.id).sort();
 
   assert.deepEqual(caseOne, ['payment-claimed', 'period-disputed']);
   assert.deepEqual(caseTwo, ['minor-contract-later', 'minor-late-shift']);
+  assert.deepEqual(caseThree, ['consumer-size-unavailable', 'consumer-store-policy']);
   assert.deepEqual(Array.from(sandbox.branchesFor('unknown')), []);
   for (const branches of Object.values(sandbox.branchData)) {
     for (const branch of branches) {
@@ -112,6 +114,6 @@ test('branching practice is isolated by case and localized in all supported lang
   assert.doesNotMatch(data, /fetch\(|supabase/i);
 
   const cases = read('cases.js');
-  const caseTwoSource = cases.slice(cases.indexOf("id: 'lc-2'"), cases.indexOf("id: 'lc-3'"));
-  assert.match(caseTwoSource, /formats: \['multiple-choice', 'guided-analysis', 'branching'\]/);
+  const caseThreeSource = cases.slice(cases.indexOf("id: 'lc-3'"), cases.indexOf("id: 'lc-4'"));
+  assert.match(caseThreeSource, /formats: \['multiple-choice', 'guided-analysis', 'branching'\]/);
 });

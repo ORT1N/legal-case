@@ -47,8 +47,9 @@ test('case catalog metadata labels only declared difficulty and supported exerci
   assert.equal(catalog.filter(item => metadata.getDifficulty(item) === 'unrated').length, 136);
   const expanded = catalog.find(item => item.id === 'lc-1');
   assert.deepEqual([...metadata.getFormats(expanded)], ['multiple-choice', 'guided-analysis', 'document', 'branching']);
-  assert.equal(catalog.filter(item => metadata.getFormats(item).includes('multiple-choice') && !metadata.getFormats(item).some(format => format !== 'multiple-choice')).length, 148);
-  assert.equal(catalog.filter(item => metadata.getFormats(item).some(format => format !== 'multiple-choice')).length, 2);
+  assert.equal(catalog.filter(item => metadata.getFormats(item).includes('multiple-choice') && !metadata.getFormats(item).some(format => format !== 'multiple-choice')).length, 147);
+  assert.equal(catalog.filter(item => metadata.getFormats(item).some(format => format !== 'multiple-choice')).length, 3);
+  assert.deepEqual([...metadata.getFormats(catalog.find(item => item.id === 'lc-3'))], ['multiple-choice', 'guided-analysis', 'branching']);
   assert.equal(metadata.getDifficulty({ difficulty: 'invented' }), 'unrated');
 });
 
@@ -96,5 +97,5 @@ test('case explorer metadata filters remain localized, URL-addressable, resettab
   assert.match(app, /format: state\.formatFilter/);
   assert.match(app, /time: state\.timeFilter/);
   assert.ok(worker.includes('./case-explorer-metadata.js?v=1'));
-  assert.match(worker, /legal-case-learning-shell-v148/);
+  assert.match(worker, /legal-case-learning-shell-v149/);
 });

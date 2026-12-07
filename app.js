@@ -70,6 +70,34 @@
         feedback: { ru: 'Сначала запросите письменные условия и проверьте их по официальному источнику. Не отправляйте ИИН или документы в открытый чат; при сомнениях обсудите ситуацию с доверенным взрослым.', kk: 'Алдымен жазбаша шарттарды сұрап, ресми дереккөзден тексеріңіз. ЖСН не құжаттарды ашық чатқа жібермеңіз; күмән болса, сенімді ересек адаммен талқылаңыз.', en: 'Request the written terms and check an official source first. Do not send an IIN or documents in an open chat; discuss concerns with a trusted adult.' },
         retryFeedback: { ru: 'Не передавайте личные данные в открытом чате. Запросите условия в письменном виде и обсудите сомнения с доверенным взрослым.', kk: 'Жеке деректерді ашық чатта жібермеңіз. Шарттарды жазбаша сұрап, күмәнді тұстарды сенімді ересек адаммен талқылаңыз.', en: 'Do not send personal details in an open chat. Ask for the terms in writing and discuss concerns with a trusted adult.' }
       }
+    ],
+    'lc-3': [
+      {
+        id: 'consumer-size-unavailable',
+        title: { ru: 'Нужного размера нет в наличии', kk: 'Қажетті өлшем жоқ', en: 'The requested size is unavailable' },
+        reply: { ru: 'Вымышленное уточнение: покупатель просит обменять неиспользованную куртку на другой размер, но продавец говорит, что такого размера сейчас нет, и предлагает только сертификат магазина.', kk: 'Ойдан шығарылған нақтылау: сатып алушы пайдаланылмаған күртені басқа өлшемге айырбастауды сұрайды, бірақ сатушы бұл өлшем қазір жоқ екенін айтып, тек дүкен сертификатын ұсынады.', en: 'Fictional update: the buyer asks to exchange an unused jacket for another size, but the seller says that size is unavailable and offers only store credit.' },
+        question: { ru: 'Что следует проверить, прежде чем соглашаться с предложением?', kk: 'Ұсынысқа келіспес бұрын нені тексеру керек?', en: 'What should be checked before accepting the offer?' },
+        options: [
+          { ru: 'Уточнить наличие подходящего товара, сохранить подтверждение покупки и проверить действующую редакцию указанных в кейсе статей.', kk: 'Қажетті тауардың бар-жоғын нақтылап, сатып алу дәлелін сақтап, кейсте көрсетілген баптардың қолданыстағы редакциясын тексеру.', en: 'Check whether a suitable item is available, keep proof of purchase, and verify the current version of the articles cited in the case.' },
+          { ru: 'Сразу принять сертификат, не выясняя условия его использования.', kk: 'Қолдану шарттарын анықтамай, сертификатты бірден қабылдау.', en: 'Accept the store credit without checking its terms.' },
+          { ru: 'Оставить куртку в магазине без документа о передаче.', kk: 'Күртені қабылдау құжатынсыз дүкенде қалдыру.', en: 'Leave the jacket with the store without a receipt for the handover.' }
+        ],
+        feedback: { ru: 'Сопоставьте факты о состоянии товара и наличии нужного размера с актуальным официальным текстом закона. Учебный сценарий не определяет, какое требование применимо в конкретном споре.', kk: 'Тауардың күйі мен қажетті өлшемнің бар-жоғы туралы фактілерді заңның қолданыстағы ресми мәтінімен салыстырыңыз. Оқу сценарийі нақты дауда қандай талап қолданылатынын анықтамайды.', en: 'Compare the item’s condition and the availability of the requested size with the current official law. This learning scenario does not decide which remedy applies to a real dispute.' },
+        retryFeedback: { ru: 'Не принимайте решение только по устному предложению. Зафиксируйте состояние товара, наличие нужного размера и условия продавца, затем проверьте официальный источник.', kk: 'Тек ауызша ұсынысқа сүйеніп шешім қабылдамаңыз. Тауардың күйін, қажетті өлшемнің бар-жоғын және сатушы шарттарын тіркеп, ресми дереккөзді тексеріңіз.', en: 'Do not decide based only on a verbal offer. Record the item’s condition, size availability, and the seller’s terms, then check an official source.' }
+      },
+      {
+        id: 'consumer-store-policy',
+        title: { ru: 'Магазин ссылается на внутренние правила', kk: 'Дүкен ішкі ережеге сілтеме жасайды', en: 'The store cites its own policy' },
+        reply: { ru: 'Вымышленное уточнение: продавец показывает табличку «обмена и возврата нет», но не объясняет, к какой категории относится куртка и какое основание отказа он применяет.', kk: 'Ойдан шығарылған нақтылау: сатушы «айырбастау және қайтару жоқ» деген тақтайшаны көрсетеді, бірақ күртенің қай санатқа жататынын және бас тартудың қандай негізін қолданатынын түсіндірмейді.', en: 'Fictional update: the seller points to a “no exchange or return” sign but does not explain the jacket’s product category or the basis for refusal.' },
+        question: { ru: 'Какие сведения помогут проверить отказ?', kk: 'Бас тартуды тексеруге қандай мәліметтер көмектеседі?', en: 'What information can help verify the refusal?' },
+        options: [
+          { ru: 'Попросить назвать конкретное основание отказа и сверить категорию товара и условия с актуальным официальным текстом закона.', kk: 'Бас тартудың нақты негізін сұрап, тауар санаты мен шарттарды заңның қолданыстағы ресми мәтінімен салыстыру.', en: 'Ask for the specific reason for refusal and compare the product category and conditions with the current official law.' },
+          { ru: 'Считать любую табличку магазина заменой закону.', kk: 'Дүкендегі кез келген тақтайшаны заңның орнына қабылдау.', en: 'Treat any store sign as a substitute for the law.' },
+          { ru: 'Удалить чек и бирки, чтобы ускорить разговор.', kk: 'Әңгімелесуді жылдамдату үшін чекті және затбелгілерді алып тастау.', en: 'Discard the receipt and labels to speed up the discussion.' }
+        ],
+        feedback: { ru: 'Попросите объяснить основание отказа и сохраните документы о покупке и состоянии товара. Сверьте факты с актуальным официальным источником; не делайте вывод только по табличке.', kk: 'Бас тарту негізін түсіндіруді сұрап, сатып алу және тауар күйі туралы құжаттарды сақтаңыз. Фактілерді қолданыстағы ресми дереккөзбен салыстырыңыз; тек тақтайшаға қарап қорытынды жасамаңыз.', en: 'Ask for the reason for refusal and keep records of the purchase and item condition. Compare the facts with a current official source rather than relying only on the sign.' },
+        retryFeedback: { ru: 'Внутреннюю табличку недостаточно принять на веру. Уточните конкретную категорию товара и основание отказа, затем проверьте их по официальному тексту.', kk: 'Дүкеннің ішкі тақтайшасын бірден қабылдауға болмайды. Тауар санаты мен бас тарту негізін нақтылап, оларды ресми мәтіннен тексеріңіз.', en: 'Do not rely on the store sign alone. Clarify the product category and reason for refusal, then verify them in the official text.' }
+      }
     ]
   };
   function caseProBranchesFor(caseId) { return CASE_PRO_BRANCHES_BY_CASE[caseId] || []; }
