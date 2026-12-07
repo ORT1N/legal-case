@@ -22,9 +22,9 @@ test('CASE PRO provides a localized five-step analysis without replacing learner
   assert.match(workspace, /escapeHtml\(casePro\.answers\[index\]\)/);
   assert.match(workspace, /Не вводите ИИН или конфиденциальные сведения/);
   assert.doesNotMatch(workspace.slice(workspace.indexOf('const caseProInput'), workspace.indexOf('const hintBtn')), /fetch\(|supabase|saveProgress\(|saveCaseStats\(/i);
-  assert.match(page, /app\.js\?v=global-redesign-37-consumer-case-branching/);
-  assert.match(worker, /app\.js\?v=global-redesign-37-consumer-case-branching/);
-  assert.match(worker, /legal-case-learning-shell-v149/);
+  assert.match(page, /app\.js\?v=global-redesign-38-case-format-filters/);
+  assert.match(worker, /app\.js\?v=global-redesign-38-case-format-filters/);
+  assert.match(worker, /legal-case-learning-shell-v150/);
   assert.match(page, /case-pro-panel/);
 });
 

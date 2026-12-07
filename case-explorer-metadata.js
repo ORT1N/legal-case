@@ -13,6 +13,14 @@
     return ['beginner', 'intermediate', 'advanced'].includes(item?.difficulty) ? item.difficulty : 'unrated';
   }
 
+  function matchesFormat(item, selected) {
+    if (selected === 'all') return true;
+    const formats = getFormats(item);
+    if (selected === 'standard') return formats.includes('multiple-choice') && !formats.some((format) => format !== 'multiple-choice');
+    if (selected === 'extended') return formats.some((format) => format !== 'multiple-choice');
+    return ['document', 'branching', 'guided-analysis'].includes(selected) && formats.includes(selected);
+  }
+
   function estimateMinutes(item, english) {
     const locales = ['kk', 'ru'];
     const languagePayloads = locales.map((locale) => [
@@ -30,5 +38,5 @@
     return minutes <= 3 ? 'short' : 'long';
   }
 
-  window.LegalCaseExplorerMetadata = Object.freeze({ getFormats, getDifficulty, estimateMinutes, getTimeBand });
+  window.LegalCaseExplorerMetadata = Object.freeze({ getFormats, getDifficulty, matchesFormat, estimateMinutes, getTimeBand });
 })();

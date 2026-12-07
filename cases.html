@@ -133,6 +133,9 @@
             <option value="all" data-i18n="case_filter_all">Все кейсы</option>
             <option value="standard" data-i18n="case_format_standard">Выбор ответа</option>
             <option value="extended" data-i18n="case_format_extended">Расширенная практика</option>
+            <option value="guided-analysis" data-i18n="case_format_guided">Разбор с подсказками</option>
+            <option value="document" data-i18n="case_format_document">Задание с документом</option>
+            <option value="branching" data-i18n="case_format_branching">Ветвящийся сценарий</option>
           </select>
         </label>
         <label class="case-sort-control" for="caseTimeFilter">
@@ -235,11 +238,11 @@
   <script src="cases.js?v=5.2.4"></script>
   <script src="case-translations.en.js?v=25"></script>
   <script src="case-language-filter.js?v=1"></script>
-  <script src="case-explorer-metadata.js?v=1"></script>
+  <script src="case-explorer-metadata.js?v=2"></script>
   <script src="glossary.js?v=5.0"></script>
 <script src="cloud-config.js?v=production-1"></script>
 <script src="case-publication-client.js?v=1"></script>
-<script src="app.js?v=global-redesign-37-consumer-case-branching"></script>
+<script src="app.js?v=global-redesign-38-case-format-filters"></script>
 <script>
 (()=>{const b=document.body;try{b.classList.toggle('clean-light',localStorage.getItem('lc_clean_theme')==='light')}catch(e){}document.getElementById('cleanTheme').onclick=()=>{b.classList.toggle('clean-light');try{localStorage.setItem('lc_clean_theme',b.classList.contains('clean-light')?'light':'dark')}catch(e){}};document.getElementById('cleanFull').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await b.requestFullscreen()}catch(e){}}})();
 </script><script src="legal-icons.js?v=icons-1"></script>
