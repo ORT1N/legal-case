@@ -114,6 +114,12 @@ test('event branding and the public jury demo entry are retired', () => {
     assert.doesNotMatch(read(file), /ORTAQ/i, `${file} should not expose the retired event branding`);
   }
 
+  const retiredEventCopy = /конкурсный прототип|конкурстық прототип|ORTAQ\s+2026|December 4|December 10|December 11|4 декабря|10\s*[-–]\s*11 декабря/i;
+  for (const file of ['goals.html', 'faq.html', 'methodology.html', 'team.html']) {
+    assert.doesNotMatch(read(file), retiredEventCopy, `${file} should not expose old competition copy`);
+    assert.match(read(file), /id="demoNotice"[^>]*>Оқу нұсқасы<\/aside>/, `${file} should use a neutral Kazakh fallback`);
+  }
+
   const admin = read('admin.html');
   assert.match(admin, /id="loginForm"/);
   assert.match(admin, /id="mfaForm"/);

@@ -42,7 +42,7 @@ test('saved-cases card follows the responsive and keyboard-focus design', () => 
   assert.match(css, /\.ed-favorites/);
   assert.match(css, /\.ed-favorites-all:focus-visible/);
   assert.match(css, /@media\s*\(max-width:\s*620px\)/);
-  assert.match(read('sw.js'), /legal-case-learning-shell-v162/);
+  assert.match(read('sw.js'), /legal-case-learning-shell-v163/);
 });
 
 test('English exam notice reflects the published English case catalog', () => {
