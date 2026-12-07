@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildLegalAiRequest, extractResponseSources, extractResponseText, IIN_LIKE_SEQUENCE, isLegalAiConfigured, isOfficialSourceSearchEnabled, LEGAL_AI_SYSTEM_INSTRUCTIONS, validateLegalAiQuestion } from '../supabase/functions/legal-ai/_shared/legal-ai-core.mjs';
-import { handleLegalAiRequest } from '../supabase/functions/legal-ai/_shared/legal-ai-handler.mjs';
+import { buildLegalAiRequest, extractResponseSources, extractResponseText, IIN_LIKE_SEQUENCE, isLegalAiConfigured, isOfficialSourceSearchEnabled, LEGAL_AI_SYSTEM_INSTRUCTIONS, validateLegalAiQuestion } from '../supabase/functions/legal-ai/shared/legal-ai-core.mjs';
+import { handleLegalAiRequest } from '../supabase/functions/legal-ai/shared/legal-ai-handler.mjs';
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
-const handler = read('supabase/functions/legal-ai/_shared/legal-ai-handler.mjs');
+const handler = read('supabase/functions/legal-ai/shared/legal-ai-handler.mjs');
 const server = `${read('supabase/functions/legal-ai/index.ts')}\n${handler}`;
 
 function aiDependencies({ enabled = 'true', apiKey = 'test-secret-key-for-mocked-provider', model = 'gpt-test', search = 'false', quota = { data: [{ allowed: true, user_remaining: 4 }] }, fetchImpl = async () => Response.json({ output: [{ content: [{ type: 'output_text', text: 'Educational answer.' }] }] }), now = () => new Date('2026-12-07T12:00:00.000Z') } = {}) {
@@ -282,6 +282,7 @@ test('Edge Function uses verified user auth, server-only API secret, no response
   assert.match(fn, /withSupabase\(\{ auth: "user" \}/);
   assert.match(fn, /context\.userClaims\?\.sub/);
   assert.match(fn, /getEnv: \(name: string\) => Deno\.env\.get\(name\)/);
+  assert.match(fn, /from "\.\/shared\/legal-ai-handler\.mjs"/);
   assert.match(fn, /buildLegalAiRequest/);
   assert.match(fn, /lc_consume_legal_ai_quota/);
   assert.match(fn, /validateLegalAiQuestion/);

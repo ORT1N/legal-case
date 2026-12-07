@@ -7,8 +7,8 @@ const read=path=>readFileSync(new URL(`../${path}`,import.meta.url),'utf8');
 const sources=()=>({
   pages:{kk:read('legal-ai-kk.html'),ru:read('legal-ai-ru.html'),en:read('legal-ai-en.html')},
   client:read('legal-ai-client.js'),
-  server:`${read('supabase/functions/legal-ai/index.ts')}\n${read('supabase/functions/legal-ai/_shared/legal-ai-handler.mjs')}`,
-  core:read('supabase/functions/legal-ai/_shared/legal-ai-core.mjs')
+  server:`${read('supabase/functions/legal-ai/index.ts')}\n${read('supabase/functions/legal-ai/shared/legal-ai-handler.mjs')}`,
+  core:read('supabase/functions/legal-ai/shared/legal-ai-core.mjs')
 });
 
 test('LEGAL AI control review confirms consent, IIN filtering, account checks, and server-only key handling',()=>{
@@ -51,11 +51,12 @@ test('LEGAL AI CONTROL rechecks its grant and reads only fixed public source fil
   assert.match(migration,/\('legal-ai-control', 'LEGAL AI CONTROL'\)/);
   assert.match(script,/module\.slug === 'legal-ai-control'/);
   assert.match(script,/data\.some\(module => module\.slug === 'legal-ai-control'\)/);
-  assert.ok(script.includes("'supabase/functions/legal-ai/_shared/legal-ai-core.mjs'"));
-  assert.ok(script.includes("'supabase/functions/legal-ai/_shared/legal-ai-handler.mjs'"));
+  assert.ok(script.includes("'supabase/functions/legal-ai/shared/legal-ai-core.mjs'"));
+  assert.ok(script.includes("'supabase/functions/legal-ai/shared/legal-ai-handler.mjs'"));
+  assert.doesNotMatch(script.match(/const legalAiReviewSourceNames = new Set\(\[([^\]]+)\]/)?.[1] || '', /_shared/);
   assert.match(script,/const server = `\$\{serverEntry\}\\n\$\{serverHandler\}`/);
   assert.match(html,/id="legalAiReviewPanel"[^>]*hidden/);
-  assert.match(html,/admin\.js\?v=admin-support-center-2/);
+  assert.match(html,/admin\.js\?v=admin-support-center-2[^\n]*ai-runtime=3/);
   assert.match(script,/admin-legal-ai-core\.mjs/);
   const start=script.indexOf('async function loadLegalAiReview');
   const end=script.indexOf('\n  async function checkLegalAiRuntime',start);
