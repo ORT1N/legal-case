@@ -50,6 +50,8 @@ test('protected homepage editor checks its module and uses optimistic-save RPCs'
   assert.ok(start >= 0 && end > start);
   const flow = script.slice(start, end);
   assert.match(html, /id="homeLayoutAdminRows"/);
+  assert.match(html, /admin\.css\?[^\"]*homepage-control=2/);
+  assert.match(html, /admin\.js\?[^\"]*homepage-layout=2/);
   assert.match(html, /id="homeLayoutAdminSave"[^>]*disabled/);
   assert.match(flow, /client\.rpc\('lc_admin_homepage_layout_get'/);
   assert.match(flow, /client\.rpc\('lc_admin_homepage_layout_save'/);
