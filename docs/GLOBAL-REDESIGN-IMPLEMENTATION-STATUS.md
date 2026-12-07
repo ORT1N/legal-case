@@ -1,8 +1,8 @@
 ## Current verified release and remaining delivery limits — 7 December 2026
 
-### Recent-section duplicate fix — candidate (7 December 2026)
+### Recent-section duplicate fix — merged and live (7 December 2026)
 
-Live browser inspection found duplicate “Home” entries in the homepage and quick-search recent lists because the Russian/Kazakh `index.html` and English `en.html` routes were stored as different pages. The candidate now canonicalizes those aliases (and the three LEGAL AI language routes) during display and record updates. Existing local history is read and preserved; only the user’s explicit Clear history action removes it. Site search is loaded as a module on all 20 public pages so both views can share the tested normalizer. The offline cache is advanced to v162 and includes the new helper. Focused checks passed 24/24; full public-site suite passed **471/471**; JavaScript syntax, HTML module references, and `git diff --check` passed. This branch is not merged or live yet; verify the deployed browser result after merge.
+Live browser inspection found duplicate “Home” entries in the homepage and quick-search recent lists because the Russian/Kazakh `index.html` and English `en.html` routes were stored as different pages. PR #511 merged as `86d8b9fc6fb8c227cef453b07252ed4be60e5bb0`. The code canonicalizes those aliases (and the three LEGAL AI language routes) during display and record updates. Existing local history is read and preserved; only the user’s explicit Clear history action removes it. Site search is loaded as a module on all 20 public pages so both views share the tested normalizer. The offline cache is v162 and includes the helper. Focused checks passed 24/24; full public-site suite passed **471/471**; JavaScript syntax, HTML module references, and `git diff --check` passed. Post-merge workflows 585 and 640 succeeded; Pages `build-info.json` reports `86d8b9fc6fb8c227cef453b07252ed4be60e5bb0`. Live browser review confirmed one “Home” entry on both the homepage recent list and Ctrl+K search list.
 
 ### Local learning data transfer implementation — merged candidate, not activated (7 December 2026)
 
