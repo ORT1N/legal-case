@@ -16,10 +16,13 @@ function validItem(module, item) {
 
 export function progressInput(input) {
   if (!input || typeof input !== 'object' ||
-      Object.keys(input).some(key => !['module', 'item', 'position'].includes(key))) return null;
-  const {module, item, position} = input;
-  if (!validItem(module, item) || !Number.isInteger(position) || position < 0 || position > 100000) return null;
-  return {module, item, position};
+      Object.keys(input).some(key => !['module', 'item', 'position', 'expectedUpdatedAt'].includes(key)) ||
+      !Object.hasOwn(input, 'expectedUpdatedAt')) return null;
+  const {module, item, position, expectedUpdatedAt} = input;
+  if (!validItem(module, item) || !Number.isInteger(position) || position < 0 || position > 100000 ||
+      !(expectedUpdatedAt === null || (typeof expectedUpdatedAt === 'string' &&
+        Number.isFinite(Date.parse(expectedUpdatedAt))))) return null;
+  return {module, item, position, expectedUpdatedAt};
 }
 
 async function readProgressBody(request) {
@@ -66,7 +69,7 @@ export async function handle(request, env, transport = fetch) {
       const query = new URL(request.url).searchParams;
       const moduleName = query.get('module');
       const item = query.get('item');
-      endpoint.searchParams.set('select', 'module,item,position');
+      endpoint.searchParams.set('select', 'module,item,position,updated_at');
       endpoint.searchParams.set('user_id', 'eq.' + user.id);
       if (moduleName !== null || item !== null) {
         if (!validItem(moduleName, item) || query.getAll('module').length !== 1 || query.getAll('item').length !== 1) {
@@ -86,14 +89,36 @@ export async function handle(request, env, transport = fetch) {
     let input;
     try { input = progressInput(JSON.parse(raw)); } catch { return reply(400, {error: 'invalid_input'}); }
     if (!input) return reply(400, {error: 'invalid_input'});
+    endpoint.searchParams.set('select', 'module,item,position,updated_at');
     endpoint.searchParams.set('on_conflict', 'user_id,module,item');
-    const response = await transport(endpoint.href, {
-      ...options,
-      method: 'POST',
-      headers: {...headers, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal'},
-      body: JSON.stringify({...input, user_id: user.id}),
-    });
-    return response.ok ? reply(200, {saved: true}) : reply(502, {error: 'storage_error'});
+    const updatedAt = new Date(Math.max(Date.now(),
+      input.expectedUpdatedAt ? Date.parse(input.expectedUpdatedAt) + 1 : 0)).toISOString();
+    let response;
+    if (input.expectedUpdatedAt === null) {
+      response = await transport(endpoint.href, {
+        ...options,
+        method: 'POST',
+        headers: {...headers, 'Content-Type': 'application/json', Prefer: 'resolution=ignore-duplicates,return=representation'},
+        body: JSON.stringify({module: input.module, item: input.item, position: input.position,
+          updated_at: updatedAt, user_id: user.id}),
+      });
+    } else {
+      endpoint.searchParams.delete('on_conflict');
+      endpoint.searchParams.set('module', 'eq.' + input.module);
+      endpoint.searchParams.set('item', 'eq.' + input.item);
+      endpoint.searchParams.set('user_id', 'eq.' + user.id);
+      endpoint.searchParams.set('updated_at', 'eq.' + input.expectedUpdatedAt);
+      response = await transport(endpoint.href, {
+        ...options,
+        method: 'PATCH',
+        headers: {...headers, 'Content-Type': 'application/json', Prefer: 'return=representation'},
+        body: JSON.stringify({position: input.position, updated_at: updatedAt}),
+      });
+    }
+    if (!response.ok) return reply(502, {error: 'storage_error'});
+    const rows = await response.json().catch(() => null);
+    if (!Array.isArray(rows) || rows.length !== 1) return reply(409, {error: 'progress_conflict'});
+    return reply(200, {saved: true, updatedAt: rows[0].updated_at});
   } catch {
     return reply(503, {error: 'backend_unavailable'});
   }
