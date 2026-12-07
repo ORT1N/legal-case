@@ -37,9 +37,9 @@ test('public homepage fetch is read-only, bounded, and sends no user session', (
   assert.match(control, /AbortController/);
   assert.doesNotMatch(control, /method:\s*'POST'|Authorization|iin|email/i);
   assert.match(pages, /cloud-config\.js/);
-  assert.match(pages, /home-layout-controls\.mjs\?v=11/);
-  assert.match(shell, /legal-case-learning-shell-v161/);
-  assert.match(shell, /home-layout-controls\.mjs\?v=11/);
+  assert.match(pages, /home-layout-controls\.mjs\?v=12/);
+  assert.match(shell, /legal-case-learning-shell-v162/);
+  assert.match(shell, /home-layout-controls\.mjs\?v=12/);
 });
 
 test('protected homepage editor checks its module and uses optimistic-save RPCs', () => {

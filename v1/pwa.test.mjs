@@ -7,12 +7,13 @@ const read = (file) => readFileSync(new URL(file, root), 'utf8');
 
 test('offline learning shell is versioned and excludes authenticated routes', () => {
   const worker = read('sw.js');
-  assert.match(worker, /legal-case-learning-shell-v161/);
+  assert.match(worker, /legal-case-learning-shell-v162/);
   assert.ok(worker.includes('./ed-home.css?v=home-24-redesign-1'));
   assert.ok(worker.includes('./cases.js?v=5.2.4'));
   assert.ok(worker.includes('./case-translations.en.js?v=25'));
-  assert.ok(worker.includes('./home-layout-controls.mjs?v=11'));
+  assert.ok(worker.includes('./home-layout-controls.mjs?v=12'));
   assert.ok(worker.includes('./home-layout-core.mjs'));
+  assert.ok(worker.includes('./recent-pages-core.mjs'));
   assert.match(worker, /app\.js\?v=global-redesign-40-casepro-clear-isolation/);
   assert.match(worker, /global-design\.css\?v=phase11/);
   assert.match(worker, /caches\.match\(request\)\.then\(\(cached\) => cached \|\| fetch\(request\)/);
@@ -33,7 +34,7 @@ test('service worker cache contains static learning pages and no user records', 
   assert.ok(worker.includes('./mobile-navigation.js?v=2'));
   assert.ok(worker.includes('./university.js?v=1'));
   assert.ok(worker.includes('./design-controls.js?v=2'));
-  assert.match(worker, /site-search\.js\?v=4/);
+  assert.match(worker, /site-search\.js\?v=5/);
   const shell = worker.match(/const SHELL = \[([\s\S]*?)\];/)?.[1] || '';
   const assets = [...shell.matchAll(/'([^']+)'/g)].map((match) => match[1].split('?')[0]);
   assert.ok(assets.length > 0);

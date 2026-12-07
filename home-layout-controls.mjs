@@ -1,4 +1,5 @@
 import { HOME_BLOCK_IDS, HOME_DASHBOARD_IDS, HOME_LAYOUT_KEY, HOME_MODULE_IDS, mergeHomeLayouts, moveHomeBlock, normalizeHomeLayout, serializeHomeLayout } from './home-layout-core.mjs';
+import { canonicalRecentPath, normalizeRecentPaths } from './recent-pages-core.mjs';
 
 const copy = {
   kk: {
@@ -64,6 +65,7 @@ const RECENT_PAGES = {
   'legal-ai-en.html': { kk: 'LEGAL AI', ru: 'LEGAL AI', en: 'LEGAL AI', href: (lang) => `legal-ai-${lang}.html` },
   'project.html': { kk: 'Жоба паспорты', ru: 'Паспорт проекта', en: 'Project guide', href: () => 'project.html' }
 };
+const KNOWN_RECENT_PATHS = new Set(Object.keys(RECENT_PAGES));
 
 function start() {
   const trigger = document.getElementById('homeCustomizeButton');
@@ -140,9 +142,7 @@ function start() {
   function readRecentPaths() {
     try {
       const value = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
-      return Array.isArray(value)
-        ? [...new Set(value.filter((path) => typeof path === 'string' && Object.hasOwn(RECENT_PAGES, path)))].slice(0, 5)
-        : [];
+      return normalizeRecentPaths(value, KNOWN_RECENT_PATHS);
     } catch { return []; }
   }
 
@@ -156,7 +156,7 @@ function start() {
     if (!section || !list || !note || !clear || !empty) return;
 
     const lang = locale();
-    const currentPath = location.pathname.split('/').pop();
+    const currentPath = canonicalRecentPath(location.pathname.split('/').pop());
     const paths = readRecentPaths().filter((path) => path !== currentPath);
     note.textContent = copy[lang].recentNote;
     clear.textContent = copy[lang].recentClear;
