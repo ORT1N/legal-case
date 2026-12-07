@@ -32,7 +32,7 @@ export async function buildCaseCatalog() {
 
   const result = published.map(item => {
     if (typeof item.id !== 'string' || !/^[a-zA-Z0-9_-]{1,80}$/.test(item.id) || ids.has(item.id)) {
-      throw new Error('Published case IDs must be unique and compatible with the progress API.');
+      throw new Error('Published case IDs must be unique and match the learning-position item constraint.');
     }
     ids.add(item.id);
     const translated = english[item.id];

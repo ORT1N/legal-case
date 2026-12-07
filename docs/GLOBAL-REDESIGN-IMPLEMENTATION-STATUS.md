@@ -1,8 +1,16 @@
-## Current verified release and remaining delivery limits — 7 December 2026
+## Current verified release and remaining delivery limits — 8 December 2026
+
+### Public-site release — event copy cleanup (8 December 2026)
+
+Commit `92aaf2c5892a7711fa2080d5d130a4c67b50327b` is published on `main` and GitHub Pages `build-info.json` reports the same revision. It replaces the stale competition-prototype notices on Goals, FAQ, Methodology, and Team with a neutral localized-by-runtime learning notice, and advances the offline shell to v163. No competition dates, ORTAQ event feature, account, case, learner record, or Supabase data was changed. The public-site regression suite passed **471/471** before publication; LEGAL CASE v1 validation run 587 and LEGAL ADMIN safety run 642 both completed successfully.
 
 ### Independent revalidation of current state — 7 December 2026
 
-The checked-out `main` HEAD is `8e6b3fe`, a documentation-only commit after the latest code release, `86d8b9f`. The live GitHub Pages application reports `86d8b9fc6fb8c227cef453b07252ed4be60e5bb0`, so the deployed code matches the latest code-bearing commit. Re-running the public-site suite passed **471/471**. The `v1-next` candidate passed **50/50** tests, TypeScript checking, and a static build of **166 pages**; its transfer and authentication paths are still not activated on the live site.
+At the time of this independent audit, `main` was `8e6b3fe` and Pages served `86d8b9f`. The subsequent 8 December release and current published revision are recorded above. Re-running the public-site suite passed **471/471**. The `v1-next` candidate passed **50/50** tests, TypeScript checking, and a static build of **166 pages**; its transfer and authentication paths are still not activated on the live site.
+
+### `v1-next` deployment-guide correction — verified, candidate only (8 December 2026)
+
+The candidate README previously described a progress API and `LEGAL_TEST_BACKEND` switch that do not exist in the current static-export app. It now correctly documents browser Supabase access with the active user session and RLS, the `/legal-case/account/` route, and the need for owner-run Auth, progress, transfer, and recovery acceptance before replacing the live site. Catalog validation wording now refers to the actual database item constraint. Candidate tests pass **50/50**, TypeScript checking passes, and the static build verifies **166 pages**. No Supabase setting, account, row, secret, production route, or deployment artifact was changed by this correction.
 
 The live Academy issue reported in the screenshot was not reproduced. In the English and Russian interfaces, the lesson title filled the lesson card at viewport widths 320, 375, 768, 1024, and 1440 px; none of those ten checks showed horizontal document overflow. The public-site regression suite also includes a specific test preventing the lesson title from collapsing into a narrow vertical column.
 

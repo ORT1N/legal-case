@@ -14,6 +14,11 @@ test('Next build targets a static GitHub Pages project path and has no request-b
   assert.doesNotMatch(read('app/account/auth-client.ts'), /fetch\(['"]\/api\//);
   assert.doesNotMatch(read('app/learning-progress.tsx'), /fetch\(['"]\/api\//);
   assert.doesNotMatch(read('app/profile/dashboard.tsx'), /fetch\(['"]\/api\//);
+  const guide = read('README.md');
+  assert.match(guide, /static export/i);
+  assert.match(guide, /no progress API route or server-side session adapter/i);
+  assert.match(guide, /directly from the browser through Supabase's Data API under the active user session and RLS/i);
+  assert.doesNotMatch(guide, /LEGAL_TEST_BACKEND=enabled|progress API requires an explicit Bearer header/i);
 });
 
 test('browser Supabase configuration only accepts HTTPS project URLs and publishable keys', () => {
