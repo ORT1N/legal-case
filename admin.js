@@ -75,9 +75,9 @@
   Object.assign(copy.kk, { homeReviewTitle:'Басты бетті шолу',homeReviewIntro:'KZ/RU және EN басты беттерінің бастапқы блоктары, реті және блок баптауы тексеріледі. Бұл жерде бет дизайны мен әрекеті тексерілмейді.',homeReviewOpen:'Басты бетті тексеру',homeReviewClose:'Модульдерге оралу',homeReviewRefresh:'Қайта тексеру',homeReviewLoading:'Басты беттер тексерілуде…',homeReviewReady:'Басты беттердің бастапқы құрамы тексерілді.',homeReviewUnavailable:'Модуль құқығын немесе басты беттерді тексеру мүмкін болмады.',homeReviewLocalBlocks:'KZ/RU блоктары',homeReviewEnglishBlocks:'EN блоктары',homeReviewShared:'Ортақ блоктар',homeReviewOrder:'Блоктардың реті',homeReviewCustomize:'Блок баптауы',homeReviewMissing:'Жетіспейтін блоктар',homeReviewDuplicates:'Қайталанатын блоктар',homeReviewUnknown:'Белгісіз блоктар' });
   Object.assign(copy.ru, { homeReviewTitle:'Обзор главной страницы',homeReviewIntro:'Проверяется исходная разметка блоков главной KZ/RU и EN, их порядок и наличие настройки блоков. Визуальный вид и поведение страницы здесь не проверяются.',homeReviewOpen:'Проверить главную страницу',homeReviewClose:'К модулям',homeReviewRefresh:'Проверить снова',homeReviewLoading:'Проверяем главные страницы…',homeReviewReady:'Состав главных страниц проверен.',homeReviewUnavailable:'Не удалось проверить права модуля или главные страницы.',homeReviewLocalBlocks:'Блоки KZ/RU',homeReviewEnglishBlocks:'Блоки EN',homeReviewShared:'Общие блоки',homeReviewOrder:'Порядок блоков',homeReviewCustomize:'Настройка блоков',homeReviewMissing:'Отсутствующие блоки',homeReviewDuplicates:'Повторяющиеся блоки',homeReviewUnknown:'Неизвестные блоки' });
   Object.assign(copy.en, { homeReviewTitle:'Homepage review',homeReviewIntro:'Checks the source markup, order, and customization control for the KZ/RU and English homepages. It does not assess the rendered design or behavior.',homeReviewOpen:'Review homepage',homeReviewClose:'Back to modules',homeReviewRefresh:'Check again',homeReviewLoading:'Checking homepages…',homeReviewReady:'Homepage source structure was checked.',homeReviewUnavailable:'Could not verify module access or public homepages.',homeReviewLocalBlocks:'KZ/RU blocks',homeReviewEnglishBlocks:'EN blocks',homeReviewShared:'Shared blocks',homeReviewOrder:'Block order',homeReviewCustomize:'Block customization',homeReviewMissing:'Missing blocks',homeReviewDuplicates:'Repeated blocks',homeReviewUnknown:'Unknown blocks' });
-  Object.assign(copy.kk, { homeLayoutAdminTitle:'Басты беттің блоктарын басқару',homeLayoutAdminIntro:'Бұл келушілер мен жаңа құрылғыларға арналған бастапқы рет пен көрініс. Құрылғыдағы жеке баптаулар бөлек сақталады. Кейстер каталогы мен Академия қолжетімді болып қалады.',homeLayoutAdminLoading:'Басты бет баптаулары жүктелуде…',homeLayoutAdminReady:'Сайттың бастапқы баптаулары жаңартылды.',homeLayoutAdminUnavailable:'Бастапқы баптауларды жүктеу мүмкін болмады.',homeLayoutAdminSave:'Сайт үшін сақтау',homeLayoutAdminReset:'Әдепкі ретті қалпына келтіру',homeLayoutAdminSaved:'Жаңа бастапқы баптаулар сайтта жарияланды.',homeLayoutAdminSaveError:'Сақтау мүмкін болмады. Баптауларды қайта жүктеп көріңіз.',homeLayoutAdminConflict:'Баптаулар басқа әкімші тарапынан өзгертілді. Соңғы нұсқаны қайта жүктеңіз.',homeLayoutAdminMoveUp:'Жоғары жылжыту',homeLayoutAdminMoveDown:'Төмен жылжыту',homeLayoutAdminVisible:'Көрсету',homeLayoutAdminHidden:'Жасыру',homeLayoutAdminRequired:'Әрдайым ашық' });
-  Object.assign(copy.ru, { homeLayoutAdminTitle:'Управление блоками главной',homeLayoutAdminIntro:'Это порядок и видимость по умолчанию для посетителей и новых устройств. Личные настройки на устройстве сохраняются отдельно. Каталог кейсов и Академия остаются доступны.',homeLayoutAdminLoading:'Загружаем настройки главной…',homeLayoutAdminReady:'Настройки главной страницы загружены.',homeLayoutAdminUnavailable:'Не удалось загрузить настройки главной.',homeLayoutAdminSave:'Сохранить для сайта',homeLayoutAdminReset:'Вернуть порядок по умолчанию',homeLayoutAdminSaved:'Новые настройки по умолчанию опубликованы на сайте.',homeLayoutAdminSaveError:'Не удалось сохранить. Перезагрузите настройки и попробуйте снова.',homeLayoutAdminConflict:'Настройки изменил другой администратор. Загрузите последнюю версию.',homeLayoutAdminMoveUp:'Переместить вверх',homeLayoutAdminMoveDown:'Переместить вниз',homeLayoutAdminVisible:'Показывать',homeLayoutAdminHidden:'Скрыть',homeLayoutAdminRequired:'Всегда открыт' });
-  Object.assign(copy.en, { homeLayoutAdminTitle:'Manage homepage blocks',homeLayoutAdminIntro:'This sets the default order and visibility for visitors and new devices. Personal device settings stay separate. The case library and Academy remain available.',homeLayoutAdminLoading:'Loading homepage settings…',homeLayoutAdminReady:'Homepage defaults were loaded.',homeLayoutAdminUnavailable:'Could not load homepage settings.',homeLayoutAdminSave:'Save for the website',homeLayoutAdminReset:'Restore default order',homeLayoutAdminSaved:'The new homepage defaults are live on the website.',homeLayoutAdminSaveError:'Could not save. Reload the settings and try again.',homeLayoutAdminConflict:'Another administrator changed these settings. Reload the latest version.',homeLayoutAdminMoveUp:'Move up',homeLayoutAdminMoveDown:'Move down',homeLayoutAdminVisible:'Show',homeLayoutAdminHidden:'Hide',homeLayoutAdminRequired:'Always available' });
+  Object.assign(copy.kk, { homeLayoutAdminTitle:'Басты беттің блоктарын басқару',homeLayoutAdminIntro:'Бұл келушілер мен жаңа құрылғыларға арналған бастапқы рет пен көрініс. Құрылғыдағы жеке баптаулар бөлек сақталады. Кейстер каталогы мен Академия қолжетімді болып қалады.',homeLayoutAdminLoading:'Басты бет баптаулары жүктелуде…',homeLayoutAdminReady:'Сайттың бастапқы баптаулары жаңартылды.',homeLayoutAdminUnavailable:'Бастапқы баптауларды жүктеу мүмкін болмады.',homeLayoutAdminSave:'Сайт үшін сақтау',homeLayoutAdminReset:'Әдепкі ретті қалпына келтіру',homeLayoutAdminSaved:'Жаңа бастапқы баптаулар сайтта жарияланды.',homeLayoutAdminSaveError:'Сақтау мүмкін болмады. Баптауларды қайта жүктеп көріңіз.',homeLayoutAdminConflict:'Баптаулар басқа әкімші тарапынан өзгертілді. Соңғы нұсқаны қайта жүктеңіз.',homeLayoutAdminMoveUp:'Жоғары жылжыту',homeLayoutAdminMoveDown:'Төмен жылжыту',homeLayoutAdminDashboardGroup:'Басты бет бөлімдері',homeLayoutAdminModulesGroup:'Оқу сервистері',homeLayoutAdminVisible:'Көрсету',homeLayoutAdminHidden:'Жасыру',homeLayoutAdminRequired:'Әрдайым ашық' });
+  Object.assign(copy.ru, { homeLayoutAdminTitle:'Управление блоками главной',homeLayoutAdminIntro:'Это порядок и видимость по умолчанию для посетителей и новых устройств. Личные настройки на устройстве сохраняются отдельно. Каталог кейсов и Академия остаются доступны.',homeLayoutAdminLoading:'Загружаем настройки главной…',homeLayoutAdminReady:'Настройки главной страницы загружены.',homeLayoutAdminUnavailable:'Не удалось загрузить настройки главной.',homeLayoutAdminSave:'Сохранить для сайта',homeLayoutAdminReset:'Вернуть порядок по умолчанию',homeLayoutAdminSaved:'Новые настройки по умолчанию опубликованы на сайте.',homeLayoutAdminSaveError:'Не удалось сохранить. Перезагрузите настройки и попробуйте снова.',homeLayoutAdminConflict:'Настройки изменил другой администратор. Загрузите последнюю версию.',homeLayoutAdminMoveUp:'Переместить вверх',homeLayoutAdminMoveDown:'Переместить вниз',homeLayoutAdminDashboardGroup:'Разделы главной',homeLayoutAdminModulesGroup:'Учебные сервисы',homeLayoutAdminVisible:'Показывать',homeLayoutAdminHidden:'Скрыть',homeLayoutAdminRequired:'Всегда открыт' });
+  Object.assign(copy.en, { homeLayoutAdminTitle:'Manage homepage blocks',homeLayoutAdminIntro:'This sets the default order and visibility for visitors and new devices. Personal device settings stay separate. The case library and Academy remain available.',homeLayoutAdminLoading:'Loading homepage settings…',homeLayoutAdminReady:'Homepage defaults were loaded.',homeLayoutAdminUnavailable:'Could not load homepage settings.',homeLayoutAdminSave:'Save for the website',homeLayoutAdminReset:'Restore default order',homeLayoutAdminSaved:'The new homepage defaults are live on the website.',homeLayoutAdminSaveError:'Could not save. Reload the settings and try again.',homeLayoutAdminConflict:'Another administrator changed these settings. Reload the latest version.',homeLayoutAdminMoveUp:'Move up',homeLayoutAdminMoveDown:'Move down',homeLayoutAdminDashboardGroup:'Homepage sections',homeLayoutAdminModulesGroup:'Learning services',homeLayoutAdminVisible:'Show',homeLayoutAdminHidden:'Hide',homeLayoutAdminRequired:'Always available' });
   Object.assign(copy.kk, { designReviewOpen:'Дизайн жүйесін тексеру' });
   Object.assign(copy.ru, { designReviewOpen:'Проверить дизайн-систему' });
   Object.assign(copy.en, { designReviewOpen:'Review design system' });
@@ -1174,10 +1174,21 @@
   }
   function renderAdminHomepageLayout(focusId = null) {
     if (!adminHomeLayout || !homeLayoutModel) return;
-    const { HOME_BLOCK_IDS, HOME_BLOCK_LABELS } = homeLayoutModel;
+    const { HOME_BLOCK_IDS, HOME_DASHBOARD_IDS, HOME_MODULE_IDS, HOME_BLOCK_LABELS } = homeLayoutModel;
     const list = byId('homeLayoutAdminRows');
     const fragment = document.createDocumentFragment();
-    adminHomeLayout.order.forEach((id, index) => {
+    for (const group of [
+      { ids: HOME_DASHBOARD_IDS, label: t('homeLayoutAdminDashboardGroup') },
+      { ids: HOME_MODULE_IDS, label: t('homeLayoutAdminModulesGroup') }
+    ]) {
+      const headingRow = document.createElement('li');
+      headingRow.className = 'home-layout-admin-group-title';
+      const heading = document.createElement('h4');
+      heading.textContent = group.label;
+      headingRow.append(heading);
+      fragment.append(headingRow);
+      const groupOrder = adminHomeLayout.order.filter((id) => group.ids.includes(id));
+      groupOrder.forEach((id, index) => {
       const row = document.createElement('li');
       row.className = 'health-item home-layout-admin-row';
       row.dataset.homeLayoutItem = id;
@@ -1201,7 +1212,7 @@
       controls.append(visibilityLabel);
       for (const [action, key, disabled] of [
         ['up', 'homeLayoutAdminMoveUp', index === 0],
-        ['down', 'homeLayoutAdminMoveDown', index === adminHomeLayout.order.length - 1]
+        ['down', 'homeLayoutAdminMoveDown', index === groupOrder.length - 1]
       ]) {
         const button = document.createElement('button');
         button.type = 'button';
@@ -1215,7 +1226,8 @@
       }
       row.append(name, controls);
       fragment.append(row);
-    });
+      });
+    }
     list.replaceChildren(fragment);
     byId('homeLayoutAdminSave').disabled = !homeLayoutDirty();
     if (focusId) list.querySelector(`[data-home-layout-item="${focusId}"] button:not(:disabled), [data-home-layout-item="${focusId}"] input:not(:disabled)`)?.focus();
@@ -1232,10 +1244,9 @@
   function handleAdminHomepageLayoutClick(event) {
     const button = event.target.closest('button[data-home-layout-action]');
     if (!button || !adminHomeLayout) return;
-    const index = adminHomeLayout.order.indexOf(button.dataset.homeLayoutId);
-    const next = index + (button.dataset.homeLayoutAction === 'up' ? -1 : 1);
-    if (index < 0 || next < 0 || next >= adminHomeLayout.order.length) return;
-    [adminHomeLayout.order[index], adminHomeLayout.order[next]] = [adminHomeLayout.order[next], adminHomeLayout.order[index]];
+    const nextOrder = homeLayoutModel.moveHomeBlock(adminHomeLayout.order, button.dataset.homeLayoutId, button.dataset.homeLayoutAction === 'up' ? -1 : 1);
+    if (nextOrder.every((id, index) => id === adminHomeLayout.order[index])) return;
+    adminHomeLayout.order = nextOrder;
     renderAdminHomepageLayout(button.dataset.homeLayoutId);
   }
   async function loadAdminHomepageLayout() {

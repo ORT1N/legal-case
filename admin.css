@@ -318,6 +318,8 @@ input::placeholder { color: var(--placeholder); }
 .health-subpanel { margin-top: 22px; padding: clamp(16px, 2.5vw, 24px); border: 1px solid var(--line); border-radius: 12px; background: var(--inset-bg); }
 .health-subpanel h3 { margin-top: 0; }
 .home-layout-admin-row { grid-template-columns: minmax(140px, 1fr) minmax(0, 2fr); }
+.home-layout-admin-group-title { padding: 10px 0 0; border: 0; background: transparent; }
+.home-layout-admin-group-title h4 { margin: 0; color: var(--muted); font-size: .95rem; }
 .home-layout-admin-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; }
 .home-layout-admin-controls .button { min-height: 40px; white-space: normal; }
 .home-layout-admin-visibility { display: inline-flex; align-items: center; gap: 8px; margin-inline-end: auto; color: var(--ink); }

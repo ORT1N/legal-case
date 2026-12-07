@@ -63,6 +63,22 @@ export function serializeHomeLayout(value) {
   return JSON.stringify(normalizeHomeLayout(value));
 }
 
+export function moveHomeBlock(value, blockId, delta) {
+  const layout = normalizeHomeLayout({ version: 2, order: value, hidden: [] });
+  const group = HOME_DASHBOARD_IDS.includes(blockId)
+    ? HOME_DASHBOARD_IDS
+    : HOME_MODULE_IDS.includes(blockId) ? HOME_MODULE_IDS : null;
+  if (!group || ![-1, 1].includes(delta)) return layout.order;
+  const positions = layout.order.map((id, index) => group.includes(id) ? index : -1).filter(index => index >= 0);
+  const groupOrder = positions.map(index => layout.order[index]);
+  const index = groupOrder.indexOf(blockId);
+  const next = index + delta;
+  if (index < 0 || next < 0 || next >= groupOrder.length) return layout.order;
+  [groupOrder[index], groupOrder[next]] = [groupOrder[next], groupOrder[index]];
+  positions.forEach((position, groupIndex) => { layout.order[position] = groupOrder[groupIndex]; });
+  return layout.order;
+}
+
 export function mergeHomeLayouts(published, personal) {
   const base = normalizeHomeLayout(published);
   if (!personal) return base;

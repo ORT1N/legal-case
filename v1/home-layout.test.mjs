@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { HOME_BLOCK_IDS, HOME_DASHBOARD_IDS, HOME_LAYOUT_KEY, HOME_MODULE_IDS, mergeHomeLayouts, normalizeHomeLayout, serializeHomeLayout } from '../home-layout-core.mjs';
+import { HOME_BLOCK_IDS, HOME_DASHBOARD_IDS, HOME_LAYOUT_KEY, HOME_MODULE_IDS, mergeHomeLayouts, moveHomeBlock, normalizeHomeLayout, serializeHomeLayout } from '../home-layout-core.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (file) => readFileSync(new URL(file, root), 'utf8');
@@ -43,11 +43,25 @@ test('published defaults merge with saved device preferences without losing eith
   assert.deepEqual(mergeHomeLayouts(published, null), normalizeHomeLayout(published));
 });
 
+test('homepage block movement stays inside its dashboard or service group', () => {
+  const order = [...HOME_BLOCK_IDS];
+  const serviceOrder = order.filter(id => HOME_MODULE_IDS.includes(id));
+  const dashboardOrder = order.filter(id => HOME_DASHBOARD_IDS.includes(id));
+  const movedService = moveHomeBlock(order, serviceOrder[1], -1);
+  assert.deepEqual(movedService.filter(id => HOME_MODULE_IDS.includes(id)), [serviceOrder[1], serviceOrder[0], ...serviceOrder.slice(2)]);
+  assert.deepEqual(movedService.filter(id => HOME_DASHBOARD_IDS.includes(id)), dashboardOrder);
+  const movedDashboard = moveHomeBlock(order, dashboardOrder[1], -1);
+  assert.deepEqual(movedDashboard.filter(id => HOME_DASHBOARD_IDS.includes(id)), [dashboardOrder[1], dashboardOrder[0], ...dashboardOrder.slice(2)]);
+  assert.deepEqual(movedDashboard.filter(id => HOME_MODULE_IDS.includes(id)), serviceOrder);
+  assert.deepEqual(moveHomeBlock(order, dashboardOrder[0], -1), order);
+  assert.deepEqual(moveHomeBlock(order, serviceOrder.at(-1), 1), order);
+});
+
 test('KZ/RU and EN homes expose each of the 24 blocks exactly once', () => {
   for (const file of ['index.html', 'en.html']) {
     const html = read(file);
     assert.match(html, /id="homeCustomizeButton"/);
-    assert.match(html, /home-layout-controls\.mjs\?v=10/);
+    assert.match(html, /home-layout-controls\.mjs\?v=11/);
     for (const id of HOME_BLOCK_IDS) assert.equal((html.match(new RegExp(`data-home-block="${id}"`, 'g')) || []).length, 1, `${file}: ${id}`);
     assert.match(html, /id="homeRecentItems"/);
     assert.match(html, /home-feedback\.mjs/);
