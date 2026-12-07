@@ -153,9 +153,9 @@
   Object.assign(copy.kk, { supportCenterTopicTechnical:'Сайт',supportCenterTopicAccount:'Аккаунт',supportCenterTopicAccessibility:'Қолжетімділік',supportCenterTopicContent:'Материал' });
   Object.assign(copy.ru, { supportCenterTopicTechnical:'Сайт',supportCenterTopicAccount:'Аккаунт',supportCenterTopicAccessibility:'Доступность',supportCenterTopicContent:'Материал' });
   Object.assign(copy.en, { supportCenterTopicTechnical:'Site',supportCenterTopicAccount:'Account',supportCenterTopicAccessibility:'Accessibility',supportCenterTopicContent:'Content' });
-  Object.assign(copy.kk, { featureInventoryTitle:'Әкімші құралдарының қолжетімділігі',featureInventoryIntro:'Бұл шолу тек осы аккаунтқа берілген модульдерді көрсетеді. Ол құралдың қосылған-қосылмағанын ажыратады, бірақ функцияларды қоспайды және жүйе баптауларын өзгертпейді.',featureInventoryOpen:'Құралдардың күйін қарау',featureInventoryClose:'Модульдерге оралу',featureInventoryRefresh:'Қайта тексеру',featureInventoryLoading:'Әкімші құқықтары тексерілуде…',featureInventoryUnavailable:'Құқықтарды немесе модульдер тізімін тексеру мүмкін болмады.',featureInventoryReady:'Модульдердің қолжетімділігі тексерілді.',featureInventoryCount:'Сізге берілген модульдер',featureInventoryConnected:'Құралы қосылған',featureInventoryPending:'Құралы қосылмаған',featureInventoryModule:'Модуль',featureInventoryStatus:'Құрал күйі',featureInventoryAvailable:'Құрал жұмыс істейді',featureInventoryNotConnected:'Құрал әлі қосылмаған' });
-  Object.assign(copy.ru, { featureInventoryTitle:'Доступность инструментов администратора',featureInventoryIntro:'Обзор показывает только модули, назначенные этому аккаунту, и отмечает, подключён ли инструмент. Он не включает функции и не меняет настройки системы.',featureInventoryOpen:'Проверить состояние инструментов',featureInventoryClose:'К модулям',featureInventoryRefresh:'Проверить снова',featureInventoryLoading:'Проверяем права администратора…',featureInventoryUnavailable:'Не удалось проверить права или список модулей.',featureInventoryReady:'Доступность модулей проверена.',featureInventoryCount:'Назначено вам модулей',featureInventoryConnected:'Инструмент подключён',featureInventoryPending:'Инструмент не подключён',featureInventoryModule:'Модуль',featureInventoryStatus:'Состояние инструмента',featureInventoryAvailable:'Инструмент работает',featureInventoryNotConnected:'Инструмент ещё не подключён' });
-  Object.assign(copy.en, { featureInventoryTitle:'Administrator tool availability',featureInventoryIntro:'This review shows only modules granted to this account and whether each has a connected tool. It does not enable features or change system settings.',featureInventoryOpen:'Review tool status',featureInventoryClose:'Back to modules',featureInventoryRefresh:'Check again',featureInventoryLoading:'Checking administrator permissions…',featureInventoryUnavailable:'Could not verify permissions or the module list.',featureInventoryReady:'Module availability was checked.',featureInventoryCount:'Modules granted to you',featureInventoryConnected:'Tool connected',featureInventoryPending:'Tool not connected',featureInventoryModule:'Module',featureInventoryStatus:'Tool status',featureInventoryAvailable:'Tool available',featureInventoryNotConnected:'Tool not connected yet' });
+  Object.assign(copy.kk, { featureInventoryTitle:'Әкімші модульдерін басқару',featureInventoryIntro:'Модульді өшіру оның барлық рөлдік тағайындауын уақытша сақтап, сервердегі қолжетімділікті тоқтатады. Қайта қосқанда тағайындаулар қалпына келеді. ADMIN DASHBOARD және FEATURE CONTROL әрқашан қолжетімді.',featureInventoryOpen:'Модульдерді басқару',featureInventoryClose:'Модульдерге оралу',featureInventoryRefresh:'Қайта жүктеу',featureInventoryLoading:'Әкімші құқықтары тексерілуде…',featureInventoryUnavailable:'Құқықтарды немесе модульдер тізімін тексеру мүмкін болмады.',featureInventoryReady:'Модульдердің күйі жаңартылды.',featureInventoryCount:'Барлық әкімші модульдері',featureInventoryConnected:'Қосылған',featureInventoryPending:'Өшірілген',featureInventoryEnabled:'Жүйеде қосылған',featureInventoryDisabled:'Жүйеде өшірілген',featureInventoryActiveGrants:'Белсенді тағайындаулар',featureInventoryArchivedGrants:'Сақталған тағайындаулар',featureInventoryTurnOn:'Қосу',featureInventoryTurnOff:'Өшіру',featureInventoryCore:'Міндетті модуль',featureInventoryConfirmDisable:'Осы әкімші модулін барлық пайдаланушылар үшін өшіріп, оның рөлдік тағайындауларын уақытша сақтайсыз ба?',featureInventoryToggleError:'Күйді өзгерту орындалмады. Құқықтар мен қосылымды тексеріңіз.',featureInventoryEvents:'Соңғы өзгерістер',featureInventoryEventEnabled:'қосты',featureInventoryEventDisabled:'өшірді',featureInventoryEventGrants:'тағайындау',featureInventoryEventsUnavailable:'Өзгерістер журналын жүктеу мүмкін болмады' });
+  Object.assign(copy.ru, { featureInventoryTitle:'Управление модулями администратора',featureInventoryIntro:'Отключение временно сохраняет все ролевые назначения модуля и закрывает доступ на сервере. При повторном включении назначения восстанавливаются. ADMIN DASHBOARD и FEATURE CONTROL всегда доступны.',featureInventoryOpen:'Управление модулями',featureInventoryClose:'К модулям',featureInventoryRefresh:'Обновить список',featureInventoryLoading:'Проверяем права администратора…',featureInventoryUnavailable:'Не удалось проверить права или список модулей.',featureInventoryReady:'Состояние модулей обновлено.',featureInventoryCount:'Всего модулей администратора',featureInventoryConnected:'Включено',featureInventoryPending:'Отключено',featureInventoryEnabled:'Включён',featureInventoryDisabled:'Отключён',featureInventoryActiveGrants:'Активных назначений',featureInventoryArchivedGrants:'Сохранённых назначений',featureInventoryTurnOn:'Включить',featureInventoryTurnOff:'Отключить',featureInventoryCore:'Обязательный модуль',featureInventoryConfirmDisable:'Отключить этот административный модуль для всех пользователей и временно сохранить его ролевые назначения?',featureInventoryToggleError:'Не удалось изменить состояние. Проверьте права и подключение.',featureInventoryEvents:'Последние изменения',featureInventoryEventEnabled:'включил модуль',featureInventoryEventDisabled:'отключил модуль',featureInventoryEventGrants:'назначений',featureInventoryEventsUnavailable:'Не удалось загрузить журнал изменений' });
+  Object.assign(copy.en, { featureInventoryTitle:'Administrator module control',featureInventoryIntro:'Disabling a module temporarily saves all role grants and blocks server access. Re-enabling restores those grants. ADMIN DASHBOARD and FEATURE CONTROL remain available.',featureInventoryOpen:'Manage modules',featureInventoryClose:'Back to modules',featureInventoryRefresh:'Refresh list',featureInventoryLoading:'Checking administrator permissions…',featureInventoryUnavailable:'Could not verify permissions or the module list.',featureInventoryReady:'Module states updated.',featureInventoryCount:'Administrator modules',featureInventoryConnected:'Enabled',featureInventoryPending:'Disabled',featureInventoryEnabled:'Enabled',featureInventoryDisabled:'Disabled',featureInventoryActiveGrants:'Active grants',featureInventoryArchivedGrants:'Saved grants',featureInventoryTurnOn:'Enable',featureInventoryTurnOff:'Disable',featureInventoryCore:'Required module',featureInventoryConfirmDisable:'Disable this administrator module for everyone and temporarily save its role grants?',featureInventoryToggleError:'Could not change the state. Check your access and connection.',featureInventoryEvents:'Recent changes',featureInventoryEventEnabled:'enabled module',featureInventoryEventDisabled:'disabled module',featureInventoryEventGrants:'grants',featureInventoryEventsUnavailable:'Could not load the change history' });
   Object.assign(copy.kk, { platformReviewTitle:'Платформа конфигурациясын шолу',platformReviewIntro:'Жария сайттың ревизиясы, тілдері және PWA shell тексеріледі. Бұл тек оқу құралы: жүйе параметрлерін өзгертпейді және пайдаланушы деректерін оқымайды.',platformReviewOpen:'Платформа конфигурациясын тексеру',platformReviewClose:'Модульдерге оралу',platformReviewRefresh:'Қайта тексеру',platformReviewLoading:'Жария конфигурация тексерілуде…',platformReviewReady:'Жария конфигурация тексерілді.',platformReviewUnavailable:'Құқықты немесе жария конфигурацияны тексеру мүмкін болмады.',platformReviewRevision:'Жарияланған ревизия',platformReviewLanguages:'Басты бет тілдері',platformReviewPwa:'Офлайн shell нұсқасы',platformReviewScope:'Тек тұрақты same-origin жария файлдар оқылады. Supabase кестелері, аккаунттар, ИИН, оқу прогресі, кілттер және құпиялар оқылмайды.' });
   Object.assign(copy.ru, { platformReviewTitle:'Проверка конфигурации платформы',platformReviewIntro:'Проверяются ревизия опубликованного сайта, языки и PWA shell. Это режим чтения: системные настройки не меняются, пользовательские данные не читаются.',platformReviewOpen:'Проверить конфигурацию платформы',platformReviewClose:'К модулям',platformReviewRefresh:'Проверить снова',platformReviewLoading:'Проверяем публичную конфигурацию…',platformReviewReady:'Публичная конфигурация проверена.',platformReviewUnavailable:'Не удалось проверить право доступа или публичную конфигурацию.',platformReviewRevision:'Опубликованная ревизия',platformReviewLanguages:'Языки главной страницы',platformReviewPwa:'Версия офлайн shell',platformReviewScope:'Читаются только фиксированные публичные файлы того же сайта. Таблицы Supabase, аккаунты, ИИН, учебный прогресс, ключи и секреты не читаются.' });
   Object.assign(copy.en, { platformReviewTitle:'Platform configuration review',platformReviewIntro:'Checks the published site revision, languages, and PWA shell. This is read-only: it does not change system settings or read user data.',platformReviewOpen:'Review platform configuration',platformReviewClose:'Back to modules',platformReviewRefresh:'Check again',platformReviewLoading:'Checking public configuration…',platformReviewReady:'Public configuration was checked.',platformReviewUnavailable:'Could not verify module access or public configuration.',platformReviewRevision:'Published revision',platformReviewLanguages:'Homepage languages',platformReviewPwa:'Offline shell version',platformReviewScope:'Reads only fixed public same-origin files. It does not read Supabase tables, accounts, IIN, learning progress, keys, or secrets.' });
@@ -1185,29 +1185,92 @@
     status.textContent = t('featureInventoryLoading');
     rows.replaceChildren();
     try {
-      const { data, error } = await client.rpc('lc_my_admin_modules');
+      const { data, error } = await client.rpc('lc_admin_feature_module_states');
       if (error || !Array.isArray(data) || !data.some(module => module.slug === 'feature-control')) throw new Error('permission');
       const fragment = document.createDocumentFragment();
-      let connected = 0;
+      let enabledCount = 0;
       for (const module of data) {
-        const ready = operationalModuleSlugs.has(module.slug);
-        if (ready) connected++;
+        const enabled = module.is_enabled === true;
+        const core = module.slug === 'admin-dashboard' || module.slug === 'feature-control';
+        if (enabled) enabledCount++;
         const row = document.createElement('li');
-        row.className = 'health-item';
+        row.className = 'health-item feature-control-row';
+        const details = document.createElement('div');
+        details.className = 'feature-control-details';
         const title = document.createElement('strong');
         title.textContent = String(module.title || module.slug || '');
         const state = document.createElement('span');
-        state.textContent = t(ready ? 'featureInventoryAvailable' : 'featureInventoryNotConnected');
-        row.append(title, state);
+        state.className = enabled ? 'feature-state-enabled' : 'feature-state-disabled';
+        state.textContent = t(enabled ? 'featureInventoryEnabled' : 'featureInventoryDisabled');
+        const grants = document.createElement('small');
+        grants.textContent = t('featureInventoryActiveGrants') + ': ' + (Number(module.active_grants) || 0) + ' · ' + t('featureInventoryArchivedGrants') + ': ' + (Number(module.archived_grants) || 0);
+        details.append(title, state, grants);
+        const action = document.createElement('button');
+        action.type = 'button';
+        action.className = 'button secondary';
+        action.dataset.featureSlug = String(module.slug || '');
+        action.dataset.featureEnabled = String(enabled);
+        action.disabled = core;
+        action.textContent = core ? t('featureInventoryCore') : t(enabled ? 'featureInventoryTurnOff' : 'featureInventoryTurnOn');
+        if (!core) action.setAttribute('aria-label', t(enabled ? 'featureInventoryTurnOff' : 'featureInventoryTurnOn') + ': ' + String(module.title || module.slug || ''));
+        row.append(details, action);
         fragment.append(row);
       }
       rows.append(fragment);
       byId('featureInventoryCountValue').textContent = String(data.length);
-      byId('featureInventoryConnectedValue').textContent = String(connected);
-      byId('featureInventoryPendingValue').textContent = String(data.length - connected);
+      byId('featureInventoryConnectedValue').textContent = String(enabledCount);
+      byId('featureInventoryPendingValue').textContent = String(data.length - enabledCount);
       status.textContent = t('featureInventoryReady');
     } catch {
       status.textContent = t('featureInventoryUnavailable');
+      byId('featureInventoryCountValue').textContent = '—';
+      byId('featureInventoryConnectedValue').textContent = '—';
+      byId('featureInventoryPendingValue').textContent = '—';
+    }
+    await loadFeatureInventoryEvents();
+  }
+  async function loadFeatureInventoryEvents() {
+    const status = byId('featureInventoryEventsStatus');
+    const rows = byId('featureInventoryEventRows');
+    status.textContent = '';
+    rows.replaceChildren();
+    try {
+      const { data, error } = await client.rpc('lc_admin_feature_module_events', { p_limit: 20 });
+      if (error || !Array.isArray(data)) throw new Error('events');
+      const fragment = document.createDocumentFragment();
+      for (const event of data) {
+        const row = document.createElement('li');
+        row.className = 'health-item feature-event-row';
+        const message = document.createElement('span');
+        message.textContent = event.module_slug + ' · ' + t(event.enabled ? 'featureInventoryEventEnabled' : 'featureInventoryEventDisabled') + ' · ' + (Number(event.affected_grants) || 0) + ' ' + t('featureInventoryEventGrants');
+        const time = document.createElement('time');
+        const date = new Date(event.occurred_at);
+        time.dateTime = date.toISOString();
+        time.textContent = new Intl.DateTimeFormat(document.documentElement.lang || 'ru', { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+        row.append(message, time);
+        fragment.append(row);
+      }
+      rows.append(fragment);
+    } catch {
+      status.textContent = t('featureInventoryEventsUnavailable');
+    }
+  }
+  async function setFeatureModuleState(button) {
+    const slug = button.dataset.featureSlug;
+    const enabled = button.dataset.featureEnabled !== 'true';
+    if (!slug || (!enabled && !window.confirm(t('featureInventoryConfirmDisable')))) return;
+    button.disabled = true;
+    try {
+      const { error } = await client.rpc('lc_admin_set_feature_module', {
+        p_module_slug: slug,
+        p_enabled: enabled
+      });
+      if (error) throw error;
+      await loadFeatureInventory();
+      await loadModules();
+    } catch {
+      byId('featureInventoryStatus').textContent = t('featureInventoryToggleError');
+      button.disabled = false;
     }
   }
   let platformReviewBackFocus = null;
@@ -4752,6 +4815,10 @@
     byId('closeCaseProReview').addEventListener('click', closeCaseProReview);
     byId('closeFeatureInventory').addEventListener('click', closeFeatureInventory);
     byId('featureInventoryRefresh').addEventListener('click', loadFeatureInventory);
+    byId('featureInventoryRows').addEventListener('click', event => {
+      const button = event.target.closest('button[data-feature-slug]');
+      if (button) void setFeatureModuleState(button);
+    });
     byId('closePlatformReview').addEventListener('click', closePlatformReview);
     byId('platformReviewRefresh').addEventListener('click', loadPlatformReview);
     byId('caseProReviewRefresh').addEventListener('click', loadCaseProReview);
