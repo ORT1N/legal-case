@@ -1,0 +1,151 @@
+/* Responsive visual layer for the public case trainer. */
+.clean-trainer .section-head h1 {
+  font-size: clamp(1.65rem, 3vw, 2.5rem);
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+.clean-trainer.catalog-mode #categoryFilters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+}
+
+.clean-trainer.catalog-mode #categoryFilters .filter-chip {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 64px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  text-align: left;
+  line-height: 1.35;
+  transition: border-color .18s ease, background-color .18s ease, transform .18s ease;
+}
+
+.clean-trainer.catalog-mode #categoryFilters .filter-chip:hover {
+  transform: translateY(-1px);
+}
+
+.clean-trainer.catalog-mode #categoryFilters .law-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--gold) 14%, transparent);
+  color: var(--gold);
+}
+
+.clean-trainer.catalog-mode #categoryFilters .law-icon:empty {
+  display: none;
+}
+
+.clean-trainer.catalog-mode #categoryFilters .law-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 650;
+}
+
+.clean-trainer.catalog-mode #categoryFilters .law-count {
+  color: var(--ink-muted);
+  font-size: .78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.clean-trainer .subfilter-bar {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.clean-trainer .status-pill,
+.clean-trainer .case-sort-control select,
+.clean-trainer .case-search-box input {
+  min-height: 44px;
+}
+
+.clean-trainer .filter-chip:focus-visible,
+.clean-trainer .status-pill:focus-visible,
+.clean-trainer .case-sort-control select:focus-visible,
+.clean-trainer .case-search-box input:focus-visible,
+.clean-trainer .option-btn:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.clean-trainer .case-workspace {
+  min-width: 0;
+  padding: clamp(16px, 2.4vw, 30px);
+  border-radius: 18px;
+}
+
+.clean-trainer .option-btn {
+  width: 100%;
+  min-height: 48px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 680px) {
+  .clean-trainer .section {
+    padding-block: 18px 32px;
+  }
+
+  .clean-trainer.catalog-mode #categoryFilters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .clean-trainer.catalog-mode #categoryFilters .filter-chip {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+    min-height: 68px;
+    padding: 10px;
+    font-size: .84rem;
+  }
+
+  .clean-trainer.catalog-mode #categoryFilters .law-icon {
+    display: none;
+  }
+
+  .clean-trainer .subfilter-bar {
+    padding: 10px;
+  }
+
+  .clean-trainer .status-pills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .clean-trainer .status-pill {
+    padding-inline: 8px;
+    line-height: 1.35;
+  }
+
+  .clean-trainer .case-search-box {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .clean-trainer .case-sort-control {
+    min-width: min(100%, 190px);
+    flex: 1 1 190px;
+  }
+}
+
+@media (max-width: 360px) {
+  .clean-trainer.catalog-mode #categoryFilters {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clean-trainer.catalog-mode #categoryFilters .filter-chip {
+    transition: none;
+  }
+}
