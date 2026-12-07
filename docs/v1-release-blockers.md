@@ -1,5 +1,9 @@
 # v1-next alpha.22 release gate — NO GO (rechecked 7 December 2026)
 
+## Local learning-data transfer implementation — unmerged candidate (7 December 2026)
+
+Branch `feat/local-learning-data-transfer` implements local answer/position saves, case bookmarks and notes, validated JSON export/import, and explicit copy-only migration of allowlisted legacy guest data. New local records are namespaced by `guest` or the confirmed Supabase Auth user ID to prevent cross-account display on a shared browser. The legacy migration does not read account identities or account-specific keys, and it leaves every source key unchanged. Import/export are local-only and exclude identity/auth fields; free-text notes can still contain personal data. Verification: 50/50 v1-next tests, typecheck, 166-page build, 469/469 legacy public-site tests. Not merged or deployed; no real browser/session test. Existing legacy account identity and account-scoped local data have not been migrated automatically. The live root site and Supabase remain unchanged.
+
 ## Static GitHub Pages architecture candidate — merged, not activated
 
 PR #505 merged as `5949bcc6fc9ce3bacab27b2bad33a38366150998`. It configures `v1-next` for a `/legal-case/` static export, removes request-bound API routes, and uses only browser-side Supabase publishable-key configuration for learner progress. Production and STAGING catalog checks confirm that `v1_learning_position` has RLS enabled in both projects; SELECT/INSERT/UPDATE policies require the caller's own `auth.uid()` and a confirmed non-anonymous account with an active Auth session. No service-role key is present in the client path. PR validation runs 575 and 576 passed lockfile-based `npm ci`, tests, typecheck, and the 166-page production build. The candidate is merged in `main`, but it is not configured as the served app. Local `npm ci` was unavailable on this Windows machine; CI successfully completed the same lockfile-based step.
