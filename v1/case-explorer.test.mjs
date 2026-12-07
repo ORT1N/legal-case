@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import vm from 'node:vm';
 
 const root = new URL('../', import.meta.url);
 const read = (file) => readFileSync(new URL(file, root), 'utf8');
@@ -18,6 +19,50 @@ test('case catalog exposes a responsive, accessible explorer and pagination', ()
   assert.match(app, /CASE_EXPLORER_PAGE_SIZE = 12/);
   assert.match(app, /params\.get\('page'\)/);
   assert.match(app, /syncCatalogLocation\('push'\);\s*renderCaseExplorer\(filtered\)/);
+});
+
+test('catalog pagination stays bounded and reaches the final page with 1000 synthetic records', () => {
+  const app = read('app.js');
+  const start = app.indexOf('function renderCaseExplorer(');
+  const end = app.indexOf('function renderWorkspace()', start);
+  const cases = Array.from({ length: 1000 }, (_, index) => {
+    const title = { kk: `Синтетикалық кейс ${index + 1}`, ru: `Синтетический кейс ${index + 1}`, en: `Synthetic case ${index + 1}` };
+    const desc = { kk: 'Сынақ дерегі.', ru: 'Тестовая запись.', en: 'Test record.' };
+    return { id: `scale-${index + 1}`, category: 'test-area', title, desc, options: { kk: ['Иә', 'Жоқ'], ru: ['Да', 'Нет'], en: ['Yes', 'No'] }, correct: 0, law: '' };
+  });
+  const grid = { innerHTML: '', dataset: {}, querySelectorAll: () => [] };
+  const meta = { textContent: '' };
+  const pagination = { innerHTML: '', querySelectorAll: () => [] };
+  const nodes = { caseExplorerGrid: grid, caseExplorerMeta: meta, caseExplorerPagination: pagination };
+  const context = {
+    CASE_EXPLORER_PAGE_SIZE: 12,
+    state: { explorerPage: 1, catalogLayout: 'grid', catalogDensity: 'standard', progress: {}, bookmarks: [], lang: 'en' },
+    document: { getElementById: (id) => nodes[id] || null, querySelectorAll: () => [] },
+    window: { LegalCaseExplorerMetadata: null, getLegalCaseEnglishTranslation: () => null },
+    L: (_ru, _kk, en) => en,
+    escapeHtml: (value) => String(value),
+    localizeCase: (value) => value.en,
+    getCategoryLabel: (id) => id,
+    updateCatalogDisplayControls() {},
+    officialCaseSourceLink: () => ''
+  };
+  vm.runInNewContext(read('case-explorer-metadata.js'), context);
+  context.window.LegalCaseExplorerMetadata = context.window.LegalCaseExplorerMetadata;
+  vm.runInNewContext(`${app.slice(start, end)}\nrenderCaseExplorer(cases);`, { ...context, cases });
+
+  assert.equal(meta.textContent, '1000 cases found');
+  assert.equal((grid.innerHTML.match(/data-explorer-case=/g) || []).length, 12);
+  assert.match(pagination.innerHTML, /Page 1 of 84/);
+  assert.match(grid.innerHTML, /scale-1/);
+  assert.doesNotMatch(grid.innerHTML, /scale-13(?:"|\s)/);
+
+  const finalPageContext = { ...context, cases, state: { ...context.state, explorerPage: 84 } };
+  vm.runInNewContext(`${app.slice(start, end)}\nrenderCaseExplorer(cases);`, finalPageContext);
+  assert.equal(finalPageContext.document.getElementById('caseExplorerMeta').textContent, '1000 cases found');
+  assert.equal((finalPageContext.document.getElementById('caseExplorerGrid').innerHTML.match(/data-explorer-case=/g) || []).length, 4);
+  assert.match(finalPageContext.document.getElementById('caseExplorerGrid').innerHTML, /scale-1000/);
+  assert.match(finalPageContext.document.getElementById('caseExplorerPagination').innerHTML, /Page 84 of 84/);
+  assert.match(finalPageContext.document.getElementById('caseExplorerPagination').innerHTML, /data-page="85" disabled/);
 });
 
 test('browser history restores case catalog state and coalesces search typing', () => {
