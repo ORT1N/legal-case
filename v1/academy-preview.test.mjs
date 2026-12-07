@@ -31,7 +31,7 @@ test('academy explains local-by-default practice history and account sync in all
 test('academy uses verified English case translations when a published case has them', () => {
   const html = read('academy-preview.html');
   const script = read('academy-preview.js');
-  assert.ok(html.indexOf('case-translations.en.js?v=25') < html.indexOf('academy-preview.js?v=v1.5.2'));
+  assert.ok(html.indexOf('case-translations.en.js?v=25') < html.indexOf('academy-preview.js?v=v1.5.3'));
   assert.match(script, /function caseField\(obj,item=null,field=''/);
   assert.match(script, /caseField\(current\.title,current,'title'\)/);
   assert.match(script, /caseField\(current\.desc,current,'desc'\)/);
@@ -56,18 +56,20 @@ test('academy lesson guide covers five reasoning steps in Kazakh, Russian, and E
   const script = read('academy-preview.js');
   const worker = read('sw.js');
   const moduleSource = read('academy-lesson-guide.mjs');
-  assert.match(html, /<details id="lessonGuide"[\s\S]*?<summary id="lessonGuideTitle"><\/summary>[\s\S]*?<ol id="lessonGuideSteps"><\/ol>[\s\S]*?<\/details>/);
-  assert.match(html, /academy-preview\.css\?v=v1\.1\.14/);
-  assert.match(html, /academy-preview\.js\?v=v1\.5\.2/);
+  assert.match(html, /<details id="lessonGuide"[\s\S]*?<summary id="lessonGuideTitle"><\/summary>[\s\S]*?<ol id="lessonGuideSteps"><\/ol>[\s\S]*?<a id="lessonGuideSources" href="legal-index\.html"><\/a>[\s\S]*?<\/details>/);
+  assert.match(html, /academy-preview\.css\?v=v1\.1\.15/);
+  assert.match(html, /academy-preview\.js\?v=v1\.5\.3/);
   assert.match(worker, /academy-lesson-guide\.mjs/);
   assert.match(script, /renderLessonGuide\(document,lang\)/);
   assert.doesNotMatch(moduleSource, /localStorage|sessionStorage|fetch\(/);
   for (const language of ['kk', 'ru', 'en']) {
-    const elements = Object.fromEntries(['lessonGuide', 'lessonGuideTitle', 'lessonGuideNote', 'lessonGuideSteps'].map((id) => [id, { children: [], replaceChildren() { this.children = []; }, append(item) { this.children.push(item); } }]));
+    const elements = Object.fromEntries(['lessonGuide', 'lessonGuideTitle', 'lessonGuideNote', 'lessonGuideSteps', 'lessonGuideSources'].map((id) => [id, { children: [], replaceChildren() { this.children = []; }, append(item) { this.children.push(item); } }]));
     const document = { getElementById: (id) => elements[id] || null, createElement: () => ({ textContent: '' }) };
     assert.equal(renderLessonGuide(document, language), true);
     assert.equal(elements.lessonGuideTitle.textContent, LESSON_GUIDES[language].title);
     assert.equal(elements.lessonGuideSteps.children.length, 5);
     assert.deepEqual(elements.lessonGuideSteps.children.map((item) => item.textContent), LESSON_GUIDES[language].steps);
+    assert.equal(elements.lessonGuideSources.textContent, LESSON_GUIDES[language].sources);
+    assert.equal(elements.lessonGuideSources.href, `legal-index.html?lang=${language}`);
   }
 });
