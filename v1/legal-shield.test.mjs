@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { getSafetyProgress, normalizeScenario } from '../legal-shield-core.mjs';
+import { evaluateLegalShieldDrill, getLegalShieldDrill, LEGAL_SHIELD_DRILL_IDS } from '../legal-shield-drills.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = file => readFileSync(new URL(file, root), 'utf8');
@@ -12,6 +13,22 @@ test('safety self-check progress is bounded and does not retain checklist conten
   assert.deepEqual(getSafetyProgress([], 0), { completed: 0, total: 0, percentage: 0 });
   assert.equal(normalizeScenario('shared-data'), 'shared-data');
   assert.equal(normalizeScenario('<img onerror=alert(1)>'), 'suspicious-message');
+});
+
+test('LEGAL SHIELD includes localized interactive practice for all eight requested risk types', () => {
+  assert.equal(LEGAL_SHIELD_DRILL_IDS.length, 8);
+  for (const id of LEGAL_SHIELD_DRILL_IDS) {
+    for (const locale of ['kk', 'ru', 'en']) {
+      const drill = getLegalShieldDrill(id, locale);
+      assert.ok(drill.title && drill.question);
+      assert.equal(drill.options.length, 3);
+      assert.ok(drill.options.every(option => typeof option === 'string' && option.length > 0));
+      assert.equal(evaluateLegalShieldDrill(id, drill.correct, locale).correct, true);
+      assert.equal(evaluateLegalShieldDrill(id, (drill.correct + 1) % drill.options.length, locale).correct, false);
+    }
+  }
+  assert.equal(getLegalShieldDrill('unknown-drill', 'en'), null);
+  assert.equal(evaluateLegalShieldDrill('phone-fraud', -1, 'ru'), null);
 });
 
 test('LEGAL SHIELD is localized, keyboard-operable, and does not collect incident details', () => {
@@ -33,6 +50,14 @@ test('LEGAL SHIELD is localized, keyboard-operable, and does not collect inciden
   assert.match(html, /id="mainContent" tabindex="-1"/);
   assert.match(html, /type="checkbox"/);
   assert.match(html, /id="shieldSituation"/);
+  assert.match(html, /id="shieldDrillSelect"/);
+  assert.match(html, /id="shieldDrillForm"/);
+  assert.match(html, /id="shieldDrillFeedback" role="status" aria-live="polite"/);
+  assert.match(script, /evaluateLegalShieldDrill/);
+  assert.match(script, /renderDrill\(language\)/);
+  assert.match(script, /fieldset\.setAttribute\('aria-describedby', 'shieldDrillPrompt'\)/);
+  assert.match(script, /checks\.forEach\(input => input\.addEventListener\('change', \(\) => \{\s*renderProgress\(\);\s*showDrillResult/);
+  assert.match(script, /textContent = answer/);
   assert.match(html, /role="status" aria-live="polite"/);
   assert.match(html, /target="_blank" rel="noopener noreferrer"/);
   assert.match(home, /href="legal-shield\.html"/);
@@ -48,8 +73,8 @@ test('LEGAL SHIELD is localized, keyboard-operable, and does not collect inciden
 
 test('LEGAL SHIELD assets join the public offline shell and not the private API routes', () => {
   const worker = read('sw.js');
-  assert.match(worker, /legal-case-learning-shell-v154/);
-  for (const asset of ['./legal-shield.html', './legal-shield.css?v=legal-shield-1', './legal-shield.js?v=legal-shield-1', './legal-shield-core.mjs']) {
+  assert.match(worker, /legal-case-learning-shell-v155/);
+  for (const asset of ['./legal-shield.html', './legal-shield.css?v=legal-shield-2', './legal-shield.js?v=legal-shield-2', './legal-shield-core.mjs', './legal-shield-drills.mjs']) {
     assert.ok(worker.includes(asset), `${asset} should be available in the static shell`);
   }
   assert.match(worker, /NETWORK_ONLY/);
