@@ -73,7 +73,7 @@ test('legal-shield-control is displayed as operational and remains a protected r
   assert.match(script, /credentials:'omit'/);
   assert.match(script, /admin-legal-shield-core\.mjs/);
   assert.match(html, /id="shieldReviewPanel"/);
-  assert.match(html, /admin\.js\?v=admin-academy-source-v3/);
+  assert.match(html, /admin\.js\?v=admin-academy-source-v4/);
   for (const language of ['kk', 'ru', 'en']) assert.match(script, new RegExp(`Object\\.assign\\(copy\\.${language}, \\{[^\\n]*shieldAssessment:`));
   assert.match(script, /shieldScope:'Жария HTML, CSS, сценарий және жаттығулар модулі тексеріледі\./);
   assert.match(script, /shieldScope:'Проверяются опубликованные HTML, CSS, скрипт и модуль упражнений\./);
