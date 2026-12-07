@@ -1,4 +1,5 @@
 :root{--academy-ink:#f4f7fb;--academy-muted:#a7b6c8}
+.academy-page [hidden]{display:none!important}
 .academy-page{min-height:100vh}
 .academy-header{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px clamp(16px,4vw,52px);background:rgba(6,17,33,.93);border-bottom:1px solid rgba(167,182,200,.18);backdrop-filter:blur(16px)}
 .academy-brand{display:flex;align-items:center;gap:11px;color:var(--academy-ink);text-decoration:none;min-width:max-content}

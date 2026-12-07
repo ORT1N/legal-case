@@ -13,3 +13,12 @@ test('Academy cloud panel keeps its heading full width on desktop and mobile', (
   assert.match(css, /\.academy-cloud-progress>div:first-child h2,\.academy-cloud-progress>div:first-child p\{[^}]*word-break:normal/);
   assert.ok(css.includes('.academy-cloud-progress{grid-template-columns:1fr;padding:15px}'));
 });
+
+test('Academy hidden controls stay hidden despite the shared button display rule', () => {
+  const html = read('academy-preview.html');
+  const css = read('academy-preview.css');
+  const script = read('academy-preview.js');
+  assert.match(html, /id="nextLesson"[^>]*\bhidden\b/);
+  assert.match(css, /\.academy-page \[hidden\]\{display:none!important\}/);
+  assert.match(script, /\$\('nextLesson'\)\.hidden=!lessonAnswered/);
+});
