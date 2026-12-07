@@ -7,6 +7,7 @@ import {useLocale} from './locale';
 import {hasConfirmedEmail, useAccount} from './account/auth-client';
 import {accountCopy, type AccountMessage} from './account/copy';
 import {isVerifiedLearner, validLearningPosition} from '../lib/learning-progress-core.mjs';
+import {readLocalPosition, writeLocalPosition} from '../lib/local-learning-data.mjs';
 
 type ProgressItem = {
   module: 'academy' | 'cases' | 'simulator' | 'exam' | 'study';
@@ -22,15 +23,17 @@ export function LearningProgress(props: Props) {
   const {state, reload} = useAccount();
   const session = state.status === 'ready' && hasConfirmedEmail(state.session) ? state.session : null;
   const client = session && state.status === 'ready' ? state.client : null;
+  const localScope = state.status === 'ready' ? session?.user.id ?? 'guest' : null;
   const workspaceKey = [session?.user.id ?? 'guest', props.module, props.item].join(':');
   return <LearningWorkspace key={workspaceKey} {...props}
-    status={state.status} session={session} client={client} reload={reload}/>;
+    status={state.status} session={session} client={client} localScope={localScope} reload={reload}/>;
 }
 
-function LearningWorkspace({module, item, maximum, children, status, session, client, reload}: Props & {
+function LearningWorkspace({module, item, maximum, children, status, session, client, localScope, reload}: Props & {
   status: ReturnType<typeof useAccount>['state']['status'];
   session: Session | null;
   client: SupabaseClient | null;
+  localScope: string | null;
   reload: () => void;
 }) {
   const t = accountCopy[useLocale()];
@@ -41,6 +44,25 @@ function LearningWorkspace({module, item, maximum, children, status, session, cl
   const revision = useRef(0);
   const attemptedResume = useRef(false);
   useEffect(() => () => active.current?.abort(), []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !localScope) return;
+    const saved = readLocalPosition(window.localStorage, module, item, maximum, undefined, localScope);
+    if (revision.current === 0 && saved > 0) setPosition(saved);
+  }, [module, item, maximum, localScope]);
+
+  const selectPosition = useCallback((value: number) => {
+    revision.current += 1;
+    if (validLearningPosition({module, item, position: value, maximum})) {
+      if (localScope) {
+        try { writeLocalPosition(window.localStorage, module, item, value, maximum, undefined, localScope); } catch {}
+      }
+      setNotice(value > 0 ? 'localSaved' : 'localEmpty');
+    } else {
+      setNotice(null);
+    }
+    setPosition(value);
+  }, [module, item, maximum, localScope]);
 
   const sync = useCallback(async (action: 'save' | 'restore', position?: number) => {
     if (!client || !session || active.current) return;
@@ -84,6 +106,9 @@ function LearningWorkspace({module, item, maximum, children, status, session, cl
             setNotice('restoreFailed');
           } else {
             setPosition(data.position);
+            if (localScope) {
+              try { writeLocalPosition(window.localStorage, module, item, data.position, maximum, undefined, localScope); } catch {}
+            }
             setNotice('restored');
           }
         }
@@ -94,7 +119,7 @@ function LearningWorkspace({module, item, maximum, children, status, session, cl
       if (active.current === controller) active.current = null;
       if (!controller.signal.aborted) setBusy(false);
     }
-  }, [client, session, module, item, maximum]);
+  }, [client, session, module, item, maximum, localScope]);
 
   useEffect(() => {
     if (!client || !session || new URLSearchParams(window.location.search).get('resume') !== '1') return;
@@ -107,11 +132,7 @@ function LearningWorkspace({module, item, maximum, children, status, session, cl
   }, [client, session, sync]);
 
   return <>
-    {children(position, value => {
-      revision.current += 1;
-      setPosition(value);
-      setNotice(null);
-    })}
+    {children(position, selectPosition)}
     <aside className="tile cloud-progress">
       <h2>{t.progress}</h2>
       {session ? (
@@ -124,9 +145,11 @@ function LearningWorkspace({module, item, maximum, children, status, session, cl
           <p role="status">{busy ? t.working : notice ? t[notice] : ''}</p>
           {notice === 'sessionExpired' && <Link className="button" href="/account">{t.account}</Link>}
         </>
-      ) : status === 'ready' ? <Link className="button" href="/account">{t.signInProgress}</Link> : (
+      ) : (
         <>
-          <p role="status">{t[status]}</p>
+          <p role="status">{position > 0 ? t.localSaved : t.localEmpty}</p>
+          <p>{t.localSync}</p>
+          <Link className="button" href="/account">{t.signInProgress}</Link>
           {status === 'unavailable' && <button onClick={reload}>{t.retry}</button>}
         </>
       )}

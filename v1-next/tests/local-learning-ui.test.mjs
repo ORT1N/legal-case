@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import test from 'node:test';
+
+const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+
+test('case answers, bookmarks, and bounded notes persist on-device in all three languages', () => {
+  const practice = read('app/cases/practice.tsx');
+  assert.match(practice, /toggleLocalBookmark\(window\.localStorage/);
+  assert.match(practice, /writeLocalCaseDraft\(window\.localStorage/);
+  assert.match(practice, /maxLength=\{4000\}/);
+  assert.match(practice, /Не указывайте ИИН или конфиденциальные сведения/);
+  assert.match(practice, /Do not enter IIN or confidential information/);
+  assert.match(read('app/learning-progress.tsx'), /writeLocalPosition\(window\.localStorage/);
+  assert.match(read('app/account/copy.ts'), /localSaved:/);
+});
+
+test('profile provides an explicit validated local import/export flow with no network upload', () => {
+  const transfer = read('app/profile/local-data-transfer.tsx');
+  assert.match(transfer, /parseLegacyLearningExport\(text\)/);
+  assert.match(transfer, /mergeLegacyLearningExport\(window\.localStorage/);
+  assert.match(transfer, /buildLocalLearningExport\(window\.localStorage/);
+  assert.match(transfer, /window\.confirm\(t\.confirm\)/);
+  assert.match(transfer, /accept="application\/json,\.json"/);
+  assert.doesNotMatch(transfer, /fetch\(|XMLHttpRequest|sendBeacon|supabase/i);
+  assert.match(read('app/profile/dashboard.tsx'), /<LocalDataTransfer scope=\{localScope\}\/\>/);
+  assert.match(transfer, /scope === 'guest'/);
+});

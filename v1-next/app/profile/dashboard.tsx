@@ -9,6 +9,8 @@ import {LanguageSelect, useLocale} from '../locale';
 import type {Locale} from '../messages';
 import {ThemeSelect} from '../theme';
 import {isVerifiedLearner} from '../../lib/learning-progress-core.mjs';
+import {readLocalLearningData, type CaseOptions} from '../../lib/local-learning-data.mjs';
+import LocalDataTransfer from './local-data-transfer';
 
 const copy = {
   kk: {
@@ -17,6 +19,8 @@ const copy = {
     empty: 'Сақталған оқу орындары әзірге жоқ.',
     failed: 'Оқу орындарын жүктеу мүмкін болмады.',
     learning: 'Оқуға өту',
+    local: 'Осы құрылғыдағы оқу деректері', localEmpty: 'Бұл құрылғыда жауаптар, таңдаулылар немесе жазбалар әлі сақталмаған.',
+    answers: 'Жауаптар', bookmarks: 'Таңдаулылар', notes: 'Жазбалар',
   },
   ru: {
     profile: 'Профиль', appearance: 'Оформление', positions: 'Сохранённые учебные позиции',
@@ -24,6 +28,8 @@ const copy = {
     empty: 'Сохранённых учебных позиций пока нет.',
     failed: 'Не удалось загрузить учебные позиции.',
     learning: 'Перейти к обучению',
+    local: 'Учебные данные этого устройства', localEmpty: 'На этом устройстве пока нет сохранённых ответов, избранного или заметок.',
+    answers: 'Ответы', bookmarks: 'Избранное', notes: 'Заметки',
   },
   en: {
     profile: 'Profile', appearance: 'Appearance', positions: 'Saved learning positions',
@@ -31,6 +37,8 @@ const copy = {
     empty: 'There are no saved learning positions yet.',
     failed: 'Could not load your learning positions.',
     learning: 'Go to learning',
+    local: 'Learning data on this device', localEmpty: 'No answers, bookmarks, or notes are saved on this device yet.',
+    answers: 'Answers', bookmarks: 'Bookmarks', notes: 'Notes',
   },
 };
 
@@ -42,8 +50,49 @@ const modules = [
   {module: 'study', item: 'learning-path-demo-v1', href: '/study', title: {kk: 'Оқу бағытының көрсетілімі', ru: 'Демонстрация учебного маршрута', en: 'Learning path demo'}},
 ];
 
-type Exercises = readonly {id: string; title: Record<Locale, string>}[];
+type Exercises = readonly {id: string; title: Record<Locale, string>; answerCount: number}[];
 type Result = {kind: 'loading' | 'expired' | 'failed'} | {kind: 'ready'; saved: Set<string>};
+
+function LocalLearningSummary({exercises, caseOptions, scope}: {exercises: Exercises; caseOptions: CaseOptions; scope: string | null}) {
+  const locale = useLocale();
+  const t = copy[locale];
+  const [data, setData] = useState<ReturnType<typeof readLocalLearningData> | null>(null);
+  useEffect(() => {
+    const refresh = () => setData(scope ? readLocalLearningData(window.localStorage, caseOptions, scope) : null);
+    refresh();
+    window.addEventListener('legal-case-local-data-updated', refresh);
+    return () => window.removeEventListener('legal-case-local-data-updated', refresh);
+  }, [caseOptions, scope]);
+  if (!data) return null;
+  const byId = new Map(exercises.map(exercise => [exercise.id, exercise]));
+  const answerIds = Object.keys(data.caseProgress);
+  const bookmarkIds = data.bookmarks;
+  const noteIds = Object.keys(data.caseDrafts);
+  if (!answerIds.length && !bookmarkIds.length && !noteIds.length) return <section aria-labelledby="local-learning-title">
+    <h2 id="local-learning-title">{t.local}</h2><p>{t.localEmpty}</p>
+  </section>;
+  return <section aria-labelledby="local-learning-title">
+    <h2 id="local-learning-title">{t.local}</h2>
+    {answerIds.length > 0 && <>
+      <h3>{t.answers}</h3><ul className="learning-links local-records">{answerIds.map(id => {
+        const exercise = byId.get(id);
+        return exercise ? <li key={`answer-${id}`}><Link className="tile" href={`/cases/${id}`}>{exercise.title[locale]}</Link></li> : null;
+      })}</ul>
+    </>}
+    {bookmarkIds.length > 0 && <>
+      <h3>{t.bookmarks}</h3><ul className="learning-links local-records">{bookmarkIds.map(id => {
+        const exercise = byId.get(id);
+        return exercise ? <li key={`bookmark-${id}`}><Link className="tile" href={`/cases/${id}`}>{exercise.title[locale]}</Link></li> : null;
+      })}</ul>
+    </>}
+    {noteIds.length > 0 && <>
+      <h3>{t.notes}</h3><ul className="learning-links local-records">{noteIds.map(id => {
+        const exercise = byId.get(id);
+        return exercise ? <li key={`note-${id}`}><Link className="tile" href={`/cases/${id}`}>{exercise.title[locale]}<span className="local-note-preview">{data.caseDrafts[id].slice(0, 140)}</span></Link></li> : null;
+      })}</ul>
+    </>}
+  </section>;
+}
 
 function ProgressList({client, userId, exercises}: {client: SupabaseClient; userId: string; exercises: Exercises}) {
   const locale = useLocale();
@@ -113,6 +162,8 @@ export default function Dashboard({exercises}: {exercises: Exercises}) {
   const auth = accountCopy[locale];
   const {state, reload} = useAccount();
   const session = state.status === 'ready' && hasConfirmedEmail(state.session) ? state.session : null;
+  const localScope = state.status !== 'ready' ? null : session?.user.id ?? 'guest';
+  const caseOptions = Object.fromEntries(exercises.map(({id, answerCount}) => [id, answerCount]));
 
   return <main><section>
     <nav className="account-nav" aria-label={t.profile}>
@@ -132,5 +183,7 @@ export default function Dashboard({exercises}: {exercises: Exercises}) {
     </>}
     {state.status !== 'ready' && <p role="status">{auth[state.status]}</p>}
     {state.status === 'unavailable' && <button type="button" onClick={reload}>{auth.retry}</button>}
+    <LocalLearningSummary exercises={exercises} caseOptions={caseOptions} scope={localScope}/>
+    {localScope && <LocalDataTransfer scope={localScope}/>}
   </section></main>;
 }
