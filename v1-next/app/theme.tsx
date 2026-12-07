@@ -3,6 +3,7 @@
 import {createContext, useContext, useEffect, useState, type ReactNode} from 'react';
 import {messages} from './messages';
 import {useLocale} from './locale';
+import {readThemePreference} from '../lib/legacy-preferences.mjs';
 
 const storageKey = 'legal-case-v1-theme';
 const themes = ['system', 'light', 'dark'] as const;
@@ -32,7 +33,7 @@ export function ThemeProvider({children}: {children: ReactNode}) {
   }
 
   useEffect(() => {
-    try { applyTheme(readTheme(localStorage.getItem(storageKey))); } catch {}
+    try { applyTheme(readTheme(readThemePreference(localStorage))); } catch {}
 
     const update = (event: StorageEvent) => {
       if (event.storageArea === localStorage && (event.key === storageKey || event.key === null)) {

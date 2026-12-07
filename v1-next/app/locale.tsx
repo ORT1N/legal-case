@@ -3,6 +3,7 @@
 import {createContext, useContext, useEffect, useState} from 'react';
 import type {ReactNode} from 'react';
 import {messages, type Locale} from './messages';
+import {readLocalePreference} from '../lib/legacy-preferences.mjs';
 
 const localeKey = 'legal-case-v1-locale';
 const locales = ['kk', 'ru', 'en'] as const;
@@ -15,8 +16,7 @@ export function LocaleProvider({children}: {children: ReactNode}) {
   const [lang, selectLang] = useState<Locale>('kk');
 
   useEffect(() => {
-    let saved: string | null = null;
-    try { saved = localStorage.getItem(localeKey); } catch {}
+    const saved = readLocalePreference(localStorage);
     if (saved === 'kk' || saved === 'ru' || saved === 'en') {
       selectLang(saved);
       return;
