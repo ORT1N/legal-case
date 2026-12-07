@@ -54,6 +54,19 @@ test('database migration limits public reads to live notices and gates admin wri
   assert.doesNotMatch(sql, /service_role|iin|email|phone/i);
 });
 
+test('same-site notice links support HTML routes without allowing external or traversal paths', () => {
+  const sql = read('supabase/migrations/20261207104457_admin_notification_local_paths.sql');
+  assert.match(sql, /site_notifications_link_path_check check/);
+  assert.match(sql, /A-Za-z0-9\._\/-/);
+  assert.ok(sql.includes("link_path !~ '(^|/)([.][.]?)(/|$)'"));
+  assert.ok(sql.includes("link_path !~ '^//'"));
+  assert.ok(sql.includes("p_link_path !~ '^/[A-Za-z0-9._/-]*"));
+  assert.ok(sql.includes("p_link_path ~ '(^|/)([.][.]?)(/|$)'"));
+  assert.ok(sql.includes("p_link_path ~ '^//'"));
+  assert.match(sql, /revoke all on function public\.lc_admin_notification_save/);
+  assert.match(sql, /grant execute on function public\.lc_admin_notification_save/);
+});
+
 test('public notifications are localized, text-only, and loaded without user credentials', () => {
   const visual = read('visual.js');
   const css = read('visual.css');
