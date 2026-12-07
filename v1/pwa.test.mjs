@@ -14,7 +14,7 @@ test('offline learning shell is versioned and excludes authenticated routes', ()
   assert.ok(worker.includes('./home-layout-controls.mjs?v=9'));
   assert.ok(worker.includes('./home-layout-core.mjs'));
   assert.match(worker, /app\.js\?v=global-redesign-34-case-publication/);
-  assert.match(worker, /global-design\.css\?v=phase10/);
+  assert.match(worker, /global-design\.css\?v=phase11/);
   assert.match(worker, /admin\|cloud-auth/);
   assert.match(worker, /request\.method !== 'GET'/);
   assert.match(worker, /url\.origin !== self\.location\.origin/);
