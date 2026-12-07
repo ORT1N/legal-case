@@ -1,5 +1,9 @@
 ## Current verified release and remaining delivery limits — 7 December 2026
 
+### Static GitHub Pages candidate — unmerged working branch (7 December 2026)
+
+Branch `feat/v1-next-static-pages` is testing a static export of `v1-next` under the `/legal-case/` project path. It removes request-bound API handlers and uses the Supabase browser client with publishable-key configuration only. Read-only checks of both current Supabase projects confirmed RLS on `v1_learning_position`; its authenticated policies limit reads and writes to the caller's own confirmed, non-anonymous account with an active Auth session. No database objects, Auth settings, accounts, data rows, or secrets were changed. On this branch, 36/36 tests, TypeScript, and a static production build passed; the export produced 166 pages and passed checks for required files and base-path references. `npm ci` was unavailable locally, and the lockfile-based CI gate has not yet run for this branch. The branch is not merged or deployed, and no browser login, progress round-trip, local-data migration, or recovery rehearsal has been verified. It is not a production release.
+
 ### Consolidated live baseline — current `main` (7 December 2026)
 
 The checked-out `main` release is `f324f818376bd32b85278671e3c8d0a0f30db6f9` (PR #503); GitHub Pages `build-info.json` reports that same revision. The public-site regression suite passes **469/469**. Post-merge LEGAL CASE v1 validation run 573 and LEGAL ADMIN safety run 632 both passed. The latest release extends protected EXAM MANAGEMENT source review to the localized Academy case-analysis guide; the guide and official-source link remain deployed.

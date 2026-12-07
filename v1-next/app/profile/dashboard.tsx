@@ -2,11 +2,13 @@
 
 import Link from 'next/link';
 import {useEffect, useState} from 'react';
+import type {SupabaseClient} from '@supabase/supabase-js';
 import {hasConfirmedEmail, useAccount} from '../account/auth-client';
 import {accountCopy} from '../account/copy';
 import {LanguageSelect, useLocale} from '../locale';
 import type {Locale} from '../messages';
 import {ThemeSelect} from '../theme';
+import {isVerifiedLearner} from '../../lib/learning-progress-core.mjs';
 
 const copy = {
   kk: {
@@ -43,7 +45,7 @@ const modules = [
 type Exercises = readonly {id: string; title: Record<Locale, string>}[];
 type Result = {kind: 'loading' | 'expired' | 'failed'} | {kind: 'ready'; saved: Set<string>};
 
-function ProgressList({token, exercises}: {token: string; exercises: Exercises}) {
+function ProgressList({client, userId, exercises}: {client: SupabaseClient; userId: string; exercises: Exercises}) {
   const locale = useLocale();
   const t = copy[locale];
   const auth = accountCopy[locale];
@@ -53,14 +55,15 @@ function ProgressList({token, exercises}: {token: string; exercises: Exercises})
   useEffect(() => {
     const controller = new AbortController();
     const load = async () => {
-      const response = await fetch('/api/progress', {
-        headers: {Authorization: 'Bearer ' + token},
-        cache: 'no-store',
-        signal: controller.signal,
-      });
-      if (response.status === 401 || response.status === 403) return {kind: 'expired'} as const;
-      if (!response.ok) return {kind: 'failed'} as const;
-      const rows: {module: string; item: string}[] = await response.json();
+      const {data: {user}, error: authError} = await client.auth.getUser();
+      if (controller.signal.aborted) return {kind: 'failed'} as const;
+      if (authError || !isVerifiedLearner(user, userId)) return {kind: 'expired'} as const;
+      const {data, error} = await client.from('v1_learning_position')
+        .select('module,item')
+        .eq('user_id', user.id);
+      if (controller.signal.aborted) return {kind: 'failed'} as const;
+      if (error) return {kind: error.code === '42501' ? 'expired' : 'failed'} as const;
+      const rows = (data ?? []) as {module: string; item: string}[];
       return {kind: 'ready', saved: new Set(rows.map(({module, item}) => module + ':' + item))} as const;
     };
     load().then(next => {
@@ -69,7 +72,7 @@ function ProgressList({token, exercises}: {token: string; exercises: Exercises})
       if (!controller.signal.aborted) setResult({kind: 'failed'});
     });
     return () => controller.abort();
-  }, [token, attempt]);
+  }, [client, userId, attempt]);
 
   const available = [...modules, ...exercises.map(({id, title}) => ({
     module: 'cases', item: id, href: '/cases/' + id, title,
@@ -122,7 +125,7 @@ export default function Dashboard({exercises}: {exercises: Exercises}) {
       <summary>{t.appearance}</summary>
       <ThemeSelect/>
     </details>
-    {session && <ProgressList key={session.user.id} token={session.access_token} exercises={exercises}/>}
+    {session && state.status === 'ready' && <ProgressList key={session.user.id} client={state.client} userId={session.user.id} exercises={exercises}/>}
     {state.status === 'ready' && !session && <>
       <p>{t.guest}</p>
       <Link className="button primary" href="/account">{auth.login}</Link>
