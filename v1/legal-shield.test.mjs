@@ -97,7 +97,7 @@ test('LEGAL SHIELD is localized, keyboard-operable, and does not collect inciden
 
 test('LEGAL SHIELD assets join the public offline shell and not the private API routes', () => {
   const worker = read('sw.js');
-  assert.match(worker, /legal-case-learning-shell-v158/);
+  assert.match(worker, /legal-case-learning-shell-v159/);
   for (const asset of ['./legal-shield.html', './legal-shield.css?v=legal-shield-3', './legal-shield.js?v=legal-shield-3', './legal-shield-core.mjs', './legal-shield-drills.mjs?v=assessment-1']) {
     assert.ok(worker.includes(asset), `${asset} should be available in the static shell`);
   }

@@ -53,8 +53,8 @@ test('Academy restores the in-progress exam from session storage and excludes it
   assert.match(script, /lastExamResult=\{cases:finishedCases,answers:finishedAnswers,correct,score,pass\}/);
   assert.match(script, /result\.cases\.forEach\(\(c,index\)=>/);
   assert.match(script, /getExamResults\(\)\{const values=progress\.exams/);
-  assert.match(html, /academy-preview\.js\?v=v1\.5\.1/);
-  assert.match(worker, /legal-case-learning-shell-v158/);
+  assert.match(html, /academy-preview\.js\?v=v1\.5\.2/);
+  assert.match(worker, /legal-case-learning-shell-v159/);
   assert.match(worker, /academy-active-exam-core\.mjs/);
   assert.doesNotMatch(sync, /active_exam|activeExam/i);
 });
