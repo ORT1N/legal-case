@@ -3448,7 +3448,12 @@
     const resetBtn = document.getElementById('resetProgressBtn');
     if (resetBtn) {
       resetBtn.onclick = () => {
-        if (!confirm(state.lang === 'kk' ? 'Ағымдағы нәтижелерді өшіру керек пе?' : 'Сбросить текущие результаты?')) return;
+        const confirmation = state.lang === 'kk'
+          ? 'Ағымдағы нәтижелерді өшіріп, прогресті қайта бастау керек пе?'
+          : state.lang === 'en'
+            ? 'Clear your current results and start over?'
+            : 'Сбросить текущие результаты и начать заново?';
+        if (!confirm(confirmation)) return;
         state.progress = {};
         saveProgress();
         renderCaseList();
