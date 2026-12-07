@@ -14,6 +14,7 @@ test('case catalog provides an English UI and reports translation coverage accur
   assert.match(page, /data-lang="en">EN/);
   assert.match(page, /id="caseLanguageNotice"/);
   assert.match(page, /data-i18n-placeholder="case_search_placeholder"/);
+  assert.match(page, /id="publicCaseSearch"[^>]*aria-label="[^"]+"[^>]*data-i18n-aria-label="case_search_placeholder"/);
   assert.match(page, /case-translations\.en\.js\?v=25/);
   assert.match(app, /english_content_notice: 'English interface\.[^']*\{translated\} of \{total\}/);
   assert.doesNotMatch(app, /Other case content remains available in Kazakh and Russian/);
