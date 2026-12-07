@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="global-design.css?v=phase9">
   <link rel="stylesheet" href="card-system.css?v=card-system-2">
   <link rel="stylesheet" href="breadcrumbs.css?v=breadcrumbs-1">
-  <link rel="stylesheet" href="legal-index.css?v=legal-index-1">
+  <link rel="stylesheet" href="legal-index.css?v=legal-index-2">
   <link rel="stylesheet" href="site-footer.css?v=1">
   <script src="cases.js?v=5.2.4" defer></script>
   <script src="case-translations.en.js?v=25" defer></script>
@@ -23,7 +23,7 @@
   <script src="legal-icons.js?v=icons-1" defer></script>
   <script src="visual.js?v=design-system-10" defer></script>
   <script src="design-controls.js?v=2" defer></script>
-  <script type="module" src="legal-index.js?v=legal-index-1"></script>
+  <script type="module" src="legal-index.js?v=legal-index-2"></script>
 </head>
 <body class="theme-navy legal-index-page">
   <a class="skip-link" href="#mainContent" data-index-copy="skip">Перейти к содержимому</a>
@@ -61,6 +61,21 @@
         <p data-index-copy="intro">Ищите законодательство и государственные правовые сервисы в первоисточниках.</p>
         <p class="legal-index-notice" data-index-copy="notice">Ссылки ведут на официальные сайты за пределами LEGAL CASE. Данные, которые вы отправите этим сервисам, обрабатываются их операторами. LEGAL CASE обращения не принимает.</p>
       </header>
+      <section class="legal-index-assessment" aria-labelledby="assessmentTitle">
+        <div class="legal-index-assessment-intro">
+          <p class="legal-index-kicker" data-assessment-copy="assessmentKicker">Учебная самопроверка</p>
+          <h2 id="assessmentTitle" data-assessment-copy="assessmentTitle">Проверь знания на практических кейсах</h2>
+          <p data-assessment-copy="assessmentIntro">10 вопросов из опубликованных учебных кейсов. Результат — ориентир для обучения, не оценка юридической квалификации и не официальный экзамен.</p>
+        </div>
+        <div class="legal-index-assessment-actions">
+          <button type="button" class="legal-index-button" id="assessmentEntry" data-assessment-copy="assessmentEntry">Начальная проверка</button>
+          <button type="button" class="legal-index-button" id="assessmentFinal" data-assessment-copy="assessmentFinal">Итоговая проверка</button>
+        </div>
+        <label class="legal-index-history-consent"><input type="checkbox" id="assessmentHistoryConsent"><span data-assessment-copy="assessmentHistoryConsent">Сохранять результат и историю сравнений только в этом браузере</span></label>
+        <p class="legal-index-meta" id="assessmentHistoryStatus" role="status" aria-live="polite"></p>
+        <section class="legal-index-quiz" id="assessmentQuiz" aria-live="polite" hidden></section>
+        <section class="legal-index-result" id="assessmentResult" aria-live="polite" hidden></section>
+      </section>
       <section class="legal-index-panel" aria-label="Поиск официальных ресурсов" data-index-aria="searchRegion">
         <div class="legal-index-controls">
           <label class="legal-index-field" for="legalIndexSearch"><span data-index-copy="searchLabel">Поиск по ресурсам</span><input id="legalIndexSearch" type="search" autocomplete="off" data-index-copy-placeholder="searchPlaceholder" placeholder="Например: закон, обращение, кибербезопасность"></label>

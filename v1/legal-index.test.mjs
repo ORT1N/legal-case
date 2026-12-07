@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
 import test from 'node:test';
 import { filterLegalSources, isOfficialLegalSource, listLegalSources } from '../legal-index-core.mjs';
+import { buildAssessment, clearAssessmentHistory, readAssessmentHistory, saveAssessmentHistory, scoreAssessment } from '../legal-index-assessment.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = file => readFileSync(new URL(file, root), 'utf8');
@@ -22,6 +24,47 @@ test('official-source link validation rejects non-HTTPS and lookalike domains', 
   assert.equal(isOfficialLegalSource('not-a-url'), false);
 });
 
+test('LEGAL INDEX assessment samples published translated cases and scores a transparent 0–100 snapshot', () => {
+  const cases = [
+    { id: 'a', status: 'published', category: 'labor', correct: 1, title: { ru: 'A' }, desc: { ru: 'Prompt A' }, options: { ru: ['x', 'y'] } },
+    { id: 'b', status: 'published', category: 'civil', correct: 0, title: { ru: 'B' }, desc: { ru: 'Prompt B' }, options: { ru: ['x', 'y'] } },
+    { id: 'draft', status: 'draft', category: 'labor', correct: 0, title: { ru: 'Draft' }, desc: { ru: 'Draft' }, options: { ru: ['x', 'y'] } }
+  ];
+  const sample = buildAssessment(cases, {}, 'ru', () => 0, 10);
+  assert.deepEqual(sample.map(item => item.id), ['a', 'b']);
+  assert.equal(buildAssessment(cases, {}, 'en').length, 0);
+  const result = scoreAssessment(sample, [1, 1]);
+  assert.equal(result.score, 50);
+  assert.equal(result.correct, 1);
+  assert.deepEqual(result.weakCategories, ['civil']);
+});
+
+test('LEGAL INDEX can build localized checks from the real published catalog', () => {
+  const browser = { window: {} };
+  vm.runInNewContext(read('cases.js'), browser);
+  vm.runInNewContext(read('case-translations.en.js'), browser);
+  for (const locale of ['kk', 'ru', 'en']) {
+    const questions = buildAssessment(browser.window.INITIAL_CASES, browser.window.LEGAL_CASE_EN_TRANSLATIONS, locale, () => 0.5, 10);
+    assert.equal(questions.length, 10);
+    assert.equal(new Set(questions.map(question => question.id)).size, 10);
+    assert.ok(questions.every(question => question.title && question.prompt && question.options.length >= 2));
+  }
+});
+
+test('LEGAL INDEX history is opt-in, bounded, aggregate-only, and removable', () => {
+  const values = new Map();
+  const storage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value), removeItem: key => values.delete(key) };
+  assert.equal(readAssessmentHistory(storage).length, 0);
+  for (let i = 0; i < 24; i += 1) assert.equal(saveAssessmentHistory(storage, { kind: i === 0 ? 'entry' : 'final', score: i, at: i + 1, language: 'en' }), true);
+  const history = readAssessmentHistory(storage);
+  assert.equal(history.length, 20);
+  assert.deepEqual(Object.keys(history[0]).sort(), ['at', 'kind', 'language', 'score']);
+  assert.equal(JSON.stringify(history).includes('case-id'), false);
+  assert.equal(clearAssessmentHistory(storage), true);
+  assert.equal(readAssessmentHistory(storage).length, 0);
+  assert.equal(saveAssessmentHistory(storage, { kind: 'unknown', score: 10 }), false);
+});
+
 test('LEGAL INDEX is three-language, local-only, accessible, and clearly external', () => {
   const html = read('legal-index.html');
   const script = read('legal-index.js');
@@ -38,11 +81,15 @@ test('LEGAL INDEX is three-language, local-only, accessible, and clearly externa
   assert.match(script, /link\.target = '_blank'/);
   assert.match(script, /noopener noreferrer/);
   assert.match(script, /textContent = entry\.(?:title|description)/);
-  assert.doesNotMatch(script, /fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|innerHTML|supabase/i);
+  assert.doesNotMatch(script, /fetch\(|XMLHttpRequest|sendBeacon|sessionStorage|innerHTML|supabase/i);
+  assert.match(script, /assessmentHistoryConsent/);
+  assert.match(script, /window\.localStorage/);
+  assert.match(html, /id="assessmentHistoryConsent"/);
+  assert.match(script, /cases\.html\?category=/);
   assert.match(search, /paths: \['legal-index\.html'\]/);
   assert.match(footer, /linkHref\('legal-index\.html'\)/);
   assert.match(breadcrumbs, /'legal-index\.html': 'index'/);
   assert.match(prefs, /'legal-index\.html', 'index'/);
-  for (const asset of ['./legal-index.html', './legal-index.css?v=legal-index-1', './legal-index.js?v=legal-index-1', './legal-index-core.mjs']) assert.ok(worker.includes(asset));
-  assert.match(worker, /legal-case-learning-shell-v152/);
+  for (const asset of ['./legal-index.html', './legal-index.css?v=legal-index-2', './legal-index.js?v=legal-index-2', './legal-index-core.mjs', './legal-index-assessment.mjs']) assert.ok(worker.includes(asset));
+  assert.match(worker, /legal-case-learning-shell-v153/);
 });
