@@ -874,7 +874,26 @@
   }
 
   function getPublishedCases() {
-    return state.cases.filter((c) => c.status !== 'review');
+    return state.cases.filter((c) => c.status !== 'review' && c.status !== 'archived');
+  }
+
+  function loadPublishedCaseReleases() {
+    const ready = window.LEGAL_CASE_PUBLICATIONS_READY;
+    if (!ready || typeof ready.then !== 'function') return;
+    ready.then(async rows => {
+      if (!Array.isArray(rows) || !rows.length) return;
+      const core = await import('./case-publication-core.mjs?publication=1');
+      const releases = core.latestPublishedCaseReleases(rows);
+      if (!releases.length) return;
+      state.cases = core.mergePublishedCases(state.cases, releases);
+      saveCases();
+      const visible = getPublishedCases();
+      if (!visible.some(item => item.id === state.selectedCaseId)) state.selectedCaseId = visible[0]?.id || null;
+      renderCategoryFilters();
+      renderCaseList();
+      renderWorkspace();
+      renderPersonalHome();
+    }).catch(() => {});
   }
 
   function saveCases() { localStorage.setItem(STORAGE_KEYS.CASES, JSON.stringify(state.cases)); }
@@ -1558,12 +1577,20 @@
   }
 
   function officialCaseSourceLink(item) {
-    if (state.lang !== 'en' || !window.hasCompleteLegalCaseEnglishTranslation?.(item)) return '';
-    const translation = window.getLegalCaseEnglishTranslation?.(item);
     const links = [];
     try {
+      const url = new URL(item?.lawUrl);
+      if (url.protocol === 'https:' && url.hostname === 'adilet.zan.kz' && /^\/(?:rus|kaz|eng)\/docs\/[A-Za-z0-9_/-]+$/.test(url.pathname)) {
+        links.push(`<a href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">${L('Официальный источник', 'Ресми дереккөз', 'Official legal source')}</a>`);
+      }
+    } catch {}
+    if (state.lang !== 'en' || !window.hasCompleteLegalCaseEnglishTranslation?.(item)) {
+      return links.length ? `<div class="case-source-links">${links.join(' · ')}</div>` : '';
+    }
+    const translation = window.getLegalCaseEnglishTranslation?.(item);
+    try {
       const url = new URL(translation?.sourceUrl);
-      if (url.protocol === 'https:' && url.hostname === 'adilet.zan.kz') {
+      if (url.protocol === 'https:' && url.hostname === 'adilet.zan.kz' && !links.some(link => link.includes(escapeHtml(url.href)))) {
         links.push(`<a href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">${L('Официальный источник', 'Ресми дереккөз', 'Official legal source')}</a>`);
       }
     } catch {}
@@ -3214,6 +3241,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     injectSharedModals();
     loadStorage();
+    loadPublishedCaseReleases();
     restoreActiveExam();
     readCatalogLocation();
     rememberCatalogEntry();
