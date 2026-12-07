@@ -2,11 +2,23 @@
 
 ### Consolidated live baseline — current `main` (7 December 2026)
 
-The checked-out `main` release is `37643ce5284eac0f4ddb9b49a9264bac33a76db0` (PR #501); GitHub Pages `build-info.json` reports that same revision. The public-site regression suite passes **468/468**. Post-merge LEGAL CASE v1 validation run 571 and LEGAL ADMIN safety run 629 both passed. The latest release fixes stale service-worker asset resolution in Academy and updates the protected exam-source review; the localized guide and official-source link remain deployed.
+The checked-out `main` release is `f324f818376bd32b85278671e3c8d0a0f30db6f9` (PR #503); GitHub Pages `build-info.json` reports that same revision. The public-site regression suite passes **469/469**. Post-merge LEGAL CASE v1 validation run 573 and LEGAL ADMIN safety run 632 both passed. The latest release extends protected EXAM MANAGEMENT source review to the localized Academy case-analysis guide; the guide and official-source link remain deployed.
 
 After PR #496, LEGAL AI Edge Function version 6 is active in both STAGING and PRODUCTION. Both retain JWT verification and report the same deployed source hash. Anonymous POST requests return HTTP 401 in both environments. The published admin page, admin script, function entrypoint, and both `shared/` source modules return HTTP 200; the previously hidden `_shared/` paths returned 404. The runtime test suite uses a mocked provider; no real provider call or paid service was used, and no key, database row, account, grant, or learner record was read or changed. A real signed-in OWNER/MFA session and authenticated AI request were unavailable, so the protected admin panel and real provider flow have not been click-tested.
 
 The 20-block implementation matrix below remains the current scope assessment: it records partial completion where a block has working pieces but unmet acceptance criteria. Forty connected ADMIN entry points are not equivalent to forty completed modules. Some requirements are deliberately left open where the approved TЗ does not define operational rules (for example, the role/action threshold for an additional third-person approval); no such policy is inferred here.
+
+### LEGAL ADMIN review of the Academy guide — merged and live (PR #503; 7 December 2026)
+
+The protected EXAM MANAGEMENT source review now also reads the fixed public `academy-lesson-guide.mjs` asset. It checks that Kazakh, Russian, and English each have five study steps, a general-study disclaimer, and an IIN/confidential-data warning; it also checks the language-preserving LEGAL INDEX link, text-only rendering, and the absence of browser persistence or network requests in the guide. Access is rechecked through the existing server-verified module grant before the public sources are fetched; requests omit credentials, reject redirects, and use an exact same-origin source allowlist. The admin asset cache key was advanced so returning clients load the review.
+
+PR #503 merged as `f324f818376bd32b85278671e3c8d0a0f30db6f9`. Focused review tests passed 7/7; the full public-site suite passed 469/469; all three PR checks and both post-merge workflows passed. GitHub Pages `build-info.json` reports the merge revision; live `admin.html` returns HTTP 200 and references the new cache key, and `admin-exam-core.mjs` returns HTTP 200 with the guide check. No Supabase data or schema, account, learner record, secret, AI provider, or paid service changed.
+
+### `v1-next` alpha.22 candidate verification — not deployed
+
+The exact `main` push workflow for PR #503 passed, including its `npm ci`-based v1-next tests, typecheck, and production build. In this local environment, a separate install without a lockfile also resolved and passed 36/36 tests, TypeScript checking, and a Next production build that generated 165 pages; a local production-server smoke check returned HTTP 200 for 14 public routes. The latter local install is supplementary evidence and is not the lockfile-based release gate.
+
+The running GitHub Pages site is still the root-level static application. `v1-next` is not its deployment artifact: its progress and account-config API routes are force-dynamic and use a server adapter restricted to the isolated STAGING project, which remains disabled by default. No production Auth/learning connection was enabled, no static-export or alternate-host migration was made, and no account-holder login or backup/restore exercise was performed. Therefore passing build checks does not make `v1-next` a released production site. The approved release matrix below still describes the live root-level site; the candidate needs an approved runtime/hosting architecture and its data/privacy/recovery gates before activation.
 
 ### LEGAL ACADEMY offline asset cache fix — merged and live (PR #501; 7 December 2026)
 
