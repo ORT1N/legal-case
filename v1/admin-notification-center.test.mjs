@@ -96,7 +96,7 @@ test('public notifications are localized, text-only, and loaded without user cre
   assert.match(visual, /message\.textContent = String\(row\[`body_\$\{language\}`\]/);
   assert.doesNotMatch(visual, /innerHTML\s*=.*row|Authorization:\s*`Bearer/);
   assert.match(css, /\.lc-public-notification-list/);
-  assert.match(worker, /legal-case-learning-shell-v151/);
+  assert.match(worker, /legal-case-learning-shell-v152/);
   assert.match(worker, /visual\.js\?v=design-system-10/);
   assert.match(worker, /visual\.css\?v=global-redesign-10/);
 });
