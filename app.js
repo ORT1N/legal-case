@@ -195,7 +195,7 @@
       sort_title_asc: 'Атауы: A–Я', sort_title_desc: 'Атауы: Я–A', sort_label: 'Сұрыптау',
       case_content_language: 'Кейс тілі', case_language_all: 'Барлық тілдер', case_language_kk: 'Қазақша', case_language_ru: 'Орысша', case_language_en: 'Ағылшынша',
       case_difficulty_label: 'Күрделілігі', case_filter_all: 'Барлық кейс', case_difficulty_beginner: 'Бастапқы деңгей', case_difficulty_intermediate: 'Орташа деңгей', case_difficulty_advanced: 'Жоғары деңгей', case_difficulty_unrated: 'Бағаланбаған',
-      case_format_label: 'Тапсырма форматы', case_format_standard: 'Жауапты таңдау', case_format_extended: 'Кеңейтілген практикум',
+      case_format_label: 'Тапсырма форматы', case_format_standard: 'Жауапты таңдау', case_format_extended: 'Кеңейтілген практикум', case_format_guided: 'Бағытталған талдау', case_format_document: 'Құжатпен тапсырма', case_format_branching: 'Тармақталған сценарий',
       case_time_label: 'Шамамен уақыт', case_time_short: '3 минутқа дейін', case_time_medium: '4–6 минут', case_time_long: '3 минуттан көп',
       case_metadata_note: 'Уақыт — мәтін көлемі мен тапсырма форматына негізделген бағдар. Күрделілік тек материалда белгіленген кейстерге қойылады.',
       catalog_view_label: 'Карточка көрінісі', catalog_view_grid: 'Тор', catalog_view_list: 'Тізім',
@@ -324,7 +324,7 @@
       sort_title_asc: 'Название: А–Я', sort_title_desc: 'Название: Я–А', sort_label: 'Сортировка',
       case_content_language: 'Язык кейса', case_language_all: 'Все языки', case_language_kk: 'Казахский', case_language_ru: 'Русский', case_language_en: 'Английский',
       case_difficulty_label: 'Сложность', case_filter_all: 'Все кейсы', case_difficulty_beginner: 'Начальный уровень', case_difficulty_intermediate: 'Средний уровень', case_difficulty_advanced: 'Высокий уровень', case_difficulty_unrated: 'Не оценена',
-      case_format_label: 'Формат задания', case_format_standard: 'Выбор ответа', case_format_extended: 'Расширенная практика',
+      case_format_label: 'Формат задания', case_format_standard: 'Выбор ответа', case_format_extended: 'Расширенная практика', case_format_guided: 'Разбор с подсказками', case_format_document: 'Задание с документом', case_format_branching: 'Ветвящийся сценарий',
       case_time_label: 'Примерное время', case_time_short: 'До 3 минут', case_time_medium: '4–6 минут', case_time_long: 'Более 3 минут',
       case_metadata_note: 'Время — ориентир по объёму текста и формату задания. Сложность указана только там, где она задана в материалах.',
       catalog_view_label: 'Вид карточек', catalog_view_grid: 'Сетка', catalog_view_list: 'Список',
@@ -399,7 +399,7 @@
       sort_title_asc: 'Title: A–Z', sort_title_desc: 'Title: Z–A', sort_label: 'Sort',
       case_content_language: 'Case language', case_language_all: 'All languages', case_language_kk: 'Kazakh', case_language_ru: 'Russian', case_language_en: 'English',
       case_difficulty_label: 'Difficulty', case_filter_all: 'All cases', case_difficulty_beginner: 'Beginner', case_difficulty_intermediate: 'Intermediate', case_difficulty_advanced: 'Advanced', case_difficulty_unrated: 'Not rated',
-      case_format_label: 'Exercise format', case_format_standard: 'Multiple choice', case_format_extended: 'Extended practice',
+      case_format_label: 'Exercise format', case_format_standard: 'Multiple choice', case_format_extended: 'Extended practice', case_format_guided: 'Guided analysis', case_format_document: 'Document task', case_format_branching: 'Branching scenario',
       case_time_label: 'Estimated time', case_time_short: 'Up to 3 minutes', case_time_medium: '4–6 minutes', case_time_long: 'Over 3 minutes',
       case_metadata_note: 'Time is estimated from text length and exercise format. Difficulty appears only where it is specified in the material.',
       catalog_view_label: 'Card view', catalog_view_grid: 'Grid', catalog_view_list: 'List',
@@ -1381,11 +1381,7 @@
     const metadata = window.LegalCaseExplorerMetadata;
     if (metadata) {
       if (state.difficultyFilter !== 'all') list = list.filter((item) => metadata.getDifficulty(item) === state.difficultyFilter);
-      if (state.formatFilter !== 'all') list = list.filter((item) => {
-        const formats = metadata.getFormats(item);
-        const hasExtended = formats.some((format) => format !== 'multiple-choice');
-        return state.formatFilter === 'extended' ? hasExtended : formats.includes('multiple-choice') && !hasExtended;
-      });
+      if (state.formatFilter !== 'all') list = list.filter((item) => metadata.matchesFormat(item, state.formatFilter));
       if (state.timeFilter !== 'all') list = list.filter((item) => metadata.getTimeBand(metadata.estimateMinutes(item, window.getLegalCaseEnglishTranslation?.(item))) === state.timeFilter);
     }
     if (state.selectedCategory !== 'all') {
@@ -1431,7 +1427,7 @@
     state.statusFilter = ['all', 'unsolved', 'wrong', 'bookmarked'].includes(status) ? status : 'all';
     state.contentLanguage = ['all', 'kk', 'ru', 'en'].includes(contentLanguage) ? contentLanguage : 'all';
     state.difficultyFilter = ['all', 'intermediate', 'unrated'].includes(difficulty) ? difficulty : 'all';
-    state.formatFilter = ['all', 'standard', 'extended'].includes(format) ? format : 'all';
+    state.formatFilter = ['all', 'standard', 'extended', 'guided-analysis', 'document', 'branching'].includes(format) ? format : 'all';
     state.timeFilter = ['all', 'short', 'long'].includes(time) ? time : 'all';
     const sort = params.get('sort');
     state.caseSort = ['default', 'title-asc', 'title-desc'].includes(sort) ? sort : 'default';
@@ -3388,7 +3384,7 @@
 
     for (const filter of [
       { id: 'caseDifficultyFilter', stateKey: 'difficultyFilter', values: ['all', 'intermediate', 'unrated'] },
-      { id: 'caseFormatFilter', stateKey: 'formatFilter', values: ['all', 'standard', 'extended'] },
+      { id: 'caseFormatFilter', stateKey: 'formatFilter', values: ['all', 'standard', 'extended', 'guided-analysis', 'document', 'branching'] },
       { id: 'caseTimeFilter', stateKey: 'timeFilter', values: ['all', 'short', 'long'] }
     ]) {
       const control = document.getElementById(filter.id);

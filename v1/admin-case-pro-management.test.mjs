@@ -14,7 +14,7 @@ function fullCoverageFixture() {
   return {
     homepage: '<strong id="statCasesCount">150</strong>',
     page: '<html></html>', catalog, translations, app,
-    worker: "'cases.html', 'cases.js', 'case-translations.en.js', 'case-explorer-metadata.js', 'app.js?v=global-redesign-37-consumer-case-branching'"
+    worker: "'cases.html', 'cases.js', 'case-translations.en.js', 'case-explorer-metadata.js', 'app.js?v=global-redesign-38-case-format-filters'"
   };
 }
 

@@ -53,6 +53,27 @@ test('case catalog metadata labels only declared difficulty and supported exerci
   assert.equal(metadata.getDifficulty({ difficulty: 'invented' }), 'unrated');
 });
 
+test('catalog format filters expose and correctly match each published extended practice type', () => {
+  const metadata = loadMetadata(true);
+  const context = { window: {} };
+  vm.runInNewContext(read('cases.js'), context);
+  const catalog = context.window.INITIAL_CASES;
+  for (const [format, expectedCount] of [['standard', 147], ['extended', 3], ['guided-analysis', 3], ['document', 1], ['branching', 3]]) {
+    assert.equal(catalog.filter(item => metadata.matchesFormat(item, format)).length, expectedCount, format);
+  }
+  assert.equal(catalog.every(item => metadata.matchesFormat(item, 'all')), true);
+  assert.equal(catalog.some(item => metadata.matchesFormat(item, 'unsupported-format')), false);
+
+  const page = read('cases.html');
+  const app = read('app.js');
+  for (const format of ['guided-analysis', 'document', 'branching']) assert.match(page, new RegExp(`value="${format}"`));
+  assert.match(app, /metadata\.matchesFormat\(item, state\.formatFilter\)/);
+  assert.match(app, /'guided-analysis', 'document', 'branching'/);
+  for (const key of ['case_format_guided', 'case_format_document', 'case_format_branching']) {
+    assert.equal((app.match(new RegExp(`${key}:`, 'g')) || []).length, 3, key);
+  }
+});
+
 test('legacy local cases receive new format metadata without replacing their text or learner fields', () => {
   const context = { window: {} };
   vm.runInNewContext(read('cases.js'), context);
@@ -96,6 +117,6 @@ test('case explorer metadata filters remain localized, URL-addressable, resettab
   assert.match(app, /difficulty: state\.difficultyFilter/);
   assert.match(app, /format: state\.formatFilter/);
   assert.match(app, /time: state\.timeFilter/);
-  assert.ok(worker.includes('./case-explorer-metadata.js?v=1'));
-  assert.match(worker, /legal-case-learning-shell-v149/);
+  assert.ok(worker.includes('./case-explorer-metadata.js?v=2'));
+  assert.match(worker, /legal-case-learning-shell-v150/);
 });
