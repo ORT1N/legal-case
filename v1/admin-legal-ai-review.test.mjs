@@ -7,7 +7,7 @@ const read=path=>readFileSync(new URL(`../${path}`,import.meta.url),'utf8');
 const sources=()=>({
   pages:{kk:read('legal-ai-kk.html'),ru:read('legal-ai-ru.html'),en:read('legal-ai-en.html')},
   client:read('legal-ai-client.js'),
-  server:read('supabase/functions/legal-ai/index.ts'),
+  server:`${read('supabase/functions/legal-ai/index.ts')}\n${read('supabase/functions/legal-ai/_shared/legal-ai-handler.mjs')}`,
   core:read('supabase/functions/legal-ai/_shared/legal-ai-core.mjs')
 });
 
@@ -52,6 +52,8 @@ test('LEGAL AI CONTROL rechecks its grant and reads only fixed public source fil
   assert.match(script,/module\.slug === 'legal-ai-control'/);
   assert.match(script,/data\.some\(module => module\.slug === 'legal-ai-control'\)/);
   assert.ok(script.includes("'supabase/functions/legal-ai/_shared/legal-ai-core.mjs'"));
+  assert.ok(script.includes("'supabase/functions/legal-ai/_shared/legal-ai-handler.mjs'"));
+  assert.match(script,/const server = `\$\{serverEntry\}\\n\$\{serverHandler\}`/);
   assert.match(html,/id="legalAiReviewPanel"[^>]*hidden/);
   assert.match(html,/admin\.js\?v=admin-support-center-2/);
   assert.match(script,/admin-legal-ai-core\.mjs/);

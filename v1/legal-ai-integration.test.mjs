@@ -1,9 +1,34 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildLegalAiRequest, extractResponseSources, extractResponseText, IIN_LIKE_SEQUENCE, isLegalAiConfigured, isOfficialSourceSearchEnabled, validateLegalAiQuestion } from '../supabase/functions/legal-ai/_shared/legal-ai-core.mjs';
+import { buildLegalAiRequest, extractResponseSources, extractResponseText, IIN_LIKE_SEQUENCE, isLegalAiConfigured, isOfficialSourceSearchEnabled, LEGAL_AI_SYSTEM_INSTRUCTIONS, validateLegalAiQuestion } from '../supabase/functions/legal-ai/_shared/legal-ai-core.mjs';
+import { handleLegalAiRequest } from '../supabase/functions/legal-ai/_shared/legal-ai-handler.mjs';
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+const handler = read('supabase/functions/legal-ai/_shared/legal-ai-handler.mjs');
+const server = `${read('supabase/functions/legal-ai/index.ts')}\n${handler}`;
+
+function aiDependencies({ enabled = 'true', apiKey = 'test-secret-key-for-mocked-provider', model = 'gpt-test', search = 'false', quota = { data: [{ allowed: true, user_remaining: 4 }] }, fetchImpl = async () => Response.json({ output: [{ content: [{ type: 'output_text', text: 'Educational answer.' }] }] }), now = () => new Date('2026-12-07T12:00:00.000Z') } = {}) {
+  const quotaCalls = [];
+  const fetchCalls = [];
+  return {
+    quotaCalls,
+    fetchCalls,
+    dependencies: {
+      getEnv: name => ({ LEGAL_AI_ENABLED: enabled, OPENAI_API_KEY: apiKey, OPENAI_MODEL: model, LEGAL_AI_WEB_SEARCH_ENABLED: search })[name] || '',
+      consumeQuota: async userId => { quotaCalls.push(userId); return quota; },
+      fetchImpl: async (...args) => { fetchCalls.push(args); return fetchImpl(...args); },
+      now
+    }
+  };
+}
+
+const post = (payload, signal) => new Request('https://example.test/legal-ai', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: typeof payload === 'string' ? payload : JSON.stringify(payload),
+  ...(signal ? { signal } : {})
+});
 
 test('AI input rejects Kazakhstan IIN-like 12 digit sequences before provider transfer', () => {
   assert.deepEqual(validateLegalAiQuestion('What is a contract under Kazakhstan law?'), { ok:true, text:'What is a contract under Kazakhstan law?' });
@@ -46,6 +71,130 @@ test('official-source search requires both server enablement and per-request con
   assert.equal(isOfficialSourceSearchEnabled('true', false), false);
   assert.equal(isOfficialSourceSearchEnabled('true', true), true);
   assert.equal(isOfficialSourceSearchEnabled('true', 'true'), false);
+});
+
+test('mocked Edge handler fails closed without credentials and never returns server secrets', async () => {
+  const missing = aiDependencies({ enabled: 'false' });
+  const status = await handleLegalAiRequest(post({ action: 'status', locale: 'en' }), 'verified-user', missing.dependencies);
+  assert.deepEqual(await status.json(), { status: 'not_configured' });
+  assert.equal(status.headers.get('cache-control'), 'no-store');
+  assert.equal(missing.quotaCalls.length, 0);
+  assert.equal(missing.fetchCalls.length, 0);
+
+  const notConfigured = await handleLegalAiRequest(post({ action: 'ask', question: 'Explain a basic contract under Kazakhstan law.' }), 'verified-user', missing.dependencies);
+  assert.equal(notConfigured.status, 503);
+  assert.deepEqual(await notConfigured.json(), { error: 'not_configured' });
+  assert.equal(missing.fetchCalls.length, 0);
+});
+
+test('Edge handler rejects unauthenticated, malformed, oversized, and non-POST requests before quota', async () => {
+  const fixture = aiDependencies();
+  const method = await handleLegalAiRequest(new Request('https://example.test/legal-ai'), 'verified-user', fixture.dependencies);
+  assert.equal(method.status, 405);
+  assert.deepEqual(await method.json(), { error: 'method_not_allowed' });
+
+  const unauthenticated = await handleLegalAiRequest(post({ action: 'status' }), '', fixture.dependencies);
+  assert.equal(unauthenticated.status, 401);
+  assert.deepEqual(await unauthenticated.json(), { error: 'unauthorized' });
+
+  const malformed = await handleLegalAiRequest(post('{'), 'verified-user', fixture.dependencies);
+  assert.equal(malformed.status, 400);
+  const oversized = await handleLegalAiRequest(post('x'.repeat(5001)), 'verified-user', fixture.dependencies);
+  assert.equal(oversized.status, 413);
+  assert.equal(fixture.quotaCalls.length, 0);
+  assert.equal(fixture.fetchCalls.length, 0);
+});
+
+test('mocked provider flow validates identity, consumes quota, keeps the key server-side, and returns bounded content', async () => {
+  const fixture = aiDependencies();
+  const response = await handleLegalAiRequest(post({ action: 'ask', locale: 'en', question: 'Explain a basic contract under Kazakhstan law.' }), 'verified-user', fixture.dependencies);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('cache-control'), 'no-store');
+  const result = await response.json();
+  assert.deepEqual(result, { answer: 'Educational answer.', remainingToday: 4 });
+  assert.deepEqual(fixture.quotaCalls, ['verified-user']);
+  assert.equal(fixture.fetchCalls.length, 1);
+  const [url, options] = fixture.fetchCalls[0];
+  assert.equal(url, 'https://api.openai.com/v1/responses');
+  assert.equal(options.headers.Authorization, 'Bearer test-secret-key-for-mocked-provider');
+  const sent = JSON.parse(options.body);
+  assert.equal(sent.store, false);
+  assert.equal(sent.input, 'Explain a basic contract under Kazakhstan law.');
+  assert.equal(sent.instructions, LEGAL_AI_SYSTEM_INSTRUCTIONS.en);
+  assert.equal(JSON.stringify(sent).includes('verified-user'), false);
+  assert.doesNotMatch(JSON.stringify(result), /test-secret-key/);
+});
+
+test('IIN rejection happens before quota and mocked provider invocation', async () => {
+  const fixture = aiDependencies();
+  const response = await handleLegalAiRequest(post({ action: 'ask', question: 'Explain 123 456 789 012 in a contract.' }), 'verified-user', fixture.dependencies);
+  assert.equal(response.status, 400);
+  assert.deepEqual(await response.json(), { error: 'iin_detected' });
+  assert.equal(fixture.quotaCalls.length, 0);
+  assert.equal(fixture.fetchCalls.length, 0);
+});
+
+test('search consent and quota failures stop before the provider call', async () => {
+  const consentFixture = aiDependencies({ search: 'false' });
+  const consentResponse = await handleLegalAiRequest(post({ action: 'ask', question: 'Explain a basic contract under Kazakhstan law.', searchOfficialSources: true }), 'verified-user', consentFixture.dependencies);
+  assert.equal(consentResponse.status, 503);
+  assert.deepEqual(await consentResponse.json(), { error: 'search_unavailable' });
+  assert.equal(consentFixture.quotaCalls.length, 0);
+  assert.equal(consentFixture.fetchCalls.length, 0);
+
+  const quotaFixture = aiDependencies({ quota: { data: [{ allowed: false, user_remaining: 0 }] } });
+  const quotaResponse = await handleLegalAiRequest(post({ action: 'ask', question: 'Explain a basic contract under Kazakhstan law.' }), 'verified-user', quotaFixture.dependencies);
+  assert.equal(quotaResponse.status, 429);
+  assert.deepEqual(await quotaResponse.json(), { error: 'daily_limit' });
+  assert.deepEqual(quotaFixture.quotaCalls, ['verified-user']);
+  assert.equal(quotaFixture.fetchCalls.length, 0);
+});
+
+test('mocked official search returns only filtered Adilet sources and a retrieval timestamp', async () => {
+  const fixture = aiDependencies({ search: 'true', fetchImpl: async (_url, options) => {
+    const requestBody = JSON.parse(options.body);
+    assert.equal(requestBody.tools[0].filters.allowed_domains[0], 'adilet.zan.kz');
+    return Response.json({ output: [{ content: [{ type: 'output_text', text: 'Check the current text.', annotations: [
+      { type: 'url_citation', url: 'https://adilet.zan.kz/rus/docs/K1400000226', title: 'Code' },
+      { type: 'url_citation', url: 'https://other.example/not-law', title: 'Untrusted' }
+    ] }] }] });
+  } });
+  const response = await handleLegalAiRequest(post({ action: 'ask', locale: 'ru', question: 'Explain a basic contract under Kazakhstan law.', searchOfficialSources: true }), 'verified-user', fixture.dependencies);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), {
+    answer: 'Check the current text.',
+    remainingToday: 4,
+    sources: [{ url: 'https://adilet.zan.kz/rus/docs/K1400000226', title: 'Code' }],
+    retrievedAt: '2026-12-07T12:00:00.000Z'
+  });
+});
+
+test('provider errors are normalized and client cancellation reaches the mocked provider', async () => {
+  const busyFixture = aiDependencies({ fetchImpl: async () => new Response('', { status: 429 }) });
+  const busy = await handleLegalAiRequest(post({ action: 'ask', question: 'Explain a basic contract under Kazakhstan law.' }), 'verified-user', busyFixture.dependencies);
+  assert.equal(busy.status, 429);
+  assert.deepEqual(await busy.json(), { error: 'provider_busy' });
+
+  const failedFixture = aiDependencies({ fetchImpl: async () => { throw new Error('private transport details'); } });
+  const failed = await handleLegalAiRequest(post({ action: 'ask', question: 'Explain a basic contract under Kazakhstan law.' }), 'verified-user', failedFixture.dependencies);
+  assert.equal(failed.status, 502);
+  const failedResult = await failed.json();
+  assert.deepEqual(failedResult, { error: 'provider_unavailable' });
+  assert.doesNotMatch(JSON.stringify(failedResult), /private transport details|test-secret/);
+
+  const controller = new AbortController();
+  const cancelFixture = aiDependencies({ fetchImpl: async (_url, options) => new Promise((_resolve, reject) => {
+    options.signal.addEventListener('abort', () => reject(new Error('aborted')), { once: true });
+    controller.abort();
+  }) });
+  const cancelled = await handleLegalAiRequest(post({ action: 'ask', question: 'Explain a basic contract under Kazakhstan law.' }, controller.signal), 'verified-user', cancelFixture.dependencies);
+  assert.equal(cancelled.status, 499);
+  assert.deepEqual(await cancelled.json(), { error: 'request_cancelled' });
+
+  const emptyFixture = aiDependencies({ fetchImpl: async () => Response.json({ output: [] }) });
+  const empty = await handleLegalAiRequest(post({ action: 'ask', question: 'Explain a basic contract under Kazakhstan law.' }), 'verified-user', emptyFixture.dependencies);
+  assert.equal(empty.status, 502);
+  assert.deepEqual(await empty.json(), { error: 'empty_answer' });
 });
 
 test('ordinary LEGAL AI requests do not include paid search tools', () => {
@@ -126,26 +275,27 @@ test('LEGAL AI pages provide localized, explicit consent and require account sig
 });
 
 test('Edge Function uses verified user auth, server-only API secret, no response storage, and bounded quota', () => {
-  const fn = read('supabase/functions/legal-ai/index.ts');
+  const fn = server;
+  const route = handler;
   const migration = read('supabase/migrations/20261204120000_legal_ai_quota.sql');
   const rollback = read('supabase/rollback/20261204120000_legal_ai_quota.rollback.sql');
   assert.match(fn, /withSupabase\(\{ auth: "user" \}/);
   assert.match(fn, /context\.userClaims\?\.sub/);
-  assert.match(fn, /Deno\.env\.get\("OPENAI_API_KEY"\)/);
+  assert.match(fn, /getEnv: \(name: string\) => Deno\.env\.get\(name\)/);
   assert.match(fn, /buildLegalAiRequest/);
   assert.match(fn, /lc_consume_legal_ai_quota/);
   assert.match(fn, /validateLegalAiQuestion/);
-  assert.ok(fn.indexOf('validateLegalAiQuestion(body.question)') < fn.indexOf('lc_consume_legal_ai_quota'));
-  assert.ok(fn.indexOf('validateLegalAiQuestion(body.question)') < fn.indexOf('fetch("https://api.openai.com/v1/responses"'));
+  assert.ok(route.indexOf('validateLegalAiQuestion(body.question)') < route.indexOf('consumeQuota(userId)'));
+  assert.ok(route.indexOf('validateLegalAiQuestion(body.question)') < route.indexOf("fetchImpl('https://api.openai.com/v1/responses'"));
   assert.match(fn, /LEGAL_AI_WEB_SEARCH_ENABLED/);
   assert.match(fn, /isOfficialSourceSearchEnabled/);
   assert.match(fn, /search_unavailable/);
-  assert.match(fn, /extractResponseSources\(response\)/);
-  assert.match(fn, /request\.signal\.addEventListener\("abort", abortUpstream/);
+  assert.match(route, /extractResponseSources\(response\)/);
+  assert.match(fn, /request\.signal\.addEventListener\(['"]abort['"], abortUpstream/);
   assert.match(fn, /const abortUpstream = \(\) => upstreamController\.abort\(request\.signal\.reason\)/);
   assert.match(fn, /signal: upstreamController\.signal/);
   assert.match(fn, /clearTimeout\(upstreamTimeout\)/);
-  assert.match(fn, /request\.signal\.removeEventListener\("abort", abortUpstream\)/);
+  assert.match(fn, /request\.signal\.removeEventListener\(['"]abort['"], abortUpstream\)/);
   assert.doesNotMatch(fn, /console\.(log|error)\s*\(/);
   assert.match(migration, /enable row level security/);
   assert.match(migration, /revoke all on function public\.lc_consume_legal_ai_quota\(uuid\) from public, anon, authenticated/);
