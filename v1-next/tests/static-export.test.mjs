@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
-import {existsSync, readFileSync} from 'node:fs';
+import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
+import {verifyNoPrivilegedKeys} from '../scripts/verify-public-bundle-secrets.mjs';
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
@@ -30,6 +33,27 @@ test('browser Supabase configuration only accepts HTTPS project URLs and publish
   assert.match(client, /parsed\.protocol !== 'https:'/);
 });
 
+test('static export rejects privileged Supabase keys and allows publishable keys', () => {
+  const directory = mkdtempSync(path.join(os.tmpdir(), 'legal-case-export-check-'));
+  const chunks = path.join(directory, '_next', 'static');
+  mkdirSync(chunks, {recursive: true});
+  const bundle = path.join(chunks, 'app.js');
+  const encode = value => Buffer.from(JSON.stringify(value)).toString('base64url');
+  const token = role => `eyJhbGciOiJub25lIn0.${encode({role})}.signature_12345678`;
+  try {
+    writeFileSync(bundle, 'const key="sb_publishable_example-safe"; const userToken="' + token('authenticated') + '";');
+    assert.doesNotThrow(() => verifyNoPrivilegedKeys(directory));
+
+    writeFileSync(bundle, 'const key="sb_secret_' + 'A'.repeat(32) + '";');
+    assert.throws(() => verifyNoPrivilegedKeys(directory), /privileged Supabase key.*_next[\\/]static[\\/]app\.js/i);
+
+    writeFileSync(bundle, 'const token="' + token('service_role') + '";');
+    assert.throws(() => verifyNoPrivilegedKeys(directory), /privileged Supabase key.*_next[\\/]static[\\/]app\.js/i);
+  } finally {
+    rmSync(directory, {recursive: true, force: true});
+  }
+});
+
 test('account callback and PWA paths include the GitHub Pages project prefix', () => {
   assert.match(read('lib/site-path.ts'), /SITE_BASE_PATH = '\/legal-case'/);
   assert.match(read('app/account/auth-client.ts'), /isAccountPath\(current\.pathname\)/);
@@ -46,4 +70,5 @@ test('build script validates the static artifact after Next export', () => {
   assert.match(pkg.scripts.build, /next build && node scripts\/verify-static-export\.mjs/);
   assert.match(read('scripts/verify-static-export.mjs'), /cases\/lc-1\/index\.html/);
   assert.match(read('scripts/verify-static-export.mjs'), /Next assets must resolve beneath the GitHub Pages project path/);
+  assert.match(read('scripts/verify-static-export.mjs'), /verifyNoPrivilegedKeys/);
 });

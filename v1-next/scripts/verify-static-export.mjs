@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {verifyNoPrivilegedKeys} from './verify-public-bundle-secrets.mjs';
 
 const root = new URL('../out/', import.meta.url);
 const required = [
@@ -14,6 +16,8 @@ const required = [
   'sw.js',
   'offline.html',
 ];
+
+verifyNoPrivilegedKeys(fileURLToPath(root));
 
 for (const path of required) {
   assert.ok(existsSync(new URL(path, root)), `static export is missing ${path}`);
