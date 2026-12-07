@@ -23,17 +23,16 @@ test('mobile homepage navigation stays available and supports keyboard and outsi
   assert.match(read('index.html'), /id="statBranches">16</);
 });
 
-test('academy mobile navigation avoids duplicate routes and wraps the search control', () => {
+test('academy responsive navigation avoids duplicate routes and keeps search scrollable', () => {
   const academy = read('academy-preview.html');
   const academyStyles = read('academy-preview.css');
   const visual = read('visual.js');
   assert.match(visual, /hasNavPath\('academy-preview\.html'\)/);
   assert.match(visual, /hasNavPath\('legal-code\.html'\)/);
-  assert.match(academyStyles, /\.academy-nav\{[^}]*display:grid[^}]*grid-template-columns:repeat\(auto-fit/);
-  assert.match(academyStyles, /@media\(max-width:1280px\)\{\.academy-header\{flex-wrap:wrap\}\.academy-nav\{order:3;width:100%;display:grid/);
-  assert.match(academyStyles, /\.academy-page \.academy-nav \.lc-search-trigger\{[^}]*min-width:0[^}]*white-space:normal/);
+  assert.match(academyStyles, /@media\(max-width:1280px\)\{\.academy-header\{flex-wrap:wrap\}\.academy-nav\{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto/);
+  assert.match(academyStyles, /\.academy-page \.academy-nav \.lc-search-trigger\{width:auto;flex:0 0 auto;min-width:max-content;white-space:nowrap/);
   assert.match(academyStyles, /@media\(max-width:360px\)\{\.academy-page \.academy-actions\.header-actions\{[^}]*flex:1 1 100%[^}]*max-width:100%/);
-  assert.match(academy, /academy-preview\.css\?v=v1\.1\.10/);
+  assert.match(academy, /academy-preview\.css\?v=v1\.1\.11/);
   assert.match(academy, /visual\.js\?v=design-system-9/);
 });
 

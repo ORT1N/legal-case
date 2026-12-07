@@ -45,13 +45,13 @@ jobs:
             const asset = raw.split(/[?#]/, 1)[0];
             if (asset && !existsSync(asset)) throw new Error('Missing local Academy asset: ' + asset);
           }
-          for (const required of ['data-lang="kk"', 'data-lang="ru"', 'data-lang="en"', 'id="courseCatalog"', 'id="lessonChoices"', 'id="courseProgress"', 'v1.1.10']) {
+          for (const required of ['data-lang="kk"', 'data-lang="ru"', 'data-lang="en"', 'id="courseCatalog"', 'id="lessonChoices"', 'id="courseProgress"', 'v1.1.11']) {
             if (!html.includes(required)) throw new Error('Missing Academy control: ' + required);
           }
           if (!/case-translations\.en\.js\?v=\d+/.test(html)) throw new Error('Missing versioned English case translations');
           const css = readFileSync('academy-preview.css', 'utf8');
           const visual = readFileSync('visual.js', 'utf8');
-          if (!css.includes('grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr))')) throw new Error('Academy navigation must wrap on tablet and mobile');
+          if (!css.includes('flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden')) throw new Error('Academy navigation must stay in a single scrollable row on tablet and mobile');
           if (!visual.includes("hasNavPath('academy-preview.html')") || !visual.includes("hasNavPath('legal-code.html')")) throw new Error('Navigation injection must skip routes already present in markup');
           for (const required of ['English case texts', 'function finishExam', 'function restoreActiveExam', 'sessionStorage']) {
             if (!js.includes(required)) throw new Error('Missing Academy behavior: ' + required);
