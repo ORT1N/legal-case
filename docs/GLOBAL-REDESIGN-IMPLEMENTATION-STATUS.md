@@ -4,9 +4,9 @@
 
 Commit `92aaf2c5892a7711fa2080d5d130a4c67b50327b` is published on `main` and GitHub Pages `build-info.json` reports the same revision. It replaces the stale competition-prototype notices on Goals, FAQ, Methodology, and Team with a neutral localized-by-runtime learning notice, and advances the offline shell to v163. No competition dates, ORTAQ event feature, account, case, learner record, or Supabase data was changed. The public-site regression suite passed **471/471** before publication; LEGAL CASE v1 validation run 587 and LEGAL ADMIN safety run 642 both completed successfully.
 
-### LEGAL ADMIN module-card action overlap fix — prepared (8 December 2026)
+### LEGAL ADMIN module-card action overlap fix — live (8 December 2026)
 
-The title and readiness status previously spanned the same second grid row used by module action buttons. The card CSS now places title/status in row 1 and gives actions a full-width row 2 with wrapping, including on narrow screens. The HTML stylesheet query key advances to `module-card-actions=1` so browsers request the fix. Focused layout checks pass 2/2; the complete public-site suite passes **473/473**. The change is prepared for publication; verify the live CSS and owner-visible dashboard after deployment.
+The title and readiness status previously spanned the same second grid row used by module action buttons. Commit `1ec43ed6f2d6c53e59a908b82f6363dcb860c5aa` places title/status in row 1 and gives actions a full-width, wrapping row 2 on wide and narrow screens. The HTML stylesheet query key advances to `module-card-actions=1`. Focused layout checks pass 2/2; the complete public-site suite passes **473/473**; LEGAL CASE v1 validation run 590 and LEGAL ADMIN safety run 645 both succeeded. Pages `build-info.json` reports this exact commit, and a cache-busted live request confirmed `admin.html` points to the revised CSS, which returns HTTP 200 with the corrected grid rules. An authenticated owner screenshot after sign-in remains unavailable, but the published asset matches the fix.
 
 ### Independent revalidation of current state — 7 December 2026
 
