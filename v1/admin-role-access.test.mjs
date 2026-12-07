@@ -86,3 +86,16 @@ test('administrative grants are limited to 365 days in the database and interfac
   assert.match(script, /date\.getTime\(\) > maxExpiry/);
   for (const locale of ['kk', 'ru', 'en']) assert.match(script, new RegExp(`Object\\.assign\\(copy\\.${locale}, \\{ roleAccessExpiryMax:`));
 });
+
+test('the staging access workflow integration exercise is isolated and proves dual control', () => {
+  const sql = read('docs/sql/test-admin-access-workflow-staging.sql');
+  assert.match(sql, /for LEGAL CASE STAGING only/i);
+  assert.match(sql, /Never run against PRODUCTION/);
+  assert.match(sql, /begin;[\s\S]*public\.lc_role_access_submit/);
+  assert.match(sql, /requester was unexpectedly allowed to approve their own request/i);
+  assert.match(sql, /target OWNER was unexpectedly allowed to approve their own access request/i);
+  assert.match(sql, /non-OWNER operator was unexpectedly allowed to approve access/i);
+  assert.match(sql, /Independent OWNER approval did not grant access/);
+  assert.match(sql, /Independently approved revocation left the grant active/);
+  assert.match(sql, /rollback;\s*select 'admin_access_workflow_passed_rolled_back'/i);
+});
