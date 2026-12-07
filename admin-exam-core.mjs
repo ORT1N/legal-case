@@ -25,10 +25,10 @@ export function summarizePracticeExam({ page = '', script = '', stylesheet = '' 
     && /<p id="timer"[^>]*role="status"/.test(page)
     && /<ol id="examHistory"[^>]*aria-live="polite"/.test(page);
   const boundedExam = /casesFor\(selected\)\)\.slice\(0,10\)/.test(script)
-    && /deadline=Date\.now\(\)\+600000;/.test(script)
+    && /deadline=examStartedAt\+600000;/.test(script)
     && /pass=Math\.min\(100,Math\.max\(1,Number\(\$\('pass'\)\.value\)\|\|70\)\)/.test(script);
   const publishedOnly = /const allCases=\(Array\.isArray\(INITIAL_CASES\)\?INITIAL_CASES:\[\]\)\.filter\(c=>c\.status==='published'\)/.test(script);
-  const minimalResults = /progress\.exams\.unshift\(\{attemptId:crypto\.randomUUID\(\),at:new Date\(\)\.toISOString\(\),category:\$\('category'\)\.value,score\}\)/.test(script)
+  const minimalResults = /progress\.exams\.unshift\(\{attemptId:crypto\.randomUUID\(\),at:new Date\(\)\.toISOString\(\),category:examCategory,score\}\)/.test(script)
     && !/progress\.exams\.unshift\([^\n]*(?:answers|iin|email)/i.test(script);
   const honestNotice = script.includes('Бұл ресми бағалау немесе сертификат емес')
     && script.includes('Это не официальная оценка или сертификат')
