@@ -41,6 +41,38 @@
       feedback: { ru: 'Хронология надёжнее, когда её можно сопоставить с документами. Уточнение фактов не предрешает правовой результат.', kk: 'Хронологияны құжаттармен салыстыруға болса, ол сенімдірек. Фактілерді нақтылау құқықтық нәтижені алдын ала шешпейді.', en: 'A timeline is stronger when it can be checked against records. Clarifying facts does not predetermine the legal outcome.' }
     }
   ];
+  const CASE_PRO_BRANCHES_BY_CASE = {
+    'lc-1': CASE_PRO_BRANCHES,
+    'lc-2': [
+      {
+        id: 'minor-late-shift',
+        title: { ru: 'Предлагают позднюю смену', kk: 'Кеш ауысым ұсынылды', en: 'A late shift is offered' },
+        reply: { ru: 'Вымышленное уточнение: в кафе предлагают 16-летнему ученику летом работать до 22:30, но письменного графика ещё нет.', kk: 'Ойдан шығарылған нақтылау: дәмхана 16 жастағы оқушыға жазда 22:30-ға дейін жұмыс істеуді ұсынады, бірақ жазбаша кесте әлі берілмеген.', en: 'Fictional update: the café offers a 16-year-old student a summer shift until 10:30 p.m., but has not provided a written schedule.' },
+        question: { ru: 'Какой следующий шаг поможет проверить ситуацию?', kk: 'Жағдайды тексеруге қандай келесі қадам көмектеседі?', en: 'What next step helps check the situation?' },
+        options: [
+          { ru: 'Попросить письменный график и сверить его с актуальным официальным текстом статей, указанных в кейсе.', kk: 'Жазбаша кестені сұрап, оны кейсте көрсетілген баптардың қолданыстағы ресми мәтінімен салыстыру.', en: 'Ask for the written schedule and compare it with the current official text of the articles cited in the case.' },
+          { ru: 'Согласиться, потому что смена предложена только на лето.', kk: 'Ауысым тек жазға ұсынылғандықтан келісу.', en: 'Accept because the shift is only for the summer.' },
+          { ru: 'Считать устное обещание достаточным подтверждением условий.', kk: 'Ауызша уәдені шарттардың жеткілікті растамасы деп санау.', en: 'Treat a verbal promise as enough proof of the terms.' }
+        ],
+        feedback: { ru: 'Сопоставьте предложенное время с действующей редакцией Трудового кодекса и письменным графиком. Учебный сценарий не заменяет индивидуальную консультацию.', kk: 'Ұсынылған уақытты Еңбек кодексінің қолданыстағы редакциясымен және жазбаша кестемен салыстырыңыз. Оқу сценарийі жеке кеңесті алмастырмайды.', en: 'Compare the proposed hours with the current Labour Code and a written schedule. This learning scenario is not individual legal advice.' },
+        retryFeedback: { ru: 'Летний период не отменяет необходимости проверить предложенные часы. Сначала запросите письменный график и сверяйтесь с актуальным официальным источником.', kk: 'Жаз мезгілі ұсынылған уақытты тексеру қажеттігін жоймайды. Алдымен жазбаша кестені сұрап, қолданыстағы ресми дереккөзден тексеріңіз.', en: 'The summer period does not remove the need to check the proposed hours. Ask for a written schedule and verify it against a current official source.' }
+      },
+      {
+        id: 'minor-contract-later',
+        title: { ru: 'Договор обещают оформить позже', kk: 'Шартты кейін жасасуды ұсынды', en: 'The contract is promised later' },
+        reply: { ru: 'Вымышленное уточнение: менеджер предлагает выйти на пробную смену, а условия письменно обсудить после неё.', kk: 'Ойдан шығарылған нақтылау: менеджер алдымен сынақ ауысымына шығуды, ал шарттарды одан кейін жазбаша талқылауды ұсынады.', en: 'Fictional update: a manager suggests starting a trial shift and discussing the terms in writing afterward.' },
+        question: { ru: 'Какой ответ лучше сохраняет возможность проверить условия до начала работы?', kk: 'Жұмыс басталғанға дейін шарттарды тексеруге қандай жауап мүмкіндік береді?', en: 'Which response makes it possible to check the terms before work begins?' },
+        options: [
+          { ru: 'Попросить заранее ознакомиться с письменными условиями и проверить их по официальному источнику.', kk: 'Жазбаша шарттармен алдын ала танысуды сұрап, оларды ресми дереккөзден тексеру.', en: 'Ask to review the written terms first and check them against an official source.' },
+          { ru: 'Согласиться на любые условия, чтобы не потерять место.', kk: 'Орыннан айырылып қалмау үшін кез келген шартқа келісу.', en: 'Accept any terms to avoid losing the position.' },
+          { ru: 'Передать незнакомому человеку личные данные в открытом чате, чтобы ускорить оформление.', kk: 'Рәсімдеуді жылдамдату үшін жеке деректерді ашық чатта бейтаныс адамға жіберу.', en: 'Send personal details to a stranger in an open chat to speed things up.' }
+        ],
+        feedback: { ru: 'Сначала запросите письменные условия и проверьте их по официальному источнику. Не отправляйте ИИН или документы в открытый чат; при сомнениях обсудите ситуацию с доверенным взрослым.', kk: 'Алдымен жазбаша шарттарды сұрап, ресми дереккөзден тексеріңіз. ЖСН не құжаттарды ашық чатқа жібермеңіз; күмән болса, сенімді ересек адаммен талқылаңыз.', en: 'Request the written terms and check an official source first. Do not send an IIN or documents in an open chat; discuss concerns with a trusted adult.' },
+        retryFeedback: { ru: 'Не передавайте личные данные в открытом чате. Запросите условия в письменном виде и обсудите сомнения с доверенным взрослым.', kk: 'Жеке деректерді ашық чатта жібермеңіз. Шарттарды жазбаша сұрап, күмәнді тұстарды сенімді ересек адаммен талқылаңыз.', en: 'Do not send personal details in an open chat. Ask for the terms in writing and discuss concerns with a trusted adult.' }
+      }
+    ]
+  };
+  function caseProBranchesFor(caseId) { return CASE_PRO_BRANCHES_BY_CASE[caseId] || []; }
   const EXAM_SESSION_KEY = 'lc_exam_attempt_v1';
   const EXAM_DURATION_MS = 10 * 60 * 1000;
   let catalogScrollSaveTimer = null;
@@ -948,8 +980,9 @@
       const key = caseProStorageKey(caseId);
       const saved = key ? safeParse(localStorage.getItem(key), null) : null;
       if (!saved || saved.version !== 1 || !Array.isArray(saved.answers)) return { step: 0, answers: Array(CASE_PRO_STEPS.length).fill(''), documentDraft: '', branchPath: '', branchChoice: null };
-      const validBranch = CASE_PRO_BRANCHES.some((branch) => branch.id === saved.branchPath);
-      const choiceCount = CASE_PRO_BRANCHES.find((branch) => branch.id === saved.branchPath)?.options.length || 0;
+      const branches = caseProBranchesFor(caseId);
+      const validBranch = branches.some((branch) => branch.id === saved.branchPath);
+      const choiceCount = branches.find((branch) => branch.id === saved.branchPath)?.options.length || 0;
       return {
         step: Number.isInteger(saved.step) ? Math.max(0, Math.min(CASE_PRO_STEPS.length - 1, saved.step)) : 0,
         answers: CASE_PRO_STEPS.map((_, index) => typeof saved.answers[index] === 'string' ? saved.answers[index].slice(0, CASE_PRO_MAX_LENGTH) : ''),
@@ -968,8 +1001,8 @@
         step: Math.max(0, Math.min(CASE_PRO_STEPS.length - 1, Number(value.step) || 0)),
         answers: CASE_PRO_STEPS.map((_, index) => String(value.answers?.[index] || '').slice(0, CASE_PRO_MAX_LENGTH)),
         documentDraft: String(value.documentDraft || '').slice(0, CASE_PRO_DOC_MAX_LENGTH),
-        branchPath: CASE_PRO_BRANCHES.some((branch) => branch.id === value.branchPath) ? value.branchPath : '',
-        branchChoice: Number.isInteger(value.branchChoice) && value.branchChoice >= 0 && value.branchChoice < (CASE_PRO_BRANCHES.find((branch) => branch.id === value.branchPath)?.options.length || 0) ? value.branchChoice : null
+        branchPath: caseProBranchesFor(caseId).some((branch) => branch.id === value.branchPath) ? value.branchPath : '',
+        branchChoice: Number.isInteger(value.branchChoice) && value.branchChoice >= 0 && value.branchChoice < (caseProBranchesFor(caseId).find((branch) => branch.id === value.branchPath)?.options.length || 0) ? value.branchChoice : null
       };
       if (data.answers.some((answer) => answer.trim()) || data.documentDraft.trim() || data.branchPath) localStorage.setItem(key, JSON.stringify(data));
       else localStorage.removeItem(key);
@@ -1754,6 +1787,7 @@
     const showHint = state.hintShownForCase === current.id;
     const caseDraft = readCaseDraft(current.id);
     const casePro = readCasePro(current.id);
+    const caseProBranches = caseProBranchesFor(current.id);
 
     const currentTitle = localizeCase(current.title, current, 'title');
     const currentDescription = localizeCase(current.desc, current, 'desc');
@@ -1836,22 +1870,22 @@
         <p id="caseProDocumentStatus" class="case-pro-status" role="status" aria-live="polite">${L('Черновик сохраняется только в этом браузере.','Черновик тек осы браузерде сақталады.','Draft is saved only in this browser.')}</p>
         <button type="button" class="btn btn-outline btn-sm" id="caseProDocumentClear" ${casePro.documentDraft ? '' : 'hidden'}>${L('Очистить документный черновик','Құжат черновигін тазарту','Clear document draft')}</button>
       </details>
-      ${current.id === 'lc-1' ? `
+      ${caseProBranches.length ? `
       <details class="case-pro-branch" id="caseProBranchPanel" ${casePro.branchPath ? 'open' : ''}>
         <summary><strong>${L('Разветвлённый кейс','Тармақталған кейс','Branching case')}</strong> · ${L('Выберите продолжение ситуации','Жағдайдың жалғасын таңдаңыз','Choose how the scenario continues')}</summary>
-        <p>${L('Оба продолжения вымышлены и добавлены только для учебной практики. Они не меняют исходные факты кейса и не предрешают юридический результат. Ответ остаётся в этом браузере.','Екі жалғасы да оқу мақсаты үшін ойдан шығарылған. Олар кейстің бастапқы фактілерін өзгертпейді және құқықтық нәтижені алдын ала анықтамайды. Жауап осы браузерде қалады.','Both follow-ups are fictional learning prompts. They do not change the original case facts or determine a legal outcome. Your response stays in this browser.')}</p>
+        <p>${L('Все продолжения вымышлены и добавлены только для учебной практики. Они не меняют исходные факты кейса и не предрешают юридический результат. Ответ остаётся в этом браузере.','Барлық жалғасы оқу мақсаты үшін ойдан шығарылған. Олар кейстің бастапқы фактілерін өзгертпейді және құқықтық нәтижені алдын ала анықтамайды. Жауап осы браузерде қалады.','All follow-ups are fictional learning prompts. They do not change the original case facts or determine a legal outcome. Your response stays in this browser.')}</p>
         <div class="case-pro-branch-paths" role="group" aria-label="${L('Варианты продолжения','Жалғастыру нұсқалары','Scenario branches')}">
-          ${CASE_PRO_BRANCHES.map((branch) => `<button type="button" class="case-pro-branch-path ${casePro.branchPath === branch.id ? 'is-selected' : ''}" data-case-pro-branch="${branch.id}" aria-pressed="${casePro.branchPath === branch.id}">${state.lang === 'kk' ? branch.title.kk : state.lang === 'en' ? branch.title.en : branch.title.ru}</button>`).join('')}
+          ${caseProBranches.map((branch) => `<button type="button" class="case-pro-branch-path ${casePro.branchPath === branch.id ? 'is-selected' : ''}" data-case-pro-branch="${branch.id}" aria-pressed="${casePro.branchPath === branch.id}">${state.lang === 'kk' ? branch.title.kk : state.lang === 'en' ? branch.title.en : branch.title.ru}</button>`).join('')}
         </div>
         ${casePro.branchPath ? (() => {
-          const branch = CASE_PRO_BRANCHES.find((item) => item.id === casePro.branchPath);
+          const branch = caseProBranches.find((item) => item.id === casePro.branchPath);
           if (!branch) return '';
           const localized = (entry) => state.lang === 'kk' ? entry.kk : state.lang === 'en' ? entry.en : entry.ru;
           return `<section class="case-pro-branch-followup" aria-labelledby="caseProBranchQuestion">
             <p class="case-pro-branch-reply">${localized(branch.reply)}</p>
             <h4 id="caseProBranchQuestion" tabindex="-1">${localized(branch.question)}</h4>
             <div class="case-pro-branch-options">${branch.options.map((option, index) => `<button type="button" class="case-pro-branch-option ${casePro.branchChoice === index ? (index === 0 ? 'is-correct' : 'is-wrong') : ''}" data-case-pro-choice="${index}" aria-pressed="${casePro.branchChoice === index}">${escapeHtml(localized(option))}</button>`).join('')}</div>
-            ${casePro.branchChoice !== null ? `<p class="case-pro-branch-feedback" role="status" aria-live="polite">${casePro.branchChoice === 0 ? localized(branch.feedback) : L('Попробуйте выбрать проверяемые сведения и не делать вывод только по неподтверждённому утверждению.', 'Тексерілетін мәліметтерді таңдаңыз және расталмаған мәлімдемеге ғана сүйеніп қорытынды жасамаңыз.', 'Choose verifiable information and avoid relying only on an unconfirmed statement.')}</p>` : ''}
+            ${casePro.branchChoice !== null ? `<p class="case-pro-branch-feedback" role="status" aria-live="polite">${casePro.branchChoice === 0 ? localized(branch.feedback) : localized(branch.retryFeedback || { ru: 'Попробуйте выбрать проверяемые сведения и не делать вывод только по неподтверждённому утверждению.', kk: 'Тексерілетін мәліметтерді таңдаңыз және расталмаған мәлімдемеге ғана сүйеніп қорытынды жасамаңыз.', en: 'Choose verifiable information and avoid relying only on an unconfirmed statement.' })}</p>` : ''}
           </section>`;
         })() : ''}
         <button type="button" class="btn btn-outline btn-sm" id="caseProBranchClear" ${casePro.branchPath ? '' : 'hidden'}>${L('Сбросить ветку','Тармақты тазарту','Reset branch')}</button>
@@ -1957,7 +1991,7 @@
     const caseProBranchPanel = document.getElementById('caseProBranchPanel');
     if (caseProBranchPanel) caseProBranchPanel.querySelectorAll('[data-case-pro-branch]').forEach((button) => {
       button.onclick = () => {
-        casePro.branchPath = CASE_PRO_BRANCHES.some((branch) => branch.id === button.dataset.caseProBranch) ? button.dataset.caseProBranch : '';
+        casePro.branchPath = caseProBranchesFor(current.id).some((branch) => branch.id === button.dataset.caseProBranch) ? button.dataset.caseProBranch : '';
         casePro.branchChoice = null;
         persistCasePro();
         renderWorkspace();
@@ -1969,7 +2003,7 @@
     if (caseProBranchPanel) caseProBranchPanel.querySelectorAll('[data-case-pro-choice]').forEach((button) => {
       button.onclick = () => {
         const selected = Number(button.dataset.caseProChoice);
-        const branch = CASE_PRO_BRANCHES.find((item) => item.id === casePro.branchPath);
+        const branch = caseProBranchesFor(current.id).find((item) => item.id === casePro.branchPath);
         casePro.branchChoice = branch && Number.isInteger(selected) && selected >= 0 && selected < branch.options.length ? selected : null;
         persistCasePro();
         renderWorkspace();
