@@ -104,3 +104,9 @@ body.theme-navy{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI
 .lc-settings-admin-description{margin:0 9px;color:var(--ink-muted);font-size:.8rem;line-height:1.4}
 
 .lc-public-notifications[hidden] { display: none !important; }
+
+.lc-fullscreen-toggle { width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--ink); font: inherit; font-weight: 650; cursor: pointer; }
+.lc-fullscreen-toggle:hover { background: var(--surface-hover); }
+.lc-fullscreen-toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.lc-fullscreen-toggle[hidden], .lc-fullscreen-status[hidden] { display: none !important; }
+.lc-fullscreen-status { margin: 0 4px; color: var(--ink-muted); font-size: .8rem; line-height: 1.45; }
