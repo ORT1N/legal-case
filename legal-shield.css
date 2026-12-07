@@ -21,4 +21,16 @@
 .shield-sources a { display: flex; align-items: center; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); overflow-wrap: anywhere; }
 .shield-sources a:hover, .shield-sources a:focus-visible { border-color: var(--gold); background: var(--surface-hover); }
 .shield-privacy { margin: 0; font-size: .9rem; }
+.shield-drill-panel { scroll-margin-block: 18px; }
+.shield-drill-panel h2, .shield-drill-panel legend { color: var(--ink); }
+.shield-drill-panel select, .shield-drill-panel button { min-height: 48px; font: inherit; }
+.shield-drill-panel button { width: fit-content; padding: 10px 16px; }
+.shield-drill-question { display: grid; gap: 10px; min-width: 0; margin: 14px 0; padding: 16px; border: 1px solid var(--line); border-radius: 12px; }
+.shield-drill-question legend { padding-inline: 6px; font-weight: 750; }
+.shield-drill-question p { margin: 0; }
+.shield-drill-answer { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 10px; border-radius: 8px; color: var(--ink); cursor: pointer; }
+.shield-drill-answer:hover { background: var(--surface-hover); }
+.shield-drill-answer input { width: 20px; height: 20px; flex: 0 0 20px; margin: 0; accent-color: var(--gold); }
+.shield-drill-answer:focus-within, .shield-drill-panel button:focus-visible, .shield-drill-panel select:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.shield-drill-result { padding: 12px; border-inline-start: 3px solid var(--gold); border-radius: 8px; background: var(--surface-hover); }
 @media (max-width: 600px) { .shield-layout { gap: 12px; } .shield-panel { padding: 16px; } .shield-check { gap: 9px; padding: 10px; } }

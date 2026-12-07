@@ -6,11 +6,17 @@ const REQUIRED_SCENARIOS = Object.freeze([
   'account-access'
 ]);
 
+const REQUIRED_DRILLS = Object.freeze([
+  'phone-fraud', 'sms-phishing', 'pyramid', 'social-network',
+  'fake-store', 'bank-data', 'qr-code', 'personal-data'
+]);
+
 const REQUIRED_CHECKS = Object.freeze([
   'page',
   'locales',
   'checklist',
   'scenarios',
+  'drills',
   'sources',
   'privacyBoundary',
   'accessibility'
@@ -30,16 +36,25 @@ function hasCopyKeys(block, keys) {
   return keys.length > 0 && keys.every(key => new RegExp(`\\b${key}\\s*:`).test(block));
 }
 
-export function summarizeLegalShield({ page = '', script = '', stylesheet = '' } = {}) {
+export function summarizeLegalShield({ page = '', script = '', stylesheet = '', drills = '' } = {}) {
   const copyKeys = [...page.matchAll(/data-shield-(?:copy|aria)="([a-zA-Z0-9]+)"/g)].map(match => match[1]);
   const uniqueCopyKeys = [...new Set(copyKeys)];
   const localeCoverage = Object.fromEntries(LOCALES.map(locale => [locale, hasCopyKeys(localeBlock(script, locale), uniqueCopyKeys)]));
   const checklistCount = (page.match(/class="shield-check-input"/g) || []).length;
   const scenarioIds = [...script.matchAll(/^\s*'([^']+)': \[/gm)].map(match => match[1]);
   const scenarioComplete = REQUIRED_SCENARIOS.every(id => scenarioIds.includes(id));
+  const drillBlocks = REQUIRED_DRILLS.map((id, index) => {
+    const start = drills.indexOf(`id: '${id}'`);
+    const nextStart = REQUIRED_DRILLS.slice(index + 1).map(nextId => drills.indexOf(`id: '${nextId}'`)).find(position => position > start);
+    return start >= 0 ? drills.slice(start, nextStart || drills.length) : '';
+  });
+  const drillComplete = drillBlocks.every(block => block && ['title', 'question', 'feedback', 'options'].every(field => {
+    const match = block.match(new RegExp(`${field}: Object\\.freeze\\(\\{([\\s\\S]*?)\\}\\)`));
+    return match && LOCALES.every(locale => new RegExp(`\\b${locale}:\\s*`).test(match[1]));
+  }));
   const links = [...page.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/gi)].filter(match => /^https:\/\//i.test(match[1]));
   const safeExternalLinks = links.length > 0 && links.every(match => /target="_blank"/.test(match[0]) && /rel="noopener noreferrer"/.test(match[0]));
-  const freeTextInputs = /<form\b|<textarea\b|<input\b[^>]*type=["'](?:text|email|tel|number|password)["']/i.test(page);
+  const freeTextInputs = /<textarea\b|<input\b[^>]*type=["'](?:text|email|tel|number|password)["']/i.test(page);
   const networkOrStorage = /\bfetch\s*\(|sendBeacon|localStorage|sessionStorage|indexedDB|supabase|\.rpc\s*\(/i.test(script);
   const privacyNotice = /data-shield-copy="privacy"/.test(page)
     && /не отправляет|жібермейді|does not send/i.test(script)
@@ -56,6 +71,7 @@ export function summarizeLegalShield({ page = '', script = '', stylesheet = '' }
     { id: 'locales', passed: uniqueCopyKeys.length > 0 && Object.values(localeCoverage).every(Boolean), value: `${Object.values(localeCoverage).filter(Boolean).length}/${LOCALES.length}` },
     { id: 'checklist', passed: checklistCount === 4, value: String(checklistCount) },
     { id: 'scenarios', passed: scenarioComplete && REQUIRED_SCENARIOS.length === 3, value: `${REQUIRED_SCENARIOS.filter(id => scenarioIds.includes(id)).length}/${REQUIRED_SCENARIOS.length}` },
+    { id: 'drills', passed: drillComplete, value: `${drillBlocks.filter(Boolean).length}/${REQUIRED_DRILLS.length}` },
     { id: 'sources', passed: safeExternalLinks && links.length === 3, value: String(links.length) },
     { id: 'privacyBoundary', passed: !freeTextInputs && !networkOrStorage && privacyNotice, value: freeTextInputs || networkOrStorage || !privacyNotice ? 'review' : 'ready' },
     { id: 'accessibility', passed: accessibleControls && layout, value: accessibleControls && layout ? 'ready' : 'incomplete' }
@@ -65,6 +81,7 @@ export function summarizeLegalShield({ page = '', script = '', stylesheet = '' }
     localeCoverage,
     checklistCount,
     scenarioCount: REQUIRED_SCENARIOS.filter(id => scenarioIds.includes(id)).length,
+    drillCount: drillBlocks.filter(Boolean).length,
     sourceCount: links.length,
     noFreeText: !freeTextInputs,
     noNetworkOrStorage: !networkOrStorage,

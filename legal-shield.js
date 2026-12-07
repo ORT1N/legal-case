@@ -1,4 +1,5 @@
 import { getSafetyProgress, normalizeScenario } from './legal-shield-core.mjs';
+import { evaluateLegalShieldDrill, getLegalShieldDrill } from './legal-shield-drills.mjs';
 
 (() => {
   'use strict';
@@ -48,12 +49,20 @@ import { getSafetyProgress, normalizeScenario } from './legal-shield-core.mjs';
       privacy: 'This page does not send your selections or chosen situation to a server or save them in your browser. Selections disappear when you close the page.', complete: 'Good: you selected the core safety measures.', incomplete: 'Review the measures that are not selected yet.', pageDescription: 'A three-language digital safety guide for people in Kazakhstan.'
     }
   };
+  const drillUi = {
+    kk: { title: 'Қауіпсіздік жағдайларын жаттықтыру', intro: 'Оқу жағдайын таңдап, жауабыңызды белгілеңіз. Ешқандай жеке мәлімет енгізбеңіз.', selectLabel: 'Тақырып', checkAnswer: 'Жауапты тексеру', chooseAnswer: 'Жалғастыру үшін бір жауапты таңдаңыз.', correct: 'Дұрыс таңдау.', retry: 'Бұл қауіпсіз қадам емес.', nextHabit: 'Келесіде мына қауіпсіздік әдетіне назар аударыңыз:', nextScenario: 'Келесіде басқа жағдайды байқап көріңіз.', review: 'Дұрыс қадамды қарап, осы жағдайды қайта орындаңыз.' },
+    ru: { title: 'Тренажёр цифровой безопасности', intro: 'Выберите учебную ситуацию и отметьте ответ. Не вводите личные данные.', selectLabel: 'Тема', checkAnswer: 'Проверить ответ', chooseAnswer: 'Выберите один ответ, чтобы продолжить.', correct: 'Верный выбор.', retry: 'Этот вариант небезопасен.', nextHabit: 'В следующей практике уделите внимание этой привычке безопасности:', nextScenario: 'Для следующей практики выберите другую ситуацию.', review: 'Изучите безопасный шаг и попробуйте эту ситуацию ещё раз.' },
+    en: { title: 'Digital safety practice', intro: 'Choose a learning scenario and select an answer. Do not enter personal data.', selectLabel: 'Topic', checkAnswer: 'Check answer', chooseAnswer: 'Select one answer to continue.', correct: 'Good choice.', retry: 'This option is not safe.', nextHabit: 'In your next practice, focus on this safety habit:', nextScenario: 'Choose another situation for your next practice.', review: 'Review the safer step and try this scenario again.' }
+  };
   const scenarios = {
     'suspicious-message': ['stepSuspicious1', 'stepSuspicious2', 'stepSuspicious3'],
     'shared-data': ['stepShared1', 'stepShared2', 'stepShared3'],
     'account-access': ['stepAccess1', 'stepAccess2', 'stepAccess3']
   };
   const checks = [...document.querySelectorAll('.shield-check-input')];
+  const drillSelect = document.getElementById('shieldDrillSelect');
+  let drillAnswer = null;
+  let drillSubmitted = false;
   const t = key => labels[root.lang] && labels[root.lang][key] || labels.ru[key];
   const format = (value, replacements) => Object.entries(replacements).reduce((out, [key, part]) => out.replaceAll(`{${key}}`, String(part)), value);
 
@@ -70,6 +79,65 @@ import { getSafetyProgress, normalizeScenario } from './legal-shield-core.mjs';
       fragment.append(item);
     }
     steps.append(fragment);
+  }
+
+  function showDrillResult(language) {
+    if (!drillSubmitted || drillAnswer === null) return;
+    const result = evaluateLegalShieldDrill(drillSelect.value, drillAnswer, language);
+    if (!result) return;
+    const words = drillUi[language] || drillUi.ru;
+    const feedback = document.getElementById('shieldDrillFeedback');
+    feedback.classList.add('shield-drill-result');
+    feedback.textContent = `${result.correct ? words.correct : words.retry} ${result.feedback}`;
+    const nextHabit = checks.find(input => !input.checked)?.closest('label')?.querySelector('span')?.textContent;
+    const recommendation = document.getElementById('shieldDrillRecommendation');
+    recommendation.textContent = nextHabit ? `${words.nextHabit} ${nextHabit}` : result.correct ? words.nextScenario : words.review;
+  }
+
+  function renderDrill(language) {
+    const words = drillUi[language] || drillUi.ru;
+    document.querySelectorAll('[data-shield-drill-copy]').forEach(element => {
+      const value = words[element.dataset.shieldDrillCopy];
+      if (typeof value === 'string') element.textContent = value;
+    });
+    for (const option of drillSelect.options) {
+      const drill = getLegalShieldDrill(option.value, language);
+      option.textContent = drill ? drill.title : option.value;
+    }
+    const drill = getLegalShieldDrill(drillSelect.value, language);
+    const root = document.getElementById('shieldDrillQuestion');
+    root.replaceChildren();
+    if (!drill) return;
+    const fieldset = document.createElement('fieldset');
+    fieldset.className = 'shield-drill-question';
+    fieldset.setAttribute('aria-describedby', 'shieldDrillPrompt');
+    const legend = document.createElement('legend');
+    legend.textContent = drill.title;
+    const question = document.createElement('p');
+    question.id = 'shieldDrillPrompt';
+    question.textContent = drill.question;
+    fieldset.append(legend, question);
+    drill.options.forEach((answer, index) => {
+      const label = document.createElement('label');
+      label.className = 'shield-drill-answer';
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'shieldDrillAnswer';
+      input.value = String(index);
+      input.checked = drillAnswer === index;
+      input.addEventListener('change', () => {
+        drillAnswer = index;
+        drillSubmitted = false;
+        document.getElementById('shieldDrillFeedback').textContent = '';
+        document.getElementById('shieldDrillRecommendation').textContent = '';
+      });
+      const copy = document.createElement('span');
+      copy.textContent = answer;
+      label.append(input, copy);
+      fieldset.append(label);
+    });
+    root.append(fieldset);
+    showDrillResult(language);
   }
 
   function renderProgress() {
@@ -94,11 +162,31 @@ import { getSafetyProgress, normalizeScenario } from './legal-shield-core.mjs';
       if (typeof value === 'string') element.setAttribute('aria-label', value);
     });
     renderScenario();
+    renderDrill(language);
     renderProgress();
   }
 
-  checks.forEach(input => input.addEventListener('change', renderProgress));
+  checks.forEach(input => input.addEventListener('change', () => {
+    renderProgress();
+    showDrillResult(labels[root.lang] ? root.lang : 'ru');
+  }));
   document.getElementById('shieldSituation').addEventListener('change', renderScenario);
+  drillSelect.addEventListener('change', () => {
+    drillAnswer = null;
+    drillSubmitted = false;
+    document.getElementById('shieldDrillFeedback').textContent = '';
+    document.getElementById('shieldDrillRecommendation').textContent = '';
+    renderDrill(labels[root.lang] ? root.lang : 'ru');
+  });
+  document.getElementById('shieldDrillForm').addEventListener('submit', event => {
+    event.preventDefault();
+    if (drillAnswer === null) {
+      document.getElementById('shieldDrillFeedback').textContent = drillUi[labels[root.lang] ? root.lang : 'ru'].chooseAnswer;
+      return;
+    }
+    drillSubmitted = true;
+    showDrillResult(labels[root.lang] ? root.lang : 'ru');
+  });
   document.getElementById('shieldReset').addEventListener('click', () => {
     checks.forEach(input => { input.checked = false; });
     renderProgress();

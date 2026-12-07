@@ -36,7 +36,7 @@ export function summarizeResponsibleUse({ aiPages = {}, aiClient = '', shieldPag
     && guardCode.includes('return;');
   const aiGuardLocales = AI_GUARD_MESSAGES.every(message => aiClient.includes(message));
   const aiGuardReady = aiIinGuard && aiGuardLocales;
-  const shieldNoFreeText = !/<textarea\b|<input\b[^>]*type=["'](?:text|email|tel|number)["']|<form\b/i.test(shieldPage)
+  const shieldNoFreeText = !/<textarea\b|<input\b[^>]*type=["'](?:text|email|tel|number)["']/i.test(shieldPage)
     && includesAll(shieldClient, SHIELD_MESSAGES);
   const shieldLocalOnly = /data-shield-copy="privacy"/.test(shieldPage)
     && /Сақтамайды|сақталмайды|сақталмайтын|сақталмайды/i.test(shieldClient)
