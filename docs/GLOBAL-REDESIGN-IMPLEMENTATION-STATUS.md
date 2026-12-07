@@ -4,6 +4,10 @@
 
 Commit `92aaf2c5892a7711fa2080d5d130a4c67b50327b` is published on `main` and GitHub Pages `build-info.json` reports the same revision. It replaces the stale competition-prototype notices on Goals, FAQ, Methodology, and Team with a neutral localized-by-runtime learning notice, and advances the offline shell to v163. No competition dates, ORTAQ event feature, account, case, learner record, or Supabase data was changed. The public-site regression suite passed **471/471** before publication; LEGAL CASE v1 validation run 587 and LEGAL ADMIN safety run 642 both completed successfully.
 
+### LEGAL ADMIN module-card action overlap fix — prepared (8 December 2026)
+
+The title and readiness status previously spanned the same second grid row used by module action buttons. The card CSS now places title/status in row 1 and gives actions a full-width row 2 with wrapping, including on narrow screens. The HTML stylesheet query key advances to `module-card-actions=1` so browsers request the fix. Focused layout checks pass 2/2; the complete public-site suite passes **473/473**. The change is prepared for publication; verify the live CSS and owner-visible dashboard after deployment.
+
 ### Independent revalidation of current state — 7 December 2026
 
 At the time of this independent audit, `main` was `8e6b3fe` and Pages served `86d8b9f`. The subsequent 8 December release and current published revision are recorded above. Re-running the public-site suite passed **471/471**. The `v1-next` candidate passed **50/50** tests, TypeScript checking, and a static build of **166 pages**; its transfer and authentication paths are still not activated on the live site.
