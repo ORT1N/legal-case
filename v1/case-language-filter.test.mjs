@@ -26,7 +26,7 @@ test('catalog language filter is localized, URL-addressable, restorable, and cac
   const app = read('app.js');
   const worker = read('sw.js');
   assert.match(html, /id="caseContentLanguage"/);
-  assert.ok(html.indexOf('case-language-filter.js?v=1') < html.indexOf('app.js?v=global-redesign-36-case-pro-branching'));
+  assert.ok(html.indexOf('case-language-filter.js?v=1') < html.indexOf('app.js?v=global-redesign-37-consumer-case-branching'));
   for (const label of ['case_language_kk', 'case_language_ru', 'case_language_en']) assert.match(html, new RegExp(`data-i18n="${label}"`));
   assert.match(app, /params\.get\('caseLanguage'\)/);
   assert.match(app, /caseLanguage: state\.contentLanguage === 'all' \? '' : state\.contentLanguage/);
@@ -34,5 +34,5 @@ test('catalog language filter is localized, URL-addressable, restorable, and cac
   assert.match(app, /contentLanguageControl\.onchange/);
   assert.match(app, /contentLanguageControl\.value = state\.contentLanguage/);
   assert.match(worker, /case-language-filter\.js\?v=1/);
-  assert.match(worker, /legal-case-learning-shell-v148/);
+  assert.match(worker, /legal-case-learning-shell-v149/);
 });

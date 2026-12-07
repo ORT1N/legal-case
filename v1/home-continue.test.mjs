@@ -32,7 +32,7 @@ test('last case is remembered per tab only and direct resume accepts published c
   assert.match(home, /cases\.html\?view=trainer&case=\$\{encodeURIComponent\(lastCase\.id\)\}/);
   assert.match(app, /params\.get\('case'\)/);
   assert.doesNotMatch(home, /localStorage\.setItem|supabase|iin|email/i);
-  assert.match(read('cases.html'), /app\.js\?v=global-redesign-36-case-pro-branching/);
+  assert.match(read('cases.html'), /app\.js\?v=global-redesign-37-consumer-case-branching/);
 });
 
 test('case-of-the-day receives the source cases without duplicating or rewriting the catalog', () => {
@@ -43,7 +43,7 @@ test('case-of-the-day receives the source cases without duplicating or rewriting
   assert.match(home, /window\.INITIAL_CASES\.filter\(\(item\) => item\.status === 'published'\)/);
   assert.match(home, /options\.forEach\(\(option, index\) =>/);
   assert.match(home, /window\.getLegalCaseEnglishTranslation\?\.\(caseOfTheDay\)/);
-  assert.match(read('index.html'), /cases\.js\?v=5\.2\.3/);
+  assert.match(read('index.html'), /cases\.js\?v=5\.2\.4/);
 });
 
 test('continue card is responsive, keyboard visible, and uses all three languages', () => {
@@ -54,6 +54,6 @@ test('continue card is responsive, keyboard visible, and uses all three language
   assert.match(home, /'Последний открытый кейс'/);
   assert.match(home, /'Соңғы ашылған кейс'/);
   assert.match(home, /'Your recent practice'/);
-  assert.match(read('sw.js'), /legal-case-learning-shell-v148/);
+  assert.match(read('sw.js'), /legal-case-learning-shell-v149/);
   assert.match(read('sw.js'), /home-layout-controls\.mjs\?v=9/);
 });
