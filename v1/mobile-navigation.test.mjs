@@ -33,7 +33,7 @@ test('academy responsive navigation avoids duplicate routes and keeps search scr
   assert.match(academyStyles, /\.academy-page \.academy-nav \.lc-search-trigger\{width:auto;flex:0 0 auto;min-width:max-content;white-space:nowrap/);
   assert.match(academyStyles, /@media\(max-width:360px\)\{\.academy-page \.academy-actions\.header-actions\{[^}]*flex:1 1 100%[^}]*max-width:100%/);
   assert.match(academy, /academy-preview\.css\?v=v1\.1\.11/);
-  assert.match(academy, /visual\.js\?v=design-system-9/);
+  assert.match(academy, /visual\.js\?v=design-system-10/);
 });
 
 test('home navigation collapses into the keyboard-operable menu through 1280px, including 1024px tablets', () => {
