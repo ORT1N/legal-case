@@ -32,6 +32,7 @@ on:
       - "academy-preview.html"
       - "admin.html"
       - "cases.html"
+      - "trainer-responsive.css"
       - "cloud-auth.html"
       - "faq.html"
       - "goals.html"
@@ -97,5 +98,13 @@ jobs:
             ['global responsive rules', global, '@media (max-width: 700px)'],
             ['footer release number', script, 'build-info.json']
           ]) if (!source.includes(required)) throw new Error('Missing ' + label + ' marker');
-          console.log('Checked 11 public pages, local assets, shared design tokens, responsive rules, and footer');
+          const trainer = readFileSync('trainer-responsive.css', 'utf8');
+          for (const required of [
+            '.clean-trainer.catalog-mode #categoryFilters',
+            '@media (max-width: 680px)',
+            '@media (max-width: 360px)',
+            ':focus-visible',
+            'prefers-reduced-motion'
+          ]) if (!trainer.includes(required)) throw new Error('Missing trainer responsive rule: ' + required);
+          console.log('Checked 11 public pages, local assets, trainer responsive rules, shared design tokens, and footer');
           NODE
