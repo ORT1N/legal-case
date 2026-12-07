@@ -1,5 +1,7 @@
 name: LEGAL CASE v1 validation
 on:
+  pull_request:
+    branches: ['main', 'develop/legal-case-1.0']
   push:
     branches: ['main', 'develop/legal-case-1.0']
 permissions:

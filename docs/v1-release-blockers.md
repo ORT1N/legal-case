@@ -1,6 +1,6 @@
 # v1-next alpha.22 release gate — NO GO
 
-Current local candidate verification: Node test runner 35/35 pass; TypeScript `--noEmit` passes; Next production build generates 165 pages; local production server returns HTTP 200 for the home page and Academy/Cases routes. No browser automation, live staging auth, database restore, or production deploy verification was performed in this pass. Historical alpha.16 regression notes are superseded by current test results.
+Current local candidate verification (7 December 2026): Node test runner 38/38 pass; TypeScript `--noEmit` passes; the locked Next.js 16.4.6 production build generates 165 pages; local production server returns HTTP 200 for Academy, Cases, Exam, and Account. The learning-position save now compares cloud revisions, asks before replacing a different position, and returns a conflict instead of overwriting a concurrent change. CI is configured to run this suite on pull requests as well as pushes; the new pull-request workflow run is still pending. The test backend remains disabled in this local environment. No authenticated STAGING walkthrough, browser automation, database restore, or production deploy verification was performed in this pass. Historical alpha.16 regression notes are superseded by current test results.
 
 ## Release blockers
 - Confirm CI install, tests, typecheck, build; lock dependencies; browser E2E and accessibility/performance measurements.
