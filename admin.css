@@ -315,6 +315,15 @@ input::placeholder { color: var(--placeholder); }
 .health-item > span:nth-child(2) { color: var(--muted); overflow-wrap: anywhere; }
 .health-item.is-healthy .health-state { color: var(--green); }
 .health-item.is-unavailable .health-state { color: var(--red); }
+.feature-control-row { grid-template-columns: minmax(0, 1fr) auto; }
+.feature-control-details { display: grid; gap: 4px; min-width: 0; }
+.feature-control-details > span, .feature-control-details > small { color: var(--muted); overflow-wrap: anywhere; }
+.feature-control-details .feature-state-enabled { color: var(--green); font-weight: 700; }
+.feature-control-details .feature-state-disabled { color: var(--red); font-weight: 700; }
+.feature-control-row > button { max-width: 100%; white-space: normal; }
+.feature-event-row { grid-template-columns: minmax(0, 1fr) auto; }
+.feature-event-row > span { overflow-wrap: anywhere; }
+.feature-event-row > time { color: var(--muted); font-size: .85rem; text-align: end; }
 .role-access-section { display: grid; gap: 14px; margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--line); }
 .role-access-section > h3 { margin: 8px 0 0; }
 .role-access-section > p { margin: 0; }
