@@ -42,7 +42,7 @@ test('EXAM MANAGEMENT rechecks its protected grant and only downloads fixed publ
   assert.match(script, /admin-exam-core\.mjs/);
   assert.match(html, /id="examReviewPanel"[^>]*hidden/);
   assert.match(html, /admin\.js\?v=admin-support-center-2/);
-  assert.match(read('academy-preview.html'), /academy-preview\.css\?v=v1\.1\.8/);
+  assert.match(read('academy-preview.html'), /academy-preview\.css\?v=v1\.1\.9/);
   const start = script.indexOf('async function loadExamReview');
   const end = script.indexOf('\n  let resourceReviewBackFocus', start);
   assert.ok(start >= 0 && end > start);
