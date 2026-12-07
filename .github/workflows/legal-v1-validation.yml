@@ -2,6 +2,10 @@ name: LEGAL CASE v1 validation
 on:
   push:
     branches: ['main', 'develop/legal-case-1.0']
+  pull_request:
+    paths:
+      - 'v1-next/**'
+      - '.github/workflows/legal-v1-validation.yml'
 permissions:
   contents: read
 jobs:
