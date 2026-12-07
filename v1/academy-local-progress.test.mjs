@@ -70,16 +70,16 @@ test('Academy merges validate records, deduplicate results, and keep the latest 
 
 test('profile Academies use the versioned scoped store; old shared data migrates only after confirmation action', () => {
   const html = read('academy-preview.html');
-  const script = read('academy-preview.js');
+  const script = read('academy-preview-v1.5.3.mjs');
   const sw = read('sw.js');
   assert.match(html, /id="academyLegacyMigration"[^>]*hidden/);
-  assert.match(html, /type="module" src="academy-preview\.js\?v=v1\.5\.3"/);
+  assert.match(html, /type="module" src="academy-preview-v1\.5\.3\.mjs\?v=v1\.5\.3"/);
   assert.match(script, /academyProgressKey\(academyScope\)/);
   assert.match(script, /migrateLegacyAcademyProgress\(localStorage,academyScope\)/);
   assert.match(script, /if\(!window\.confirm\(legacyCopy\[lang\]\.confirm\)\)return/);
   assert.match(script, /storedCloudUserId\(localStorage/);
   assert.match(sw, /academy-local-progress-core\.mjs/);
-  assert.match(sw, /academy-preview\.js\?v=v1\.5\.3/);
+  assert.match(sw, /academy-preview-v1\.5\.3\.mjs\?v=v1\.5\.3/);
   assert.match(sw, /academy-active-exam-core\.mjs/);
 });
 

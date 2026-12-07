@@ -52,7 +52,7 @@ test('local Academy records validate, merge, and retain answer indexes without a
 
 test('Academy answer controls use confirmed Auth, RLS owner filters, and conditional replacements', () => {
   const html = read('academy-preview.html');
-  const page = read('academy-preview.js');
+  const page = read('academy-preview-v1.5.3.mjs');
   const cloud = read('academy-cloud-progress.mjs');
   const shell = read('sw.js');
   assert.match(html, /id="academyAnswerSyncSave"/);

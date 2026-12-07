@@ -43,7 +43,7 @@ test('active attempt save and clear stay in the supplied session storage only', 
 });
 
 test('Academy restores the in-progress exam from session storage and excludes it from cloud result sync', () => {
-  const script = read('academy-preview.js');
+  const script = read('academy-preview-v1.5.3.mjs');
   const sync = read('academy-cloud-progress.mjs');
   const html = read('academy-preview.html');
   const worker = read('sw.js');
@@ -53,8 +53,8 @@ test('Academy restores the in-progress exam from session storage and excludes it
   assert.match(script, /lastExamResult=\{cases:finishedCases,answers:finishedAnswers,correct,score,pass\}/);
   assert.match(script, /result\.cases\.forEach\(\(c,index\)=>/);
   assert.match(script, /getExamResults\(\)\{const values=progress\.exams/);
-  assert.match(html, /academy-preview\.js\?v=v1\.5\.3/);
-  assert.match(worker, /legal-case-learning-shell-v160/);
+  assert.match(html, /academy-preview-v1\.5\.3\.mjs\?v=v1\.5\.3/);
+  assert.match(worker, /legal-case-learning-shell-v161/);
   assert.match(worker, /academy-active-exam-core\.mjs/);
   assert.doesNotMatch(sync, /active_exam|activeExam/i);
 });

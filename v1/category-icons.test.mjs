@@ -12,7 +12,7 @@ const legalAreas = [
 test('all 16 legal areas have dedicated SVG paths in category filters and Academy cards', () => {
   const icons = read('legal-icons.js');
   for (const area of legalAreas) assert.match(icons, new RegExp(`^    ${area}: 'M`, 'm'), `missing ${area} SVG path`);
-  for (const file of ['visual.js', 'academy-preview.js']) {
+  for (const file of ['visual.js', 'academy-preview-v1.5.3.mjs']) {
     const source = read(file);
     assert.match(source, /LEGAL_CASE_ICONS\.createIcon/, `${file} must use the shared icon library`);
     assert.doesNotMatch(source, /(?:const paths=|Object\.assign\(paths)/, `${file} must not duplicate icon paths`);
@@ -68,7 +68,7 @@ test('public consumers load the original offline-ready icon library before using
   for (const file of pages) {
     const html = read(file);
     const iconIndex = html.indexOf('legal-icons.js?v=icons-1');
-    const consumer = file === 'academy-preview.html' ? 'academy-preview.js?v=v1.5.3' : 'visual.js?v=design-system-10';
+    const consumer = file === 'academy-preview.html' ? 'academy-preview-v1.5.3.mjs?v=v1.5.3' : 'visual.js?v=design-system-10';
     assert.ok(iconIndex >= 0, `${file} must load the icon library`);
     assert.ok(iconIndex < html.indexOf(consumer), `${file} must load icons before its consumer`);
   }

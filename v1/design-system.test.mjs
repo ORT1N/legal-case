@@ -138,7 +138,7 @@ test('LEGAL AI fallbacks share the localized navigation and appearance controls'
 
 test('legal category symbols use the shared SVG icon style instead of emoji', () => {
   const visual = read('visual.js');
-  const academy = read('academy-preview.js');
+  const academy = read('academy-preview-v1.5.3.mjs');
   const icons = read('legal-icons.js');
 
   assert.match(icons, /createElementNS\('http:\/\/www\.w3\.org\/2000\/svg'/);

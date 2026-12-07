@@ -1856,7 +1856,7 @@
 
   let examReviewBackFocus = null;
   let summarizePracticeExam = null;
-  const examReviewSourceNames = new Set(['academy-preview.html', 'academy-preview.js', 'academy-preview.css']);
+  const examReviewSourceNames = new Set(['academy-preview.html', 'academy-preview-v1.5.3.mjs', 'academy-preview-v1.1.15.css']);
   async function fetchExamReviewSource(path) {
     if (!examReviewSourceNames.has(path)) throw new Error('path');
     const url = new URL(path, location.href);
@@ -1891,7 +1891,7 @@
     try {
       const { data, error } = await client.rpc('lc_my_admin_modules');
       if (error || !Array.isArray(data) || !data.some(module => module.slug === 'exam-management')) throw new Error('permission');
-      const [page, script, stylesheet] = await Promise.all(['academy-preview.html','academy-preview.js','academy-preview.css'].map(fetchExamReviewSource));
+      const [page, script, stylesheet] = await Promise.all(['academy-preview.html','academy-preview-v1.5.3.mjs','academy-preview-v1.1.15.css'].map(fetchExamReviewSource));
       if (!summarizePracticeExam) summarizePracticeExam = (await import('./admin-exam-core.mjs')).summarizePracticeExam;
       const summary = summarizePracticeExam({ page, script, stylesheet });
       const labels = { pageStructure:'examPageStructure', locales:'examLocales', boundedExam:'examBounds', publishedOnly:'examPublished', minimalResults:'examResultShape', honestNotice:'examOutcome', noIinPrompt:'examPrivacy', responsiveAndAccessible:'examAccessibility', safeRendering:'examSafeRender' };
