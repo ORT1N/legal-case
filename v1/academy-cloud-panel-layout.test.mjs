@@ -20,7 +20,7 @@ test('Academy lesson title cannot collapse into a narrow vertical text column', 
   assert.match(html, /<h3 id="lessonTitle"><\/h3>/);
   assert.match(css, /\.academy-lesson\{min-width:0;/);
   assert.match(css, /\.academy-lesson h3\{[^}]*width:100%;max-width:100%;[^}]*overflow-wrap:anywhere;word-break:normal/);
-  assert.match(html, /academy-preview\.css\?v=v1\.1\.14/);
+  assert.match(html, /academy-preview\.css\?v=v1\.1\.15/);
 });
 
 test('Academy hidden controls stay hidden despite the shared button display rule', () => {
