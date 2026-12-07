@@ -14,7 +14,7 @@ export function summarizeSecuritySources({ cloudConfig = '', adminPage = '', ser
   const getUser = aiClient.indexOf('client.auth.getUser()', submitStart);
   const invoke = aiClient.indexOf("client.functions.invoke('legal-ai'", submitStart);
   const guardBlock = guard >= 0 && getUser > guard ? aiClient.slice(guard, getUser) : '';
-  const iinPattern = String.raw`/(?:^|\D)\d(?:[\s-]*\d){11}(?!\d)/u`;
+  const iinPattern = String.raw`/(?:^|[^\p{Nd}])\p{Nd}(?:[\s\p{P}\p{Cf}]{0,2}\p{Nd}){11}(?!\p{Nd})/u`;
   const iinGuardBeforeSend = aiClient.includes(iinPattern)
     && submitStart >= 0 && guard > submitStart && getUser > guard && invoke > getUser
     && guardBlock.includes('return;');

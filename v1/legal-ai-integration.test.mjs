@@ -1,15 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildLegalAiRequest, extractResponseSources, extractResponseText, isLegalAiConfigured, isOfficialSourceSearchEnabled, validateLegalAiQuestion } from '../supabase/functions/legal-ai/_shared/legal-ai-core.mjs';
+import { buildLegalAiRequest, extractResponseSources, extractResponseText, IIN_LIKE_SEQUENCE, isLegalAiConfigured, isOfficialSourceSearchEnabled, validateLegalAiQuestion } from '../supabase/functions/legal-ai/_shared/legal-ai-core.mjs';
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
 test('AI input rejects Kazakhstan IIN-like 12 digit sequences before provider transfer', () => {
   assert.deepEqual(validateLegalAiQuestion('What is a contract under Kazakhstan law?'), { ok:true, text:'What is a contract under Kazakhstan law?' });
-  for (const question of ['Explain this case 123456789012', 'Explain 123 456 789 012', 'ЖСН: 123-456-789-012']) {
+  for (const question of [
+    'Explain this case 123456789012',
+    'Explain 123 456 789 012',
+    'ЖСН: 123-456-789-012',
+    'Explain 123.456.789.012',
+    'Explain (123) 456-789-012',
+    'Explain 123\u200B456789012',
+    'Explain ١٢٣٤٥٦٧٨٩٠١٢'
+  ]) {
     assert.deepEqual(validateLegalAiQuestion(question), { ok:false, reason:'iin_detected' });
   }
+  assert.equal(validateLegalAiQuestion('Separate values 123abc45678901').ok, true);
   assert.deepEqual(validateLegalAiQuestion('short'), { ok:false, reason:'invalid_question' });
   assert.deepEqual(validateLegalAiQuestion('a'.repeat(1401)), { ok:false, reason:'invalid_question' });
 });
@@ -88,10 +97,13 @@ test('LEGAL AI pages provide localized, explicit consent and require account sig
     assert.match(html, /id="legalAiCancel"/);
     assert.match(html, /id="legalAiQuota"/);
     assert.match(html, /data-ai="sourceLimit"/);
-    assert.match(html, /legal-ai-client\.js\?v=secure-ai-4/);
+    assert.match(html, /legal-ai-client\.js\?v=secure-ai-5/);
     assert.match(html, /legal-ai\.css\?v=secure-ai-4/);
   }
   const client = read('legal-ai-client.js');
+  const browserPatternText = client.match(/const IIN_LIKE_SEQUENCE = (\/[^\n]+\/u);/)?.[1];
+  assert.ok(browserPatternText);
+  assert.equal(browserPatternText, new RegExp(IIN_LIKE_SEQUENCE.source, IIN_LIKE_SEQUENCE.flags).toString());
   assert.match(client, /client\.auth\.getUser\(\)/);
   assert.match(client, /client\.functions\.invoke\('legal-ai'/);
   assert.match(client, /Number\.isInteger\(data\.remainingToday\)/);
@@ -123,6 +135,8 @@ test('Edge Function uses verified user auth, server-only API secret, no response
   assert.match(fn, /buildLegalAiRequest/);
   assert.match(fn, /lc_consume_legal_ai_quota/);
   assert.match(fn, /validateLegalAiQuestion/);
+  assert.ok(fn.indexOf('validateLegalAiQuestion(body.question)') < fn.indexOf('lc_consume_legal_ai_quota'));
+  assert.ok(fn.indexOf('validateLegalAiQuestion(body.question)') < fn.indexOf('fetch("https://api.openai.com/v1/responses"'));
   assert.match(fn, /LEGAL_AI_WEB_SEARCH_ENABLED/);
   assert.match(fn, /isOfficialSourceSearchEnabled/);
   assert.match(fn, /search_unavailable/);
@@ -144,8 +158,8 @@ test('Edge Function uses verified user auth, server-only API secret, no response
 
 test('offline shell includes only the static AI client, not API credentials or conversations', () => {
   const shell = read('sw.js');
-  assert.match(shell, /legal-case-learning-shell-v143/);
-  assert.match(shell, /legal-ai-client\.js\?v=secure-ai-4/);
+  assert.match(shell, /legal-case-learning-shell-v144/);
+  assert.match(shell, /legal-ai-client\.js\?v=secure-ai-5/);
   assert.match(shell, /legal-ai\.css\?v=secure-ai-4/);
   assert.doesNotMatch(shell, /OPENAI_API_KEY|legal-ai\/.*conversation/i);
 });
