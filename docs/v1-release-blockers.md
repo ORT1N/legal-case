@@ -1,8 +1,8 @@
 # v1-next alpha.25 release gate — NO GO (rechecked 8 December 2026)
 
-## Local answer-attempt history in candidate — implemented, awaiting publication check (8 December 2026)
+## Local answer-attempt history in candidate — published (8 December 2026)
 
-Added an account-scoped, browser-local history for explicitly checked answers in Academy and the case trainer. Each event stores only a published case ID, selected option index, correctness, route module, and timestamp; the journal is capped at the latest 500 events. The profile shows the total and ten most recent attempts in KZ/RU/EN. The history round-trips through validated local export/import and duplicate imports are de-duplicated. No cloud write, schema change, account lookup, or migration is involved. Candidate suite passes **80/80**, TypeScript passes, and the static build verifies **194 HTML pages, 4,771 same-origin references, and 702 offline assets**. Candidate remains isolated; no root app switch is implied.
+Added an account-scoped, browser-local history for explicitly checked answers in Academy and the case trainer. Each event stores only a published case ID, selected option index, correctness, route module, and timestamp; the journal is capped at the latest 500 events. The profile shows the total and ten most recent attempts in KZ/RU/EN. The history round-trips through validated local export/import and duplicate imports are de-duplicated. No cloud write, schema change, account lookup, or migration is involved. Commit `17e9c2e87d3187a43423c3194648bd692051f8db` is published on `main`; both GitHub Actions passed and Pages reports this commit. Candidate suite passes **80/80**, TypeScript passes, and the static build verifies **194 HTML pages, 4,771 same-origin references, and 702 offline assets**. A live guest browser walkthrough records an answer and displays its correctness and timestamp on the profile. Candidate remains isolated; no root app switch is implied.
 
 ## Official legal resources in candidate — implemented (8 December 2026)
 
