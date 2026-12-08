@@ -100,6 +100,7 @@ test('static export preserves the existing admin panel as an isolated legacy rou
   try {
     mkdirSync(path.join(source, 'vendor'), {recursive: true});
     mkdirSync(path.join(source, 'v1'), {recursive: true});
+    mkdirSync(path.join(source, 'candidate'), {recursive: true});
     mkdirSync(path.join(source, 'node_modules'), {recursive: true});
     mkdirSync(output, {recursive: true});
     writeFileSync(path.join(source, 'admin.html'), '<html><head><link rel="manifest" href="manifest.webmanifest"><script defer src="pwa.js?v=1"></script></head><body>Admin</body></html>');
@@ -111,6 +112,7 @@ test('static export preserves the existing admin panel as an isolated legacy rou
     writeFileSync(path.join(source, 'vendor/supabase-js-2.120.0.js'), 'vendor sdk');
     writeFileSync(path.join(source, 'index.html'), '<html><head><title>Legacy</title></head><body>Site</body></html>');
     writeFileSync(path.join(source, 'v1/private.html'), 'private source');
+    writeFileSync(path.join(source, 'candidate/index.html'), 'generated candidate preview must stay outside the legacy bundle');
     writeFileSync(path.join(source, 'node_modules/private.js'), 'dependency source');
     writeFileSync(path.join(output, 'manifest.webmanifest'), JSON.stringify({start_url: '/legal-case/', scope: '/legal-case/', icons: [{src: '/legal-case/icon.svg'}]}));
 
@@ -123,6 +125,7 @@ test('static export preserves the existing admin panel as an isolated legacy rou
     assert.equal(existsSync(path.join(result.destination, 'admin.js')), true);
     assert.equal(existsSync(path.join(result.destination, 'vendor/supabase-js-2.120.0.js')), true);
     assert.equal(existsSync(path.join(result.destination, 'v1/private.html')), false);
+    assert.equal(existsSync(path.join(result.destination, 'candidate/index.html')), false);
     assert.equal(existsSync(path.join(result.destination, 'node_modules/private.js')), false);
     assert.doesNotMatch(admin, /pwa\.js|rel="manifest"/i);
     assert.match(cloudConfig, /candidate-stage\.supabase\.co/);

@@ -7,7 +7,7 @@ const STATIC_EXTENSIONS = new Set([
   '.webmanifest', '.json', '.woff', '.woff2', '.ttf', '.otf',
 ]);
 const EXCLUDED_DIRECTORIES = new Set([
-  '.git', '.github', 'node_modules', 'v1', 'v1-next', 'docs', 'supabase', 'ortaq2026',
+  '.git', '.github', 'node_modules', 'v1', 'v1-next', 'candidate', 'docs', 'supabase', 'ortaq2026',
   '.next', 'out', 'dist', 'coverage', 'test', 'tests', '__tests__',
 ]);
 
