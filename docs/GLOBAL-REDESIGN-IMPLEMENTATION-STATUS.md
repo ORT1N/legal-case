@@ -26,6 +26,10 @@ The shared design-system regression suite now evaluates primary and muted text, 
 
 The live Russian homepage was viewed in a 555×519 in-app browser viewport and the English homepage at 1250×720. Both retained the same navy/gold layout and section hierarchy; the Russian mobile view showed the fixed four-item bottom navigation, while the English settings panel showed a single selected “Gold” accent option. The settings menu did not add a separate English-language option. After a page reload, the footer build link reported `0cc8d9d6079288319cf931f866f7b15d914429b5`, matching the live Pages build metadata. This is a two-viewport visual sample only; it does not establish behavior at every specified width, physical-device appearance, or full keyboard/screen-reader accessibility.
 
+### Homepage responsive viewport matrix — live 8 December 2026
+
+The live Russian and English homepage routes were measured at CSS viewport widths 320, 375, 768, 1024, and 1440 px. In all ten route/width combinations, `documentElement.scrollWidth` equaled `clientWidth`; no horizontal page overflow was found. At 320 px, the English headline and primary actions wrapped within the hero card, and the four-item bottom navigation remained visible. A 320×800 screenshot was visually reviewed. The browser reported no console errors or warnings during the check. This confirms the tested emulated viewports only; portrait/landscape physical devices, zoom, full route coverage, and accessibility conformance remain unverified.
+
 ### Public-site release — event copy cleanup (8 December 2026)
 
 Commit `92aaf2c5892a7711fa2080d5d130a4c67b50327b` is published on `main` and GitHub Pages `build-info.json` reports the same revision. It replaces the stale competition-prototype notices on Goals, FAQ, Methodology, and Team with a neutral localized-by-runtime learning notice, and advances the offline shell to v163. No competition dates, ORTAQ event feature, account, case, learner record, or Supabase data was changed. The public-site regression suite passed **471/471** before publication; LEGAL CASE v1 validation run 587 and LEGAL ADMIN safety run 642 both completed successfully.
