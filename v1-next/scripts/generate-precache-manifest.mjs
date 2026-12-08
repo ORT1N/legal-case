@@ -11,7 +11,8 @@ export function createPrecacheManifest(directory) {
       const fileRelativePath = relative ? `${relative}/${entry.name}` : entry.name;
       if (entry.isDirectory()) {
         collect(filePath, fileRelativePath);
-      } else if (entry.isFile() && fileRelativePath !== 'sw.js' && fileRelativePath !== 'precache-manifest.json') {
+      } else if (entry.isFile() && fileRelativePath !== 'sw.js' && fileRelativePath !== 'precache-manifest.json'
+        && !fileRelativePath.startsWith('legacy/')) {
         files.push(fileRelativePath);
       }
     }

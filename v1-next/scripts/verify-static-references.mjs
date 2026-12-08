@@ -61,9 +61,9 @@ function localReference(value, baseUrl, source, failures) {
 
 function markupReferences(source, text) {
   const refs = [];
-  const attribute = /\b(?:href|src|poster|action)\s*=\s*(["'])(.*?)\1/gi;
+  const attribute = /(?:^|\s)(?:href|src|poster|action)\s*=\s*(["'])(.*?)\1/gi;
   for (const match of text.matchAll(attribute)) refs.push(match[2]);
-  const srcset = /\bsrcset\s*=\s*(["'])(.*?)\1/gi;
+  const srcset = /(?:^|\s)srcset\s*=\s*(["'])(.*?)\1/gi;
   for (const match of text.matchAll(srcset)) {
     for (const item of match[2].split(',')) refs.push(item.trim().split(/\s+/)[0]);
   }

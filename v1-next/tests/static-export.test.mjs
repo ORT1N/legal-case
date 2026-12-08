@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {createPrecacheManifest} from '../scripts/generate-precache-manifest.mjs';
+import {copyLegacySite} from '../scripts/copy-legacy-site.mjs';
 import {verifyNoPrivilegedKeys} from '../scripts/verify-public-bundle-secrets.mjs';
 import {verifyStaticReferences} from '../scripts/verify-static-references.mjs';
 
@@ -72,13 +73,50 @@ test('account callback and PWA paths include the GitHub Pages project prefix', (
 test('build script validates the static artifact after Next export', () => {
   const pkg = JSON.parse(read('package.json'));
   assert.equal(pkg.version, '1.0.0-alpha.25');
-  assert.match(pkg.scripts.build, /next build && node scripts\/verify-static-export\.mjs/);
+  assert.match(pkg.scripts.build, /next build && node scripts\/copy-legacy-site\.mjs && node scripts\/verify-static-export\.mjs/);
   assert.match(read('scripts/verify-static-export.mjs'), /cases\/lc-1\/index\.html/);
   assert.match(read('scripts/verify-static-export.mjs'), /Next assets must resolve beneath the GitHub Pages project path/);
   assert.match(read('scripts/verify-static-export.mjs'), /verifyNoPrivilegedKeys/);
   assert.match(read('scripts/verify-static-export.mjs'), /verifyStaticReferences/);
   assert.match(read('scripts/verify-static-export.mjs'), /writePrecacheManifest/);
   assert.match(read('scripts/verify-static-export.mjs'), /'\.nojekyll'/);
+  assert.match(read('scripts/verify-static-export.mjs'), /legacy\/admin\.html/);
+  assert.match(read('scripts/verify-static-export.mjs'), /size, 40/);
+  assert.match(read('scripts/verify-static-export.mjs'), /length : 0, 12/);
+  assert.match(read('app/admin/page.tsx'), /sitePath\('\/legacy\/admin\.html'\)/);
+  assert.match(read('app/home.tsx'), /href="\/admin"/);
+});
+
+test('static export preserves the existing admin panel as an isolated legacy route', () => {
+  const directory = mkdtempSync(path.join(os.tmpdir(), 'legal-case-legacy-export-'));
+  const source = path.join(directory, 'source');
+  const output = path.join(directory, 'out');
+  try {
+    mkdirSync(path.join(source, 'vendor'), {recursive: true});
+    mkdirSync(path.join(source, 'v1'), {recursive: true});
+    mkdirSync(path.join(source, 'node_modules'), {recursive: true});
+    mkdirSync(output, {recursive: true});
+    writeFileSync(path.join(source, 'admin.html'), '<html><head><link rel="manifest" href="manifest.webmanifest"><script defer src="pwa.js?v=1"></script></head><body>Admin</body></html>');
+    writeFileSync(path.join(source, 'pwa.js'), 'register service worker');
+    writeFileSync(path.join(source, 'admin.js'), 'admin module');
+    writeFileSync(path.join(source, 'admin.css'), '');
+    writeFileSync(path.join(source, 'cloud-config.js'), 'publishable config');
+    writeFileSync(path.join(source, 'admin-role-core.mjs'), 'export {};');
+    writeFileSync(path.join(source, 'vendor/supabase-js-2.120.0.js'), 'vendor sdk');
+    writeFileSync(path.join(source, 'v1/private.html'), 'private source');
+    writeFileSync(path.join(source, 'node_modules/private.js'), 'dependency source');
+
+    const result = copyLegacySite({sourceRoot: source, outputRoot: output});
+    const admin = readFileSync(path.join(result.destination, 'admin.html'), 'utf8');
+    assert.equal(existsSync(path.join(result.destination, 'admin.js')), true);
+    assert.equal(existsSync(path.join(result.destination, 'vendor/supabase-js-2.120.0.js')), true);
+    assert.equal(existsSync(path.join(result.destination, 'v1/private.html')), false);
+    assert.equal(existsSync(path.join(result.destination, 'node_modules/private.js')), false);
+    assert.doesNotMatch(admin, /pwa\.js|rel="manifest"/i);
+    assert.equal(result.copied, 7);
+  } finally {
+    rmSync(directory, {recursive: true, force: true});
+  }
 });
 
 test('offline manifest includes public exports and excludes the generated manifest and service worker', () => {
@@ -86,9 +124,11 @@ test('offline manifest includes public exports and excludes the generated manife
   try {
     mkdirSync(path.join(directory, 'cases', 'lc-1'), {recursive: true});
     mkdirSync(path.join(directory, '_next', 'static'), {recursive: true});
+    mkdirSync(path.join(directory, 'legacy'), {recursive: true});
     writeFileSync(path.join(directory, 'index.html'), '<main>Home</main>');
     writeFileSync(path.join(directory, 'cases', 'lc-1', 'index.html'), '<main>Case</main>');
     writeFileSync(path.join(directory, '_next', 'static', 'app.js'), '');
+    writeFileSync(path.join(directory, 'legacy', 'admin.html'), '<main>Admin</main>');
     writeFileSync(path.join(directory, 'sw.js'), '');
     writeFileSync(path.join(directory, 'precache-manifest.json'), '[]');
     assert.deepEqual(createPrecacheManifest(directory), ['_next/static/app.js', 'cases/lc-1/index.html', 'index.html']);
@@ -111,6 +151,7 @@ test('PWA caches same-origin public pages while bypassing authenticated requests
   assert.ok(worker.includes("dataURL.pathname = dataURL.pathname.replace('/__next.cases.$d$caseId.__PAGE__.txt', '/__next.cases/$d$caseId/__PAGE__.txt')"));
   assert.match(worker, /request\.headers\.has\('authorization'\)/);
   assert.match(worker, /url\.origin !== self\.location\.origin/);
+  assert.match(worker, /url\.pathname\.startsWith\(new URL\('legacy\/', scopeURL\)\.pathname\)\) return/);
 });
 
 test('static reference verifier resolves project-prefixed routes and CSS assets', () => {
@@ -119,7 +160,7 @@ test('static reference verifier resolves project-prefixed routes and CSS assets'
     mkdirSync(path.join(directory, 'cases', 'sample'), {recursive: true});
     mkdirSync(path.join(directory, 'styles'), {recursive: true});
     mkdirSync(path.join(directory, 'assets'), {recursive: true});
-    writeFileSync(path.join(directory, 'index.html'), '<a href="/legal-case/cases/sample/"><img src="/legal-case/assets/icon.svg"></a><link href="/legal-case/styles/site.css"><script src="/legal-case/app.js"></script>');
+    writeFileSync(path.join(directory, 'index.html'), '<a href="/legal-case/cases/sample/"><img src="/legal-case/assets/icon.svg"></a><link href="/legal-case/styles/site.css"><script src="/legal-case/app.js"></script><button data-notification-action="draft" data-action="publish">Save</button>');
     writeFileSync(path.join(directory, 'cases', 'sample', 'index.html'), '<a href="/legal-case/">Home</a>');
     writeFileSync(path.join(directory, 'styles', 'site.css'), '.icon{background-image:url("../assets/icon.svg")}');
     writeFileSync(path.join(directory, 'assets', 'icon.svg'), '<svg/>');

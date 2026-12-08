@@ -43,6 +43,7 @@ const copy = {
     stepThree: 'Жауапты тексер',
     skip: 'Мазмұнға өту',
     profile: 'Профиль',
+    admin: 'Администрирование',
     legalShort: 'Құқық',
   },
   ru: {
@@ -68,6 +69,7 @@ const copy = {
     stepThree: 'Проверьте ответ',
     skip: 'К содержанию',
     profile: 'Профиль',
+    admin: 'Администрирование',
     legalShort: 'Право',
   },
   en: {
@@ -93,6 +95,7 @@ const copy = {
     stepThree: 'Check your answer',
     skip: 'Skip to content',
     profile: 'Profile',
+    admin: 'Administration',
     legalShort: 'Law',
   },
 } as const;
@@ -175,6 +178,6 @@ export default function Home({caseTitles}: {caseTitles: readonly DailyCaseEntry[
         <p>{home.aboutText}</p>
       </section>
     </main>
-    <footer className="site-footer">LEGAL CASE <span>·</span> {home.footer}</footer>
+    <footer className="site-footer">LEGAL CASE <span>·</span> {home.footer} <span>·</span> <Link href="/admin">{home.admin}</Link></footer>
   </>;
 }

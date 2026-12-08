@@ -13,6 +13,13 @@ const required = [
   'cases/lc-1/index.html',
   'academy/index.html',
   'account/index.html',
+  'admin/index.html',
+  'legacy/admin.html',
+  'legacy/admin.js',
+  'legacy/admin.css',
+  'legacy/cloud-config.js',
+  'legacy/admin-role-core.mjs',
+  'legacy/vendor/supabase-js-2.120.0.js',
   'profile/index.html',
   'legal/index.html',
   'manifest.webmanifest',
@@ -32,6 +39,17 @@ const home = readFileSync(new URL('index.html', root), 'utf8');
 assert.match(home, /\/legal-case\/_next\//, 'Next assets must resolve beneath the GitHub Pages project path');
 assert.match(home, /\/legal-case\/manifest\.webmanifest/, 'PWA manifest must resolve beneath the project path');
 assert.doesNotMatch(home, /(?:src|href)="\/(?:_next|manifest\.webmanifest|sw\.js)/, 'the export must not point to origin-root assets');
+const legacyAdmin = readFileSync(new URL('legacy/admin.html', root), 'utf8');
+const legacyAdminScript = readFileSync(new URL('legacy/admin.js', root), 'utf8');
+const legacyRoleCore = readFileSync(new URL('legacy/admin-role-core.mjs', root), 'utf8');
+assert.match(legacyAdmin, /name="robots" content="noindex, nofollow"/);
+assert.doesNotMatch(legacyAdmin, /pwa\.js|rel="manifest"/i, 'legacy admin must not register a competing offline worker');
+const moduleList = legacyAdminScript.match(/const connectedModuleSlugs = new Set\(\[([\s\S]*?)\]\);/);
+const moduleNames = moduleList ? [...moduleList[1].matchAll(/'([^']+)'/g)].map(match => match[1]) : [];
+moduleNames.push(...[...legacyAdminScript.matchAll(/connectedModuleSlugs\.add\('([^']+)'\)/g)].map(match => match[1]));
+assert.equal(new Set(moduleNames).size, 40, 'the legacy compatibility route must retain all 40 connected admin modules');
+const roleList = legacyRoleCore.match(/ADMIN_ROLE_CATALOG = Object\.freeze\(\[([\s\S]*?)\]\);/);
+assert.equal(roleList ? [...roleList[1].matchAll(/\bid:'[^']+'/g)].length : 0, 12, 'the legacy compatibility route must retain all 12 admin roles');
 const referenceReport = verifyStaticReferences(fileURLToPath(root));
 assert.deepEqual(referenceReport.failures, [], `static export has unresolved local references: ${JSON.stringify(referenceReport.failures.slice(0, 20))}`);
 console.log(`Verified ${required.length} required static files, ${referenceReport.pagesChecked} HTML pages, ${referenceReport.referencesChecked} same-origin references, ${precacheFiles.length} offline assets, and GitHub Pages base-path references.`);

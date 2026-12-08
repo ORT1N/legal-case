@@ -47,6 +47,7 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
   if (!['GET', 'HEAD'].includes(request.method) || url.origin !== self.location.origin || !url.pathname.startsWith(basePath) || request.headers.has('authorization')) return;
+  if (url.pathname.startsWith(new URL('legacy/', scopeURL).pathname)) return;
 
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
