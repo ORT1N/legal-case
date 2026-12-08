@@ -1,8 +1,8 @@
 # v1-next alpha.25 release gate — NO GO (rechecked 8 December 2026)
 
-## GitHub Pages preview asset routing — fixed on main, awaiting live verification (8 December 2026)
+## GitHub Pages preview asset routing — targeted fix pending deployment (8 December 2026)
 
-After refreshing the isolated `/candidate/` artifact, its HTML returned HTTP 200 but GitHub Pages returned 404 for `candidate/_next/static/...` chunks. The repository root lacked `.nojekyll`; the nested preview marker alone did not protect underscore-prefixed assets from the repository's Pages/Jekyll processing. Added a root `.nojekyll` marker so the static Next.js chunks can be served. Verify live JS/CSS chunks and the localized review controls after the next Pages deployment. This does not promote the candidate to the production root.
+After refreshing the isolated `/candidate/` artifact, its HTML returned HTTP 200 but GitHub Pages returned 404 for `candidate/_next/static/...` chunks. A temporary root `.nojekyll` marker exposed those chunks but disabled Liquid processing in root `build-info.json`; the live route then returned the literal template instead of a revision. Replaced that marker with `_config.yml` including only `candidate/_next`, preserving Liquid processing while publishing the static chunks. Verify both the root build revision and the preview's localized review controls after the next Pages deployment. This does not promote the candidate to the production root.
 
 ## LEGAL ADMIN module registry recheck — 8 December 2026
 
