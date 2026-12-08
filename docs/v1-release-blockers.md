@@ -1,5 +1,11 @@
 # v1-next alpha.25 release gate — NO GO (rechecked 8 December 2026)
 
+## LEGAL ADMIN module registry recheck — 8 December 2026
+
+Read-only live checks found the same **40/40** registered and enabled modules in STAGING and PRODUCTION. All **12** allowed role identifiers in each database constraint match the UI role catalog. PRODUCTION has 40 unexpired grants across all 40 modules for one role; STAGING currently has no active grants, so its protected module panels cannot be exercised with an authorized STAGING account until an authorized operator grants access. No account identity was queried or changed.
+
+The source panel has a scoped click action for **39 modules**; `ADMIN DASHBOARD` is the landing view. Added a regression test that requires an action branch for each non-dashboard module. The complete legacy suite passes **499/499**. This is registry and source-coverage evidence, not a signed-in review of all panel workflows. BACKUP CENTER remains a guidance panel and does not create or restore a database backup. Admin owner/MFA sign-in and module-level behavior remain release gates.
+
 ## Case Simulator replaces the synthetic institution card (8 December 2026)
 
 The candidate Simulator now lets learners choose among the 150 published cases and 16 law areas, select an answer, check it against the catalog key, and review the explanation, legal reference, and available official source. Removed the fabricated training-centre scenario and ungrounded score tree. The simulator saves/restores per-case learning positions using the existing account-scoped local/Supabase flow; profile deep links resume the exact case. Existing `training-card-v1` rows are not deleted or overwritten, but the retired demo key is no longer presented as current progress. Validation: **71/71** tests, TypeScript, and the 167-route static build pass; verifier reports 193 HTML pages and 3,578 same-origin references. Candidate remains isolated from the root app.

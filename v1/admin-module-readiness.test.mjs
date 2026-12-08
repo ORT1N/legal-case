@@ -92,3 +92,26 @@ test('admin module readiness inventory matches the connected module entry points
   assert.ok(start >= 0 && end > start);
   assert.doesNotMatch(script.slice(start, end), /fetch\(|\.rpc\(|\.from\(/);
 });
+
+test('every administrative module card opens its own action except the dashboard landing page', () => {
+  const registered = [...modulesMigration.matchAll(/\('([a-z][a-z0-9-]+)',\s*'[^']+'\)/g)].map(match => match[1]);
+  const start = script.indexOf('function createModuleCard');
+  const end = script.indexOf('\n    return card;', start);
+  assert.ok(start >= 0 && end > start);
+  const cardBuilder = script.slice(start, end);
+
+  for (const slug of registered) {
+    if (slug === 'admin-dashboard') {
+      assert.match(script, /\['groupOverview',\s*\['admin-dashboard'\]\]/);
+      continue;
+    }
+
+    const marker = `if (module.slug === '${slug}')`;
+    const branchStart = cardBuilder.indexOf(marker);
+    assert.ok(branchStart >= 0, `${slug} has no module-card action branch`);
+    const nextBranch = cardBuilder.indexOf("\n    if (module.slug === '", branchStart + marker.length);
+    const branch = cardBuilder.slice(branchStart, nextBranch < 0 ? undefined : nextBranch);
+    assert.match(branch, /addEventListener\('click'/, `${slug} has no usable action`);
+    assert.match(branch, /open[A-Z][A-Za-z0-9]*\(/, `${slug} does not open a scoped panel`);
+  }
+});
