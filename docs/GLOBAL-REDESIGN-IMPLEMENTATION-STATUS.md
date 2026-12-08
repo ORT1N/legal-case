@@ -16,7 +16,7 @@ USER MANAGEMENT now has an explicit training mode with **100 synthetic profiles*
 
 ### Revalidation and certificate acceptance gap — 8 December 2026
 
-The current root-level application passes **479/479** tests. Added a consistency check that the frontend role picker and the database constraints for grants and access requests have the same 12 role IDs. The separate `v1-next` candidate passes **51/51** tests, TypeScript checking, a static export of **166 pages**, and its export verifier (10 required artifacts and base-path references). It is still not the live site and still needs owner-operated authentication, progress, account transfer, and recovery acceptance before activation. The certificate requirement is not ready to implement as an official credential: the approved spec requires verified criteria and QR/ID verification but does not define a passing threshold, required course completion, issuer identity, certificate fields, revocation policy, or which exam result is authoritative. The legacy app therefore continues to block issuance based only on browser-local results and clearly labels retained historical records as unverified. No certification claim or learner data was created during this revalidation.
+The current root-level application passes **480/480** tests. A consistency check verifies that the frontend role picker and database constraints for grants and access requests have the same 12 role IDs. The separate `v1-next` candidate passes **55/55** tests, TypeScript checking, a static export of **166 pages**, and its export verifier (10 required artifacts and base-path references). It is still not the live site and still needs owner-operated authentication, progress, account transfer, and recovery acceptance before activation. The certificate requirement is not ready to implement as an official credential: the approved spec requires verified criteria and QR/ID verification but does not define a passing threshold, required course completion, issuer identity, certificate fields, revocation policy, or which exam result is authoritative. The legacy app therefore continues to block issuance based only on browser-local results and clearly labels retained historical records as unverified. No certification claim or learner data was created during this revalidation.
 
 ### Admin module availability wording — live 8 December 2026
 
@@ -29,6 +29,10 @@ The isolated static-export candidate now handles PKCE callbacks through a testab
 ### Design-system contrast matrix — 8 December 2026
 
 The shared design-system regression suite now evaluates primary and muted text, all three accents, button text/background combinations, and focus indicators over the dark, light, dark high-contrast, and light high-contrast surface tokens. All checked text/action pairs meet 4.5:1 and focus pairs meet 3:1. The full local suite passes **480/480**; this remains token-level automated coverage and does not replace rendered-page contrast or assistive-technology review.
+
+### Homepage language selection — live mobile check (8 December 2026)
+
+On the published homepage at a 555×519 emulated viewport, KZ → RU → KZ switching updates the selected button class and `aria-pressed` state, and only the selected language has the gold background after the browser paints. The EN route marks only EN as current (`aria-current="page"`). An immediate computed-style read taken before the next paint briefly returned the previous colors; the settled UI and screenshot were correct. The reported “all languages highlighted” state was not reproducible after rendering, and no source change was needed. This was a focused language-control check, not a full-device or all-route visual audit.
 
 ### Published homepage visual sample — 8 December 2026
 
