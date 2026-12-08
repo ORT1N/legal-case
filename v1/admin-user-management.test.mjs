@@ -15,6 +15,8 @@ test('admin account lookup accepts only an exact UUID and normalizes case', () =
 
 test('admin account lookup distinguishes forbidden access, second factor, expired sessions, and service failures', async () => {
   assert.equal(await classifyUserManagementFailure(null, { error:'forbidden' }), 'forbidden');
+  assert.equal(await classifyUserManagementFailure(null, { error:'forbidden', code:'user_management_access_required' }), 'module-access');
+  assert.equal(await classifyUserManagementFailure(null, { error:'forbidden', code:'owner_access_required' }), 'owner-access');
   assert.equal(await classifyUserManagementFailure({ context:{ status:403 } }, null), 'forbidden');
   assert.equal(await classifyUserManagementFailure({ context:{ status:403, clone:() => ({ json:async () => ({ code:'second_factor_required' }) }) } }, null), 'second-factor');
   assert.equal(await classifyUserManagementFailure({ context:{ status:401 } }, null), 'session');
@@ -119,7 +121,7 @@ test('USER MANAGEMENT lookup is localized and calls only the protected Edge Func
   const html = read('admin.html');
   const app = read('admin.js');
   assert.match(html, /admin\.js\?v=admin-academy-source-v4/);
-  assert.match(html, /account-errors=2/);
+  assert.match(html, /account-errors=3&amp;user-gate-codes=1/);
   assert.match(html, /id="userLookupForm"/);
   assert.match(html, /id="loadUserDirectory"/);
   assert.match(html, /id="userDirectorySearch"/);
@@ -133,7 +135,12 @@ test('USER MANAGEMENT lookup is localized and calls only the protected Edge Func
     const source = app.slice(app.indexOf(`Object.assign(copy.${locale}, { userManagementTitle:`));
     assert.match(source, /userManagementAccessDenied:/);
     assert.match(source, /userManagementSessionRequired:/);
+    assert.match(app, new RegExp(`Object\\.assign\\(copy\\.${locale}, \\{ userManagementAccessDenied:`));
+    assert.match(app, new RegExp(`userManagementModuleRequired:`));
+    assert.match(app, new RegExp(`userManagementOwnerRequired:`));
   }
+  assert.match(app, /failure === 'module-access'/);
+  assert.match(app, /failure === 'owner-access'/);
   assert.match(app, /body:\{ action:'list', page \}/);
   assert.match(app, /filterUserAccounts\(userDirectoryAccounts/);
   assert.match(html, /user-directory=1/);
@@ -169,6 +176,8 @@ test('account lookup Edge Function requires a live OWNER session and returns no 
   assert.match(fn, /withSupabase\(\{ auth: "user" \}/);
   assert.match(fn, /claims\?\.aal !== "aal2"/);
   assert.match(fn, /code: "second_factor_required"/);
+  assert.match(fn, /code: "user_management_access_required"/);
+  assert.match(fn, /code: "owner_access_required"/);
   assert.match(fn, /access_check_unavailable/);
   assert.match(fn, /rpc\("lc_my_admin_modules"\)/);
   assert.match(fn, /rpc\("lc_role_access_grants"\)/);

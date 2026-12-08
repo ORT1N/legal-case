@@ -19,7 +19,7 @@ export default {
     const { data: modules, error: moduleError } = await context.supabase.rpc("lc_my_admin_modules");
     if (moduleError) return json({ error: "access_check_unavailable" }, 503);
     if (!Array.isArray(modules) || !modules.some((module: { slug?: unknown }) => module.slug === "user-management")) {
-      return json({ error: "forbidden" }, 403);
+      return json({ error: "forbidden", code: "user_management_access_required" }, 403);
     }
 
     const { data: grants, error: grantError } = await context.supabase.rpc("lc_role_access_grants");
@@ -30,7 +30,7 @@ export default {
       && grant.role_name === "owner"
       && grant.module_slug === "user-management"
       && grant.is_active === true
-    )) return json({ error: "forbidden" }, 403);
+    )) return json({ error: "forbidden", code: "owner_access_required" }, 403);
 
     let body: Record<string, unknown>;
     try {

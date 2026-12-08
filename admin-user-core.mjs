@@ -32,6 +32,8 @@ export async function classifyUserManagementFailure(error, data) {
     try { details = await error.context.clone().json(); } catch { /* retain the status fallback */ }
   }
   if (details?.code === 'second_factor_required') return 'second-factor';
+  if (details?.code === 'user_management_access_required') return 'module-access';
+  if (details?.code === 'owner_access_required') return 'owner-access';
   if (error?.context?.status === 503 || details?.error === 'access_check_unavailable') return 'unavailable';
   if (details?.error === 'forbidden' || error?.context?.status === 403) return 'forbidden';
   if (error?.context?.status === 401) return 'session';
