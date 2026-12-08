@@ -1,5 +1,9 @@
 # v1-next alpha.25 release gate — NO GO (rechecked 8 December 2026)
 
+## Candidate palette fixed to dark and gold — live verified (8 December 2026)
+
+Removed the appearance selector from the candidate homepage and profile, deleted its light/dark theme controller, pinned the HTML root to dark mode, and removed light-palette CSS overrides. Existing browser theme preference keys remain untouched and are no longer applied. Source commit `1844a31e6f326c87b806bf896dfe3ab0cce64882` is published in the `/candidate/` artifact built by commit `1f014ac1b415392e5d0f23dc475cbe4c9a8b00ba`. GitHub Actions LEGAL CASE run 703 and LEGAL ADMIN run 758 succeeded. Candidate validation passed **81/81** tests and TypeScript; its 167-route static build verifies **194 HTML pages, 4,771 same-origin references, and 702 offline assets**. Live Pages responses confirm source revision `1844a31e`, HTTP 200 for the home/profile/CSS, gold `#d4af37`, and no theme control or light-palette override. The active root app and learner data were not changed by this candidate styling update.
+
 ## Current preview verification — 8 December 2026
 
 On `main` revision `d0911c5c91cdf8a8ac7a1891d4693cc240199b7d`, GitHub Actions `LEGAL CASE v1 validation` run 700 and `LEGAL ADMIN safety checks` run 755 both completed successfully. GitHub Pages `build-info.json` reports this revision. The isolated `/candidate/` artifact identifies source revision `c549a9d4cca0d3b8e64dba124c522dc48c28ced8`; `/candidate/`, `/candidate/admin/`, `/candidate/legacy/admin.html`, `/candidate/exam/`, `/candidate/study/`, and `/candidate/profile/` all return HTTP 200. This supersedes earlier entries reporting the candidate admin routes as hosted 404s.
