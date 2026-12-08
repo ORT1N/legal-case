@@ -171,3 +171,4 @@
 #homeFeedbackStatus{min-height:1.4em;font-size:.9rem}
 @media(max-width:620px){.ed-home .ed-module{min-height:100px;padding:12px}.ed-home .ed-info-block{padding:16px}.ed-more-modules-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.ed-more-modules-grid{grid-template-columns:minmax(0,1fr)}}
+
