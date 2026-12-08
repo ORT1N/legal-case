@@ -10,13 +10,13 @@ const modulesMigration = readFileSync(new URL('../supabase/migrations/2026120214
 
 test('admin module readiness inventory matches the connected module entry points', () => {
   const registered = [...modulesMigration.matchAll(/\('([a-z][a-z0-9-]+)',\s*'[^']+'\)/g)].map(match => match[1]);
-  const operational = [...script.matchAll(/const operationalModuleSlugs = new Set\(\[([^\]]+)\]\)/g)].flatMap(match => [...match[1].matchAll(/'([^']+)'/g)].map(item => item[1]));
-  operational.push(...[...script.matchAll(/operationalModuleSlugs\.add\('([^']+)'\)/g)].map(match => match[1]));
+  const connected = [...script.matchAll(/const connectedModuleSlugs = new Set\(\[([^\]]+)\]\)/g)].flatMap(match => [...match[1].matchAll(/'([^']+)'/g)].map(item => item[1]));
+  connected.push(...[...script.matchAll(/connectedModuleSlugs\.add\('([^']+)'\)/g)].map(match => match[1]));
   assert.equal(registered.length, 40);
-  assert.equal(operational.length, 40);
-  assert.deepEqual(operational.sort(), ['academy-management', 'access-center', 'admin-dashboard', 'analytics-center', 'arena-management', 'audit-center', 'backup-center', 'campus-management', 'case-management', 'case-pro-management', 'certificate-center', 'design-control', 'exam-management', 'feature-control', 'homepage-control', 'legal-ai-control', 'legal-code-center', 'legal-help-center', 'legal-index-control', 'legal-shield-control', 'media-library', 'maintenance-center', 'moderation-center', 'navigation-control', 'news-center', 'notification-center', 'platform-settings', 'privacy-center', 'release-center', 'report-center', 'resource-control', 'responsibility-control', 'role-management', 'security-center', 'session-control', 'support-center', 'system-health', 'translation-center', 'university-management', 'user-management'].sort());
-  const operationalSet = new Set(operational);
-  assert.deepEqual(registered.filter(slug => !operationalSet.has(slug)).sort(), []);
+  assert.equal(connected.length, 40);
+  assert.deepEqual(connected.sort(), ['academy-management', 'access-center', 'admin-dashboard', 'analytics-center', 'arena-management', 'audit-center', 'backup-center', 'campus-management', 'case-management', 'case-pro-management', 'certificate-center', 'design-control', 'exam-management', 'feature-control', 'homepage-control', 'legal-ai-control', 'legal-code-center', 'legal-help-center', 'legal-index-control', 'legal-shield-control', 'media-library', 'maintenance-center', 'moderation-center', 'navigation-control', 'news-center', 'notification-center', 'platform-settings', 'privacy-center', 'release-center', 'report-center', 'resource-control', 'responsibility-control', 'role-management', 'security-center', 'session-control', 'support-center', 'system-health', 'translation-center', 'university-management', 'user-management'].sort());
+  const connectedSet = new Set(connected);
+  assert.deepEqual(registered.filter(slug => !connectedSet.has(slug)).sort(), []);
   assert.match(html, /id="backupCenterPanel"/);
   const status = readFileSync(new URL('../docs/GLOBAL-REDESIGN-IMPLEMENTATION-STATUS.md', import.meta.url), 'utf8');
   assert.match(status, /Delivery snapshot: 40\/40 LEGAL ADMIN entry points are connected; BACKUP CENTER provides guidance only and does not create or restore backups\./);
@@ -70,11 +70,15 @@ test('admin module readiness inventory matches the connected module entry points
   assert.match(script, /client\.rpc\('lc_my_admin_modules'\)/);
   assert.match(html, /id="featureInventoryPanel"/);
   assert.match(html, /id="featureInventoryRows"/);
-  assert.match(script, /status\.dataset\.moduleStatus = operational \? 'ready' : 'pending'/);
-  assert.match(script, /status\.textContent = t\(operational \? 'moduleStatusReady' : 'moduleStatusPending'\)/);
+  assert.match(script, /status\.dataset\.moduleStatus = panelConnected \? 'ready' : 'pending'/);
+  assert.match(script, /status\.textContent = t\(panelConnected \? 'moduleStatusReady' : 'moduleStatusPending'\)/);
   for (const language of ['kk', 'ru', 'en']) {
     assert.match(script, new RegExp(`Object\\.assign\\(copy\\.${language}, \\{ moduleStatusReady:`));
   }
+  assert.match(script, /moduleStatusReady:'Панель модуля доступна'/);
+  assert.match(script, /moduleStatusReady:'Әкімші панелі қолжетімді'/);
+  assert.match(script, /moduleStatusReady:'Module panel available'/);
+  assert.doesNotMatch(script, /moduleStatusReady:'(?:Инструмент работает|Құрал жұмыс істейді|Tool available)'/);
   assert.match(html, /admin\.css\?v=admin-notifications-1/);
   assert.match(html, /admin\.js\?v=admin-academy-source-v4&amp;feature-inventory=1/);
   assert.match(html, /admin-analytics-copy\.js\?v=1/);

@@ -26,7 +26,7 @@ test('BACKUP CENTER is a protected guidance entry with honest export and restore
   const script = read('admin.js');
   const panel = html.slice(html.indexOf('id="backupCenterPanel"'), html.indexOf('id="caseProReviewPanel"'));
   const opener = script.slice(script.indexOf('async function openBackupCenter'), script.indexOf('function closeBackupCenter'));
-  assert.match(script, /operationalModuleSlugs[^;]*'backup-center'/);
+  assert.match(script, /connectedModuleSlugs[^;]*'backup-center'/);
   assert.match(script, /module\.slug === 'backup-center'[\s\S]*?void openBackupCenter\(action\)/);
   assert.match(opener, /activeModules\.some\(module => module\.slug === 'backup-center'\)/);
   assert.doesNotMatch(opener, /client\.rpc|\.from\(|fetch\(|localStorage|sessionStorage/);
