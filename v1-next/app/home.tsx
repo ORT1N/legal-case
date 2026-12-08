@@ -43,6 +43,7 @@ const copy = {
     stepThree: 'Жауапты тексер',
     skip: 'Мазмұнға өту',
     profile: 'Профиль',
+    legalShort: 'Құқық',
   },
   ru: {
     country: 'ПРАВО КАЗАХСТАНА',
@@ -67,6 +68,7 @@ const copy = {
     stepThree: 'Проверьте ответ',
     skip: 'К содержанию',
     profile: 'Профиль',
+    legalShort: 'Право',
   },
   en: {
     country: 'KAZAKHSTAN LAW',
@@ -91,6 +93,7 @@ const copy = {
     stepThree: 'Check your answer',
     skip: 'Skip to content',
     profile: 'Profile',
+    legalShort: 'Law',
   },
 } as const;
 
@@ -107,7 +110,7 @@ export default function Home({caseTitles}: {caseTitles: readonly DailyCaseEntry[
   ];
   const nav = (mobile: boolean) => (
     <nav id={mobile ? 'mobile' : 'desktop'} aria-label={home.all}>
-      {(mobile ? [navItems[0], navItems[1], navItems[2], navItems[4], {label: home.profile, href: '/profile'}] : navItems)
+      {(mobile ? [navItems[0], navItems[1], {...navItems[2], label: home.legalShort}, {label: home.profile, href: '/profile'}] : navItems)
         .map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}
     </nav>
   );

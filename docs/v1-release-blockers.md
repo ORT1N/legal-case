@@ -1,8 +1,12 @@
 # v1-next alpha.22 release gate — NO GO (rechecked 8 December 2026)
 
+## Candidate homepage responsive browser review — verified locally (8 December 2026)
+
+The first browser-rendered review found the mobile header controls crowded and the bottom navigation used desktop-length labels. The candidate now places its account, language, and theme controls on a dedicated mobile row and uses four concise mobile destinations while retaining the full desktop navigation. After rebuilding the export, Chromium browser checks at 320, 390, 520, 768, and 1,440 CSS pixels reported `documentElement.scrollWidth === innerWidth` at every width. Visual screenshots at 320 and 390 px show the complete hero, all three platform metrics, usable controls, and bottom navigation without horizontal clipping. The local change does not alter the live root-level site. This closes the candidate homepage responsive review only; other public routes, authenticated states, physical devices, PWA install/offline behavior, and accessibility/performance measurement remain open.
+
 ## Static-export route and asset verification — verified locally (8 December 2026)
 
-The static-export build now checks every same-origin HTML/CSS reference against the generated GitHub Pages artifact, including case-sensitive paths and the `/legal-case/` base path. The current export passes for **168 HTML pages and 2,797 references** with no missing targets. The verifier has positive, missing-target, base-path, and case-mismatch tests; v1-next passes **58/58** tests, TypeScript checking, and the 166-page build. This closes static link-integrity verification only. Browser-rendered visual review, hosted Auth redirects, real STAGING sign-in/MFA and progress flows, and backup/restore acceptance remain open; the live app is not switched.
+The static-export build now checks every same-origin HTML/CSS reference against the generated GitHub Pages artifact, including case-sensitive paths and the `/legal-case/` base path. The current export passes for **168 HTML pages and 2,797 references** with no missing targets. The verifier has positive, missing-target, base-path, and case-mismatch tests; v1-next passes **59/59** tests, TypeScript checking, and the 166-page build. This closes static link-integrity verification only. Hosted Auth redirects, real STAGING sign-in/MFA and progress flows, and backup/restore acceptance remain open; the live app is not switched.
 
 ## Local learning-data transfer implementation — merged candidate, not activated (7 December 2026)
 
