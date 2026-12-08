@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {verifyNoPrivilegedKeys} from '../scripts/verify-public-bundle-secrets.mjs';
+import {verifyStaticReferences} from '../scripts/verify-static-references.mjs';
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
@@ -72,4 +73,52 @@ test('build script validates the static artifact after Next export', () => {
   assert.match(read('scripts/verify-static-export.mjs'), /cases\/lc-1\/index\.html/);
   assert.match(read('scripts/verify-static-export.mjs'), /Next assets must resolve beneath the GitHub Pages project path/);
   assert.match(read('scripts/verify-static-export.mjs'), /verifyNoPrivilegedKeys/);
+  assert.match(read('scripts/verify-static-export.mjs'), /verifyStaticReferences/);
+});
+
+test('static reference verifier resolves project-prefixed routes and CSS assets', () => {
+  const directory = mkdtempSync(path.join(os.tmpdir(), 'legal-case-static-links-'));
+  try {
+    mkdirSync(path.join(directory, 'cases', 'sample'), {recursive: true});
+    mkdirSync(path.join(directory, 'styles'), {recursive: true});
+    mkdirSync(path.join(directory, 'assets'), {recursive: true});
+    writeFileSync(path.join(directory, 'index.html'), '<a href="/legal-case/cases/sample/"><img src="/legal-case/assets/icon.svg"></a><link href="/legal-case/styles/site.css"><script src="/legal-case/app.js"></script>');
+    writeFileSync(path.join(directory, 'cases', 'sample', 'index.html'), '<a href="/legal-case/">Home</a>');
+    writeFileSync(path.join(directory, 'styles', 'site.css'), '.icon{background-image:url("../assets/icon.svg")}');
+    writeFileSync(path.join(directory, 'assets', 'icon.svg'), '<svg/>');
+    writeFileSync(path.join(directory, 'app.js'), '');
+
+    const report = verifyStaticReferences(directory);
+    assert.equal(report.pagesChecked, 2);
+    assert.equal(report.failures.length, 0);
+    assert.ok(report.referencesChecked >= 6);
+  } finally {
+    rmSync(directory, {recursive: true, force: true});
+  }
+});
+
+test('static reference verifier reports missing files and links that omit the GitHub Pages base path', () => {
+  const directory = mkdtempSync(path.join(os.tmpdir(), 'legal-case-broken-links-'));
+  try {
+    writeFileSync(path.join(directory, 'index.html'), '<a href="/cases/missing/">Broken route</a><script src="/legal-case/_next/missing.js"></script>');
+    const report = verifyStaticReferences(directory);
+    assert.equal(report.failures.length, 2);
+    assert.ok(report.failures.some(item => item.reason === 'missing /legal-case base path'));
+    assert.ok(report.failures.some(item => item.reason === 'target is missing from the static export'));
+  } finally {
+    rmSync(directory, {recursive: true, force: true});
+  }
+});
+
+test('static reference verifier catches case mismatches on case-sensitive Pages hosts', () => {
+  const directory = mkdtempSync(path.join(os.tmpdir(), 'legal-case-case-links-'));
+  try {
+    writeFileSync(path.join(directory, 'index.html'), '<script src="/legal-case/App.js"></script>');
+    writeFileSync(path.join(directory, 'app.js'), '');
+    const report = verifyStaticReferences(directory);
+    assert.equal(report.failures.length, 1);
+    assert.match(report.failures[0].reason, /case mismatch/);
+  } finally {
+    rmSync(directory, {recursive: true, force: true});
+  }
 });
