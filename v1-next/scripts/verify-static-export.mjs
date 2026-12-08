@@ -41,9 +41,12 @@ assert.match(home, /\/legal-case\/manifest\.webmanifest/, 'PWA manifest must res
 assert.doesNotMatch(home, /(?:src|href)="\/(?:_next|manifest\.webmanifest|sw\.js)/, 'the export must not point to origin-root assets');
 const legacyAdmin = readFileSync(new URL('legacy/admin.html', root), 'utf8');
 const legacyAdminScript = readFileSync(new URL('legacy/admin.js', root), 'utf8');
+const legacyCloudConfig = readFileSync(new URL('legacy/cloud-config.js', root), 'utf8');
 const legacyRoleCore = readFileSync(new URL('legacy/admin-role-core.mjs', root), 'utf8');
 assert.match(legacyAdmin, /name="robots" content="noindex, nofollow"/);
 assert.doesNotMatch(legacyAdmin, /pwa\.js|rel="manifest"/i, 'legacy admin must not register a competing offline worker');
+assert.doesNotMatch(legacyCloudConfig, /legal-case-cloud-production-v1/, 'candidate export must not inherit the production admin session namespace');
+assert.match(legacyCloudConfig, /window\.LEGAL_CASE_CLOUD_CONFIG\s*=\s*(?:Object\.freeze\(\{[^}]*legal-case-cloud-candidate-v1|null)/, 'admin config must use an isolated candidate session or stay disabled');
 const moduleList = legacyAdminScript.match(/const connectedModuleSlugs = new Set\(\[([\s\S]*?)\]\);/);
 const moduleNames = moduleList ? [...moduleList[1].matchAll(/'([^']+)'/g)].map(match => match[1]) : [];
 moduleNames.push(...[...legacyAdminScript.matchAll(/connectedModuleSlugs\.add\('([^']+)'\)/g)].map(match => match[1]));

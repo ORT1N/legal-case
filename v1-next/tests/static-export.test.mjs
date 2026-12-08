@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {createPrecacheManifest} from '../scripts/generate-precache-manifest.mjs';
-import {copyLegacySite} from '../scripts/copy-legacy-site.mjs';
+import {candidateCloudConfigFromEnvironment, copyLegacySite, normalizeLegacyCloudConfig} from '../scripts/copy-legacy-site.mjs';
 import {verifyNoPrivilegedKeys} from '../scripts/verify-public-bundle-secrets.mjs';
 import {verifyStaticReferences} from '../scripts/verify-static-references.mjs';
 
@@ -106,17 +106,41 @@ test('static export preserves the existing admin panel as an isolated legacy rou
     writeFileSync(path.join(source, 'v1/private.html'), 'private source');
     writeFileSync(path.join(source, 'node_modules/private.js'), 'dependency source');
 
-    const result = copyLegacySite({sourceRoot: source, outputRoot: output});
+    const config = {projectUrl: 'https://candidate-stage.supabase.co', publishableKey: `sb_publishable_${'a'.repeat(24)}`};
+    const result = copyLegacySite({sourceRoot: source, outputRoot: output, cloudConfig: config});
     const admin = readFileSync(path.join(result.destination, 'admin.html'), 'utf8');
+    const cloudConfig = readFileSync(path.join(result.destination, 'cloud-config.js'), 'utf8');
     assert.equal(existsSync(path.join(result.destination, 'admin.js')), true);
     assert.equal(existsSync(path.join(result.destination, 'vendor/supabase-js-2.120.0.js')), true);
     assert.equal(existsSync(path.join(result.destination, 'v1/private.html')), false);
     assert.equal(existsSync(path.join(result.destination, 'node_modules/private.js')), false);
     assert.doesNotMatch(admin, /pwa\.js|rel="manifest"/i);
+    assert.match(cloudConfig, /candidate-stage\.supabase\.co/);
+    assert.match(cloudConfig, /legal-case-cloud-candidate-v1/);
+    assert.doesNotMatch(cloudConfig, /publishable config|legal-case-cloud-production-v1/);
     assert.equal(result.copied, 7);
   } finally {
     rmSync(directory, {recursive: true, force: true});
   }
+});
+
+test('legacy admin Auth accepts only HTTPS candidate URLs and publishable keys', () => {
+  const valid = normalizeLegacyCloudConfig({
+    projectUrl: 'https://candidate-stage.supabase.co/',
+    publishableKey: `sb_publishable_${'b'.repeat(24)}`,
+  });
+  assert.equal(valid.projectUrl, 'https://candidate-stage.supabase.co');
+  assert.equal(valid.storageKey, 'legal-case-cloud-candidate-v1');
+  assert.equal(normalizeLegacyCloudConfig({projectUrl: 'http://candidate-stage.supabase.co', publishableKey: `sb_publishable_${'b'.repeat(24)}`}), null);
+  assert.equal(normalizeLegacyCloudConfig({projectUrl: 'https://candidate-stage.supabase.co', publishableKey: 'sb_secret_do_not_ship'}), null);
+  assert.equal(normalizeLegacyCloudConfig({projectUrl: 'https://user:pass@candidate-stage.supabase.co', publishableKey: `sb_publishable_${'b'.repeat(24)}`}), null);
+  const fromFile = candidateCloudConfigFromEnvironment([
+    'NEXT_PUBLIC_SUPABASE_URL="https://candidate-stage.supabase.co"',
+    `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY='sb_publishable_${'c'.repeat(24)}' # browser-safe key`,
+  ].join('\n'), {});
+  assert.equal(fromFile.projectUrl, 'https://candidate-stage.supabase.co');
+  assert.equal(fromFile.storageKey, 'legal-case-cloud-candidate-v1');
+  assert.equal(candidateCloudConfigFromEnvironment('', {}), null);
 });
 
 test('offline manifest includes public exports and excludes the generated manifest and service worker', () => {
