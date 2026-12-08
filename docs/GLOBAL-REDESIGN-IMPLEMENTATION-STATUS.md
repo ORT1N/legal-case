@@ -1,5 +1,11 @@
 ## Current verified release and remaining delivery limits — 8 December 2026
 
+### Shared navigation icon correction and live locale smoke check — 8 December 2026
+
+Commit `20c91c6ff30ecca7395ad96dfb719b85390d4dc1` fixes shared-header icons. Navigation routes now resolve by URL pathname, so query parameters such as `?lang=en` no longer fall through to the generic question-mark icon; unknown routes receive no fabricated icon. The icon library references were cache-busted to `icons-2`, shared settings to `design-system-11`, and the offline shell to `v167`.
+
+Verification: `node --test v1/*.test.mjs` passes **492/492** tests, including the route-with-locale regression test. The LEGAL CASE validation and LEGAL ADMIN safety workflows passed; the GitHub Pages deployment completed successfully. Live `build-info.json` reports the same commit. Browser inspection confirmed distinct home, trainer, Academy, University, Arena, and Legal Code icons. The published home page and Academy were inspected in KZ, RU, and EN; localized labels and the Academy lesson were present. This was a read-only browser check: it did not sign in, answer a lesson, or change learning progress. No Supabase schema, accounts, grants, or learner data changed.
+
 ### Конкурсная подготовка и облачный аккаунт — live, 8 декабря 2026
 
 Коммит `6edb4dbdf9ea582acb3c67571393fe78bcd51ebf` упрощает страницу облачного аккаунта: локальный экспорт/импорт и дополнительные настройки аккаунта находятся в закрытых по умолчанию, доступных с клавиатуры раскрывающихся блоках; вход, регистрация, имя аккаунта и основные действия остаются самостоятельными. Подписи добавлены на KZ/RU/EN, CSS/JS получают новые версии ресурсов. Браузерная проверка RU подтвердила, что гость видит короткий свёрнутый пункт, основные поля входа и регистрацию; раскрытие показывает доступные действия экспорта/импорта, повторное закрытие скрывает их. Реальный вход и экран авторизованного аккаунта в этой проверке не выполнялись.
