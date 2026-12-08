@@ -1,1 +1,29 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {formats,leagues,publicProfile,canPublish,submit,moderate,reputation,contestScore,ratingUpdate,leagueFor} from '../lib/community-arena.mjs';test('community and arena',()=>{assert.equal(formats.length,30);assert.equal(leagues.length,6);assert.ok([...formats,...leagues].every(x=>x.length===3&&x.every(Boolean)));assert.equal(publicProfile({optIn:true}).visible,false);assert.equal(publicProfile({adultVerified:true,optIn:true}).visible,true);assert.equal(canPublish({authenticated:true,suspended:false}),false);const p={adultVerified:true,authenticated:true,suspended:false};const post=submit(p,'forum',' demo ');assert.equal(post.status,'pending');assert.equal(submit(p,'forum',' '),null);assert.equal(moderate({moderator:true},post,'approved'),null);assert.equal(moderate({moderator:true,mfa:true},post,'approved').status,'approved');assert.equal(reputation([{id:'a',approved:true},{id:'a',approved:true}]),1);assert.equal(contestScore([100,50],'team'),75);assert.equal(contestScore([100,50],'individual'),null);assert.equal(contestScore([101],'individual'),null);assert.equal(ratingUpdate(100,100),125);assert.equal(leagueFor(1000),5);assert.equal(leagueFor(-1),null);});
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import test from 'node:test';
+import {lessons, published} from '../lib/academy.mjs';
+import {selectPracticeQuestions} from '../lib/exam.mjs';
+
+test('Arena round uses three real published cases from different legal areas', () => {
+  const questions = selectPracticeQuestions(published(lessons), 3);
+  assert.equal(questions.length, 3);
+  assert.equal(new Set(questions.map(item => item.id)).size, 3);
+  assert.equal(new Set(questions.map(item => item.category)).size, 3);
+  assert.ok(questions.every(item => ['kk', 'ru', 'en'].every(locale => item.scenario[locale]
+    && item.choices[locale].length >= 2 && item.explanation[locale] && item.law[locale])));
+});
+
+test('Arena presents a timed localized practice flow and withholds real competition features', async () => {
+  const page = await readFile(new URL('../app/community-arena/page.tsx', import.meta.url), 'utf8');
+  assert.match(page, /selectPracticeQuestions\(published\(lessons\), 3\)/);
+  assert.match(page, /remaining\(deadline, Date\.now\(\)\)/);
+  assert.match(page, /current\.scenario\[locale\]/);
+  assert.match(page, /current\.choices\[locale\]/);
+  assert.match(page, /score\(questions\.map\(item => item\.correct\), answers\)/);
+  assert.match(page, /item\.explanation\[locale\]/);
+  assert.match(page, /item\.law\[locale\]/);
+  assert.match(page, /item\.sourceUrl/);
+  assert.match(page, /no official result|ресми нәтижені тіркемейді|официальный результат/);
+  assert.match(page, /\/exam/);
+  assert.doesNotMatch(page, /contestScore|ratingUpdate|leagueFor|supabase|fetch\(|localStorage|participantId|forum-submit/i);
+});

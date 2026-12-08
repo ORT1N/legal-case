@@ -1,5 +1,9 @@
 # v1-next alpha.25 release gate — NO GO (rechecked 8 December 2026)
 
+## LEGAL ARENA practice round replaces synthetic standings (8 December 2026)
+
+The candidate Arena now offers a timed three-question personal round from three distinct areas in the published KZ/RU/EN case catalog, with question navigation and a local result review containing answers, explanations, legal references, and available official sources. Removed fixed sample scores, individual/team toggles, fabricated rating/league calculations, and unused client-side publishing/moderation helpers. No participant account, post, score, or ranking is created. The candidate explicitly keeps registration, forum, publishing, and messaging closed pending competition rules, moderation, and participant safeguards. All **71/71** v1-next tests, TypeScript, and the 167-route static build pass; verifier confirms 193 HTML pages and 3,578 same-origin references. Real events, teams, public rankings, and moderation remain release blockers; root app is not switched.
+
 ## Progress page replaces simulated rewards (8 December 2026)
 
 Replaced the `/rewards/` demo XP button, fictional levels, and unbacked achievement/rank display with an account-scoped local summary of saved case choices, bookmarks, notes, and per-area choice counts. The page explicitly says a selected choice is not proof of a completed exercise and that the data is browser-local, not an official exam result, and not automatically synced. Category links now restore only validated case-category IDs. The actual rewards economy, trusted server-side achievement criteria, and cloud-synced progress dashboard remain unimplemented. The KZ/RU/EN candidate passes **70/70** tests, TypeScript, and the 167-route build; the export verifier finds 193 HTML pages and 3,576 same-origin references. Candidate has not been activated at the root site.
