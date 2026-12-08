@@ -45,6 +45,6 @@ test('public CAMPUS route exposes an explicitly fictional, input-free decision e
 test('offline shell precaches only the public CAMPUS learning experience', () => {
   const worker = read('sw.js');
   for (const asset of ['./campus.html','./campus.css?v=campus-1','./campus.js?v=campus-1','./campus-core.mjs']) assert.ok(worker.includes(asset));
-  assert.match(worker, /legal-case-learning-shell-v173/);
+  assert.match(worker, /legal-case-learning-shell-v174/);
   assert.doesNotMatch(worker, /'\.\/admin\.html'|'\.\/cloud-auth\.html'/);
 });

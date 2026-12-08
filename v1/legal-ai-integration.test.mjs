@@ -8,14 +8,17 @@ const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'
 const handler = read('supabase/functions/legal-ai/shared/legal-ai-handler.mjs');
 const server = `${read('supabase/functions/legal-ai/index.ts')}\n${handler}`;
 
-function aiDependencies({ enabled = 'true', apiKey = 'test-secret-key-for-mocked-provider', model = 'gpt-test', search = 'false', quota = { data: [{ allowed: true, user_remaining: 4 }] }, fetchImpl = async () => Response.json({ output: [{ content: [{ type: 'output_text', text: 'Educational answer.' }] }] }), now = () => new Date('2026-12-07T12:00:00.000Z') } = {}) {
+function aiDependencies({ enabled = 'true', apiKey = 'test-secret-key-for-mocked-provider', model = 'gpt-test', search = 'false', bannedUntil = null, accountStatusError = false, quota = { data: [{ allowed: true, user_remaining: 4 }] }, fetchImpl = async () => Response.json({ output: [{ content: [{ type: 'output_text', text: 'Educational answer.' }] }] }), now = () => new Date('2026-12-07T12:00:00.000Z') } = {}) {
   const quotaCalls = [];
   const fetchCalls = [];
+  const accountStatusCalls = [];
   return {
     quotaCalls,
     fetchCalls,
+    accountStatusCalls,
     dependencies: {
       getEnv: name => ({ LEGAL_AI_ENABLED: enabled, OPENAI_API_KEY: apiKey, OPENAI_MODEL: model, LEGAL_AI_WEB_SEARCH_ENABLED: search })[name] || '',
+      getAccountBanStatus: async userId => { accountStatusCalls.push(userId); if (accountStatusError) throw new Error('private account lookup failure'); return bannedUntil; },
       consumeQuota: async userId => { quotaCalls.push(userId); return quota; },
       fetchImpl: async (...args) => { fetchCalls.push(args); return fetchImpl(...args); },
       now
@@ -103,6 +106,40 @@ test('Edge handler rejects unauthenticated, malformed, oversized, and non-POST r
   assert.equal(oversized.status, 413);
   assert.equal(fixture.quotaCalls.length, 0);
   assert.equal(fixture.fetchCalls.length, 0);
+});
+
+test('active Auth bans block status and AI requests before quota or provider use', async () => {
+  const fixture = aiDependencies({ bannedUntil:'2026-12-07T12:00:01.000Z' });
+  const status = await handleLegalAiRequest(post({ action:'status', locale:'ru' }), 'verified-user', fixture.dependencies);
+  assert.equal(status.status, 200);
+  assert.deepEqual(await status.json(), { status:'restricted' });
+  const answer = await handleLegalAiRequest(post({ action:'ask', question:'Explain a basic contract under Kazakhstan law.' }), 'verified-user', fixture.dependencies);
+  assert.equal(answer.status, 403);
+  assert.deepEqual(await answer.json(), { error:'account_restricted' });
+  assert.deepEqual(fixture.accountStatusCalls, ['verified-user','verified-user']);
+  assert.equal(fixture.quotaCalls.length, 0);
+  assert.equal(fixture.fetchCalls.length, 0);
+});
+
+test('expired Auth bans allow AI requests, but account-status failures fail closed', async () => {
+  const expired = aiDependencies({ bannedUntil:'2026-12-07T11:59:59.000Z' });
+  const response = await handleLegalAiRequest(post({ action:'ask', question:'Explain a basic contract under Kazakhstan law.' }), 'verified-user', expired.dependencies);
+  assert.equal(response.status, 200);
+  assert.deepEqual(expired.quotaCalls, ['verified-user']);
+  assert.equal(expired.fetchCalls.length, 1);
+
+  const failed = aiDependencies({ accountStatusError:true });
+  const unavailable = await handleLegalAiRequest(post({ action:'ask', question:'Explain a basic contract under Kazakhstan law.' }), 'verified-user', failed.dependencies);
+  assert.equal(unavailable.status, 503);
+  assert.deepEqual(await unavailable.json(), { error:'account_status_unavailable' });
+  assert.equal(failed.quotaCalls.length, 0);
+  assert.equal(failed.fetchCalls.length, 0);
+
+  const invalid = aiDependencies({ bannedUntil:'invalid' });
+  const invalidStatus = await handleLegalAiRequest(post({ action:'ask', question:'Explain a basic contract under Kazakhstan law.' }), 'verified-user', invalid.dependencies);
+  assert.equal(invalidStatus.status, 503);
+  assert.equal(invalid.quotaCalls.length, 0);
+  assert.equal(invalid.fetchCalls.length, 0);
 });
 
 test('mocked provider flow validates identity, consumes quota, keeps the key server-side, and returns bounded content', async () => {
@@ -246,10 +283,13 @@ test('LEGAL AI pages provide localized, explicit consent and require account sig
     assert.match(html, /id="legalAiCancel"/);
     assert.match(html, /id="legalAiQuota"/);
     assert.match(html, /data-ai="sourceLimit"/);
-    assert.match(html, /legal-ai-client\.js\?v=secure-ai-5/);
+    assert.match(html, /legal-ai-client\.js\?v=secure-ai-6/);
     assert.match(html, /legal-ai\.css\?v=secure-ai-4/);
   }
   const client = read('legal-ai-client.js');
+  assert.match(client, /result\?\.status === 'restricted'/);
+  assert.match(client, /code === 'account_restricted' \? 'accountRestricted'/);
+  for (const locale of ['kk','ru','en']) assert.match(client, new RegExp(`Object\\.assign\\(copy\\.${locale}, \\{ accountRestricted:`));
   const browserPatternText = client.match(/const IIN_LIKE_SEQUENCE = (\/[^\n]+\/u);/)?.[1];
   assert.ok(browserPatternText);
   assert.equal(browserPatternText, new RegExp(IIN_LIKE_SEQUENCE.source, IIN_LIKE_SEQUENCE.flags).toString());
@@ -281,6 +321,9 @@ test('Edge Function uses verified user auth, server-only API secret, no response
   const rollback = read('supabase/rollback/20261204120000_legal_ai_quota.rollback.sql');
   assert.match(fn, /withSupabase\(\{ auth: "user" \}/);
   assert.match(fn, /context\.userClaims\?\.sub/);
+  assert.match(fn, /context\.supabaseAdmin\.auth\.admin\.getUserById\(userId\)/);
+  assert.match(route, /getAccountBanStatus/);
+  assert.ok(route.indexOf('getAccountBanStatus(userId)') < route.indexOf('consumeQuota(userId)'));
   assert.match(fn, /getEnv: \(name: string\) => Deno\.env\.get\(name\)/);
   assert.match(fn, /from "\.\/shared\/legal-ai-handler\.mjs"/);
   assert.match(fn, /buildLegalAiRequest/);
@@ -309,8 +352,8 @@ test('Edge Function uses verified user auth, server-only API secret, no response
 
 test('offline shell includes only the static AI client, not API credentials or conversations', () => {
   const shell = read('sw.js');
-  assert.match(shell, /legal-case-learning-shell-v173/);
-  assert.match(shell, /legal-ai-client\.js\?v=secure-ai-5/);
+  assert.match(shell, /legal-case-learning-shell-v174/);
+  assert.match(shell, /legal-ai-client\.js\?v=secure-ai-6/);
   assert.match(shell, /legal-ai\.css\?v=secure-ai-4/);
   assert.doesNotMatch(shell, /OPENAI_API_KEY|legal-ai\/.*conversation/i);
 });

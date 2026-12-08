@@ -16,6 +16,10 @@
     }
   };
 
+  Object.assign(copy.kk, { accountRestricted:'Бұл аккаунтқа уақытша шектеу қойылған. LEGAL AI сұраулары жіберілмейді.' });
+  Object.assign(copy.ru, { accountRestricted:'Для этого аккаунта действует временное ограничение. Запросы в LEGAL AI не отправляются.' });
+  Object.assign(copy.en, { accountRestricted:'This account has a temporary access restriction. LEGAL AI requests are disabled.' });
+
   const searchCopy = {
     kk:{ searchConsent:'Осы гипотетикалық сұрақты тек ресми Әділет дереккөздерінен іздеуге келісемін. Бұл бөлек ақылы іздеу құралы; іздеу нәтижелері мен модель токендері API тарифімен есептеледі.', searchPricing:'OpenAI тарифтері', sources:'Ресми Әділет дереккөздері', sourceSearchNone:'Іздеу кезінде Әділеттен сенімді құжат сілтемесі табылмады.', searchedAt:'Іздеу уақыты', searchUnavailable:'Ресми дереккөз іздеуі қолжетімсіз. Іздеу орындалмады.', sourceLimit:'Ресми дереккөз сілтемелері тек бөлек іздеу қосылып, сіз оны таңдаған кезде беріледі. Бұл заңдық тексеріс емес. Қолданыстағы редакцияны әрдайым тексеріңіз.' },
     ru:{ searchConsent:'Согласен искать этот гипотетический вопрос только по официальным источникам Әділет. Это отдельная платная функция поиска; поиск и токены модели оплачиваются по тарифу API.', searchPricing:'Тарифы OpenAI', sources:'Официальные источники Әділет', sourceSearchNone:'Надёжная ссылка на документ Әділет не найдена.', searchedAt:'Время поиска', searchUnavailable:'Поиск по официальным источникам сейчас недоступен. Поиск не выполнялся.', sourceLimit:'Ссылки на официальные источники появляются только при включённом поиске и вашем отдельном согласии. Это не юридическая проверка. Всегда проверяйте действующую редакцию.' },
@@ -216,6 +220,10 @@
     }
     try {
       const result = await invokeStatus(client);
+      if (result?.status === 'restricted') {
+        setStatus('accountRestricted', 'error');
+        return;
+      }
       if (result?.status !== 'ready') {
         setStatus('notConfigured');
         return;
@@ -293,7 +301,7 @@
         if (controller.signal.aborted) return;
         const code = await readError(error);
         if (code === 'daily_limit') setQuota(0);
-        setStatus(code === 'search_unavailable' ? 'searchUnavailable' : code === 'daily_limit' ? 'dailyLimit' : code === 'provider_busy' ? 'busy' : code === 'iin_detected' ? 'iin' : code === 'invalid_question' ? 'invalid' : 'askError', 'error');
+        setStatus(code === 'account_restricted' ? 'accountRestricted' : code === 'search_unavailable' ? 'searchUnavailable' : code === 'daily_limit' ? 'dailyLimit' : code === 'provider_busy' ? 'busy' : code === 'iin_detected' ? 'iin' : code === 'invalid_question' ? 'invalid' : 'askError', 'error');
         return;
       }
       if (typeof data?.answer !== 'string' || !data.answer.trim()) throw new Error('empty');

@@ -1,5 +1,11 @@
 ## Current verified release and remaining delivery limits — 8 December 2026
 
+### LEGAL AI enforces active Auth restrictions — 8 December 2026
+
+The AI Edge Function now reads the authenticated account's current `banned_until` through the server-only Auth Admin API before returning readiness or accepting a question. Active restrictions are reported in KZ/RU/EN and rejected before quota consumption or any provider request; expired restrictions allow the existing flow. Failure to read or parse the restriction state fails closed with HTTP 503. The user lookup API is documented for server-side use only ([Supabase `getUserById`](https://supabase.com/docs/reference/javascript/auth-admin-getuserbyid)); the secret and provider configuration remain server-side.
+
+The full local suite passed **494/494** and focused LEGAL AI tests passed **18/18**. Both STAGING and PRODUCTION deploy `legal-ai` version 7 with `verify_jwt=true`; a read-only source check confirmed the ban guard in each deployment, and unauthenticated POST probes returned HTTP 401 in both. No authenticated account was used, no OpenAI provider request or paid search was made, and no secret, Auth setting, migration, account, grant, or learner record was changed. The live authenticated restriction branch still needs an appropriately authorized test session.
+
 ### Supabase security-linter review — 8 December 2026
 
 Both environments report 45 authenticated-callable `SECURITY DEFINER` functions and zero of these functions callable by `anon`. A read-only fingerprint of all 45 definitions is identical across STAGING and PRODUCTION. The reviewed function bodies delegate to module authorization helpers, check the active-session guard, or check `lc_admin.grants`; two remaining patterns use `legal_case_private.can_manage_module_availability()` and `lc_my_admin_modules()`. These are intentional RPC entry points to protected schemas, so the generic linter warning remains and is not claimed as remediated. Leaked-password protection is also disabled. [Supabase documents that this control requires Pro or higher](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection); no upgrade or paid action was made, and the Auth setting was not changed.

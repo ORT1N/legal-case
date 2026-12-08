@@ -4,10 +4,10 @@ function json(body, status = 200) {
   return Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 }
 
-export async function handleLegalAiRequest(request, userId, { getEnv, consumeQuota, fetchImpl = globalThis.fetch, now = () => new Date() } = {}) {
+export async function handleLegalAiRequest(request, userId, { getEnv, getAccountBanStatus, consumeQuota, fetchImpl = globalThis.fetch, now = () => new Date() } = {}) {
   if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
   if (typeof userId !== 'string' || !userId) return json({ error: 'unauthorized' }, 401);
-  if (typeof getEnv !== 'function' || typeof consumeQuota !== 'function' || typeof fetchImpl !== 'function') {
+  if (typeof getEnv !== 'function' || typeof getAccountBanStatus !== 'function' || typeof consumeQuota !== 'function' || typeof fetchImpl !== 'function') {
     return json({ error: 'service_unavailable' }, 503);
   }
 
@@ -21,13 +21,30 @@ export async function handleLegalAiRequest(request, userId, { getEnv, consumeQuo
   }
 
   const locale = typeof body.locale === 'string' && ['kk', 'ru', 'en'].includes(body.locale) ? body.locale : 'ru';
+  if (body.action !== 'status' && body.action !== 'ask') return json({ error: 'invalid_request' }, 400);
+  let bannedUntil;
+  try {
+    bannedUntil = await getAccountBanStatus(userId);
+  } catch {
+    return json({ error: 'account_status_unavailable' }, 503);
+  }
+  let hasActiveBan = false;
+  if (bannedUntil !== null && bannedUntil !== undefined && bannedUntil !== '') {
+    const until = typeof bannedUntil === 'string' ? Date.parse(bannedUntil) : Number.NaN;
+    const currentTime = now();
+    if (!Number.isFinite(until) || !(currentTime instanceof Date) || !Number.isFinite(currentTime.getTime())) {
+      return json({ error: 'account_status_unavailable' }, 503);
+    }
+    hasActiveBan = until > currentTime.getTime();
+  }
   if (body.action === 'status') {
+    if (hasActiveBan) return json({ status: 'restricted' });
     const ready = isLegalAiConfigured({ enabled: getEnv('LEGAL_AI_ENABLED'), apiKey: getEnv('OPENAI_API_KEY'), model: getEnv('OPENAI_MODEL') });
     return ready
       ? json({ status: 'ready', officialSearchAvailable: getEnv('LEGAL_AI_WEB_SEARCH_ENABLED') === 'true' })
       : json({ status: 'not_configured' });
   }
-  if (body.action !== 'ask') return json({ error: 'invalid_request' }, 400);
+  if (hasActiveBan) return json({ error: 'account_restricted' }, 403);
 
   const question = validateLegalAiQuestion(body.question);
   if (!question.ok) return json({ error: question.reason }, 400);
