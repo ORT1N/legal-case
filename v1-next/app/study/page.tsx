@@ -2,60 +2,91 @@
 
 import Link from 'next/link';
 import {useState} from 'react';
-import {modules, pathProgress, nextReview, libraryItems, reviewQueue, compareSkills} from '../../lib/study-tools.mjs';
-import {LearningProgress} from '../learning-progress';
+import {academyCategories, lessons, published} from '../../lib/academy.mjs';
+import type {Locale} from '../messages';
 import {LanguageSelect, useLocale} from '../locale';
 
-const labels = [
-  ['Учебные инструменты','Техническая демонстрация','Отметить шаг','Прогресс','Повторить','Следующее повторение (мин.)','Поиск','Проверенных материалов нет','Ошибок','Недостающих навыков'],
-  ['Оқу құралдары','Техникалық көрсетілім','Қадамды белгілеу','Үлгерім','Қайталау','Келесі қайталау (мин.)','Іздеу','Тексерілген материалдар жоқ','Қателер','Жетіспейтін дағдылар'],
-  ['Study tools','Technical demonstration','Mark step','Progress','Review','Next review (min.)','Search','No reviewed materials','Errors','Missing skills'],
-];
+const copy = {
+  ru: {
+    title: 'Учебные инструменты', intro: 'Выберите отрасль права и повторите опубликованные учебные кейсы.',
+    paths: 'Учебные направления', cards: 'Карточки по кейсам', case: 'Кейс', of: 'из', reveal: 'Показать ответ', hide: 'Скрыть ответ',
+    correct: 'Ответ по учебному кейсу', explanation: 'Разбор', law: 'Правовая основа', source: 'Открыть официальный источник',
+    openCase: 'Решить кейс', previous: 'Предыдущий', next: 'Следующий', dictionary: 'Юридический словарь',
+    note: 'Материалы предназначены для обучения и не заменяют индивидуальную юридическую помощь. Проверяйте действующую редакцию закона по официальному источнику.',
+  },
+  kk: {
+    title: 'Оқу құралдары', intro: 'Құқық саласын таңдап, жарияланған оқу кейстерін қайталаңыз.',
+    paths: 'Оқу бағыттары', cards: 'Кейстер бойынша карточкалар', case: 'Кейс', of: '/', reveal: 'Жауапты көрсету', hide: 'Жауапты жасыру',
+    correct: 'Оқу кейсінің жауабы', explanation: 'Түсіндірме', law: 'Құқықтық негіз', source: 'Ресми дереккөзді ашу',
+    openCase: 'Кейсті шешу', previous: 'Алдыңғы', next: 'Келесі', dictionary: 'Заң сөздігі',
+    note: 'Материалдар оқуға арналған және жеке заң көмегін алмастырмайды. Заңның қолданыстағы редакциясын ресми дереккөзден тексеріңіз.',
+  },
+  en: {
+    title: 'Study tools', intro: 'Choose an area of law and review published learning cases.',
+    paths: 'Learning paths', cards: 'Case flashcards', case: 'Case', of: 'of', reveal: 'Show answer', hide: 'Hide answer',
+    correct: 'Answer for this learning case', explanation: 'Explanation', law: 'Legal reference', source: 'Open official source',
+    openCase: 'Solve the case', previous: 'Previous', next: 'Next', dictionary: 'Legal dictionary',
+    note: 'These materials are for learning and are not individual legal advice. Check the current law against an official source.',
+  },
+} satisfies Record<Locale, Record<string, string>>;
 
-function StudyTools({position, setPosition, lang}: {
-  position: number;
-  setPosition: (position: number) => void;
-  lang: number;
-}) {
-  const [tab, setTab] = useState(0);
-  const [due, setDue] = useState<number | null>(null);
-  const [fixed, setFixed] = useState(false);
-  const t = labels[lang];
-
-  const tools = [
-    <><label><input type="checkbox" checked={position === 1}
-      onChange={event => setPosition(Number(event.target.checked))}/>{t[2]}</label>
-      <p>{t[3]}: {pathProgress(['a', 'b'], position === 1 ? ['a'] : [])}%</p></>,
-    <><p>A → A</p><button onClick={() => setDue(nextReview(0, 0))}>{t[4]}</button>
-      {due !== null && <p>{t[5]}: {due / 60000}</p>}</>,
-    <Link className="button primary" href="/study/dictionary">{modules[2][lang + 1]}</Link>,
-    <p>{libraryItems([]).length === 0 ? t[7] : ''}</p>,
-    <><p>{t[8]}: {reviewQueue([{id: 'a', correct: false}, ...(fixed ? [{id: 'a', correct: true}] : [])]).length}</p>
-      <button onClick={() => setFixed(true)}>{t[4]}</button></>,
-    <p>{t[9]}: {compareSkills(['a', 'b'], ['a'])?.length}</p>,
-  ];
-
-  return <>
-    <div className="grid">
-      {modules.map((entry, index) => (
-        <button key={entry[0]} aria-pressed={tab === index} onClick={() => setTab(index)}>{entry[lang + 1]}</button>
-      ))}
-    </div>
-    <article className="tile">
-      <h2>{modules[tab][lang + 1]}</h2>
-      {tab !== 2 && <p>{t[1]}</p>}
-      {tools[tab]}
-    </article>
-  </>;
-}
+const available = published(lessons);
 
 export default function Study() {
-  const lang = ['ru', 'kk', 'en'].indexOf(useLocale());
+  const locale = useLocale();
+  const t = copy[locale];
+  const [category, setCategory] = useState(academyCategories[0]?.id || '');
+  const [index, setIndex] = useState(0);
+  const [revealed, setRevealed] = useState(false);
+  const categoryLessons = available.filter(lesson => lesson.category === category);
+  const lesson = categoryLessons[index];
+  const move = (next: number) => {
+    setIndex((next + categoryLessons.length) % categoryLessons.length);
+    setRevealed(false);
+  };
+  const chooseCategory = (id: string) => {
+    setCategory(id);
+    setIndex(0);
+    setRevealed(false);
+  };
+
   return <main><section>
-    <h1>{labels[lang][0]}</h1>
-    <LanguageSelect/>
-    <LearningProgress module="study" item="learning-path-demo-v1" maximum={1}>
-      {(position, setPosition) => <StudyTools position={position} setPosition={setPosition} lang={lang}/>}
-    </LearningProgress>
+    <nav className="account-nav" aria-label={t.title}><LanguageSelect/><Link className="button" href="/study/dictionary">{t.dictionary}</Link></nav>
+    <h1>{t.title}</h1>
+    <p>{t.intro}</p>
+    <p role="note">{t.note}</p>
+
+    <h2>{t.paths}</h2>
+    <div className="grid learning-links" aria-label={t.paths}>
+      {academyCategories.map(item => (
+        <button key={item.id} type="button" className="tile" aria-pressed={category === item.id} onClick={() => chooseCategory(item.id)}>
+          {item[locale]} · {available.filter(entry => entry.category === item.id).length}
+        </button>
+      ))}
+    </div>
+
+    <h2>{t.cards}</h2>
+    {lesson ? <>
+      <p>{t.case} {index + 1} {t.of} {categoryLessons.length}</p>
+      <article className="tile" aria-live="polite">
+        <h3>{lesson.title[locale]}</h3>
+        <p>{lesson.scenario[locale]}</p>
+        <p><strong>{lesson.question[locale]}</strong></p>
+        {revealed && <div className="tile" role="status">
+          <p><strong>{t.correct}:</strong> {lesson.choices[locale][lesson.correct]}</p>
+          <p><strong>{t.explanation}:</strong> {lesson.explanation[locale]}</p>
+          <p><strong>{t.law}:</strong> {lesson.law[locale]}</p>
+          {lesson.sourceUrl && <p><a href={lesson.sourceUrl} target="_blank" rel="noopener noreferrer">{t.source} ↗</a></p>}
+        </div>}
+        <div className="actions">
+          <button type="button" onClick={() => setRevealed(value => !value)}>{revealed ? t.hide : t.reveal}</button>
+          <Link className="button" href={'/cases/' + lesson.id}>{t.openCase}</Link>
+        </div>
+      </article>
+      <div className="actions">
+        <button type="button" disabled={categoryLessons.length < 2} onClick={() => move(index - 1)}>{t.previous}</button>
+        <button type="button" disabled={categoryLessons.length < 2} onClick={() => move(index + 1)}>{t.next}</button>
+      </div>
+    </> : <p role="status">{t.intro}</p>}
   </section></main>;
 }
