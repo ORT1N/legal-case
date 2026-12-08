@@ -26,6 +26,12 @@ export function normalizeAccountId(value) {
   return ACCOUNT_ID_PATTERN.test(id) ? id.toLowerCase() : null;
 }
 
+export function classifyUserManagementFailure(error, data) {
+  if (data?.error === 'forbidden' || error?.context?.status === 403) return 'forbidden';
+  if (error?.context?.status === 401) return 'session';
+  return 'unavailable';
+}
+
 export function normalizeAdminAccount(record) {
   if (!record || typeof record !== 'object' || Array.isArray(record)) {
     throw new TypeError('Invalid account response');

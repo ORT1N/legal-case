@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { createTrainingAccountPage, filterAdminAccounts, normalizeAccountId, normalizeAdminAccount, normalizeAdminAccountPage, TRAINING_ACCOUNT_COUNT } from '../admin-user-core.mjs';
+import { classifyUserManagementFailure, createTrainingAccountPage, filterAdminAccounts, normalizeAccountId, normalizeAdminAccount, normalizeAdminAccountPage, TRAINING_ACCOUNT_COUNT } from '../admin-user-core.mjs';
 import { ACCOUNT_PAGE_SIZE, projectAdminAccountPage } from '../supabase/functions/user-management/core.mjs';
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -11,6 +11,14 @@ test('admin account lookup accepts only an exact UUID and normalizes case', () =
   assert.equal(normalizeAccountId('123456789012'), null);
   assert.equal(normalizeAccountId('not-an-id'), null);
   assert.equal(normalizeAccountId(null), null);
+});
+
+test('admin account lookup distinguishes forbidden access, expired sessions, and service failures', () => {
+  assert.equal(classifyUserManagementFailure(null, { error:'forbidden' }), 'forbidden');
+  assert.equal(classifyUserManagementFailure({ context:{ status:403 } }, null), 'forbidden');
+  assert.equal(classifyUserManagementFailure({ context:{ status:401 } }, null), 'session');
+  assert.equal(classifyUserManagementFailure({ context:{ status:503 } }, null), 'unavailable');
+  assert.equal(classifyUserManagementFailure(new Error('network'), null), 'unavailable');
 });
 
 test('admin account lookup projects only approved fields and rejects identity extras', () => {
@@ -110,6 +118,7 @@ test('USER MANAGEMENT lookup is localized and calls only the protected Edge Func
   const html = read('admin.html');
   const app = read('admin.js');
   assert.match(html, /admin\.js\?v=admin-academy-source-v4/);
+  assert.match(html, /account-errors=1/);
   assert.match(html, /id="userLookupForm"/);
   assert.match(html, /id="loadUserDirectory"/);
   assert.match(html, /id="userDirectorySearch"/);
@@ -118,6 +127,12 @@ test('USER MANAGEMENT lookup is localized and calls only the protected Edge Func
   assert.match(html, /id="userDirectoryNext"/);
   assert.match(html, /maxlength="36"/);
   assert.match(app, /client\.functions\.invoke\('user-management'/);
+  assert.match(app, /classifyUserManagementFailure\(error, data\)/);
+  for (const locale of ['kk','ru','en']) {
+    const source = app.slice(app.indexOf(`Object.assign(copy.${locale}, { userManagementTitle:`));
+    assert.match(source, /userManagementAccessDenied:/);
+    assert.match(source, /userManagementSessionRequired:/);
+  }
   assert.match(app, /body:\{ action:'list', page \}/);
   assert.match(app, /filterUserAccounts\(userDirectoryAccounts/);
   assert.match(html, /user-directory=1/);
