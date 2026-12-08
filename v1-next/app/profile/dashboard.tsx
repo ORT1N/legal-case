@@ -21,6 +21,9 @@ const copy = {
     learning: 'Оқуға өту',
     local: 'Осы құрылғыдағы оқу деректері', localEmpty: 'Бұл құрылғыда жауаптар, таңдаулылар немесе жазбалар әлі сақталмаған.',
     answers: 'Жауаптар', bookmarks: 'Таңдаулылар', notes: 'Жазбалар',
+    reviews: 'Қайталау карточкалары', dueReviews: (count: number) => `Қайталау уақыты келген карточка: ${count}.`,
+    reviewDue: 'Қайталау керек қазір', reviewAt: (date: string) => `Қайталау: ${date}`,
+    reviewRatings: ['Қиын', 'Қалыпты', 'Оңай', 'Білемін'], openReview: 'Карточканы ашу',
   },
   ru: {
     profile: 'Профиль', appearance: 'Оформление', positions: 'Сохранённые учебные позиции',
@@ -30,6 +33,9 @@ const copy = {
     learning: 'Перейти к обучению',
     local: 'Учебные данные этого устройства', localEmpty: 'На этом устройстве пока нет сохранённых ответов, избранного или заметок.',
     answers: 'Ответы', bookmarks: 'Избранное', notes: 'Заметки',
+    reviews: 'Карточки для повторения', dueReviews: (count: number) => `Пора повторить карточек: ${count}.`,
+    reviewDue: 'Пора повторить', reviewAt: (date: string) => `Повторить: ${date}`,
+    reviewRatings: ['Сложно', 'Нормально', 'Легко', 'Знаю'], openReview: 'Открыть карточку',
   },
   en: {
     profile: 'Profile', appearance: 'Appearance', positions: 'Saved learning positions',
@@ -39,6 +45,9 @@ const copy = {
     learning: 'Go to learning',
     local: 'Learning data on this device', localEmpty: 'No answers, bookmarks, or notes are saved on this device yet.',
     answers: 'Answers', bookmarks: 'Bookmarks', notes: 'Notes',
+    reviews: 'Cards to review', dueReviews: (count: number) => `Cards due now: ${count}.`,
+    reviewDue: 'Due now', reviewAt: (date: string) => `Review: ${date}`,
+    reviewRatings: ['Hard', 'Okay', 'Easy', 'Know it'], openReview: 'Open card',
   },
 };
 
@@ -64,7 +73,12 @@ function LocalLearningSummary({exercises, caseOptions, scope}: {exercises: Exerc
   const answerIds = Object.keys(data.caseProgress);
   const bookmarkIds = data.bookmarks;
   const noteIds = Object.keys(data.caseDrafts);
-  if (!answerIds.length && !bookmarkIds.length && !noteIds.length) return <section aria-labelledby="local-learning-title">
+  const reviews = Object.entries(data.reviewSchedule).flatMap(([id, entry]) => {
+    const exercise = byId.get(id);
+    return exercise ? [{exercise, entry}] : [];
+  }).sort((a, b) => a.entry.dueAt - b.entry.dueAt);
+  const dueCount = reviews.filter(({entry}) => entry.dueAt <= Date.now()).length;
+  if (!answerIds.length && !bookmarkIds.length && !noteIds.length && !reviews.length) return <section aria-labelledby="local-learning-title">
     <h2 id="local-learning-title">{t.local}</h2><p>{t.localEmpty}</p>
   </section>;
   return <section aria-labelledby="local-learning-title">
@@ -87,6 +101,16 @@ function LocalLearningSummary({exercises, caseOptions, scope}: {exercises: Exerc
         return exercise ? <li key={`note-${id}`}><Link className="tile" href={`/cases/${id}`}>{exercise.title[locale]}<span className="local-note-preview">{data.caseDrafts[id].slice(0, 140)}</span></Link></li> : null;
       })}</ul>
     </>}
+    {reviews.length > 0 && <section aria-labelledby="review-cards-title">
+      <h3 id="review-cards-title">{t.reviews}</h3>
+      <p>{t.dueReviews(dueCount)}</p>
+      <ul className="learning-links local-records">{reviews.slice(0, 8).map(({exercise, entry}) => (
+        <li key={`review-${exercise.id}`}><Link className="tile" href={`/study?caseId=${encodeURIComponent(exercise.id)}`}>
+          {exercise.title[locale]}<span className="local-note-preview">{entry.dueAt <= Date.now() ? t.reviewDue : t.reviewAt(new Intl.DateTimeFormat(locale, {dateStyle: 'medium'}).format(entry.dueAt))} · {t.reviewRatings[entry.rating]}</span>
+        </Link></li>
+      ))}</ul>
+      <Link className="button" href="/study">{t.learning}</Link>
+    </section>}
   </section>;
 }
 

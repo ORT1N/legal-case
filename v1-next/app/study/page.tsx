@@ -89,6 +89,15 @@ export default function Study() {
     catch { setReviewHistory([]); }
   }, [scope, lesson?.id]);
 
+  useEffect(() => {
+    const caseId = new URLSearchParams(window.location.search).get('caseId');
+    const target = caseId ? available.find(item => item.id === caseId) : null;
+    if (!target) return;
+    const categoryCards = available.filter(item => item.category === target.category);
+    setCategory(target.category);
+    setIndex(Math.max(0, categoryCards.findIndex(item => item.id === target.id)));
+  }, []);
+
   const move = (next: number) => {
     setIndex((next + visibleLessons.length) % visibleLessons.length);
     setRevealed(false);

@@ -43,3 +43,15 @@ test('profile saved positions match real Academy, case, simulator, and exam keys
   assert.match(academy, /item => item\.id === caseId/);
   assert.match(academy, /setLessonIndex\(index\)/);
 });
+
+test('profile surfaces local review cards and opens the selected card directly in Study tools', () => {
+  const profile = read('app/profile/dashboard.tsx');
+  const study = read('app/study/page.tsx');
+  assert.match(profile, /Object\.entries\(data\.reviewSchedule\)/);
+  assert.match(profile, /entry\.dueAt <= Date\.now\(\)/);
+  assert.match(profile, /href=\{`\/study\?caseId=\$\{encodeURIComponent\(exercise\.id\)\}`\}/);
+  assert.match(profile, /reviewRatings/);
+  assert.match(study, /new URLSearchParams\(window\.location\.search\)\.get\('caseId'\)/);
+  assert.match(study, /setCategory\(target\.category\)/);
+  assert.match(study, /setIndex\(Math\.max\(0, categoryCards\.findIndex\(item => item\.id === target\.id\)\)\)/);
+});
