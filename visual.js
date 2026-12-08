@@ -6,12 +6,10 @@ function svg(key,cls){return window.LEGAL_CASE_ICONS.createIcon(key,{className:c
 const bar=document.getElementById('categoryFilters');function decorate(){if(bar)for(const chip of bar.querySelectorAll('.filter-chip')){const i=chip.querySelector('.law-icon');if(i&&!i.querySelector('svg'))i.replaceChildren(svg(chip.dataset.cat))}}
 if(bar){new MutationObserver(decorate).observe(bar,{childList:true,subtree:true});decorate()}
 for(const card of document.querySelectorAll('.ed-module[data-icon]')){if(card.querySelector('.ed-module-icon'))continue;const icon=document.createElement('span');icon.className='ed-module-icon';icon.append(svg(card.dataset.icon));card.prepend(icon)}
-const tools=document.createElement('div');tools.className='container lc-design-tools';const label=document.createElement('label'),select=document.createElement('select');select.className='lc-palette';select.id='lcAccent';label.htmlFor=select.id;tools.append(label,select);const header=document.querySelector('.header'),headerActions=document.querySelector('.header-actions');const settings=document.createElement('details');settings.className='lc-settings';const settingsButton=document.createElement('summary');settingsButton.setAttribute('aria-label','Settings');settingsButton.setAttribute('title','Settings');settingsButton.append(window.LEGAL_CASE_ICONS.createIcon('settings',{size:20}));const panel=document.createElement('div');panel.className='lc-settings-panel';const title=document.createElement('h2');title.className='lc-settings-title';panel.append(title);const themeToggle=document.querySelector('.site-theme-toggle');if(themeToggle)panel.append(themeToggle);panel.append(tools);settings.append(settingsButton,panel);if(headerActions)headerActions.append(settings);
-const siteNotice=document.createElement('section');siteNotice.className='lc-site-notice';siteNotice.setAttribute('aria-labelledby','lcSiteNoticeTitle');const noticeTitle=document.createElement('h3');noticeTitle.id='lcSiteNoticeTitle';const noticeText=document.createElement('p');noticeText.className='lc-site-notice-copy';const noticeLink=document.createElement('a');noticeLink.href='updates.html';siteNotice.append(noticeTitle,noticeText,noticeLink);panel.append(siteNotice);const adminEntry=document.createElement('div');adminEntry.className='lc-settings-admin-entry';const adminLink=document.createElement('a');adminLink.className='lc-settings-admin-link';adminLink.href='admin.html';const adminDescription=document.createElement('p');adminDescription.className='lc-settings-admin-description';adminEntry.append(adminLink,adminDescription);panel.append(adminEntry);const noticeDot=document.createElement('span');noticeDot.className='lc-site-notice-dot';noticeDot.setAttribute('aria-hidden','true');settingsButton.append(noticeDot);let latestRevision='';let hasNewSiteRelease=false;const seenRevisionKey='lc_site_update_seen_v1';
-let accent='gold';try{accent=localStorage.getItem('lc_design_accent')||'gold'}catch(e){}if(!['gold','emerald','blue'].includes(accent))accent='gold';
-function translate(){const language=root.lang;label.textContent=language==='kk'?'Акцент түсі':language==='en'?'Accent color':'Цвет акцента';title.textContent=language==='kk'?'Баптаулар':language==='en'?'Settings':'Настройки';adminLink.textContent=language==='kk'?'Әкімші ретінде кіру':language==='en'?'Administrator sign-in':'Вход для администратора';adminDescription.textContent=language==='kk'?'Тек әкімші өкілеттігі берілген аккаунттарға арналған. Аутентификатор қажет.':language==='en'?'Only for accounts with administrator permissions. An authenticator app is required.':'Только для аккаунтов с правами администратора. Потребуется приложение-аутентификатор.';const siteUpdates=language==='en'?'Site updates':language==='kk'?'Сайт жаңартулары':'Обновления сайта';const siteUpdatesDescription=language==='en'?'A new LEGAL CASE website release is available. These are site changes, not legal updates.':language==='kk'?'LEGAL CASE сайты жаңартылды. Бұл сайт өзгерістері, заңнама жаңалықтары емес.':'Вышло обновление сайта LEGAL CASE. Это изменения сайта, а не новости законодательства.';noticeTitle.textContent=siteUpdates;noticeText.textContent=siteUpdatesDescription;noticeLink.textContent=language==='en'?'View update history':language==='kk'?'Жаңартулар тарихын ашу':'Открыть историю обновлений';noticeLink.href=`updates.html?lang=${['kk','ru','en'].includes(language)?language:'kk'}`;noticeLink.setAttribute('aria-label',language==='en'?'View verified LEGAL CASE website updates':language==='kk'?'LEGAL CASE сайтының расталған жаңартуларын ашу':'Открыть подтверждённые обновления сайта LEGAL CASE');settingsButton.setAttribute('aria-label',title.textContent+(hasNewSiteRelease?(language==='en'?' — 1 new site update':language==='kk'?' — 1 жаңа сайт жаңартуы':' — 1 новое обновление сайта'):''));settingsButton.setAttribute('title',settingsButton.getAttribute('aria-label'));noticeDot.hidden=!hasNewSiteRelease;select.replaceChildren();for(const [v,k,r,e] of [['gold','Алтын','Золотой','Gold'],['emerald','Изумруд','Изумрудный','Emerald'],['blue','Көк','Синий','Blue']]){const o=document.createElement('option');o.value=v;o.textContent=language==='kk'?k:language==='en'?e:r;select.append(o)}select.value=accent}
-function apply(){b.dataset.lcAccent=accent;select.value=accent}select.onchange=()=>{accent=select.value;apply();try{localStorage.setItem('lc_design_accent',accent)}catch(e){}};translate();apply();new MutationObserver(translate).observe(root,{attributes:true,attributeFilter:['lang']});
-noticeLink.addEventListener('click',()=>{if(!latestRevision)return;try{localStorage.setItem(seenRevisionKey,latestRevision)}catch(e){}hasNewSiteRelease=false;translate()});fetch('./build-info.json',{cache:'no-store',credentials:'omit'}).then(response=>{if(!response.ok)throw new Error('Build information unavailable');return response.json()}).then(data=>{if(typeof data.revision!=='string'||!/^[a-f0-9]{40}$/.test(data.revision))return;latestRevision=data.revision;let seen='';try{seen=localStorage.getItem(seenRevisionKey)||''}catch(e){}hasNewSiteRelease=seen!==latestRevision;translate()}).catch(()=>{});
+const headerActions=document.querySelector('.header-actions');const settings=document.createElement('details');settings.className='lc-settings';const settingsButton=document.createElement('summary');settingsButton.setAttribute('aria-label','Settings');settingsButton.setAttribute('title','Settings');settingsButton.append(window.LEGAL_CASE_ICONS.createIcon('settings',{size:20}));const panel=document.createElement('div');panel.className='lc-settings-panel';const title=document.createElement('h2');title.className='lc-settings-title';panel.append(title);const themeToggle=document.querySelector('.site-theme-toggle');if(themeToggle)panel.append(themeToggle);settings.append(settingsButton,panel);if(headerActions)headerActions.append(settings);
+const adminEntry=document.createElement('div');adminEntry.className='lc-settings-admin-entry';const adminLink=document.createElement('a');adminLink.className='lc-settings-admin-link';adminLink.href='admin.html';const adminDescription=document.createElement('p');adminDescription.className='lc-settings-admin-description';adminEntry.append(adminLink,adminDescription);panel.append(adminEntry);
+function translate(){const language=root.lang;title.textContent=language==='kk'?'Баптаулар':language==='en'?'Settings':'Настройки';settingsButton.setAttribute('aria-label',title.textContent);settingsButton.setAttribute('title',title.textContent);adminLink.textContent=language==='kk'?'Әкімші ретінде кіру':language==='en'?'Administrator sign-in':'Вход для администратора';adminDescription.textContent=language==='kk'?'Тек әкімші өкілеттігі берілген аккаунттарға арналған. Аутентификатор қажет.':language==='en'?'Only for accounts with administrator permissions. An authenticator app is required.':'Только для аккаунтов с правами администратора. Потребуется приложение-аутентификатор.'}
+b.dataset.lcAccent='gold';translate();new MutationObserver(translate).observe(root,{attributes:true,attributeFilter:['lang']});
 const nav=document.getElementById('mainNav');function navIcons(){if(!nav)return;for(const a of nav.querySelectorAll('a')){if(a.querySelector('svg'))continue;const icon=window.LEGAL_CASE_ICONS.navigationIconForHref(a.href,location.href);if(icon)a.prepend(svg(icon,'lc-nav-icon'))}}if(nav){new MutationObserver(navIcons).observe(nav,{childList:true,subtree:true});navIcons()}
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){try{if(!sessionStorage.getItem('lc_design_intro_seen')){sessionStorage.setItem('lc_design_intro_seen','1');const intro=document.createElement('div');intro.className='lc-intro';intro.setAttribute('aria-hidden','true');intro.textContent='LEGAL CASE';b.append(intro);setTimeout(()=>intro.remove(),750)}}catch(e){}}
 })();
@@ -28,6 +26,8 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){try{if(!sessionStora
 })();
 
 (() => {
+  const root = document.documentElement;
+  (() => {
   'use strict';
   const root = document.documentElement;
   const panel = document.querySelector('.lc-settings-panel');
@@ -102,8 +102,6 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){try{if(!sessionStora
   });
 })();
 
-(() => {
-  const root = document.documentElement;
   const nav = document.getElementById('mainNav');
   if (!nav) return;
 
@@ -178,76 +176,4 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){try{if(!sessionStora
   updateLink();
   footer.append(link);
   new MutationObserver(updateLink).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-})();
-
-(() => {
-  const panel = document.querySelector('.lc-settings-panel');
-  const root = document.documentElement;
-  const fullscreenSupported = Boolean(
-    document.fullscreenEnabled !== false &&
-    typeof document.documentElement.requestFullscreen === 'function' &&
-    typeof document.exitFullscreen === 'function'
-  );
-  if (!panel || !fullscreenSupported) return;
-
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'lc-fullscreen-toggle';
-  const status = document.createElement('p');
-  status.className = 'lc-fullscreen-status';
-  status.setAttribute('role', 'status');
-  status.setAttribute('aria-live', 'polite');
-  const designTools = panel.querySelector('.lc-design-tools');
-  if (designTools) panel.insertBefore(button, designTools);
-  else panel.append(button);
-  panel.insertBefore(status, button.nextSibling);
-
-  function getCopy(language) {
-    const copy = {
-      kk: {
-        enter: 'Толық экран режимін қосу',
-        exit: 'Толық экран режимінен шығу',
-        error: 'Толық экран режимін қосу мүмкін болмады. Браузер параметрлерін тексеріңіз.'
-      },
-      ru: {
-        enter: 'Включить полноэкранный режим',
-        exit: 'Выйти из полноэкранного режима',
-        error: 'Не удалось включить полноэкранный режим. Проверьте настройки браузера.'
-      },
-      en: {
-        enter: 'Enter full screen',
-        exit: 'Exit full screen',
-        error: 'Full screen is unavailable. Check your browser settings.'
-      }
-    };
-    return copy[language] || copy.ru;
-  }
-
-  function update() {
-    const copy = getCopy(root.lang);
-    const isFullscreen = Boolean(document.fullscreenElement);
-    button.textContent = isFullscreen ? copy.exit : copy.enter;
-    button.setAttribute('aria-label', button.textContent);
-    button.setAttribute('aria-pressed', String(isFullscreen));
-  }
-
-  function showError() {
-    status.textContent = getCopy(root.lang).error;
-    status.hidden = false;
-  }
-
-  button.addEventListener('click', async () => {
-    status.hidden = true;
-    status.textContent = '';
-    try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else await document.documentElement.requestFullscreen();
-    } catch {
-      showError();
-    }
-  });
-  document.addEventListener('fullscreenchange', update);
-  document.addEventListener('fullscreenerror', showError);
-  new MutationObserver(update).observe(root, { attributes: true, attributeFilter: ['lang'] });
-  update();
 })();

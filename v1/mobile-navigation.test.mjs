@@ -34,7 +34,7 @@ test('academy mobile navigation avoids duplicate routes and keeps search availab
   assert.match(academyStyles, /@media\(max-width:620px\)\{\.academy-page \.academy-nav\{[^}]*overflow:visible[^}]*scrollbar-width:none[^}]*\}\.academy-page \.academy-nav a\{display:none\}/);
   assert.match(academyStyles, /@media\(max-width:360px\)\{\.academy-page \.academy-actions\.header-actions\{[^}]*flex:1 1 100%[^}]*max-width:100%/);
   assert.match(academy, /academy-preview-v1\.1\.15\.css\?v=v1\.1\.15/);
-  assert.match(academy, /visual\.js\?v=design-system-11/);
+  assert.match(academy, /visual\.js\?v=design-system-12/);
 });
 
 test('home navigation collapses into the keyboard-operable menu through 1280px, including 1024px tablets', () => {

@@ -155,16 +155,8 @@
     };
   }
 
-  const accentControl = document.getElementById('lcAccent');
-  if (accentControl) {
-    const accent = read('lc_design_accent', accentControl.value || 'gold');
-    body.dataset.lcAccent = ['gold', 'emerald', 'blue'].includes(accent) ? accent : 'gold';
-    accentControl.value = body.dataset.lcAccent;
-    accentControl.addEventListener('change', () => {
-      body.dataset.lcAccent = accentControl.value;
-      write('lc_design_accent', accentControl.value);
-    });
-  }
+  // The public interface uses the approved gold accent on every page.
+  body.dataset.lcAccent = 'gold';
 
   window.addEventListener('lc-design-preferences-updated', () => {
     const savedTheme = read('lc_clean_theme', 'dark');
@@ -174,11 +166,7 @@
     const savedMotion = read('lc_design_motion', 'system');
     motion = ['system', 'off'].includes(savedMotion) ? savedMotion : 'system';
     highContrast = read('lc_design_contrast', 'off') === 'on';
-    if (accentControl) {
-      const savedAccent = read('lc_design_accent', 'gold');
-      body.dataset.lcAccent = ['gold', 'emerald', 'blue'].includes(savedAccent) ? savedAccent : 'gold';
-      accentControl.value = body.dataset.lcAccent;
-    }
+    body.dataset.lcAccent = 'gold';
     applyContrast();
     translateControls();
   });

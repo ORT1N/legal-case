@@ -39,17 +39,19 @@ test('English home exposes the full English case catalog', () => {
   assert.doesNotMatch(english, /ORTAQ|December 4|December 10|December 11/i);
 });
 
-test('English account and accent controls have English labels', () => {
+test('settings use one gold accent across languages and retain theme/admin controls', () => {
   const homeScript = read('ed-home.js');
   const designScript = read('visual.js');
+  const designControls = read('design-controls.js');
 
   assert.match(homeScript, /translate\('Войти', 'Войти', 'Sign in'\)/);
   assert.match(homeScript, /root\.lang === 'en' \? 'en'/);
-  assert.match(designScript, /language==='en'\?'Accent color'/);
-  assert.match(designScript, /'Gold'\],\['emerald'.*'Emerald'\],\['blue'.*'Blue'/);
+  assert.match(designScript, /b\.dataset\.lcAccent='gold'/);
+  assert.match(designControls, /body\.dataset\.lcAccent = 'gold'/);
+  assert.doesNotMatch(designScript, /lc-design-tools|Accent color|label\.htmlFor=select\.id/);
   assert.match(designScript, /language === 'en' \? 'Toggle theme'/);
-  assert.match(designScript, /panel\.append\(themeToggle\)/);
-  assert.match(designScript, /panel\.append\(tools\)/);
+  assert.match(designScript, /panel\.append\(title\)/);
+  assert.match(designScript, /panel\.append\(adminEntry\)/);
   assert.match(designScript, /settings\.append\(settingsButton,panel\)/);
 });
 

@@ -1,5 +1,11 @@
 ## Current verified release and remaining delivery limits — 8 December 2026
 
+### Упрощение настроек и золотой акцент — 8 декабря 2026
+
+Из меню шестерёнки удалены переключатель цвета, кнопка полноэкранного режима и карточка объявления о выпуске с переходом в историю обновлений. Золотой акцент закреплён в общем интерфейсе, в том числе при смене KZ/RU/EN и при наличии старого локального предпочтения. Смена светлой/тёмной темы, административный вход, обычные уведомления, отдельная страница истории обновлений и связанные данные сохранены. Версии общих настроек, стилей и PWA shell обновлены; миграций и изменений Supabase не было.
+
+Проверки: `node --test v1/*.test.mjs` — **491/491**, синтаксис общих скриптов проверен, `git diff --check` пройден. Визуальная проверка опубликованной версии ожидает деплой этого изменения.
+
 ### Shared navigation icon correction and live locale smoke check — 8 December 2026
 
 Commit `20c91c6ff30ecca7395ad96dfb719b85390d4dc1` fixes shared-header icons. Navigation routes now resolve by URL pathname, so query parameters such as `?lang=en` no longer fall through to the generic question-mark icon; unknown routes receive no fabricated icon. The icon library references were cache-busted to `icons-2`, shared settings to `design-system-11`, and the offline shell to `v167`.
