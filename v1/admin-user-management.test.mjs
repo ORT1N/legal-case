@@ -125,6 +125,29 @@ test('USER MANAGEMENT lookup is localized and calls only the protected Edge Func
   for (const locale of ['kk','ru','en']) assert.match(app, new RegExp(`Object\\.assign\\(copy\\.${locale}, \\{ userManagementTitle:`));
 });
 
+test('account directory can copy the visible account UUID in all supported languages', () => {
+  const app = read('admin.js');
+  const html = read('admin.html');
+  const css = read('admin.css');
+  const start = app.indexOf('function renderUserDirectory');
+  const end = app.indexOf('function clearUserDirectory', start);
+  assert.ok(start >= 0 && end > start);
+  const directory = app.slice(start, end);
+  assert.match(directory, /if \(!navigator\.clipboard\?\.writeText\)/);
+  assert.match(directory, /await navigator\.clipboard\.writeText\(account\.id\)/);
+  assert.match(directory, /userDirectoryIdCopied/);
+  assert.match(directory, /userDirectoryCopyFailed/);
+  assert.match(directory, /actions\.append\(open, copyId\)/);
+  for (const locale of ['kk','ru','en']) {
+    const source = app.slice(app.indexOf(`Object.assign(copy.${locale}, { userDirectoryOpen:`));
+    assert.match(source, /userDirectoryCopyId:/);
+    assert.match(source, /userDirectoryIdCopied:/);
+    assert.match(source, /userDirectoryCopyFailed:/);
+  }
+  assert.match(html, /directory-copy-id=1/);
+  assert.match(css, /\.user-directory-actions \{ display: flex; flex-wrap: wrap;/);
+});
+
 test('account lookup Edge Function requires a live OWNER session and returns no email or user metadata', () => {
   const fn = read('supabase/functions/user-management/index.ts');
   assert.match(fn, /withSupabase\(\{ auth: "user" \}/);

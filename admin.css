@@ -238,6 +238,7 @@ input::placeholder { color: var(--placeholder); }
 .user-directory-toolbar input,.user-directory-toolbar select { width: 100%; min-width: 0; min-height: 44px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--input-bg); color: var(--ink); font: inherit; }
 .user-directory-account { grid-template-columns: minmax(180px, .65fr) minmax(0, 1fr) auto; align-items: center; }
 .user-directory-account > div { display: grid; gap: 4px; min-width: 0; }
+.user-directory-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 .user-directory-account small { color: var(--ink-muted); }
 .legal-code-entries { display: grid; gap: 10px; max-height: min(60vh, 680px); overflow: auto; margin: 0; padding-inline-start: 28px; }
 .legal-code-entry { padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--inset-bg); }
