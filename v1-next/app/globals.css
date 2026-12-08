@@ -91,6 +91,6 @@ button.primary{background:#d4af37;color:#0b1528}
 .legal-resource-card>span{font-size:.74rem;letter-spacing:.05em;text-transform:uppercase}
 .legal-resource-card h2{font-size:1.25rem;margin:12px 0 4px}
 .legal-resource-card p{margin:8px 0 20px}
-.legal-resource-card .button{margin-top:auto}
+.legal-resource-card .button{display:inline-flex;width:auto;height:auto;min-height:44px;margin-top:auto}
 .legal-index-disclaimer{padding:12px 16px;border-left:3px solid var(--gold);background:var(--panel);border-radius:0 10px 10px 0}
 @media(max-width:620px){.legal-index-controls{grid-template-columns:1fr;gap:12px}.legal-index-controls>p{grid-column:auto}.legal-resource-card{min-height:220px}}
