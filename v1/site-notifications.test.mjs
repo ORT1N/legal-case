@@ -15,7 +15,7 @@ test('settings stay compact and do not fetch or render public notices', () => {
   assert.match(visual, /querySelectorAll\('\.site-theme-toggle'\)/);
   assert.match(worker, /visual\.js\?v=design-system-15/);
   assert.match(worker, /visual\.css\?v=global-redesign-14/);
-  assert.match(worker, /legal-case-learning-shell-v178/);
+  assert.match(worker, /legal-case-learning-shell-v179/);
 });
 
 test('the standalone update history remains available in KZ/RU/EN', () => {

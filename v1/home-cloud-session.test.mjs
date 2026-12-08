@@ -47,6 +47,7 @@ function runHelper({ stored = null, getUser = async () => ({ data: { user: { id:
 test('no cloud session keeps the page guest and does not load the Supabase SDK', async () => {
   const result = await runHelper();
   assert.equal(result.window.LEGAL_CASE_HOME_AUTHENTICATED, false);
+  assert.equal(result.window.LEGAL_CASE_HOME_AUTH_STATUS, 'ready');
   assert.equal(result.scripts.length, 0);
   assert.equal(JSON.stringify(result.events.map((event) => event.detail)), '[{"authenticated":false}]');
 });
@@ -57,9 +58,16 @@ test('valid cloud session is confirmed with getUser and exposes only a boolean t
   assert.equal(result.calls.length, 2);
   assert.equal(result.calls[0].options.auth.storageKey, 'legal-case-cloud-production-v1');
   assert.equal(result.events.at(-1).detail.authenticated, true);
+  assert.equal(result.window.LEGAL_CASE_HOME_AUTH_STATUS, 'ready');
   assert.deepEqual(Object.keys(result.events.at(-1).detail), ['authenticated']);
   assert.doesNotMatch(JSON.stringify(result.events.map((event) => event.detail)), /private-id|private@example/);
   assert.doesNotMatch(helper, /\.from\(|\.rpc\(|\.insert\(|\.update\(|\.delete\(/);
+});
+
+test('an existing cloud session remains untrusted while user verification is pending', async () => {
+  const result = await runHelper({stored: 'opaque-session-data', getUser: () => new Promise(() => {})});
+  assert.equal(result.window.LEGAL_CASE_HOME_AUTH_STATUS, 'checking');
+  assert.equal(result.window.LEGAL_CASE_HOME_AUTHENTICATED, undefined);
 });
 
 test('failed cloud verification never publishes an authenticated state', async () => {
@@ -70,9 +78,9 @@ test('failed cloud verification never publishes an authenticated state', async (
 test('both home languages bind the session helper before app rendering and cache the updated shell', () => {
   for (const file of ['index.html', 'en.html']) {
     const html = read(file);
-    assert.match(html, /home-cloud-session\.js\?v=1/);
-    assert.ok(html.indexOf('cloud-config.js?v=production-1') < html.indexOf('home-cloud-session.js?v=1'));
+    assert.match(html, /home-cloud-session\.js\?v=2/);
+    assert.ok(html.indexOf('cloud-config.js?v=production-1') < html.indexOf('home-cloud-session.js?v=2'));
   }
-  assert.match(read('sw.js'), /home-cloud-session\.js\?v=1/);
-  assert.match(read('sw.js'), /legal-case-learning-shell-v178/);
+  assert.match(read('sw.js'), /home-cloud-session\.js\?v=2/);
+  assert.match(read('sw.js'), /legal-case-learning-shell-v179/);
 });

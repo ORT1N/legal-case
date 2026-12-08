@@ -91,6 +91,6 @@ test('cloud appearance sync is explicit, email-confirmed, localized, and present
   for (const label of ['designSyncTitle', 'designSyncIntro', 'designSave', 'designRestore', 'designAutoSaved', 'designAutoRestored', 'designSyncConflict', 'designSaved', 'designRestored', 'designMissing', 'designSyncFailed']) {
     assert.equal((auth.match(new RegExp(`${label}:`, 'g')) || []).length, 3, `${label} needs KZ/RU/EN copy`);
   }
-  assert.match(sw, /legal-case-learning-shell-v178/);
+  assert.match(sw, /legal-case-learning-shell-v179/);
   assert.match(sw, /design-controls\.js\?v=4/);
 });

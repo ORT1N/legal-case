@@ -56,7 +56,7 @@
     'academy-preview.html':'academy', 'university.html':'university', 'legal-code.html':'book',
     'arena.html':'trophy', 'campus.html':'campus', 'legal-ai-kk.html':'ai', 'legal-ai-ru.html':'ai',
     'legal-ai-en.html':'ai', 'legal-shield.html':'shield', 'legal-index.html':'index',
-    'responsibility.html':'responsibility', 'updates.html':'calendar', 'support.html':'support',
+    'responsibility.html':'responsibility', 'updates.html':'calendar', 'study-review.html':'book', 'support.html':'support',
     'accessibility.html':'accessibility', 'cloud-auth.html':'user', 'admin.html':'settings'
   });
 

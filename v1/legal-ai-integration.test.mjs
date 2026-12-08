@@ -352,7 +352,7 @@ test('Edge Function uses verified user auth, server-only API secret, no response
 
 test('offline shell includes only the static AI client, not API credentials or conversations', () => {
   const shell = read('sw.js');
-  assert.match(shell, /legal-case-learning-shell-v178/);
+  assert.match(shell, /legal-case-learning-shell-v179/);
   assert.match(shell, /legal-ai-client\.js\?v=secure-ai-6/);
   assert.match(shell, /legal-ai\.css\?v=secure-ai-4/);
   assert.doesNotMatch(shell, /OPENAI_API_KEY|legal-ai\/.*conversation/i);

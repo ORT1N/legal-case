@@ -17,7 +17,7 @@ test('shared settings lock color mode and omit full-screen mode', () => {
   assert.match(worker, /visual\.js\?v=design-system-15/);
   assert.match(worker, /design-controls\.js\?v=4/);
   assert.match(worker, /visual\.css\?v=global-redesign-14/);
-  assert.match(worker, /legal-case-learning-shell-v178/);
+  assert.match(worker, /legal-case-learning-shell-v179/);
 });
 
 test('all shared public settings assets use the current cache versions', () => {

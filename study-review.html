@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Құқықтық кейстерді жүйелі түрде қайталауға арналған оқу карточкалары.">
+  <meta name="theme-color" content="#091326">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css?v=v1-design-3">
+  <link rel="stylesheet" href="visual.css?v=global-redesign-14">
+  <link rel="stylesheet" href="typography-fonts.css?v=local-fonts-1">
+  <link rel="stylesheet" href="global-design.css?v=phase13">
+  <link rel="stylesheet" href="card-system.css?v=card-system-2">
+  <link rel="stylesheet" href="breadcrumbs.css?v=breadcrumbs-1">
+  <link rel="stylesheet" href="study-review.css?v=1">
+  <link rel="stylesheet" href="site-footer.css?v=1">
+  <title>Қайталау карточкалары · LEGAL CASE</title>
+  <script src="cases.js?v=5.2.4" defer></script>
+  <script src="case-translations.en.js?v=25" defer></script>
+  <script defer src="cloud-config.js?v=production-1"></script>
+  <script defer src="home-cloud-session.js?v=2"></script>
+  <script src="legal-icons.js?v=icons-2" defer></script>
+  <script src="visual.js?v=design-system-15" defer></script>
+  <script src="design-controls.js?v=4" defer></script>
+  <script type="module" src="study-review-page.mjs?v=1"></script>
+  <script defer src="breadcrumbs-v2.js?v=1"></script>
+  <script defer src="pwa.js?v=3"></script>
+  <script type="module" src="site-search.js?v=7"></script>
+  <script defer src="mobile-navigation.js?v=2"></script>
+  <script type="module" src="navigation-preferences.js?v=2"></script>
+  <script defer src="site-footer.js?v=7"></script>
+</head>
+<body class="theme-navy study-review-page">
+  <a class="skip-link" href="#mainContent">Мазмұнға өту</a>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="LEGAL CASE · басты бет">
+        <img src="logo.png" alt="" class="brand-logo" width="48" height="48">
+        <span class="brand-text"><span class="brand-title">LEGAL CASE</span><span class="brand-sub">Құқықтық тренажер</span></span>
+      </a>
+      <nav class="nav" id="mainNav" aria-label="Навигация">
+        <a href="index.html?lang=kk" data-review-nav="home">Басты бет</a>
+        <a href="cases.html" data-review-nav="cases">Кейстер</a>
+        <a href="academy-preview.html" data-review-nav="academy">Академия</a>
+        <a href="study-review.html?lang=kk" data-review-nav="review" aria-current="page">Қайталау</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Тіл">
+          <button type="button" class="lang-btn active" data-lang="kk" aria-pressed="true">KZ</button>
+          <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn-gold study-signin" href="cloud-auth.html?lang=kk" data-review-copy="signIn">Кіру / тіркелу</a>
+        <div id="userStatusArea" class="user-area"></div>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Мәзір" aria-controls="mainNav" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section study-review-main" id="mainContent" tabindex="-1">
+    <div class="container study-review-layout">
+      <header class="study-review-hero">
+        <p class="study-review-kicker" data-review-copy="kicker">LEGAL CASE · ҚАЙТАЛАУ</p>
+        <h1 data-review-copy="title">Кейстерді аралықпен қайталау</h1>
+        <p data-review-copy="intro">Кейсті оқып, жауабын еске түсіріңіз. Қайталау уақыты тек осы браузерде сақталады.</p>
+        <p class="study-review-privacy" data-review-copy="privacy">ИИН, жауаптар және жеке деректер бұл жаттығуда сұралмайды. Деректер Supabase-ке жіберілмейді.</p>
+      </header>
+
+      <section class="study-review-controls" aria-label="Кейстерді таңдау">
+        <label><span data-review-copy="category">Құқық саласы</span><select id="reviewCategory"></select></label>
+        <label class="study-review-search"><span data-review-copy="search">Кейс іздеу</span><input id="reviewSearch" type="search" autocomplete="off"></label>
+        <button type="button" class="btn btn-outline" id="reviewDueToggle" aria-pressed="false"></button>
+      </section>
+
+      <p class="study-review-status" id="reviewStatus" role="status" aria-live="polite"></p>
+      <section class="study-review-card lc-card" data-lc-card-kind="case" aria-labelledby="reviewCaseTitle" id="reviewCard" hidden>
+        <div class="study-review-card-head"><span class="study-review-category" id="reviewCaseCategory"></span><span class="study-review-position" id="reviewPosition"></span></div>
+        <h2 id="reviewCaseTitle" tabindex="-1"></h2>
+        <p id="reviewCasePrompt" class="study-review-prompt"></p>
+        <ol id="reviewOptions" class="study-review-options"></ol>
+        <button type="button" class="btn btn-gold" id="reviewReveal"></button>
+        <section class="study-review-answer" id="reviewAnswer" aria-live="polite" hidden>
+          <h3 id="reviewAnswerTitle"></h3>
+          <p id="reviewExplanation"></p>
+          <p class="study-review-law"><strong id="reviewLawLabel"></strong> <span id="reviewLaw"></span> <a id="reviewSource" target="_blank" rel="noreferrer noopener" hidden></a></p>
+        </section>
+        <fieldset class="study-review-ratings" id="reviewRatings" hidden>
+          <legend data-review-copy="rate">Қаншалықты оңай еске түсірдіңіз?</legend>
+          <div class="study-review-rating-grid">
+            <button type="button" class="btn btn-outline" data-rating="0"></button>
+            <button type="button" class="btn btn-outline" data-rating="1"></button>
+            <button type="button" class="btn btn-outline" data-rating="2"></button>
+            <button type="button" class="btn btn-outline" data-rating="3"></button>
+          </div>
+        </fieldset>
+        <p id="reviewNextDue" class="study-review-next-due"></p>
+        <p id="reviewHistory" class="study-review-next-due"></p>
+        <div class="study-review-navigation">
+          <button type="button" class="btn btn-outline" id="reviewPrevious"></button>
+          <button type="button" class="btn btn-outline" id="reviewNext"></button>
+        </div>
+      </section>
+      <section class="study-review-empty" id="reviewEmpty" role="status" hidden>
+        <h2 id="reviewEmptyTitle"></h2>
+        <p id="reviewEmptyMessage"></p>
+        <button type="button" class="btn btn-gold" id="reviewShowAll"></button>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer"><div class="container footer-inner"><strong>LEGAL CASE</strong><span data-review-copy="footer">Оқу ақпараты. Қолданыстағы заңнаманы ресми дереккөзден тексеріңіз.</span></div></footer>
+</body>
+</html>

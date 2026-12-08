@@ -17,15 +17,16 @@
     'responsibility.html': 'responsibility',
     'accessibility.html': 'accessibility',
     'updates.html': 'updates',
+    'study-review.html': 'studyReview',
     'legal-ai-kk.html': 'ai',
     'legal-ai-ru.html': 'ai',
     'legal-ai-en.html': 'ai',
     'support.html': 'support'
   };
   const labels = {
-    kk: { home: 'Басты бет', cases: 'Кейстер', academy: 'Академия', university: 'Оқу бағыттары', concepts: 'Құқықтық ұғымдар', shield: 'Цифрлық қауіпсіздік', campus: 'Қауіпсіз кампус', index: 'Ресми құқықтық ресурстар', help: 'Көмек', goals: 'Мақсаттар', methodology: 'Әдістеме', team: 'Команда', project: 'Жоба туралы', responsibility: 'Жауапты пайдалану', accessibility: 'Қолжетімділік туралы', updates: 'Жаңартулар', support: 'Қолдау орталығы', ai: 'LEGAL AI', trail: 'Навигациялық жол' },
-    ru: { home: 'Главная', cases: 'Кейсы', academy: 'Академия права', university: 'Учебные направления', concepts: 'Правовые понятия', shield: 'Цифровая безопасность', campus: 'Безопасный кампус', index: 'Официальные правовые ресурсы', help: 'Помощь', goals: 'Цели', methodology: 'Методика', team: 'Команда', project: 'О проекте', responsibility: 'Ответственное использование', accessibility: 'Информация о доступности', updates: 'Обновления', support: 'Центр поддержки', ai: 'LEGAL AI', trail: 'Навигационная цепочка' },
-    en: { home: 'Home', cases: 'Cases', academy: 'Academy', university: 'Learning paths', concepts: 'Legal concepts', shield: 'Digital safety', campus: 'Safer campus', index: 'Official legal resources', help: 'Help', goals: 'Goals', methodology: 'Methodology', team: 'Team', project: 'About', responsibility: 'Responsible use', accessibility: 'Accessibility information', updates: 'Updates', support: 'Support center', ai: 'LEGAL AI', trail: 'Breadcrumb' }
+    kk: { home: 'Басты бет', cases: 'Кейстер', academy: 'Академия', university: 'Оқу бағыттары', concepts: 'Құқықтық ұғымдар', shield: 'Цифрлық қауіпсіздік', campus: 'Қауіпсіз кампус', index: 'Ресми құқықтық ресурстар', help: 'Көмек', goals: 'Мақсаттар', methodology: 'Әдістеме', team: 'Команда', project: 'Жоба туралы', responsibility: 'Жауапты пайдалану', accessibility: 'Қолжетімділік туралы', updates: 'Жаңартулар', studyReview: 'Кейстерді қайталау', support: 'Қолдау орталығы', ai: 'LEGAL AI', trail: 'Навигациялық жол' },
+    ru: { home: 'Главная', cases: 'Кейсы', academy: 'Академия права', university: 'Учебные направления', concepts: 'Правовые понятия', shield: 'Цифровая безопасность', campus: 'Безопасный кампус', index: 'Официальные правовые ресурсы', help: 'Помощь', goals: 'Цели', methodology: 'Методика', team: 'Команда', project: 'О проекте', responsibility: 'Ответственное использование', accessibility: 'Информация о доступности', updates: 'Обновления', studyReview: 'Повторение кейсов', support: 'Центр поддержки', ai: 'LEGAL AI', trail: 'Навигационная цепочка' },
+    en: { home: 'Home', cases: 'Cases', academy: 'Academy', university: 'Learning paths', concepts: 'Legal concepts', shield: 'Digital safety', campus: 'Safer campus', index: 'Official legal resources', help: 'Help', goals: 'Goals', methodology: 'Methodology', team: 'Team', project: 'About', responsibility: 'Responsible use', accessibility: 'Accessibility information', updates: 'Updates', studyReview: 'Case review', support: 'Support center', ai: 'LEGAL AI', trail: 'Breadcrumb' }
   };
 
   const file = window.location.pathname.split('/').pop() || 'index.html';
