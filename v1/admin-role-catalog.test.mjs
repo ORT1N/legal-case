@@ -14,6 +14,21 @@ test('role reference contains the 12 approved, stable role identifiers in displa
   assert.equal(new Set(ADMIN_ROLE_CATALOG.map(role => role.label)).size, 12);
 });
 
+test('the role picker and both database allowlists use the same twelve approved role IDs', () => {
+  const script = read('admin.js');
+  const grantSchema = read('supabase/migrations/20261202140000_admin_module_access.sql');
+  const requestSchema = read('supabase/migrations/20261204121515_admin_access_approval_workflow.sql');
+  const extract = source => {
+    const constraint = source.match(/role_name text not null check \(role_name in \(([\s\S]*?)\)\)/i);
+    assert.ok(constraint, 'role allowlist constraint exists');
+    return [...constraint[1].matchAll(/'([^']+)'/g)].map(match => match[1]);
+  };
+  const expected = ADMIN_ROLE_CATALOG.map(role => role.id);
+  assert.deepEqual(extract(grantSchema), expected);
+  assert.deepEqual(extract(requestSchema), expected);
+  assert.match(script, /configureRoleAccessForm\(getAdminRoleCatalog\(\)\)/);
+});
+
 test('every approved role has a localized responsibility in KZ, RU, and EN', () => {
   const script = read('admin.js');
   const locales = {
