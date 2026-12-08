@@ -15,8 +15,8 @@ test('settings stay compact and do not fetch or render release notices', () => {
   assert.match(visual, /lc-settings-admin-entry/);
   assert.match(visual, /site-theme-toggle/);
   assert.match(worker, /visual\.js\?v=design-system-12/);
-  assert.match(worker, /visual\.css\?v=global-redesign-11/);
-  assert.match(worker, /legal-case-learning-shell-v170/);
+  assert.match(worker, /visual\.css\?v=global-redesign-12/);
+  assert.match(worker, /legal-case-learning-shell-v171/);
 });
 
 test('the standalone update history remains available in KZ/RU/EN', () => {

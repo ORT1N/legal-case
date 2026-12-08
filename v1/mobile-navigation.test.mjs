@@ -14,6 +14,8 @@ test('mobile homepage navigation stays available and supports keyboard and outsi
   assert.doesNotMatch(styles, /\.ed-home-page \.burger\s*\{\s*display:\s*none/);
   assert.match(styles, /\.ed-home-page \.burger\s*\{[^}]*min-width:\s*44px[^}]*min-height:\s*44px/s);
   assert.match(sharedStyles, /\.lang-btn\s*\{[^}]*min-height:\s*44px/);
+  assert.match(sharedStyles, /@media\(max-width:420px\)[\s\S]*?lang-switch \.lang-btn\s*\{[^}]*width:44px[^}]*min-height:44px/);
+  assert.match(sharedStyles, /\.header-actions \.lc-settings summary\s*\{[^}]*width:44px[^}]*min-width:44px[^}]*height:44px/);
   assert.match(app, /mainNav\.classList\.toggle\('open', !expanded\)/);
   assert.match(app, /event\.key === 'Escape'\) closeMobileNav\(\)/);
   assert.match(app, /!mainNav\.contains\(event\.target\) && !burgerBtn\.contains\(event\.target\)/);
