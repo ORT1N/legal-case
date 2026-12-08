@@ -1,3 +1,2 @@
 include:
-  - candidate/_next
-  - candidate/_next/**/*
+  - _next

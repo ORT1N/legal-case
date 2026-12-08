@@ -2,7 +2,7 @@
 
 ## GitHub Pages preview asset routing — targeted fix pending deployment (8 December 2026)
 
-After refreshing the isolated `/candidate/` artifact, its HTML returned HTTP 200 but GitHub Pages returned 404 for `candidate/_next/static/...` chunks. A temporary root `.nojekyll` marker exposed those chunks but disabled Liquid processing in root `build-info.json`; the live route then returned the literal template instead of a revision. Replaced that marker with `_config.yml` including `candidate/_next` and its descendant files, preserving Liquid processing. The root revision is live and correct, but the first targeted include did not publish the underscore-prefixed chunks; the descendant glob is now added and must be verified after Pages deploy. This does not promote the candidate to the production root.
+After refreshing the isolated `/candidate/` artifact, its HTML returned HTTP 200 but GitHub Pages returned 404 for `candidate/_next/static/...` chunks. A temporary root `.nojekyll` marker exposed those chunks but disabled Liquid processing in root `build-info.json`; the live route then returned the literal template instead of a revision. Replaced that marker with `_config.yml` including `_next` by directory basename, which matches Jekyll's nested-entry filtering while preserving Liquid processing. Verify the preview chunks after the next Pages deployment. This does not promote the candidate to the production root.
 
 ## LEGAL ADMIN module registry recheck — 8 December 2026
 
