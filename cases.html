@@ -120,7 +120,7 @@
         <p class="lc-note" id="caseLanguageNotice" hidden></p>
       </div>
 
-      <div class="clean-actions"><button id="cleanBack" type="button" data-i18n="back_catalog">← Каталог / Каталог</button><button id="cleanTheme" type="button" aria-label="Toggle theme">☀ / ☾</button><button id="cleanFull" type="button" aria-label="Toggle full screen">⛶</button></div><div class="filter-bar" id="categoryFilters"></div>
+      <div class="clean-actions"><button id="cleanBack" type="button" data-i18n="back_catalog">← Каталог / Каталог</button></div><div class="filter-bar" id="categoryFilters"></div>
 
       <div class="subfilter-bar">
         <div class="status-pills" id="statusFilterGroup">
@@ -254,7 +254,7 @@
 <script src="case-publication-client.js?v=1"></script>
 <script src="app.js?v=global-redesign-40-casepro-clear-isolation&amp;modal-a11y=1"></script>
 <script>
-(()=>{const b=document.body;try{b.classList.toggle('clean-light',localStorage.getItem('lc_clean_theme')==='light')}catch(e){}document.getElementById('cleanTheme').onclick=()=>{b.classList.toggle('clean-light');try{localStorage.setItem('lc_clean_theme',b.classList.contains('clean-light')?'light':'dark')}catch(e){}};document.getElementById('cleanFull').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await b.requestFullscreen()}catch(e){}}})();
+(()=>{try{document.body.classList.toggle('clean-light',localStorage.getItem('lc_clean_theme')==='light')}catch(e){}})();
 </script><script src="legal-icons.js?v=icons-2"></script>
   <script src="visual.js?v=design-system-12"></script>
   <script defer src="design-controls.js?v=2"></script>

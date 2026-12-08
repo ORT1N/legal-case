@@ -1,7 +1,7 @@
 /* Offline shell for the public learning experience. Auth/admin are always network-only. */
 'use strict';
 
-const CACHE_NAME = 'legal-case-learning-shell-v171';
+const CACHE_NAME = 'legal-case-learning-shell-v173';
 const SHELL = [
   './', './index.html', './en.html', './cases.html', './goals.html', './methodology.html', './accessibility.html', './responsibility.html', './responsibility.css?v=1', './responsibility.js?v=1',
   './faq.html', './team.html', './project.html', './updates.html', './updates.css?v=updates-1', './updates.js?v=updates-16', './legal-code.html',
@@ -16,7 +16,7 @@ const SHELL = [
   './design-controls.js?v=2', './navigation-preferences.js?v=2', './navigation-preferences-core.mjs', './site-search.js?v=5', './ed-home.js?v=global-redesign-6', './home-cloud-session.js?v=1',
   './home-layout-controls.mjs?v=12', './home-layout-core.mjs', './recent-pages-core.mjs', './breadcrumbs-v2.js?v=1', './breadcrumbs-v4.js',
   './academy-preview-v1.1.15.css?v=v1.1.15', './academy-preview-v1.5.3.mjs?v=v1.5.3', './academy-lesson-guide.mjs', './academy-local-progress-core.mjs', './academy-active-exam-core.mjs', './academy-answer-sync-core.mjs', './vendor/supabase-js-2.120.0.js',
-  './cloud-config.js?v=production-1', './local-learning-export.mjs?v=1', './local-learning-import.mjs?v=3', './academy-cloud-progress-core.mjs', './academy-cloud-progress.mjs?v=v1.2.0',
+  './cloud-config.js?v=production-1', './local-learning-export.mjs?v=1', './local-learning-import.mjs?v=4', './academy-cloud-progress-core.mjs', './academy-cloud-progress.mjs?v=v1.2.0',
   './legal-code.css', './legal-code.js?v=v7-legal-code-4', './pwa.js?v=3'
 ];
 const NETWORK_ONLY = /(?:^|\/)(?:admin|cloud-auth|support)(?:\.html)?$/i;

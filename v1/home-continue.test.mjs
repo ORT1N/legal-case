@@ -54,6 +54,6 @@ test('continue card is responsive, keyboard visible, and uses all three language
   assert.match(home, /'Последний открытый кейс'/);
   assert.match(home, /'Соңғы ашылған кейс'/);
   assert.match(home, /'Your recent practice'/);
-  assert.match(read('sw.js'), /legal-case-learning-shell-v171/);
+  assert.match(read('sw.js'), /legal-case-learning-shell-v173/);
   assert.match(read('sw.js'), /home-layout-controls\.mjs\?v=12/);
 });

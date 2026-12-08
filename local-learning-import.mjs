@@ -19,6 +19,7 @@ const COPY = {
   kk: {
     title: 'Жергілікті оқу деректерін қалпына келтіру',
     intro: 'Бұрын жүктелген LEGAL CASE JSON файлын таңдаңыз. Кейс жауаптары, таңдаулылар мен жазбалар таңдалған профильге біріктіріледі, ал Академия прогресінің профилін бөлек таңдауға болады. Бар жауаптар мен жазбалар ауыстырылмайды. Файлда ЖСН болмайды және серверге жіберілмейді. Жазбаларда жеке мәлімет болуы мүмкін.',
+    transferNote: 'Бұл импорт файлдағы деректерді таңдалған профильге осы құрылғыда ғана біріктіреді. Кейін кейс жауаптарын бұлтқа жібергіңіз келсе, аккаунтқа кіріп, прогресті салыстырып, бөлек растаңыз. Таңдаулылар мен жазбалар құрылғыда қалады.',
     targetLabel: 'Қабылдайтын профиль', target: { guest: 'Қонақ профилі', profile: 'Ағымдағы жергілікті профиль', demo: 'Демо сеансы' },
     academyLabel: 'Академия прогресінің профилі', academyTarget: { same: 'Кейс деректерімен бір профиль', cloud: 'Осы құрылғыдағы ағымдағы аккаунт профилі' },
     file: 'Экспорт файлы', button: 'Профильге біріктіру', choose: 'Алдымен экспорт файлын таңдаңыз.',
@@ -29,6 +30,7 @@ const COPY = {
   ru: {
     title: 'Восстановить локальные учебные данные',
     intro: 'Выберите ранее скачанный JSON-файл LEGAL CASE. Ответы, избранное и заметки объединятся с выбранным профилем, а для прогресса Академии можно выбрать отдельный профиль. Существующие ответы и заметки сохранятся. В файле нет ИИН, он не отправляется на сервер. Заметки могут содержать личные сведения.',
+    transferNote: 'Импорт объединяет файл с выбранным профилем только на этом устройстве. Чтобы позже передать ответы по кейсам в облако, войдите в аккаунт, сравните прогресс и отдельно подтвердите перенос. Избранное и заметки останутся на устройстве.',
     targetLabel: 'Профиль-получатель', target: { guest: 'Гостевой профиль', profile: 'Текущий локальный профиль', demo: 'Демо-сеанс' },
     academyLabel: 'Профиль прогресса Академии', academyTarget: { same: 'Тот же профиль, что и для кейсов', cloud: 'Профиль текущего аккаунта на этом устройстве' },
     file: 'Файл экспорта', button: 'Объединить с профилем', choose: 'Сначала выберите файл экспорта.',
@@ -39,6 +41,7 @@ const COPY = {
   en: {
     title: 'Restore local learning data',
     intro: 'Choose a LEGAL CASE JSON file you downloaded earlier. Case answers, bookmarks, and notes merge into the profile you select; Academy progress can use a separate profile. Existing answers and notes are kept. The file contains no IIN and is never uploaded. Notes may contain personal information.',
+    transferNote: 'Import merges the file into the selected profile on this device only. To save case answers to the cloud later, sign in, compare progress, and confirm that transfer separately. Bookmarks and notes stay on this device.',
     targetLabel: 'Destination profile', target: { guest: 'Guest profile', profile: 'Current local profile', demo: 'Demo session' },
     academyLabel: 'Academy progress profile', academyTarget: { same: 'Same as the case profile', cloud: 'Current account profile on this device' },
     file: 'Export file', button: 'Merge into profile', choose: 'Choose an export file first.',
@@ -202,6 +205,7 @@ function initializeUi() {
     const selectedAcademyTarget = academyTarget.value || 'same';
     section.querySelector('[data-local-import-title]').textContent = copy.title;
     section.querySelector('[data-local-import-intro]').textContent = copy.intro;
+    section.querySelector('[data-local-import-transfer-note]').textContent = copy.transferNote;
     section.querySelector('[data-local-import-target-label]').textContent = copy.targetLabel;
     section.querySelector('[data-local-import-academy-label]').textContent = copy.academyLabel;
     section.querySelector('[data-local-import-file-label]').textContent = copy.file;

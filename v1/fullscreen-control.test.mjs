@@ -8,11 +8,13 @@ test('shared settings do not expose or invoke full-screen mode', () => {
   const script = read('visual.js');
   const styles = read('visual.css');
   const worker = read('sw.js');
+  const casePage = read('cases.html');
 
   assert.doesNotMatch(script, /fullscreen|полноэкранный режим|толық экран режимі/i);
   assert.doesNotMatch(styles, /\.lc-fullscreen-/);
+  assert.doesNotMatch(casePage, /cleanFull|requestFullscreen|exitFullscreen|Toggle full screen/i);
   assert.match(worker, /visual\.css\?v=global-redesign-12/);
-  assert.match(worker, /legal-case-learning-shell-v171/);
+  assert.match(worker, /legal-case-learning-shell-v173/);
 });
 
 test('all shared public settings assets use the current cache versions', () => {

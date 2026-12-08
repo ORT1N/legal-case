@@ -1,5 +1,9 @@
 ## Current verified release and remaining delivery limits — 8 December 2026
 
+### Упрощение интерфейса и защиты локального импорта — подготовлено локально
+
+В каталоге кейсов убраны оставшиеся кнопки темы и полноэкранного режима рядом с фильтрами; общая шестерёнка сохраняет переключение темы. Общий интерфейс уже фиксирует золотой акцент и не показывает выбор цвета или карточку обновлений. Локальный импорт дополнен пояснением на KZ/RU/EN: файл объединяется только с данными на этом устройстве; облачный перенос ответов требует отдельного входа и подтверждения, а заметки и закладки остаются локальными. PWA shell обновлён до v173 для обновления старого кэша. Проверка `node --test v1/*.test.mjs` — **491/491**, `git diff --check` пройден. Публикация и проверка Pages для этого изменения ещё не выполнены; данные пользователей и Supabase не менялись.
+
 ### Revalidation of the live app and replacement candidate — 8 December 2026
 
 The current root app passes **491/491** tests. The `v1-next` candidate generator reports all **150 cases unchanged**; candidate tests pass **55/55**, TypeScript checking succeeds, the production build exports **166 pages**, and the static-export verifier confirms **10 required files** plus GitHub Pages base-path references. This validates the candidate artifact, not production readiness. The live browser reports revision `4873c1ac9b5b1e66ea4753ba2c67d8123e063017`, matching Pages `build-info.json`; the earlier `a618066` footer came from a pre-existing stale tab, while a fresh tab loaded the current release. No test accounts or learning records were created.
