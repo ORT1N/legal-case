@@ -4,7 +4,7 @@ import {
   LOCAL_LEARNING_DATA_KEY, buildLocalLearningExport, mergeLegacyLearningExport,
   LEGACY_GUEST_ACADEMY_KEY, LEGACY_GUEST_BOOKMARKS_KEY, LEGACY_GUEST_PROGRESS_KEY,
   migrateLegacyGuestData, parseLegacyLearningExport, readLocalLearningData, readLocalPosition,
-  toggleLocalBookmark, writeLocalCaseDraft, writeLocalPosition,
+  toggleLocalBookmark, writeLocalCaseDraft, writeLocalPosition, writeLocalReview, dueLocalReviews,
 } from '../lib/local-learning-data.mjs';
 
 const options = {'lc-1': 3, 'lc-2': 4, 'lc-3': 2};
@@ -83,6 +83,33 @@ test('local answers, bookmarks, and notes round-trip through the LEGAL CASE expo
   assert.equal(readLocalPosition(restored, 'exam', 'practice-questions-v1', 10, options), 4);
   assert.deepEqual(readLocalLearningData(restored, options).bookmarks, ['lc-2']);
   assert.equal(readLocalLearningData(restored, options).caseDrafts['lc-2'], 'Local note');
+});
+
+test('review schedule is validated, scoped per account, and included in local export and restore', () => {
+  const store = storage();
+  assert.equal(writeLocalReview(store, 'lc-1', 0, 1000, options, 'account-a'), true);
+  assert.equal(writeLocalReview(store, 'lc-2', 3, 1000, options, 'account-b'), true);
+  assert.deepEqual(dueLocalReviews(store, 601000, options, 'account-a'), ['lc-1']);
+  assert.deepEqual(dueLocalReviews(store, 601000, options, 'account-b'), []);
+  assert.equal(writeLocalReview(store, 'unknown', 2, 1000, options), false);
+  assert.equal(writeLocalReview(store, 'lc-1', 4, 1000, options), false);
+  const exported = buildLocalLearningExport(store, options, '2026-12-08T12:00:00Z', 'account-a');
+  assert.deepEqual({...exported.learning.reviewSchedule}, {'lc-1': {reviewedAt: 1000, dueAt: 601000, rating: 0}});
+  const restored = storage();
+  const imported = parseLegacyLearningExport(JSON.stringify(exported), options);
+  mergeLegacyLearningExport(restored, imported, options, 'account-a');
+  assert.deepEqual(dueLocalReviews(restored, 601000, options, 'account-a'), ['lc-1']);
+  assert.deepEqual(dueLocalReviews(restored, 601000, options, 'guest'), []);
+});
+
+test('review import discards unknown cases and invalid dates or ratings', () => {
+  const imported = parseLegacyLearningExport(oldExport({reviewSchedule: {
+    'lc-1': {reviewedAt: 500, dueAt: 400, rating: 1},
+    'lc-2': {reviewedAt: 100, dueAt: 200, rating: 8},
+    unknown: {reviewedAt: 100, dueAt: 200, rating: 1},
+    'lc-3': {reviewedAt: 100, dueAt: 200, rating: 2},
+  }}), options);
+  assert.deepEqual({...imported.reviewSchedule}, {'lc-3': {reviewedAt: 100, dueAt: 200, rating: 2}});
 });
 
 test('rejects invalid, oversized, and unsupported exports without changing stored data', () => {

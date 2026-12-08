@@ -29,6 +29,10 @@ test('study page uses published localized cases instead of synthetic demonstrati
   assert.match(page,/lesson\.explanation\[locale\]/);
   assert.match(page,/lesson\.law\[locale\]/);
   assert.match(page,/href=\{'\/cases\/' \+ lesson\.id\}/);
+  assert.match(page,/writeLocalReview/);
+  assert.match(page,/dueLocalReviews/);
+  assert.match(page,/rating\.map/);
+  assert.match(page,/hasConfirmedEmail/);
   assert.doesNotMatch(page,/Technical demonstration|pathProgress\(\['a', 'b'\]|A → A|libraryItems\(\[\]\)|reviewQueue\(\[/);
 });
 test('published dictionary terms can be found in all three languages', async () => {

@@ -1,4 +1,5 @@
 import catalog from '../app/cases/case-catalog.generated.json' with {type: 'json'};
+import {nextReview} from './study-tools.mjs';
 
 export const LOCAL_LEARNING_DATA_KEY = 'legal-case-v1-local-learning-data-v1';
 export const LEGACY_GUEST_PROGRESS_KEY = 'lc_guest_progress_v4_competition5';
@@ -131,6 +132,20 @@ function normalizePositions(input) {
   return positions;
 }
 
+function normalizeReviewSchedule(input, options) {
+  const schedule = dict();
+  const maxDate = 253402300799999;
+  for (const [caseId, raw] of Object.entries(record(input)).slice(0, MAX_CASES)) {
+    if (!options[caseId]) continue;
+    const entry = record(raw);
+    if (!Number.isSafeInteger(entry.reviewedAt) || entry.reviewedAt < 0 || entry.reviewedAt > maxDate
+      || !Number.isSafeInteger(entry.dueAt) || entry.dueAt < entry.reviewedAt || entry.dueAt > maxDate
+      || !Number.isInteger(entry.rating) || entry.rating < 0 || entry.rating > 3) continue;
+    schedule[caseId] = {reviewedAt: entry.reviewedAt, dueAt: entry.dueAt, rating: entry.rating};
+  }
+  return schedule;
+}
+
 function parseStore(raw, options) {
   let source = {};
   try { source = record(JSON.parse(raw || '{}')); } catch {}
@@ -144,6 +159,7 @@ function parseStore(raw, options) {
     academy,
     academyAnswers: {...flattenAcademyAnswers(academy), ...normalizeAnswers(source.academyAnswers, options)},
     positions: normalizePositions(source.positions),
+    reviewSchedule: normalizeReviewSchedule(source.reviewSchedule, options),
   };
 }
 
@@ -167,6 +183,7 @@ export function parseLegacyLearningExport(text, caseOptions = DEFAULT_CASE_OPTIO
     academy,
     academyAnswers: flattenAcademyAnswers(academy),
     positions: normalizePositions(learning.positions),
+    reviewSchedule: normalizeReviewSchedule(learning.reviewSchedule, options),
   };
 }
 
@@ -212,6 +229,7 @@ export function mergeLegacyLearningExport(storage, imported, caseOptions = DEFAU
     academy: mergeAcademy(current.academy, imported.academy, options),
     academyAnswers: {...imported.academyAnswers, ...current.academyAnswers},
     positions: {...imported.positions, ...current.positions},
+    reviewSchedule: {...imported.reviewSchedule, ...current.reviewSchedule},
   };
   storage.setItem(key, JSON.stringify(next));
   notifyLocalDataUpdate();
@@ -310,6 +328,28 @@ export function writeLocalPosition(storage, module, item, position, maximum, cas
   return true;
 }
 
+export function writeLocalReview(storage, caseId, rating, reviewedAt = Date.now(), caseOptions = DEFAULT_CASE_OPTIONS, scope = 'guest') {
+  const options = caseOptionsMap(caseOptions);
+  const key = scopedStorageKey(scope);
+  if (!storage || !key || !options[caseId] || !Number.isInteger(rating) || rating < 0 || rating > 3
+    || !Number.isSafeInteger(reviewedAt) || reviewedAt < 0) return false;
+  const dueAt = nextReview(reviewedAt, rating);
+  if (dueAt === null) return false;
+  const data = readLocalLearningData(storage, options, scope);
+  data.reviewSchedule[caseId] = {reviewedAt, dueAt, rating};
+  storage.setItem(key, JSON.stringify(data));
+  notifyLocalDataUpdate();
+  return true;
+}
+
+export function dueLocalReviews(storage, now = Date.now(), caseOptions = DEFAULT_CASE_OPTIONS, scope = 'guest') {
+  if (!Number.isSafeInteger(now) || now < 0) return [];
+  const data = readLocalLearningData(storage, caseOptions, scope);
+  return Object.entries(data.reviewSchedule)
+    .filter(([, entry]) => entry.dueAt <= now)
+    .map(([caseId]) => caseId);
+}
+
 export function toggleLocalBookmark(storage, caseId, caseOptions = DEFAULT_CASE_OPTIONS, scope = 'guest') {
   const options = caseOptionsMap(caseOptions);
   const key = scopedStorageKey(scope);
@@ -353,6 +393,7 @@ export function buildLocalLearningExport(storage, caseOptions = DEFAULT_CASE_OPT
       caseDrafts: Object.entries(data.caseDrafts).map(([caseId, text]) => ({caseId, text})),
       academy: data.academy,
       positions: data.positions,
+      reviewSchedule: data.reviewSchedule,
     },
   };
 }
