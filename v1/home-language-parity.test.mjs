@@ -57,7 +57,7 @@ test('home learning cards respect the intended responsive columns after the shar
   const pages = [read('index.html'), read('en.html')];
   const css = read('ed-home.css');
   for (const html of pages) {
-    assert.ok(html.indexOf('global-design.css?v=phase11') < html.indexOf('ed-home.css?v=home-24-redesign-1'));
+    assert.ok(html.indexOf('global-design.css?v=phase12') < html.indexOf('ed-home.css?v=home-24-redesign-1'));
   }
   assert.match(css, /\.ed-home \.ed-modules \{ display: grid; grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
   assert.match(css, /@media \(max-width: 620px\)[\s\S]*?\.ed-home \.ed-modules \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);

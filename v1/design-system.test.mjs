@@ -28,8 +28,9 @@ test('shared design system provides three accessible accent palettes', () => {
     assert.ok(contrastRatio(foreground, background) >= 4.5, `${foreground} on ${background} must meet WCAG AA`);
     assert.ok(css.includes(foreground), `${foreground} must be part of the shared palette`);
   }
-  assert.match(css, /family=Inter/);
-  assert.match(css, /family=Noto\+Serif/);
+  const typography = read('typography-fonts.css');
+  assert.match(typography, /font-family: 'Inter'/);
+  assert.match(typography, /font-family: 'Noto Serif'/);
   assert.match(css, /--accent-action-ink/);
 });
 
@@ -153,7 +154,7 @@ test('all redesigned public pages load the shared preference controls', () => {
 
   for (const page of pages) {
     assert.match(read(page), /design-controls\.js\?v=2/, `${page} must load the design controls`);
-    assert.match(read(page), /global-design\.css\?v=phase(?:9|10|11)/, `${page} must load current shared design tokens`);
+    assert.match(read(page), /global-design\.css\?v=phase12/, `${page} must load current shared design tokens`);
     assert.match(read(page), /href="favicon\.svg"/, `${page} must use the shared favicon`);
   }
   assert.match(read('favicon.svg'), /viewBox="0 0 64 64"/);
