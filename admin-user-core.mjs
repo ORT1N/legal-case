@@ -2,6 +2,24 @@ const ACCOUNT_ID_PATTERN = /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]
 const ACCOUNT_FIELDS = Object.freeze(['id', 'created_at', 'email_confirmed', 'restricted']);
 const MAX_ACCOUNT_PAGE_SIZE = 25;
 const ACCOUNT_FILTERS = new Set(['all', 'confirmed', 'unconfirmed', 'restricted', 'unrestricted']);
+export const TRAINING_ACCOUNT_COUNT = 100;
+
+export function createTrainingAccountPage(page, now = Date.UTC(2026, 11, 1)) {
+  if (!Number.isSafeInteger(page) || page < 1 || page > TRAINING_ACCOUNT_COUNT / MAX_ACCOUNT_PAGE_SIZE
+    || !Number.isFinite(now)) throw new TypeError('Invalid training account page');
+  const first = (page - 1) * MAX_ACCOUNT_PAGE_SIZE;
+  const end = Math.min(first + MAX_ACCOUNT_PAGE_SIZE, TRAINING_ACCOUNT_COUNT);
+  const accounts = [];
+  for (let index = first; index < end; index += 1) {
+    accounts.push({
+      id: `00000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`,
+      created_at: new Date(now - index * 86_400_000).toISOString(),
+      email_confirmed: index % 2 === 0,
+      restricted: index % 10 === 0
+    });
+  }
+  return { accounts, has_next: end < TRAINING_ACCOUNT_COUNT };
+}
 
 export function normalizeAccountId(value) {
   const id = typeof value === 'string' ? value.trim() : '';

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { filterAdminAccounts, normalizeAccountId, normalizeAdminAccount, normalizeAdminAccountPage } from '../admin-user-core.mjs';
+import { createTrainingAccountPage, filterAdminAccounts, normalizeAccountId, normalizeAdminAccount, normalizeAdminAccountPage, TRAINING_ACCOUNT_COUNT } from '../admin-user-core.mjs';
 import { ACCOUNT_PAGE_SIZE, projectAdminAccountPage } from '../supabase/functions/user-management/core.mjs';
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -55,6 +55,41 @@ test('account directory filters only a loaded page by UUID and approved status f
   assert.deepEqual(filterAdminAccounts(accounts, 'unrestricted').map(account => account.id), [accounts[0].id]);
   assert.throws(() => filterAdminAccounts(accounts, 'invalid'), /Invalid account filter/);
   assert.throws(() => filterAdminAccounts(accounts, 'all', 'x'.repeat(37)), /Invalid account filter/);
+});
+
+test('USER MANAGEMENT training mode produces exactly 100 synthetic accounts across four local pages', () => {
+  const pages = [1, 2, 3, 4].map(page => normalizeAdminAccountPage(createTrainingAccountPage(page)));
+  const accounts = pages.flatMap(page => page.accounts);
+  assert.equal(TRAINING_ACCOUNT_COUNT, 100);
+  assert.equal(accounts.length, 100);
+  assert.equal(new Set(accounts.map(account => account.id)).size, 100);
+  assert.deepEqual(pages.map(page => page.accounts.length), [25, 25, 25, 25]);
+  assert.deepEqual(pages.map(page => page.hasNext), [true, true, true, false]);
+  assert.equal(accounts.filter(account => account.emailConfirmed).length, 50);
+  assert.equal(accounts.filter(account => account.restricted).length, 10);
+  assert.throws(() => createTrainingAccountPage(0), /Invalid training account page/);
+  assert.throws(() => createTrainingAccountPage(5), /Invalid training account page/);
+});
+
+test('training mode is localized, clearly synthetic, and uses local fixtures instead of Auth APIs', () => {
+  const html = read('admin.html');
+  const app = read('admin.js');
+  assert.match(html, /id="userDirectoryTraining"[^>]*data-copy="userDirectoryTraining"/);
+  assert.match(html, /id="userDirectoryTrainingBanner"[^>]*hidden[^>]*data-copy="userDirectoryTrainingBanner"/);
+  for (const locale of ['kk', 'ru', 'en']) {
+    const source = app.slice(app.indexOf(`Object.assign(copy.${locale}, { userDirectoryTraining:`));
+    assert.match(source, /userDirectoryTrainingExit:/);
+    assert.match(source, /userDirectorySampleLoaded:/);
+  }
+  const lookup = app.slice(app.indexOf('async function loadUserManagement'), app.indexOf('function renderUserDirectory'));
+  assert.ok(lookup.indexOf('if (userDirectoryTrainingMode)') < lookup.indexOf("client.functions.invoke('user-management'"));
+  const directory = app.slice(app.indexOf('async function loadUserDirectory'), app.indexOf('function closeRoleCatalog'));
+  assert.match(directory, /createTrainingAccountPage\(page\)/);
+  assert.match(directory, /userDirectoryRequestId/);
+  assert.match(directory, /if \(trainingMode\)/);
+  assert.match(app, /userDirectoryTrainingMode = false/);
+  assert.match(app, /byId\('userDirectoryTraining'\)\.addEventListener\('click', toggleUserDirectoryTraining\)/);
+  assert.match(html, /user-directory-training=1/);
 });
 
 test('Edge Function projects account pages without email, phone, or metadata', () => {

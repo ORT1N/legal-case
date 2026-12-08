@@ -258,6 +258,9 @@
   Object.assign(copy.kk, { userDirectorySearchPlaceholder:'00000000-0000-0000-0000-000000000000' });
   Object.assign(copy.ru, { userDirectorySearchPlaceholder:'00000000-0000-0000-0000-000000000000' });
   Object.assign(copy.en, { userDirectorySearchPlaceholder:'00000000-0000-0000-0000-000000000000' });
+  Object.assign(copy.kk, { userDirectoryTraining:'Оқу режимі · 100 аккаунт',userDirectoryTrainingExit:'Оқудан шығу',userDirectoryTrainingBanner:'Оқу режимі: 100 синтетикалық аккаунт тек осы бетте жасалды. Supabase Auth шақырылмайды; нақты аккаунттар оқылмайды және өзгертілмейді.',userDirectorySampleLoaded:'Оқу үлгісі жүктелді' });
+  Object.assign(copy.ru, { userDirectoryTraining:'Учебный режим · 100 аккаунтов',userDirectoryTrainingExit:'Выйти из режима',userDirectoryTrainingBanner:'Учебный режим: 100 синтетических аккаунтов созданы только в этой странице. Supabase Auth не вызывается; реальные аккаунты не читаются и не изменяются.',userDirectorySampleLoaded:'Загружен учебный набор' });
+  Object.assign(copy.en, { userDirectoryTraining:'Training mode · 100 accounts',userDirectoryTrainingExit:'Exit training mode',userDirectoryTrainingBanner:'Training mode: 100 synthetic accounts exist only in this page. Supabase Auth is not called; real accounts are not read or changed.',userDirectorySampleLoaded:'Training sample loaded' });
   function t(key) { return statusCopy[lang]?.[key] || copy[lang][key] || copy.ru[key] || key; }
   function createAdminIcon(name, size = 20) {
     const icons = window.LEGAL_CASE_ICONS;
@@ -2381,6 +2384,14 @@
   }
   function closeUserManagement() {
     byId('userManagementPanel').hidden = true;
+    if (userDirectoryTrainingMode) {
+      userDirectoryTrainingMode = false;
+      byId('userDirectoryTraining').dataset.copy = 'userDirectoryTraining';
+      byId('userDirectoryTrainingBanner').hidden = true;
+      byId('loadUserDirectory').disabled = false;
+      clearUserDirectory();
+      renderLanguage();
+    }
     byId('moduleGroups').hidden = false;
     byId('moduleNotice').hidden = false;
     (userManagementBackFocus?.isConnected ? userManagementBackFocus : byId('refreshModules')).focus();
@@ -2556,18 +2567,36 @@
   }
   async function loadUserManagement(event) {
     event?.preventDefault();
+    const requestId = ++userManagementRequestId;
+    const trainingMode = userDirectoryTrainingMode;
     byId('userManagementStatus').textContent = t('userManagementLoading');
     const results = byId('userManagementResult');
     results.replaceChildren();
     results.hidden = true;
     try {
       const { normalizeAccountId, normalizeAdminAccount } = await import('./admin-user-core.mjs');
+      if (requestId !== userManagementRequestId) return;
       const accountId = normalizeAccountId(byId('userLookupId').value);
       if (!accountId) {
         byId('userManagementStatus').textContent = t('userManagementInvalid');
         return;
       }
+      if (trainingMode) {
+        const { createTrainingAccountPage, normalizeAdminAccount } = await import('./admin-user-core.mjs');
+        const sample = [];
+        for (let page = 1; page <= 4; page += 1) sample.push(...createTrainingAccountPage(page).accounts);
+        if (requestId !== userManagementRequestId) return;
+        const account = sample.find(item => item.id === accountId);
+        if (!account) {
+          byId('userManagementStatus').textContent = t('userManagementNotFound');
+          return;
+        }
+        renderUserManagement(normalizeAdminAccount(account));
+        byId('userManagementStatus').textContent = t('userDirectorySampleLoaded');
+        return;
+      }
       const { data, error } = await client.functions.invoke('user-management', { body:{ action:'lookup', accountId } });
+      if (requestId !== userManagementRequestId) return;
       if (error || data?.error === 'forbidden') throw new Error('permission');
       if (data?.error === 'not_found') {
         byId('userManagementStatus').textContent = t('userManagementNotFound');
@@ -2577,6 +2606,7 @@
       renderUserManagement(normalizeAdminAccount(data.account));
       byId('userManagementStatus').textContent = t('userManagementReady');
     } catch {
+      if (requestId !== userManagementRequestId) return;
       byId('userManagementStatus').textContent = t('userManagementUnavailable');
     }
   }
@@ -2619,9 +2649,41 @@
     list.hidden = false;
     byId('userDirectoryPrevious').disabled = userDirectoryPage <= 1;
     byId('userDirectoryNext').disabled = !userDirectoryHasNext;
-    byId('userDirectoryStatus').textContent = `${t('userDirectoryLoaded')} · ${t('userDirectoryPage')} ${number(userDirectoryPage)} · ${number(accounts.length)}`;
+    byId('userDirectoryStatus').textContent = `${t(userDirectoryTrainingMode ? 'userDirectorySampleLoaded' : 'userDirectoryLoaded')} · ${t('userDirectoryPage')} ${number(userDirectoryPage)} · ${number(accounts.length)}`;
+  }
+  function clearUserDirectory() {
+    userDirectoryRequestId += 1;
+    userManagementRequestId += 1;
+    userDirectoryPage = 1;
+    userDirectoryHasNext = false;
+    userDirectoryAccounts = [];
+    userDirectoryLoaded = false;
+    byId('userDirectorySearch').value = '';
+    byId('userDirectorySearch').disabled = true;
+    byId('userDirectoryFilter').value = 'all';
+    byId('userDirectoryFilter').disabled = true;
+    byId('userDirectoryPrevious').disabled = true;
+    byId('userDirectoryNext').disabled = true;
+    byId('userDirectoryResult').replaceChildren();
+    byId('userDirectoryResult').hidden = true;
+    byId('userManagementResult').replaceChildren();
+    byId('userManagementResult').hidden = true;
+    byId('userManagementStatus').textContent = '';
+    byId('userDirectoryStatus').textContent = '';
+  }
+  function toggleUserDirectoryTraining() {
+    if (!activeModules.some(module => module.slug === 'user-management')) return;
+    clearUserDirectory();
+    userDirectoryTrainingMode = !userDirectoryTrainingMode;
+    byId('userDirectoryTraining').dataset.copy = userDirectoryTrainingMode ? 'userDirectoryTrainingExit' : 'userDirectoryTraining';
+    byId('userDirectoryTrainingBanner').hidden = !userDirectoryTrainingMode;
+    byId('loadUserDirectory').disabled = userDirectoryTrainingMode;
+    renderLanguage();
+    if (userDirectoryTrainingMode) void loadUserDirectory(1);
   }
   async function loadUserDirectory(page = 1) {
+    const requestId = ++userDirectoryRequestId;
+    const trainingMode = userDirectoryTrainingMode;
     byId('userDirectoryStatus').textContent = t('userDirectoryLoading');
     byId('loadUserDirectory').disabled = true;
     byId('userDirectorySearch').disabled = true;
@@ -2629,10 +2691,16 @@
     byId('userDirectoryPrevious').disabled = true;
     byId('userDirectoryNext').disabled = true;
     try {
-      const { normalizeAdminAccountPage, filterAdminAccounts } = await import('./admin-user-core.mjs');
-      const { data, error } = await client.functions.invoke('user-management', { body:{ action:'list', page } });
-      if (error || data?.error === 'forbidden' || !data) throw new Error('permission');
-      const result = normalizeAdminAccountPage(data);
+      const { normalizeAdminAccountPage, filterAdminAccounts, createTrainingAccountPage } = await import('./admin-user-core.mjs');
+      let result;
+      if (trainingMode) {
+        result = normalizeAdminAccountPage(createTrainingAccountPage(page));
+      } else {
+        const { data, error } = await client.functions.invoke('user-management', { body:{ action:'list', page } });
+        if (error || data?.error === 'forbidden' || !data) throw new Error('permission');
+        result = normalizeAdminAccountPage(data);
+      }
+      if (requestId !== userDirectoryRequestId) return;
       filterUserAccounts = filterAdminAccounts;
       userDirectoryPage = page;
       userDirectoryHasNext = result.hasNext;
@@ -2642,6 +2710,7 @@
       byId('userDirectoryFilter').disabled = false;
       renderUserDirectory();
     } catch {
+      if (requestId !== userDirectoryRequestId) return;
       userDirectoryLoaded = false;
       userDirectoryAccounts = [];
       userDirectoryHasNext = false;
@@ -2651,7 +2720,7 @@
       byId('userDirectoryResult').hidden = true;
       byId('userDirectoryStatus').textContent = t('userManagementUnavailable');
     } finally {
-      byId('loadUserDirectory').disabled = false;
+      if (requestId === userDirectoryRequestId) byId('loadUserDirectory').disabled = userDirectoryTrainingMode;
     }
   }
   function closeRoleCatalog() {
@@ -2906,6 +2975,9 @@
   let userDirectoryHasNext = false;
   let userDirectoryAccounts = [];
   let userDirectoryLoaded = false;
+  let userDirectoryTrainingMode = false;
+  let userDirectoryRequestId = 0;
+  let userManagementRequestId = 0;
   let filterUserAccounts = null;
   let securityReviewBackFocus = null;
   let summarizeSecurityReview = null;
@@ -4878,6 +4950,7 @@
     byId('mediaLibrarySearch').addEventListener('input', renderMediaLibraryCatalog);
     byId('closeRoleCatalog').addEventListener('click', closeRoleCatalog);
     byId('closeUserManagement').addEventListener('click', closeUserManagement);
+    byId('userDirectoryTraining').addEventListener('click', toggleUserDirectoryTraining);
     byId('closeSessionControl').addEventListener('click', closeSessionControl);
     byId('sessionControlAction').addEventListener('click', requestOtherSessionRevocation);
     byId('closeSupportCenter').addEventListener('click', closeSupportCenter);

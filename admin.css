@@ -232,7 +232,8 @@ input::placeholder { color: var(--placeholder); }
 .user-management-toolbar input { width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--input-bg); color: var(--ink); font: inherit; font-variant-numeric: tabular-nums; }
 .user-account-result { display: grid; grid-template-columns: minmax(150px, .45fr) minmax(0, 1fr); gap: 8px 16px; }
 .user-account-result > span { overflow-wrap: anywhere; }
-.user-directory-toolbar { display: grid; grid-template-columns: auto minmax(180px, 1fr) minmax(170px, .7fr) auto auto; align-items: end; gap: 10px; margin: 16px 0 10px; }
+.user-directory-toolbar { display: grid; grid-template-columns: auto auto minmax(180px, 1fr) minmax(170px, .7fr) auto auto; align-items: end; gap: 10px; margin: 16px 0 10px; }
+.user-directory-training-note { padding: 12px 14px; border: 1px solid var(--accent); border-radius: 10px; background: var(--inset-bg); color: var(--ink); line-height: 1.5; overflow-wrap: anywhere; }
 .user-directory-toolbar > div { display: grid; gap: 6px; min-width: 0; }
 .user-directory-toolbar input,.user-directory-toolbar select { width: 100%; min-width: 0; min-height: 44px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--input-bg); color: var(--ink); font: inherit; }
 .user-directory-account { grid-template-columns: minmax(180px, .65fr) minmax(0, 1fr) auto; align-items: center; }
