@@ -1,6 +1,6 @@
-### Candidate exam vertical slice — local, not yet published (8 December 2026)
+### Candidate exam vertical slice — published preview (8 December 2026)
 
-The isolated v1-next Exam route no longer presents an abstract three-symbol technical test. It now builds a timed, ten-question practice round from ten distinct legal areas in the published case catalog, with KZ/RU/EN text, question navigation, in-tab answers, partial scoring, and a post-round explanation/source review. The UI states that this result is not official; answers are not sent to Supabase. Tests pass **66/66**, TypeScript checking passes, and the candidate export verifier passes for **193 HTML pages, 3,573 same-origin references, and 702 offline assets**. Official/server-authoritative assessment and content/editorial verification remain open; this update is not yet published.
+The isolated v1-next Exam route no longer presents an abstract three-symbol technical test. It now builds a timed, ten-question practice round from ten distinct legal areas in the published case catalog, with KZ/RU/EN text, question navigation, in-tab answers, partial scoring, and a post-round explanation/source review. The UI states that this result is not official; answers are not sent to Supabase. Source commit `371ab3f77d273c734c0366026e3db1730935e6ba` passes **66/66** tests and TypeScript; the generated preview passes static verification for **193 HTML pages, 3,573 same-origin references, and 702 offline assets**. Official/server-authoritative assessment and content/editorial verification remain open.
 
 ### Two-account learner-data isolation and active-ban verification — STAGING, 8 December 2026
 
