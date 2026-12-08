@@ -33,6 +33,6 @@ test('Academy locale updates preserve the shared navigation SVG instead of repla
   assert.match(academy, /function setUiLabel\(el,value\)\{const icon=el\.querySelector\('svg\.lc-nav-icon'\);if\(icon\)el\.replaceChildren\(icon,document\.createTextNode\(value\)\);else el\.textContent=value\}/);
   assert.match(academy, /document\.querySelectorAll\('\[data-ui\]'\)\.forEach\(el=>setUiLabel\(el,t\(el\.dataset\.ui\)\)\)/);
   assert.match(page, /academy-preview-v1\.5\.3\.mjs\?v=v1\.5\.4/);
-  assert.match(worker, /legal-case-learning-shell-v180/);
+  assert.match(worker, /legal-case-learning-shell-v181/);
   assert.match(worker, /academy-preview-v1\.5\.3\.mjs\?v=v1\.5\.4/);
 });

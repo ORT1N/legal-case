@@ -61,8 +61,8 @@ test('settings lock the dark and gold appearance and keep administrator access',
 test('settings cache bust removes stale accent, fullscreen, and update controls', () => {
   for (const page of ['index.html', 'en.html', 'cases.html', 'academy-preview.html']) {
     const html = read(page);
-    assert.match(html, /visual\.js\?v=design-system-16/, `${page} should fetch the fixed gold settings`);
-    assert.match(html, /design-controls\.js\?v=5/, `${page} should fetch current settings controls`);
+    assert.match(html, /visual\.js\?v=design-system-17/, `${page} should fetch the fixed gold settings`);
+    assert.match(html, /design-controls\.js\?v=6/, `${page} should fetch current settings controls`);
   }
   const visual = read('visual.js');
   assert.match(visual, /querySelectorAll\('\.site-theme-toggle'\)\.forEach\(\(button\)=>button\.remove\(\)\)/);
