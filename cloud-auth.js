@@ -9,7 +9,7 @@
       modes: 'Аккаунтқа кіру немесе тіркелу', resend: 'Растау хатын қайта жіберу', forgotPassword: 'Құпиясөзді ұмыттыңыз ба?',
       recoveryTitle: 'Жаңа құпиясөз', recoveryIntro: 'Жаңа құпиясөзді екі рет енгізіңіз.', newPassword: 'Жаңа құпиясөз', confirmPassword: 'Жаңа құпиясөзді қайталаңыз', savePassword: 'Құпиясөзді сақтау',
       recoveryRequested: 'Егер бұл мекенжай аккаунтқа тіркелген болса, құпиясөзді қалпына келтіру сілтемесі жіберіледі. Поштаңызды тексеріңіз.', recoveryReady: 'Құпиясөзді өзгерту үшін жаңа құпиясөзді енгізіңіз.', passwordMismatch: 'Енгізілген құпиясөздер сәйкес келмейді.', passwordUpdated: 'Құпиясөз жаңартылды.',
-      signedIn: 'Аккаунтқа кірдіңіз', trainer: 'Тренажерге өту', logout: 'Шығу', adminPanel: 'Әкімші панеліне кіру',
+      signedIn: 'Аккаунтқа кірдіңіз', accountUidTitle: 'Аккаунт ID · UUID', accountUidIntro: 'Бұл UID әкімшіге сіздің аккаунтыңызды табуға көмектеседі. Бұл құпиясөз емес және аккаунтқа қолжетімділік бермейді.', copyAccountUid: 'UID көшіру', accountUidCopied: 'UID көшірілді.', accountUidCopyFailed: 'Көшіру мүмкін болмады. ID-ді қолмен таңдаңыз.', trainer: 'Тренажерге өту', logout: 'Шығу', adminPanel: 'Әкімші панеліне кіру',
       loading: 'Байланыс орнатылуда…', working: 'Сұрау жіберілуде…',
       checkMail: 'Тіркелуді аяқтау үшін поштаңызды тексеріп, хаттағы растау сілтемесін ашыңыз.',
       confirmed: 'Поштаңыз расталды.', signedOut: 'Аккаунттан шықтыңыз.',
@@ -79,7 +79,7 @@
       modes: 'Вход или регистрация', resend: 'Отправить письмо подтверждения ещё раз', forgotPassword: 'Забыли пароль?',
       recoveryTitle: 'Новый пароль', recoveryIntro: 'Введите новый пароль дважды.', newPassword: 'Новый пароль', confirmPassword: 'Повторите новый пароль', savePassword: 'Сохранить пароль',
       recoveryRequested: 'Если аккаунт с таким адресом существует, мы отправим ссылку для восстановления пароля. Проверьте почту.', recoveryReady: 'Введите новый пароль, чтобы завершить восстановление.', passwordMismatch: 'Пароли не совпадают.', passwordUpdated: 'Пароль обновлён.',
-      signedIn: 'Вы вошли в аккаунт', trainer: 'Перейти в тренажёр', logout: 'Выйти', adminPanel: 'Вход в панель администратора',
+      signedIn: 'Вы вошли в аккаунт', accountUidTitle: 'ID аккаунта · UUID', accountUidIntro: 'UID поможет администратору найти именно ваш аккаунт. Это не пароль и не даёт доступ к аккаунту.', copyAccountUid: 'Скопировать UID', accountUidCopied: 'UID скопирован.', accountUidCopyFailed: 'Не удалось скопировать. Выделите ID вручную.', trainer: 'Перейти в тренажёр', logout: 'Выйти', adminPanel: 'Вход в панель администратора',
       loading: 'Подключение…', working: 'Отправляем запрос…',
       checkMail: 'Для завершения регистрации проверьте почту и откройте ссылку подтверждения в письме.',
       confirmed: 'Почта подтверждена.', signedOut: 'Вы вышли из аккаунта.',
@@ -149,7 +149,7 @@
       modes: 'Sign in or create an account', resend: 'Resend confirmation email', forgotPassword: 'Forgot your password?',
       recoveryTitle: 'New password', recoveryIntro: 'Enter your new password twice.', newPassword: 'New password', confirmPassword: 'Confirm new password', savePassword: 'Save password',
       recoveryRequested: 'If an account exists for this address, we will send a password recovery link. Check your email.', recoveryReady: 'Enter a new password to finish recovery.', passwordMismatch: 'The passwords do not match.', passwordUpdated: 'Your password has been updated.',
-      signedIn: 'You are signed in', trainer: 'Open the case library', logout: 'Sign out', adminPanel: 'Admin panel sign-in',
+      signedIn: 'You are signed in', accountUidTitle: 'Account ID · UUID', accountUidIntro: 'This UID helps an administrator find your account. It is not a password and does not grant account access.', copyAccountUid: 'Copy UID', accountUidCopied: 'UID copied.', accountUidCopyFailed: 'Could not copy it. Select the ID and copy it manually.', trainer: 'Open the case library', logout: 'Sign out', adminPanel: 'Admin panel sign-in',
       loading: 'Connecting…', working: 'Sending request…',
       checkMail: 'Check your email and open the confirmation link to finish creating your account.',
       confirmed: 'Your email is confirmed.', signedOut: 'You have signed out.',
@@ -253,6 +253,7 @@
   let deletionRequestBusy = false;
   let deletionRequestNotice = '';
   let deletionRequestSubmitted = false;
+  let accountUidNotice = '';
 
   function render() {
     const t = copy[lang];
@@ -273,6 +274,11 @@
     el('account').hidden = !ready || !session || recoveryMode;
     el('passwordRecovery').hidden = !ready || !recoveryMode;
     el('account-email').textContent = session?.user?.email || '';
+    const hasAccountUid = !!session?.user?.id && session.user.is_anonymous !== true;
+    el('accountUidPanel').hidden = !ready || !hasAccountUid || recoveryMode;
+    el('accountUidValue').textContent = hasAccountUid ? session.user.id : '';
+    el('copyAccountUid').disabled = busy || !hasAccountUid;
+    el('accountUidStatus').textContent = copy[lang][accountUidNotice] || '';
     const canSyncDesign = !!session?.user?.email_confirmed_at && session.user.is_anonymous !== true;
     const canRequestDeletionReview = !!session?.user?.id && session.user.is_anonymous !== true;
     el('designSync').hidden = !ready || !canSyncDesign;
@@ -796,6 +802,19 @@
   }
   el('exportAccountData').onclick = exportAccountData;
 
+  el('copyAccountUid').onclick = async () => {
+    const accountId = session?.user?.id;
+    if (!accountId || session.user.is_anonymous === true || busy) return;
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('clipboard_unavailable');
+      await navigator.clipboard.writeText(accountId);
+      accountUidNotice = 'accountUidCopied';
+    } catch {
+      accountUidNotice = 'accountUidCopyFailed';
+    }
+    render();
+  };
+
   async function requestAccountDeletionReview() {
     if (deletionRequestBusy || deletionRequestSubmitted || !window.confirm(copy[lang].deletionRequestConfirm)) return;
     deletionRequestBusy = true;
@@ -843,6 +862,7 @@
       notice = '';
       auth.onAuthStateChange((event, nextSession) => {
         if (session?.user?.id !== nextSession?.user?.id) {
+          accountUidNotice = '';
           syncedDesignUserId = null;
           exportNotice = '';
           deletionRequestNotice = '';

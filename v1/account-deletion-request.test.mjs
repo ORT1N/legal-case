@@ -23,7 +23,7 @@ test('signed-in non-anonymous learners can explicitly request account-deletion r
   assert.match(verifier, /auth\.getUser\(\)/);
   assert.match(verifier, /user\.is_anonymous === true/);
   assert.doesNotMatch(verifier, /email_confirmed_at/);
-  assert.match(page, /cloud-auth\.js\?v=production-10/);
+  assert.match(page, /cloud-auth\.js\?v=production-11/);
 });
 
 test('deletion review submits fixed minimal text through the private support queue and never deletes an account', () => {

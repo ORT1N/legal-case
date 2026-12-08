@@ -7,8 +7,8 @@ const script = readFileSync(new URL('../cloud-auth.js', import.meta.url), 'utf8'
 const css = readFileSync(new URL('../cloud-auth.css', import.meta.url), 'utf8');
 
 test('cloud account exposes accessible password recovery and update forms in the current asset versions', () => {
-  assert.match(html, /cloud-auth\.js\?v=production-10/);
-  assert.match(html, /cloud-auth\.css\?v=5\.3\.7/);
+  assert.match(html, /cloud-auth\.js\?v=production-11/);
+  assert.match(html, /cloud-auth\.css\?v=5\.3\.8/);
   assert.match(html, /id="forgotPassword"[^>]*data-text="forgotPassword"/);
   assert.match(html, /<section[^>]*id="passwordRecovery"[^>]*aria-labelledby="passwordRecoveryTitle"[^>]*hidden/);
   assert.match(html, /id="passwordRecoveryForm"/);

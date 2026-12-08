@@ -83,7 +83,7 @@ test('account UI explains export scope in three languages and verifies sessions 
   const worker = read('sw.js');
   assert.match(html, /id="accountDataExport"[^>]*hidden/);
   assert.match(html, /id="exportAccountData"/);
-  assert.match(html, /cloud-auth\.js\?v=production-10/);
+  assert.match(html, /cloud-auth\.js\?v=production-11/);
   for (const text of ['exportTitle', 'exportIntro', 'exportButton', 'exportWorking', 'exportSuccess', 'exportFailed']) assert.match(script, new RegExp(`${text}:`));
   assert.match(script, /await verifiedSyncUser\(\)/);
   assert.match(script, /latestUser\.id !== user\.id/);

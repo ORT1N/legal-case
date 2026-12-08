@@ -7,13 +7,13 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>Бұлттық аккаунт · LEGAL CASE</title>
   <link rel="stylesheet" href="style.css?v=v1-design-2">
-  <link rel="stylesheet" href="cloud-auth.css?v=5.3.7">
+  <link rel="stylesheet" href="cloud-auth.css?v=5.3.8">
   <link rel="stylesheet" href="visual.css?v=global-redesign-10">
   <link rel="stylesheet" href="global-design.css?v=phase9">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="case-progress-sync.js?v=1"></script>
-  <script defer src="cloud-auth.js?v=production-10"></script>
+  <script defer src="cloud-auth.js?v=production-11"></script>
   <script type="module" src="local-learning-export.mjs?v=1"></script>
   <script type="module" src="local-learning-import.mjs?v=3"></script>
   <script src="legal-icons.js?v=icons-1"></script>
@@ -103,6 +103,12 @@
       <div id="account" hidden>
         <h2 data-text="signedIn">Аккаунтқа кірдіңіз</h2>
         <p id="account-email" dir="auto"></p>
+        <section id="accountUidPanel" class="account-uid" aria-labelledby="accountUidTitle" hidden>
+          <h3 id="accountUidTitle" data-text="accountUidTitle">ID аккаунта · UUID</h3>
+          <p data-text="accountUidIntro">UID поможет администратору найти именно ваш аккаунт. Это не пароль и не даёт доступ к аккаунту.</p>
+          <div class="account-uid-row"><code id="accountUidValue" dir="ltr"></code><button id="copyAccountUid" type="button" class="btn btn-outline" data-text="copyAccountUid">Скопировать UID</button></div>
+          <p id="accountUidStatus" role="status" aria-live="polite"></p>
+        </section>
         <div class="cloud-actions">
           <a href="cases.html" class="btn btn-gold" data-text="trainer">Тренажерге өту</a>
           <button id="logout" type="button" class="btn btn-outline" data-text="logout">Шығу</button>
