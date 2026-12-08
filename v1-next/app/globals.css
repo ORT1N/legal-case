@@ -2,6 +2,14 @@
 .skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:10;background:var(--panel)}
 button,input,select{font:inherit;max-width:100%}button{min-height:44px;cursor:pointer;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px}button:disabled{cursor:default;opacity:.65}nav{flex-wrap:wrap}img,svg{max-width:100%}main{overflow-wrap:anywhere}a.tile:hover{border-color:var(--gold)}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 .account-page{max-width:620px}
+.shared-nav-header{flex-wrap:wrap;gap:8px;padding:8px clamp(12px,3vw,32px)}
+.shared-nav-brand{font-size:1rem}
+.shared-nav-links{flex:1 1 auto;justify-content:flex-end;gap:4px}
+.shared-nav-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border-radius:8px;font-size:.88rem;font-weight:650}
+.shared-nav-links a:hover,.shared-nav-links a[aria-current=page]{background:var(--panel);color:var(--gold)}
+.shared-nav-skip{position:absolute;left:-9999px;top:8px;z-index:5;padding:8px 12px;background:var(--panel);border:1px solid var(--gold);border-radius:8px}
+.shared-nav-skip:focus{left:8px}
+@media(max-width:520px){.shared-nav-header{justify-content:center;gap:4px;padding:8px 10px}.shared-nav-brand{width:100%;justify-content:center}.shared-nav-links{width:100%;margin:0;justify-content:center;gap:2px}.shared-nav-links a{padding:6px 7px;font-size:.78rem}}
 .account-nav{justify-content:space-between}
 .account-nav a{text-decoration:underline}
 .account-form,.account-form label{display:grid;gap:6px}
