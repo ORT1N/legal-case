@@ -77,7 +77,7 @@ test('site notification management remains protected while public settings omit 
   const worker = read('sw.js');
   assert.doesNotMatch(visual, /site_notifications|Authorization:\s*`Bearer/);
   assert.match(read('admin.js'), /notification/i);
-  assert.match(worker, /legal-case-learning-shell-v179/);
-  assert.match(worker, /visual\.js\?v=design-system-15/);
+  assert.match(worker, /legal-case-learning-shell-v180/);
+  assert.match(worker, /visual\.js\?v=design-system-16/);
   assert.match(worker, /visual\.css\?v=global-redesign-14/);
 });

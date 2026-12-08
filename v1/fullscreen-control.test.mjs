@@ -14,10 +14,10 @@ test('shared settings lock color mode and omit full-screen mode', () => {
   assert.match(script, /dataset\.lcTheme='dark'/);
   assert.doesNotMatch(styles, /\.lc-fullscreen-/);
   assert.doesNotMatch(casePage, /cleanFull|requestFullscreen|exitFullscreen|Toggle full screen/i);
-  assert.match(worker, /visual\.js\?v=design-system-15/);
-  assert.match(worker, /design-controls\.js\?v=4/);
+  assert.match(worker, /visual\.js\?v=design-system-16/);
+  assert.match(worker, /design-controls\.js\?v=5/);
   assert.match(worker, /visual\.css\?v=global-redesign-14/);
-  assert.match(worker, /legal-case-learning-shell-v179/);
+  assert.match(worker, /legal-case-learning-shell-v180/);
 });
 
 test('all shared public settings assets use the current cache versions', () => {
@@ -31,7 +31,7 @@ test('all shared public settings assets use the current cache versions', () => {
   for (const page of pages) {
     const html = read(page);
     if (html.includes('visual.css?v=global-redesign-14')) assert.match(html, /visual\.css\?v=global-redesign-14/, page);
-    if (html.includes('visual.js')) assert.match(html, /visual\.js\?v=design-system-15/, page);
-    if (html.includes('design-controls.js')) assert.match(html, /design-controls\.js\?v=4/, page);
+    if (html.includes('visual.js')) assert.match(html, /visual\.js\?v=design-system-16/, page);
+    if (html.includes('design-controls.js')) assert.match(html, /design-controls\.js\?v=5/, page);
   }
 });

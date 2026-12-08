@@ -58,6 +58,18 @@ test('settings lock the dark and gold appearance and keep administrator access',
   assert.match(designScript, /settings\.append\(settingsButton,panel\)/);
 });
 
+test('settings cache bust removes stale accent, fullscreen, and update controls', () => {
+  for (const page of ['index.html', 'en.html', 'cases.html', 'academy-preview.html']) {
+    const html = read(page);
+    assert.match(html, /visual\.js\?v=design-system-16/, `${page} should fetch the fixed gold settings`);
+    assert.match(html, /design-controls\.js\?v=5/, `${page} should fetch current settings controls`);
+  }
+  const visual = read('visual.js');
+  assert.match(visual, /querySelectorAll\('\.site-theme-toggle'\)\.forEach\(\(button\)=>button\.remove\(\)\)/);
+  assert.match(visual, /b\.dataset\.lcAccent='gold'/);
+  assert.doesNotMatch(visual, /fullscreen|полноэкранный|Обновления сайта|accent-picker/i);
+});
+
 test('cloud authentication supports the English interface and remembers its language', () => {
   const page = read('cloud-auth.html');
   const script = read('cloud-auth.js');

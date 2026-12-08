@@ -13,9 +13,9 @@ test('settings stay compact and do not fetch or render public notices', () => {
   assert.doesNotMatch(css, /\.lc-public-notification-list/);
   assert.match(visual, /lc-settings-admin-entry/);
   assert.match(visual, /querySelectorAll\('\.site-theme-toggle'\)/);
-  assert.match(worker, /visual\.js\?v=design-system-15/);
+  assert.match(worker, /visual\.js\?v=design-system-16/);
   assert.match(worker, /visual\.css\?v=global-redesign-14/);
-  assert.match(worker, /legal-case-learning-shell-v179/);
+  assert.match(worker, /legal-case-learning-shell-v180/);
 });
 
 test('the standalone update history remains available in KZ/RU/EN', () => {

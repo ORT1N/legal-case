@@ -21,7 +21,7 @@ test('case review page is localized, reachable, and included in the offline shel
   assert.match(search, /paths: \['study-review\.html'\]/);
   assert.match(breadcrumbs, /'study-review\.html': 'studyReview'/);
   assert.match(icons, /'study-review\.html':'book'/);
-  assert.match(worker, /legal-case-learning-shell-v179/);
+  assert.match(worker, /legal-case-learning-shell-v180/);
 });
 
 test('review uses only published case content, verified translations and safe text rendering', () => {
