@@ -3,6 +3,7 @@ import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync}
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import {createPrecacheManifest} from '../scripts/generate-precache-manifest.mjs';
 import {verifyNoPrivilegedKeys} from '../scripts/verify-public-bundle-secrets.mjs';
 import {verifyStaticReferences} from '../scripts/verify-static-references.mjs';
 
@@ -65,15 +66,51 @@ test('account callback and PWA paths include the GitHub Pages project prefix', (
   assert.equal(manifest.scope, '/legal-case/');
   assert.equal(manifest.start_url, '/legal-case/');
   assert.equal(manifest.icons[0].src, '/legal-case/icon.svg');
+  assert.ok(existsSync(new URL('../public/.nojekyll', import.meta.url)));
 });
 
 test('build script validates the static artifact after Next export', () => {
   const pkg = JSON.parse(read('package.json'));
+  assert.equal(pkg.version, '1.0.0-alpha.25');
   assert.match(pkg.scripts.build, /next build && node scripts\/verify-static-export\.mjs/);
   assert.match(read('scripts/verify-static-export.mjs'), /cases\/lc-1\/index\.html/);
   assert.match(read('scripts/verify-static-export.mjs'), /Next assets must resolve beneath the GitHub Pages project path/);
   assert.match(read('scripts/verify-static-export.mjs'), /verifyNoPrivilegedKeys/);
   assert.match(read('scripts/verify-static-export.mjs'), /verifyStaticReferences/);
+  assert.match(read('scripts/verify-static-export.mjs'), /writePrecacheManifest/);
+  assert.match(read('scripts/verify-static-export.mjs'), /'\.nojekyll'/);
+});
+
+test('offline manifest includes public exports and excludes the generated manifest and service worker', () => {
+  const directory = mkdtempSync(path.join(os.tmpdir(), 'legal-case-precache-'));
+  try {
+    mkdirSync(path.join(directory, 'cases', 'lc-1'), {recursive: true});
+    mkdirSync(path.join(directory, '_next', 'static'), {recursive: true});
+    writeFileSync(path.join(directory, 'index.html'), '<main>Home</main>');
+    writeFileSync(path.join(directory, 'cases', 'lc-1', 'index.html'), '<main>Case</main>');
+    writeFileSync(path.join(directory, '_next', 'static', 'app.js'), '');
+    writeFileSync(path.join(directory, 'sw.js'), '');
+    writeFileSync(path.join(directory, 'precache-manifest.json'), '[]');
+    assert.deepEqual(createPrecacheManifest(directory), ['_next/static/app.js', 'cases/lc-1/index.html', 'index.html']);
+  } finally {
+    rmSync(directory, {recursive: true, force: true});
+  }
+});
+
+test('PWA caches same-origin public pages while bypassing authenticated requests', () => {
+  const worker = read('public/sw.js');
+  assert.match(worker, /legal-public-alpha25/);
+  assert.match(worker, /precache-manifest\.json/);
+  assert.match(worker, /for \(let index = 0; index < urls\.length; index \+= 24\)/);
+  assert.match(worker, /request\.mode === 'navigate'/);
+  assert.match(worker, /const cachedPage = await cache\.match\(key\)/);
+  assert.match(worker, /return cachedPage \|\| await cache\.match\(offlineURL\.href\)/);
+  assert.match(worker, /request\.method === 'HEAD'/);
+  assert.match(worker, /request\.destination === '' && url\.pathname\.endsWith\('\.txt'\)/);
+  assert.match(worker, /dataURL\.search = ''/);
+  assert.ok(worker.includes("dataURL.pathname = dataURL.pathname.replace('/__next.cases.$d$caseId.__PAGE__.txt', '/__next.cases/$d$caseId/__PAGE__.txt')"));
+  assert.match(worker, /request\.headers\.has\('authorization'\)/);
+  assert.match(worker, /url\.origin !== self\.location\.origin/);
 });
 
 test('static reference verifier resolves project-prefixed routes and CSS assets', () => {
