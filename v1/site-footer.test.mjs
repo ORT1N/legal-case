@@ -16,7 +16,7 @@ test('public pages load the shared institutional footer assets', () => {
   for (const page of htmlPages) {
     const html = read(`../${page}`);
     assert.match(html, /site-footer\.css\?v=1/, `${page} is missing footer styles`);
-    assert.match(html, /site-footer\.js\?v=6/, `${page} is missing the shared footer`);
+    assert.match(html, /site-footer\.js\?v=7/, `${page} is missing the shared footer`);
   }
   assert.match(footer, /Закон\. Знания\. Справедливость\./);
   assert.match(footer, /Law\. Knowledge\. Justice\./);
@@ -44,6 +44,12 @@ test('footer links follow the active document language after the language switch
   assert.match(update, /if \(Object\.hasOwn\(destinations, key\)\) node\.href = destinations\[key\]/);
 });
 
+test('privacy link keeps the English page in English and preserves kk/ru home routes', () => {
+  assert.match(footer, /const privacyHref = \(\) => `\$\{langHome\(\)\}\$\{language === 'en' \? '\?' : '&'\}openPrivacy=1`;/);
+  assert.equal((footer.match(/privacy(?:Link)?\.href = privacyHref\(\)/g) || []).length, 2);
+  assert.doesNotMatch(footer, /index\.html\?lang=\$\{language\}&openPrivacy=1/);
+});
+
 test('footer revision link only displays a verified published build hash', () => {
   assert.match(footer, /fetch\('\.\/build-info\.json', \{ cache: 'no-store', credentials: 'omit' \}\)/);
   assert.match(footer, /\^\[a-f0-9\]\{40\}\$/i);
@@ -57,7 +63,7 @@ test('footer distinguishes a pending build lookup from an unavailable version in
   assert.match(footer, /versionChecking/);
   assert.match(footer, /versionUnavailable/);
   assert.match(footer, /catch\(\(\) => \{[\s\S]*version\.dataset\.footerCopy = 'versionUnavailable'/);
-  assert.match(sw, /site-footer\.js\?v=6/);
+  assert.match(sw, /site-footer\.js\?v=7/);
 });
 
 test('accessibility page is localized and reports current verification limits', () => {
@@ -75,9 +81,9 @@ test('accessibility page is localized and reports current verification limits', 
 test('privacy notice can be opened from footer links without changing stored learning data', () => {
   assert.match(footer, /openPrivacy=1/);
   assert.match(app, /get\('openPrivacy'\) === '1'\) openModal\('privacyModal'\)/);
-  assert.match(sw, /legal-case-learning-shell-v164/);
+  assert.match(sw, /legal-case-learning-shell-v165/);
   assert.match(sw, /'\.\/accessibility\.html'/);
   assert.match(sw, /'\.\/site-footer\.css\?v=1'/);
-  assert.match(sw, /'\.\/site-footer\.js\?v=6'/);
+  assert.match(sw, /'\.\/site-footer\.js\?v=7'/);
   assert.doesNotMatch(sw, /localStorage|auth\.sessions|user_records/i);
 });

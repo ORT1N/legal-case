@@ -62,6 +62,7 @@
   let language = getLanguage();
   const text = key => copy[language][key];
   const langHome = () => language === 'en' ? 'en.html' : `index.html?lang=${language}`;
+  const privacyHref = () => `${langHome()}${language === 'en' ? '?' : '&'}openPrivacy=1`;
   const linkHref = path => `${path}${path.includes('?') ? '&' : '?'}lang=${language}`;
 
   function buildFooter() {
@@ -114,7 +115,7 @@
       nav.append(anchor);
     }
     const privacy = document.createElement('a');
-    privacy.href = `index.html?lang=${language}&openPrivacy=1`;
+    privacy.href = privacyHref();
     privacy.dataset.footerCopy = 'privacy';
     privacy.textContent = text('privacy');
     nav.append(privacy);
@@ -221,7 +222,7 @@
       brandLink.setAttribute('aria-label', `LEGAL CASE · ${text('home')}`);
     }
     const privacyLink = inner.querySelector('[data-footer-copy="privacy"]');
-    if (privacyLink) privacyLink.href = `index.html?lang=${language}&openPrivacy=1`;
+    if (privacyLink) privacyLink.href = privacyHref();
     const revision = inner.querySelector('[data-footer-revision="true"]');
     if (revision?.dataset.revision) {
       revision.textContent = `${text('version')}: ${revision.dataset.revision.slice(0, 12)}`;

@@ -845,3 +845,9 @@ In a clean browser session, the published Russian/Kazakh homepage route (`index.
 ### Public-route responsive sweep — live, 8 December 2026
 
 Extended the browser check to 24 public route/language variants: KZ and RU home, EN home, case trainer, Academy, University, ARENA, LEGAL CODE, LEGAL INDEX, LEGAL SHIELD, all three LEGAL AI language pages, cloud account, FAQ, Goals, Methodology, Project, Team, Updates, Accessibility, Responsibility, Support, and CAMPUS. All 24 rendered a main heading and visible main region; none displayed a GitHub Pages not-found page. Each route was measured at 320, 375, 768, 1024, and 1440 CSS pixels, with no horizontal document overflow in the 120 measurements. This does not cover authenticated admin content, every interaction state or content item, physical devices, CLS, or assistive-technology behavior.
+
+## English privacy-route correction — source validated 8 December 2026
+
+The shared footer's privacy link previously sent every language to `index.html?lang={language}&openPrivacy=1`. For English, that route rendered the KZ/RU homepage with an English locale flag, producing mixed-language content. The footer now builds the privacy route from the active localized homepage: `en.html?openPrivacy=1` for English and the existing `index.html?lang=kk|ru&openPrivacy=1` routes for Kazakh and Russian. The same route builder is used by the main footer and the accessibility-page footer. Public pages and the offline shell now reference footer script version 7; the shell cache advances to v165.
+
+Verification on the source checkout: all 486 public-site tests passed, including a regression check for the localized privacy route; `node --check site-footer.js` and `git diff --check` passed. This is source and automated-test evidence; live route behavior and deployment are pending publication verification. No Supabase schema, accounts, grants, learner records, or paid resources changed.
