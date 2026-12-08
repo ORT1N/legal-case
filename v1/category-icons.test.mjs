@@ -68,7 +68,7 @@ test('public consumers load the original offline-ready icon library before using
   for (const file of pages) {
     const html = read(file);
     const iconIndex = html.indexOf('legal-icons.js?v=icons-2');
-    const consumer = file === 'academy-preview.html' ? 'academy-preview-v1.5.3.mjs?v=v1.5.3' : 'visual.js?v=design-system-12';
+    const consumer = file === 'academy-preview.html' ? 'academy-preview-v1.5.3.mjs?v=v1.5.3' : 'visual.js?v=design-system-13';
     assert.ok(iconIndex >= 0, `${file} must load the icon library`);
     assert.ok(iconIndex < html.indexOf(consumer), `${file} must load icons before its consumer`);
   }

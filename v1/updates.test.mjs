@@ -14,7 +14,11 @@ test('homepages and homepage settings omit the site-updates card', () => {
   assert.ok(HOME_BLOCK_IDS.includes('updates'));
   assert.ok(!HOME_PUBLIC_BLOCK_IDS.includes('updates'));
   const controls = read('home-layout-controls.mjs');
+  const settings = read('visual.js');
+  const designControls = read('design-controls.js');
   assert.doesNotMatch(controls, /Site updates|Обновления сайта|Сайт жаңартулары/);
+  assert.doesNotMatch(settings, /View the site update history|Обновления сайта|Соңғы жаңартулар/i);
+  assert.doesNotMatch(designControls, /View the site update history|Обновления сайта|Соңғы жаңартулар/i);
 });
 
 test('the update page presents only dated, verified website changes in KZ/RU/EN', () => {
@@ -42,7 +46,7 @@ test('updates route participates in search, breadcrumbs and the offline shell', 
   assert.match(search, /paths: \['updates\.html'\]/);
   assert.match(breadcrumbs, /'updates\.html': 'updates'/);
   for (const label of ['Жаңартулар', 'Обновления', 'Updates']) assert.ok(breadcrumbs.includes(label));
-  assert.match(sw, /legal-case-learning-shell-v174/);
+  assert.match(sw, /legal-case-learning-shell-v175/);
   assert.ok(sw.includes('./updates.html'));
   assert.ok(sw.includes('./updates.css?v=updates-1'));
   assert.ok(sw.includes('./updates.js?v=updates-16'));
