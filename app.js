@@ -2282,17 +2282,43 @@
     `).join('');
   }
 
+  const modalReturnFocus = new WeakMap();
+
+  function getModalFocusableElements(modal) {
+    return [...modal.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')]
+      .filter((node) => !node.hidden && node.getAttribute('aria-hidden') !== 'true' && node.getClientRects().length > 0);
+  }
+
   function openModal(id) {
     const el = document.getElementById(id);
     if (el) {
+      if (!el.classList.contains('open')) modalReturnFocus.set(el, document.activeElement);
+      const heading = el.querySelector('.modal-head h3, .modal-head h2');
+      if (heading) {
+        if (!heading.id) heading.id = `${id}-title`;
+        el.setAttribute('aria-labelledby', heading.id);
+      }
+      const closeLabel = state.lang === 'kk' ? 'Терезені жабу' : state.lang === 'en' ? 'Close dialog' : 'Закрыть диалоговое окно';
+      el.querySelectorAll('.modal-close').forEach((button) => button.setAttribute('aria-label', closeLabel));
+      el.setAttribute('role', 'dialog');
+      el.setAttribute('aria-modal', 'true');
+      el.setAttribute('aria-hidden', 'false');
       el.classList.add('open');
       el.scrollTop = 0;
+      const focusTarget = getModalFocusableElements(el)[0];
+      focusTarget?.focus({ preventScroll: true });
     }
   }
 
   function closeModal(id) {
     const el = document.getElementById(id);
-    if (el) el.classList.remove('open');
+    if (!el) return;
+    el.classList.remove('open');
+    el.setAttribute('aria-hidden', 'true');
+    el.setAttribute('aria-modal', 'false');
+    const opener = modalReturnFocus.get(el);
+    modalReturnFocus.delete(el);
+    if (opener?.isConnected && typeof opener.focus === 'function') opener.focus({ preventScroll: true });
   }
 
   function openProfileModal() {
@@ -3399,7 +3425,22 @@
       if (el) el.addEventListener('input', () => { el.value = el.value.replace(/[^0-9]/g, '').slice(0,12); });
     });
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') { const open = [...document.querySelectorAll('.modal-backdrop.open')]; if (open.length) closeModal(open[open.length-1].id); }
+      const open = [...document.querySelectorAll('.modal-backdrop.open')];
+      if (!open.length) return;
+      const modal = open[open.length - 1];
+      if (e.key === 'Escape') { closeModal(modal.id); return; }
+      if (e.key !== 'Tab') return;
+      const focusable = getModalFocusableElements(modal);
+      if (!focusable.length) { e.preventDefault(); modal.focus(); return; }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+        e.preventDefault();
+        first.focus();
+      }
     });
     initAdmin();
 
@@ -3587,7 +3628,7 @@
 
     document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
       backdrop.onclick = (e) => {
-        if (e.target === backdrop) backdrop.classList.remove('open');
+        if (e.target === backdrop) closeModal(backdrop.id);
       };
     });
 

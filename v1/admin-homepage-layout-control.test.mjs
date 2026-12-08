@@ -38,7 +38,7 @@ test('public homepage fetch is read-only, bounded, and sends no user session', (
   assert.doesNotMatch(control, /method:\s*'POST'|Authorization|iin|email/i);
   assert.match(pages, /cloud-config\.js/);
   assert.match(pages, /home-layout-controls\.mjs\?v=12/);
-  assert.match(shell, /legal-case-learning-shell-v165/);
+  assert.match(shell, /legal-case-learning-shell-v166/);
   assert.match(shell, /home-layout-controls\.mjs\?v=12/);
 });
 

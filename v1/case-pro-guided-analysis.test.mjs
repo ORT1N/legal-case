@@ -24,7 +24,7 @@ test('CASE PRO provides a localized five-step analysis without replacing learner
   assert.doesNotMatch(workspace.slice(workspace.indexOf('const caseProInput'), workspace.indexOf('const hintBtn')), /fetch\(|supabase|saveProgress\(|saveCaseStats\(/i);
   assert.match(page, /app\.js\?v=global-redesign-40-casepro-clear-isolation/);
   assert.match(worker, /app\.js\?v=global-redesign-40-casepro-clear-isolation/);
-  assert.match(worker, /legal-case-learning-shell-v165/);
+  assert.match(worker, /legal-case-learning-shell-v166/);
   assert.match(page, /case-pro-panel/);
 });
 
@@ -95,7 +95,7 @@ test('CASE PRO role-play supplies localized fictional dialogue for current and g
   assert.match(page, /case-pro-roleplay/);
   assert.match(page, /\.case-pro-roleplay button\{min-height:44px\}/);
   assert.match(page, /app\.js\?v=global-redesign-40-casepro-clear-isolation/);
-  assert.match(worker, /legal-case-learning-shell-v165/);
+  assert.match(worker, /legal-case-learning-shell-v166/);
   assert.match(worker, /app\.js\?v=global-redesign-40-casepro-clear-isolation/);
 });
 
