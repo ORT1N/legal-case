@@ -1,5 +1,13 @@
 # v1-next alpha.25 release gate — NO GO (rechecked 8 December 2026)
 
+## Current live root verification — 8 December 2026
+
+The root legacy site is deployed at `fa00593ea7d8cdf8d83046fdc7625854f1080fb5`. The GitHub Pages build metadata reports the same revision; the homepage and shared scripts return HTTP 200 and load `visual.js?v=design-system-17`, `design-controls.js?v=6`, and service-worker shell v181. The current shared settings code has no accent chooser, fullscreen action, or site-update card. LEGAL CASE run 705, LEGAL ADMIN run 760, and Pages deployment run 708 succeeded. The root regression suite passes **514/514** tests.
+
+Read-only browser verification of the published `/study-review.html` page passed in KZ/RU/EN: each language displays 150 published cases; opening a case reveals the keyed answer, explanation, and official source. The page explicitly identifies the schedule as browser-local and states that personal data and progress are not sent to Supabase. No review rating was submitted, so no learner data changed. This does not verify legal editorial correctness for all 150 cases or an authenticated/cloud round trip.
+
+The production replacement gate remains **NO GO** for the blockers listed below; these frontend checks do not close owner-authorized Auth/MFA, cross-account RLS, backup/restore, legal review, privacy/residency, or cutover acceptance.
+
 ## Candidate palette fixed to dark and gold — live verified (8 December 2026)
 
 Removed the appearance selector from the candidate homepage and profile, deleted its light/dark theme controller, pinned the HTML root to dark mode, and removed light-palette CSS overrides. Existing browser theme preference keys remain untouched and are no longer applied. Source commit `1844a31e6f326c87b806bf896dfe3ab0cce64882` is published in the `/candidate/` artifact built by commit `1f014ac1b415392e5d0f23dc475cbe4c9a8b00ba`. GitHub Actions LEGAL CASE run 703 and LEGAL ADMIN run 758 succeeded. Candidate validation passed **81/81** tests and TypeScript; its 167-route static build verifies **194 HTML pages, 4,771 same-origin references, and 702 offline assets**. Live Pages responses confirm source revision `1844a31e`, HTTP 200 for the home/profile/CSS, gold `#d4af37`, and no theme control or light-palette override. The active root app and learner data were not changed by this candidate styling update.
