@@ -1,5 +1,11 @@
 ## Current verified release and remaining delivery limits — 8 December 2026
 
+### Account UID and current published baseline — live (8 December 2026)
+
+Commit `f19308d06ec849eb5708a1464e0b1c21d5a10449` is published on `main` and GitHub Pages. The authenticated cloud-account page now shows the signed-in non-anonymous user's own UUID, provides a copy action, and localizes the panel in Kazakh, Russian, and English. The UUID is not sent to another endpoint or persisted by this feature. The complete local suite passed **476/476**; LEGAL CASE validation, LEGAL ADMIN safety checks, and Pages deployment all succeeded for this exact commit. Cache-busted live requests returned HTTP 200 for the account page, script, and stylesheet; `build-info.json` reports the same full revision.
+
+One-time creation of 100 real Auth test users remains outstanding. The connected Supabase tools expose SQL and Edge Function management but no Auth Admin create-user action, and ordinary signup on STAGING requires email confirmation. No users were inserted into `auth.users` directly, no bulk signup emails were sent, and no synthetic users were added to PRODUCTION. Admin directory logic has synthetic unit fixtures, but those do not substitute for 100 persisted staging Auth accounts or an authenticated OWNER/MFA browser walkthrough. To complete that test safely, use a staging-only Auth Admin workflow with credentials kept outside the repository and chat; the live public site currently points to PRODUCTION.
+
 ### Public-site release — event copy cleanup (8 December 2026)
 
 Commit `92aaf2c5892a7711fa2080d5d130a4c67b50327b` is published on `main` and GitHub Pages `build-info.json` reports the same revision. It replaces the stale competition-prototype notices on Goals, FAQ, Methodology, and Team with a neutral localized-by-runtime learning notice, and advances the offline shell to v163. No competition dates, ORTAQ event feature, account, case, learner record, or Supabase data was changed. The public-site regression suite passed **471/471** before publication; LEGAL CASE v1 validation run 587 and LEGAL ADMIN safety run 642 both completed successfully.
