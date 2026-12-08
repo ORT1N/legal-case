@@ -7,7 +7,7 @@ const read = (file) => readFileSync(new URL(file, root), 'utf8');
 
 test('offline learning shell is versioned and excludes authenticated routes', () => {
   const worker = read('sw.js');
-  assert.match(worker, /legal-case-learning-shell-v168/);
+  assert.match(worker, /legal-case-learning-shell-v169/);
   assert.ok(worker.includes('./ed-home.css?v=home-24-redesign-1'));
   assert.ok(worker.includes('./cases.js?v=5.2.4'));
   assert.ok(worker.includes('./case-translations.en.js?v=25'));
@@ -15,7 +15,7 @@ test('offline learning shell is versioned and excludes authenticated routes', ()
   assert.ok(worker.includes('./home-layout-core.mjs'));
   assert.ok(worker.includes('./recent-pages-core.mjs'));
   assert.match(worker, /app\.js\?v=global-redesign-40-casepro-clear-isolation/);
-  assert.match(worker, /global-design\.css\?v=phase12/);
+  assert.match(worker, /global-design\.css\?v=phase13/);
   assert.ok(worker.includes('./typography-fonts.css?v=local-fonts-1'));
   for (const font of ['inter-cyrillic-ext.woff2', 'inter-cyrillic.woff2', 'inter-latin-ext.woff2', 'inter-latin.woff2', 'notoserif-cyrillic-ext.woff2', 'notoserif-cyrillic.woff2', 'notoserif-latin-ext.woff2', 'notoserif-latin.woff2']) {
     assert.ok(worker.includes(`./fonts/${font}`), `offline shell is missing ${font}`);

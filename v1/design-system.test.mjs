@@ -16,12 +16,10 @@ function contrastRatio(foreground, background) {
   return (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
 }
 
-test('shared design system provides three accessible accent palettes', () => {
+test('shared design system provides accessible gold accent tokens only', () => {
   const css = read('global-design.css');
   const palettes = [
-    ['#D4AF37', '#091326'], ['#37AE80', '#062619'], ['#245A9C', '#FFFFFF'],
-    ['#805F0D', '#F8F5ED'], ['#176747', '#F8F5ED'], ['#1D4ED8', '#F8F5ED'],
-    ['#287C5B', '#FFFFFF'], ['#FFDF00', '#000000']
+    ['#D4AF37', '#091326'], ['#805F0D', '#F8F5ED'], ['#FFDF00', '#000000']
   ];
 
   for (const [foreground, background] of palettes) {
@@ -32,6 +30,7 @@ test('shared design system provides three accessible accent palettes', () => {
   assert.match(typography, /font-family: 'Inter'/);
   assert.match(typography, /font-family: 'Noto Serif'/);
   assert.match(css, /--accent-action-ink/);
+  assert.doesNotMatch(css, /data-lc-accent="(?:emerald|blue)"/);
 });
 
 test('shared text, accent, button, and focus token pairs meet WCAG contrast thresholds', () => {
@@ -43,31 +42,17 @@ test('shared text, accent, button, and focus token pairs meet WCAG contrast thre
     ['dark muted on surface', '#C2CBD8', '#10213E', 4.5],
     ['dark gold on background', '#D4AF37', '#0B1528', 4.5],
     ['dark gold on surface', '#D4AF37', '#10213E', 4.5],
-    ['dark emerald accent on background', '#68D5A8', '#0B1528', 4.5],
-    ['dark emerald accent on surface', '#68D5A8', '#10213E', 4.5],
-    ['dark blue accent on background', '#93C5FD', '#0B1528', 4.5],
-    ['dark blue accent on surface', '#93C5FD', '#10213E', 4.5],
     ['gold action text', '#091326', '#D4AF37', 4.5],
-    ['emerald action text', '#062619', '#37AE80', 4.5],
-    ['blue action text', '#FFFFFF', '#245A9C', 4.5],
     ['light primary on background', '#17243B', '#F8F5ED', 4.5],
     ['light primary on surface', '#17243B', '#FFFFFF', 4.5],
     ['light muted on background', '#4F5C70', '#F8F5ED', 4.5],
     ['light muted on surface', '#4F5C70', '#FFFFFF', 4.5],
     ['light gold on background', '#805F0D', '#F8F5ED', 4.5],
     ['light gold on surface', '#805F0D', '#FFFFFF', 4.5],
-    ['light emerald accent on background', '#176747', '#F8F5ED', 4.5],
-    ['light blue accent on background', '#1D4ED8', '#F8F5ED', 4.5],
-    ['light emerald action text', '#FFFFFF', '#287C5B', 4.5],
-    ['light blue action text', '#FFFFFF', '#245A9C', 4.5],
     ['high contrast primary text', '#000000', '#FFFFFF', 4.5],
     ['high contrast muted text', '#171717', '#FFFFFF', 4.5],
     ['dark focus indicator', '#F1CE69', '#0B1528', 3],
-    ['dark emerald focus indicator', '#A1F0D0', '#0B1528', 3],
-    ['dark blue focus indicator', '#BFDBFE', '#0B1528', 3],
     ['light focus indicator', '#23486F', '#F8F5ED', 3],
-    ['light emerald focus indicator', '#176747', '#F8F5ED', 3],
-    ['light blue focus indicator', '#1D4ED8', '#F8F5ED', 3],
     ['high contrast focus indicator', '#000000', '#FFFFFF', 3]
   ];
 
@@ -79,28 +64,28 @@ test('shared text, accent, button, and focus token pairs meet WCAG contrast thre
   }
 });
 
-test('contrast remains accessible across every accent in dark, light, and high-contrast themes', () => {
+test('gold contrast remains accessible in dark, light, and high-contrast themes', () => {
   const css = read('global-design.css');
   const palettes = [
     {
       name: 'dark', surfaces: ['#0B1528', '#10213E'], primary: '#FFFFFF', muted: '#C2CBD8',
-      accents: ['#D4AF37', '#68D5A8', '#93C5FD'], actions: [['#091326', '#D4AF37'], ['#062619', '#37AE80'], ['#FFFFFF', '#245A9C']],
-      focus: ['#F1CE69', '#A1F0D0', '#BFDBFE']
+      accents: ['#D4AF37'], actions: [['#091326', '#D4AF37']],
+      focus: ['#F1CE69']
     },
     {
       name: 'dark high contrast', surfaces: ['#000000', '#080808'], primary: '#FFFFFF', muted: '#F2F2F2',
-      accents: ['#D4AF37', '#68D5A8', '#93C5FD'], actions: [['#091326', '#D4AF37'], ['#062619', '#37AE80'], ['#FFFFFF', '#245A9C']],
-      focus: ['#F1CE69', '#A1F0D0', '#BFDBFE']
+      accents: ['#D4AF37'], actions: [['#091326', '#D4AF37']],
+      focus: ['#F1CE69']
     },
     {
       name: 'light', surfaces: ['#F8F5ED', '#FFFFFF'], primary: '#17243B', muted: '#4F5C70',
-      accents: ['#805F0D', '#176747', '#1D4ED8'], actions: [['#091326', '#D4AF37'], ['#FFFFFF', '#287C5B'], ['#FFFFFF', '#245A9C']],
-      focus: ['#23486F', '#176747', '#1D4ED8']
+      accents: ['#805F0D'], actions: [['#091326', '#D4AF37']],
+      focus: ['#23486F']
     },
     {
       name: 'light high contrast', surfaces: ['#FFFFFF', '#F2F2F2'], primary: '#000000', muted: '#171717',
-      accents: ['#4B3900', '#4B3900', '#4B3900'], actions: [['#000000', '#FFDF00'], ['#000000', '#FFDF00'], ['#000000', '#FFDF00']],
-      focus: ['#000000', '#000000', '#000000']
+      accents: ['#4B3900'], actions: [['#000000', '#FFDF00']],
+      focus: ['#000000']
     }
   ];
 
@@ -154,7 +139,7 @@ test('all redesigned public pages load the shared preference controls', () => {
 
   for (const page of pages) {
     assert.match(read(page), /design-controls\.js\?v=2/, `${page} must load the design controls`);
-    assert.match(read(page), /global-design\.css\?v=phase12/, `${page} must load current shared design tokens`);
+    assert.match(read(page), /global-design\.css\?v=phase13/, `${page} must load current shared design tokens`);
     assert.match(read(page), /href="favicon\.svg"/, `${page} must use the shared favicon`);
   }
   assert.match(read('favicon.svg'), /viewBox="0 0 64 64"/);

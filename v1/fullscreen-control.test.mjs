@@ -12,7 +12,7 @@ test('shared settings do not expose or invoke full-screen mode', () => {
   assert.doesNotMatch(script, /fullscreen|полноэкранный режим|толық экран режимі/i);
   assert.doesNotMatch(styles, /\.lc-fullscreen-/);
   assert.match(worker, /visual\.css\?v=global-redesign-11/);
-  assert.match(worker, /legal-case-learning-shell-v168/);
+  assert.match(worker, /legal-case-learning-shell-v169/);
 });
 
 test('all shared public settings assets use the current cache versions', () => {

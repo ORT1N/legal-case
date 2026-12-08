@@ -223,31 +223,6 @@ body.theme-navy.site-light {
   --focus-ring: #23486F;
 }
 
-body.theme-navy:not(.site-light)[data-lc-accent="emerald"] {
-  --gold: #68D5A8;
-  --accent-action: #37AE80;
-  --accent-action-ink: #062619;
-  --focus-ring: #A1F0D0;
-}
-body.theme-navy:not(.site-light)[data-lc-accent="blue"] {
-  --gold: #93C5FD;
-  --accent-action: #245A9C;
-  --accent-action-ink: #FFFFFF;
-  --focus-ring: #BFDBFE;
-}
-body.theme-navy.site-light[data-lc-accent="emerald"] {
-  --gold: #176747;
-  --accent-action: #287C5B;
-  --accent-action-ink: #FFFFFF;
-  --focus-ring: #176747;
-}
-body.theme-navy.site-light[data-lc-accent="blue"] {
-  --gold: #1D4ED8;
-  --accent-action: #245A9C;
-  --accent-action-ink: #FFFFFF;
-  --focus-ring: #1D4ED8;
-}
-
 body.theme-navy[data-lc-contrast="more"] {
   --bg: #000000;
   --bg-dark: #000000;

@@ -20,8 +20,6 @@ body.theme-navy{overflow-wrap:anywhere}.header-inner{min-height:64px;gap:8px;pad
 @media(prefers-reduced-motion:no-preference){.hero-content,.hero-card{animation:lc-premium-enter 240ms ease-out both}.hero-card{animation-delay:.08s}@keyframes lc-premium-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
 
 /* Premium Legal 5.4 */
-body[data-lc-accent="emerald"]{--gold:#65c9a2}body[data-lc-accent="blue"]{--gold:#8dbbff}
-body.site-light[data-lc-accent="emerald"]{--gold:#176747}body.site-light[data-lc-accent="blue"]{--gold:#245a9c}
 .site-light .hero-card,.site-light .card-link,.site-light .section-dark{background:var(--surface);color:var(--ink)}
 .site-light .hero-card-header,.site-light .preview-list li{color:var(--ink)}
 .law-icon svg,.lc-nav-icon{width:22px;height:22px;flex-shrink:0;vertical-align:middle}
