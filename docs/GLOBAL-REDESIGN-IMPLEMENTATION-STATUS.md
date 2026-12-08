@@ -1,3 +1,9 @@
+### Two-account learner-data isolation and active-ban verification — STAGING, 8 December 2026
+
+A rollback-only integration exercise used two synthetic `example.invalid` accounts and sessions in STAGING. It verified that account B cannot read, update, or delete account A's case progress, Academy position, or exam result; B can write and read its own rows; and after account A receives a temporary Auth ban, its still-existing session cannot read or insert learner data. The transaction rolled back, and the post-check found **zero** synthetic accounts, case-progress rows, learning-position rows, or exam-result rows. PRODUCTION was not used or changed.
+
+The reusable SQL exercise is `docs/sql/test-learner-progress-isolation-staging.sql`; its local guard tests pass **3/3**, and the full local suite passes **497/497**. This verifies the database isolation path; it is not a signed-in browser or end-to-end Auth UI test.
+
 ### Public route and asset availability check — 8 December 2026
 
 A live HTTP smoke check covered **39** public and core admin page URLs across KZ, RU, and EN, including the distinct localized LEGAL AI pages. All 39 returned HTTP 200. Their HTML referenced **113** distinct same-origin files, and all 113 also returned HTTP 200. This confirms route and resource availability only; it does not verify visual rendering, signed-in workflows, or production data behavior. No account, database, or user data was accessed or changed.
