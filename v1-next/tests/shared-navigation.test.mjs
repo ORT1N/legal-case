@@ -9,6 +9,8 @@ test('secondary routes share localized accessible navigation and a main-content 
   for (const label of ['Негізгі навигация', 'Основная навигация', 'Main navigation', 'Кейстер', 'Кейсы', 'Cases', 'Оқу құралдары', 'Учебные инструменты', 'Study tools']) assert.ok(component.includes(label));
   for (const route of ['/', '/cases', '/academy', '/study', '/legal', '/profile']) assert.ok(component.includes(`href: '${route}'`));
   assert.match(component, /aria-current=\{current \? 'page' : undefined\}/);
+  assert.match(component, /<svg aria-hidden="true" viewBox="0 0 24 24"/);
+  for (const icon of ['home', 'cases', 'academy', 'study', 'legal', 'profile']) assert.ok(component.includes(`icon: '${icon}'`));
   assert.match(component, /href="#main-content"/);
   assert.match(component, /main\.id = 'main-content'/);
   assert.match(component, /pathname === '\/' \|\| pathname === '\/admin'/);

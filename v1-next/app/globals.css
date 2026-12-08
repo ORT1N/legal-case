@@ -6,6 +6,8 @@ button,input,select{font:inherit;max-width:100%}button{min-height:44px;cursor:po
 .shared-nav-brand{font-size:1rem}
 .shared-nav-links{flex:1 1 auto;justify-content:flex-end;gap:4px}
 .shared-nav-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border-radius:8px;font-size:.88rem;font-weight:650}
+.shared-nav-links svg{width:18px;height:18px;flex:0 0 18px;color:var(--gold)}
+.shared-nav-links a span{overflow-wrap:anywhere}
 .shared-nav-links a:hover,.shared-nav-links a[aria-current=page]{background:var(--panel);color:var(--gold)}
 .shared-nav-skip{position:absolute;left:-9999px;top:8px;z-index:5;padding:8px 12px;background:var(--panel);border:1px solid var(--gold);border-radius:8px}
 .shared-nav-skip:focus{left:8px}
