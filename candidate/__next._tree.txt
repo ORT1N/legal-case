@@ -1,3 +1,3 @@
 :HL["/legal-case/candidate/_next/static/chunks/0z7lqvrip9z2c.css","style"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"aSjib6sQJ92WeVAMrUSso","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"PkV5IN1pSxSTQpFSusqdr","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
