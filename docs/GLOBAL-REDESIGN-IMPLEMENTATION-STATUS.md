@@ -829,3 +829,7 @@ Verification on the source checkout: all 484 public-site tests pass, including c
 ### Live responsive typography smoke check — 8 December 2026
 
 In a clean browser session, the published Russian/Kazakh homepage route (`index.html?lang=ru`) and English homepage (`en.html`) were checked at 320, 375, 768, 1024, and 1440 CSS pixels. At every measured width, the document width matched its client width; no horizontal overflow was detected. The browser reported the page fonts ready, and `document.fonts.check` passed for Inter and Noto Serif on both routes. The viewport was restored and the temporary test tab was closed. This is a browser-rendered responsive smoke check; it does not measure CLS, physical-device behavior, keyboard/screen-reader accessibility, or all site routes.
+
+### Public-route responsive sweep — live, 8 December 2026
+
+Extended the browser check to 24 public route/language variants: KZ and RU home, EN home, case trainer, Academy, University, ARENA, LEGAL CODE, LEGAL INDEX, LEGAL SHIELD, all three LEGAL AI language pages, cloud account, FAQ, Goals, Methodology, Project, Team, Updates, Accessibility, Responsibility, Support, and CAMPUS. All 24 rendered a main heading and visible main region; none displayed a GitHub Pages not-found page. Each route was measured at 320, 375, 768, 1024, and 1440 CSS pixels, with no horizontal document overflow in the 120 measurements. This does not cover authenticated admin content, every interaction state or content item, physical devices, CLS, or assistive-technology behavior.
