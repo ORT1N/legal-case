@@ -7,7 +7,7 @@ export type LocalLearningData = {
   academy: {courses: Record<string, unknown>; exams: unknown[]};
   academyAnswers: Record<string, number>;
   positions: Record<string, number>;
-  reviewSchedule: Record<string, {reviewedAt: number; dueAt: number; rating: number}>;
+  reviewSchedule: Record<string, {reviewedAt: number; dueAt: number; rating: number; history: Array<{reviewedAt: number; rating: number}>}>;
 };
 
 export const LOCAL_LEARNING_DATA_KEY: string;

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import {useEffect, useMemo, useState} from 'react';
 import {academyCategories, lessons, published} from '../../lib/academy.mjs';
-import {dueLocalReviews, writeLocalReview} from '../../lib/local-learning-data.mjs';
+import {dueLocalReviews, readLocalLearningData, writeLocalReview} from '../../lib/local-learning-data.mjs';
 import type {Locale} from '../messages';
 import {LanguageSelect, useLocale} from '../locale';
 import {hasConfirmedEmail, useAccount} from '../account/auth-client';
@@ -14,6 +14,7 @@ type StudyCopy = {
   openCase: string; previous: string; next: string; dictionary: string; due: string;
   dueOnly: string; allCards: string; rate: string; rating: string[]; saved: string;
   dueEmpty: string; localOnly: string; note: string;
+  history: string; historyItem: (rating: string, date: string) => string;
 };
 
 const copy = {
@@ -25,6 +26,7 @@ const copy = {
     due: 'К повторению', dueOnly: 'Показать карточки к повторению', allCards: 'Все карточки', rate: 'Когда повторить?',
     rating: ['Сложно · 10 мин', 'Нормально · 1 день', 'Легко · 3 дня', 'Знаю · 7 дней'], saved: 'Срок повторения сохранён на этом устройстве.',
     dueEmpty: 'Сейчас нет карточек к повторению. Оцените карточку после просмотра ответа.', localOnly: 'Расписание хранится отдельно для текущего локального профиля и включается в экспорт учебных данных.',
+    history: 'Последние самооценки', historyItem: (rating, date) => `${rating} · ${date}`,
     note: 'Материалы предназначены для обучения и не заменяют индивидуальную юридическую помощь. Проверяйте действующую редакцию закона по официальному источнику.',
   },
   kk: {
@@ -35,6 +37,7 @@ const copy = {
     due: 'Қайталау керек', dueOnly: 'Қайталау карточкаларын көрсету', allCards: 'Барлық карточка', rate: 'Қашан қайталау керек?',
     rating: ['Қиын · 10 мин', 'Қалыпты · 1 күн', 'Оңай · 3 күн', 'Білемін · 7 күн'], saved: 'Қайталау мерзімі осы құрылғыда сақталды.',
     dueEmpty: 'Қазір қайталау карточкалары жоқ. Жауапты көргеннен кейін карточканы бағалаңыз.', localOnly: 'Кесте ағымдағы жергілікті профиль үшін бөлек сақталады және оқу деректерін экспорттауға кіреді.',
+    history: 'Соңғы өзіндік бағалар', historyItem: (rating, date) => `${rating} · ${date}`,
     note: 'Материалдар оқуға арналған және жеке заң көмегін алмастырмайды. Заңның қолданыстағы редакциясын ресми дереккөзден тексеріңіз.',
   },
   en: {
@@ -45,6 +48,7 @@ const copy = {
     due: 'Due to review', dueOnly: 'Show cards due for review', allCards: 'All cards', rate: 'When should you review this?',
     rating: ['Hard · 10 min', 'Okay · 1 day', 'Easy · 3 days', 'Know it · 7 days'], saved: 'Review time saved on this device.',
     dueEmpty: 'No cards are due now. Rate a card after viewing its answer.', localOnly: 'The schedule is stored for the current local profile and included in the learning data export.',
+    history: 'Recent self-ratings', historyItem: (rating, date) => `${rating} · ${date}`,
     note: 'These materials are for learning and are not individual legal advice. Check the current law against an official source.',
   },
 } satisfies Record<Locale, StudyCopy>;
@@ -63,6 +67,7 @@ export default function Study() {
   const [dueIds, setDueIds] = useState<string[]>([]);
   const [dueOnly, setDueOnly] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
+  const [reviewHistory, setReviewHistory] = useState<Array<{reviewedAt: number; rating: number}>>([]);
   const categoryLessons = useMemo(() => available.filter(lesson => lesson.category === category), [category]);
   const visibleLessons = useMemo(() => dueOnly ? categoryLessons.filter(item => dueIds.includes(item.id)) : categoryLessons, [categoryLessons, dueIds, dueOnly]);
   const selectedIndex = visibleLessons.length ? index % visibleLessons.length : 0;
@@ -77,6 +82,12 @@ export default function Study() {
     window.addEventListener('legal-case-local-data-updated', refresh);
     return () => window.removeEventListener('legal-case-local-data-updated', refresh);
   }, [scope]);
+
+  useEffect(() => {
+    if (!scope || !lesson) { setReviewHistory([]); return; }
+    try { setReviewHistory(readLocalLearningData(window.localStorage, undefined, scope).reviewSchedule[lesson.id]?.history ?? []); }
+    catch { setReviewHistory([]); }
+  }, [scope, lesson?.id]);
 
   const move = (next: number) => {
     setIndex((next + visibleLessons.length) % visibleLessons.length);
@@ -94,6 +105,7 @@ export default function Study() {
     try {
       if (writeLocalReview(window.localStorage, lesson.id, rating, Date.now(), undefined, scope)) {
         setSavedNotice(true);
+        setReviewHistory(readLocalLearningData(window.localStorage, undefined, scope).reviewSchedule[lesson.id]?.history ?? []);
         setDueIds(dueLocalReviews(window.localStorage, Date.now(), undefined, scope));
         if (dueOnly) setIndex(0);
       }
@@ -143,6 +155,7 @@ export default function Study() {
           <p><strong>{t.rate}</strong></p>
           <div className="actions">{t.rating.map((label, rating) => <button key={rating} type="button" onClick={() => rate(rating)} disabled={!scope}>{label}</button>)}</div>
           {savedNotice && <p role="status">{t.saved}</p>}
+          {reviewHistory.length > 0 && <div><p><strong>{t.history}</strong></p><ol>{reviewHistory.slice(-5).reverse().map((item, i) => <li key={`${item.reviewedAt}-${i}`}>{t.historyItem(t.rating[item.rating], new Intl.DateTimeFormat(locale, {dateStyle: 'medium', timeStyle: 'short'}).format(item.reviewedAt))}</li>)}</ol></div>}
         </div>}
       </article>
       <div className="actions">

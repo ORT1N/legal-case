@@ -141,7 +141,12 @@ function normalizeReviewSchedule(input, options) {
     if (!Number.isSafeInteger(entry.reviewedAt) || entry.reviewedAt < 0 || entry.reviewedAt > maxDate
       || !Number.isSafeInteger(entry.dueAt) || entry.dueAt < entry.reviewedAt || entry.dueAt > maxDate
       || !Number.isInteger(entry.rating) || entry.rating < 0 || entry.rating > 3) continue;
-    schedule[caseId] = {reviewedAt: entry.reviewedAt, dueAt: entry.dueAt, rating: entry.rating};
+    const history = (Array.isArray(entry.history) ? entry.history : [{reviewedAt: entry.reviewedAt, rating: entry.rating}])
+      .filter(item => item && Number.isSafeInteger(item.reviewedAt) && item.reviewedAt >= 0
+        && item.reviewedAt <= entry.reviewedAt && Number.isInteger(item.rating) && item.rating >= 0 && item.rating <= 3)
+      .map(item => ({reviewedAt: item.reviewedAt, rating: item.rating}))
+      .sort((a, b) => a.reviewedAt - b.reviewedAt).slice(-20);
+    schedule[caseId] = {reviewedAt: entry.reviewedAt, dueAt: entry.dueAt, rating: entry.rating, history};
   }
   return schedule;
 }
@@ -229,7 +234,7 @@ export function mergeLegacyLearningExport(storage, imported, caseOptions = DEFAU
     academy: mergeAcademy(current.academy, imported.academy, options),
     academyAnswers: {...imported.academyAnswers, ...current.academyAnswers},
     positions: {...imported.positions, ...current.positions},
-    reviewSchedule: {...imported.reviewSchedule, ...current.reviewSchedule},
+    reviewSchedule: mergeReviewSchedule(imported.reviewSchedule, current.reviewSchedule, options),
   };
   storage.setItem(key, JSON.stringify(next));
   notifyLocalDataUpdate();
@@ -239,6 +244,19 @@ export function mergeLegacyLearningExport(storage, imported, caseOptions = DEFAU
     notes: Object.keys(imported.caseDrafts).length,
     academyCourses: Object.keys(imported.academy.courses).length,
   };
+}
+
+function mergeReviewSchedule(incoming, existing, options) {
+  const merged = dict();
+  const imported = normalizeReviewSchedule(incoming, options);
+  const current = normalizeReviewSchedule(existing, options);
+  for (const caseId of new Set([...Object.keys(imported), ...Object.keys(current)])) {
+    const entries = [imported[caseId], current[caseId]].filter(Boolean);
+    const latest = entries.reduce((a, b) => a.reviewedAt >= b.reviewedAt ? a : b);
+    const history = entries.flatMap(entry => entry.history).sort((a, b) => a.reviewedAt - b.reviewedAt).slice(-20);
+    merged[caseId] = {...latest, history};
+  }
+  return merged;
 }
 
 export function migrateLegacyGuestData(storage, caseOptions = DEFAULT_CASE_OPTIONS) {
@@ -336,7 +354,11 @@ export function writeLocalReview(storage, caseId, rating, reviewedAt = Date.now(
   const dueAt = nextReview(reviewedAt, rating);
   if (dueAt === null) return false;
   const data = readLocalLearningData(storage, options, scope);
-  data.reviewSchedule[caseId] = {reviewedAt, dueAt, rating};
+  const previous = data.reviewSchedule[caseId];
+  data.reviewSchedule[caseId] = {
+    reviewedAt, dueAt, rating,
+    history: [...(previous?.history ?? []), {reviewedAt, rating}].slice(-20),
+  };
   storage.setItem(key, JSON.stringify(data));
   notifyLocalDataUpdate();
   return true;

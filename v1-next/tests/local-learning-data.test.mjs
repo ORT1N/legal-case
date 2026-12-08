@@ -94,12 +94,29 @@ test('review schedule is validated, scoped per account, and included in local ex
   assert.equal(writeLocalReview(store, 'unknown', 2, 1000, options), false);
   assert.equal(writeLocalReview(store, 'lc-1', 4, 1000, options), false);
   const exported = buildLocalLearningExport(store, options, '2026-12-08T12:00:00Z', 'account-a');
-  assert.deepEqual({...exported.learning.reviewSchedule}, {'lc-1': {reviewedAt: 1000, dueAt: 601000, rating: 0}});
+  assert.deepEqual({...exported.learning.reviewSchedule}, {'lc-1': {reviewedAt: 1000, dueAt: 601000, rating: 0, history: [{reviewedAt: 1000, rating: 0}]}});
   const restored = storage();
   const imported = parseLegacyLearningExport(JSON.stringify(exported), options);
   mergeLegacyLearningExport(restored, imported, options, 'account-a');
   assert.deepEqual(dueLocalReviews(restored, 601000, options, 'account-a'), ['lc-1']);
   assert.deepEqual(dueLocalReviews(restored, 601000, options, 'guest'), []);
+});
+
+test('keeps a bounded, exportable history of review ratings and upgrades older schedule entries', () => {
+  const store = storage();
+  for (let i = 0; i < 24; i++) assert.equal(writeLocalReview(store, 'lc-1', i % 4, 1000 + i, options), true);
+  const schedule = readLocalLearningData(store, options).reviewSchedule['lc-1'];
+  assert.equal(schedule.history.length, 20);
+  assert.deepEqual(schedule.history[0], {reviewedAt: 1004, rating: 0});
+  assert.deepEqual(schedule.history.at(-1), {reviewedAt: 1023, rating: 3});
+  const imported = parseLegacyLearningExport(oldExport({reviewSchedule: {
+    'lc-2': {reviewedAt: 2000, dueAt: 3000, rating: 2},
+  }}), options);
+  assert.deepEqual(imported.reviewSchedule['lc-2'].history, [{reviewedAt: 2000, rating: 2}]);
+  const serialized = buildLocalLearningExport(store, options, '2026-12-08T12:00:00Z');
+  const restored = storage();
+  mergeLegacyLearningExport(restored, parseLegacyLearningExport(JSON.stringify(serialized), options), options);
+  assert.deepEqual(readLocalLearningData(restored, options).reviewSchedule['lc-1'].history, schedule.history);
 });
 
 test('review import discards unknown cases and invalid dates or ratings', () => {
@@ -109,7 +126,7 @@ test('review import discards unknown cases and invalid dates or ratings', () => 
     unknown: {reviewedAt: 100, dueAt: 200, rating: 1},
     'lc-3': {reviewedAt: 100, dueAt: 200, rating: 2},
   }}), options);
-  assert.deepEqual({...imported.reviewSchedule}, {'lc-3': {reviewedAt: 100, dueAt: 200, rating: 2}});
+  assert.deepEqual({...imported.reviewSchedule}, {'lc-3': {reviewedAt: 100, dueAt: 200, rating: 2, history: [{reviewedAt: 100, rating: 2}]}});
 });
 
 test('rejects invalid, oversized, and unsupported exports without changing stored data', () => {
