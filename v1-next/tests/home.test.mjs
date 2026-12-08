@@ -13,6 +13,7 @@ test('home has localized copy and derives its public case count from the catalog
   assert.match(page, /href="#sections"/);
   assert.doesNotMatch(page, /ORTAQ\s+2026|Дедлайн|Deadline/i);
   assert.doesNotMatch(page, /Admin Demo|Администрирование\s*\(демо\)/i);
+  assert.match(page, /\['rewards', 'Мой прогресс', 'Оқу үлгерімі', 'My progress'\]/);
 });
 
 test('the local ADMIN demo route is removed in every build mode', async () => {

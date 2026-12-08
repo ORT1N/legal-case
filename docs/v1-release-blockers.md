@@ -1,5 +1,9 @@
 # v1-next alpha.25 release gate — NO GO (rechecked 8 December 2026)
 
+## Progress page replaces simulated rewards (8 December 2026)
+
+Replaced the `/rewards/` demo XP button, fictional levels, and unbacked achievement/rank display with an account-scoped local summary of saved case choices, bookmarks, notes, and per-area choice counts. The page explicitly says a selected choice is not proof of a completed exercise and that the data is browser-local, not an official exam result, and not automatically synced. Category links now restore only validated case-category IDs. The actual rewards economy, trusted server-side achievement criteria, and cloud-synced progress dashboard remain unimplemented. The KZ/RU/EN candidate passes **70/70** tests, TypeScript, and the 167-route build; the export verifier finds 193 HTML pages and 3,576 same-origin references. Candidate has not been activated at the root site.
+
 ## Profile learning-position resume — implemented in candidate (8 December 2026)
 
 Aligned the saved-position list with the actual Academy case IDs, case-practice IDs, simulator key, and practice-exam key. Removed stale entries for demo/catalog keys and the former Study Tools demo. Profile links for Academy positions now open the matching lesson and request an explicit resume; Academy reads the validated `caseId` deep link and restores only that lesson's own bounded position. TypeScript and all **68/68** v1-next tests pass; the 167-route export and static verifier pass. Candidate remains separate from the live root site.

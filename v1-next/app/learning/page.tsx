@@ -11,8 +11,8 @@ const copy = {
       ['Құқық академиясы', 'Пәндер мен деңгейлер каталогы'],
       ['Құқықтық кейстер', 'Жаттығулар және жауапты тексеру'],
       ['Симулятор', 'Шешім қабылдаудың оқу сценарийі'],
-      ['Емтихандар', 'Техникалық сынақ және уақыт шектеуі'],
-      ['Оқу құралдары', 'Бағыттар, карточкалар және басқа құралдардың көрсетілімі'],
+      ['Емтихандар', 'Жарияланған кейстер бойынша уақытпен оқу сынағы'],
+      ['Оқу құралдары', '16 құқық саласы бойынша оқу карточкалары және заң сөздігі'],
     ],
   },
   ru: {
@@ -21,8 +21,8 @@ const copy = {
       ['Академия права', 'Каталог дисциплин и уровней'],
       ['Юридические кейсы', 'Учебные задания с проверкой ответов'],
       ['Симулятор', 'Учебный сценарий принятия решений'],
-      ['Экзамены', 'Технический тест с ограничением по времени'],
-      ['Учебные инструменты', 'Демонстрации маршрутов, карточек и других инструментов'],
+      ['Экзамены', 'Учебный экзамен по опубликованным кейсам с ограничением времени'],
+      ['Учебные инструменты', 'Карточки по кейсам 16 отраслей права и юридический словарь'],
     ],
   },
   en: {
@@ -31,8 +31,8 @@ const copy = {
       ['Law academy', 'Browse disciplines and levels'],
       ['Legal cases', 'Practise with exercises and check your answers'],
       ['Simulator', 'Practise decision-making in a training scenario'],
-      ['Exams', 'Try a timed technical test'],
-      ['Study tools', 'Explore demos for learning paths, flashcards and other tools'],
+      ['Exams', 'Take a timed practice round from published learning cases'],
+      ['Study tools', 'Review case flashcards across 16 areas of law and use the legal dictionary'],
     ],
   },
 } satisfies Record<Locale, {home: string; account: string; profile: string; title: string; modules: string[][]}>;

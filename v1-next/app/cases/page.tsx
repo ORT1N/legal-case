@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {LanguageSelect, useLocale} from '../locale';
 import {caseCategories, cases} from './case-catalog';
 
@@ -16,6 +16,10 @@ export default function Cases() {
   const t = pageCopy[locale];
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('all');
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get('category');
+    if (requested && caseCategories.some(value => value.id === requested)) setCategory(requested);
+  }, []);
   const search = query.trim().toLocaleLowerCase(locale);
   const results = cases.filter(item =>
     (category === 'all' || item.category === category) &&

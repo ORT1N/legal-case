@@ -35,3 +35,10 @@ test('the case page uses translated source categories and removes the generic de
   assert.doesNotMatch(page, /classic-demo-v1|Technical example|Технический пример|Техникалық мысал/);
   assert.match(route, /return cases\.map\(\(\{id\}\) => \(\{caseId: id\}\)\)/);
 });
+
+test('case catalog accepts only known category deep links', async () => {
+  const page = await readFile(new URL('../app/cases/page.tsx', import.meta.url), 'utf8');
+  assert.match(page, /get\('category'\)/);
+  assert.match(page, /caseCategories\.some\(value => value\.id === requested\)/);
+  assert.match(page, /setCategory\(requested\)/);
+});

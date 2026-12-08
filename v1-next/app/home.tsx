@@ -18,7 +18,7 @@ const routes = [
   ['exam', 'Экзамены', 'Емтихандар', 'Exams'],
   ['study', 'Учебные инструменты', 'Оқу құралдары', 'Study tools'],
   ['legal', 'Правовые ресурсы', 'Құқықтық ресурстар', 'Legal resources'],
-  ['rewards', 'Награды', 'Марапаттар', 'Rewards'],
+  ['rewards', 'Мой прогресс', 'Оқу үлгерімі', 'My progress'],
   ['community-arena', 'Сообщество и соревнования', 'Қауымдастық және жарыстар', 'Community and arena'],
 ] as const;
 
