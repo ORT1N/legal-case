@@ -1,5 +1,5 @@
-import { HOME_BLOCK_IDS } from './home-layout-core.mjs';
-const HOME_BLOCKS = HOME_BLOCK_IDS;
+import { HOME_PUBLIC_BLOCK_IDS } from './home-layout-core.mjs';
+const HOME_BLOCKS = HOME_PUBLIC_BLOCK_IDS;
 
 function countDuplicates(values) {
   const seen = new Set();

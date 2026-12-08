@@ -12,8 +12,8 @@ test('Kazakh/Russian and English homepages share the redesign assets', () => {
 
   assert.match(home, /global-design\.css\?v=phase13/);
   assert.match(english, /global-design\.css\?v=phase13/);
-  assert.match(home, /ed-home\.css\?v=home-24-redesign-1/);
-  assert.match(english, /ed-home\.css\?v=home-24-redesign-1/);
+  assert.match(home, /ed-home\.css\?v=home-25-redesign-1/);
+  assert.match(english, /ed-home\.css\?v=home-25-redesign-1/);
   assert.match(english, /<html lang="en">/i);
   assert.match(english, /href="en\.html" class="active" aria-current="page">Home/);
 });

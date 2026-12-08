@@ -1,22 +1,22 @@
-import { HOME_BLOCK_IDS, HOME_DASHBOARD_IDS, HOME_LAYOUT_KEY, HOME_MODULE_IDS, mergeHomeLayouts, moveHomeBlock, normalizeHomeLayout, serializeHomeLayout } from './home-layout-core.mjs';
+import { HOME_BLOCK_IDS, HOME_PUBLIC_DASHBOARD_IDS, HOME_LAYOUT_KEY, HOME_MODULE_IDS, mergeHomeLayouts, moveHomeBlock, normalizeHomeLayout, serializeHomeLayout } from './home-layout-core.mjs';
 import { canonicalRecentPath, normalizeRecentPaths } from './recent-pages-core.mjs';
 
 const copy = {
   kk: {
     open: 'Басты бетті баптау', title: 'Басты бетті баптау', intro: 'Бөлімдердің ретін өзгертіңіз немесе қажет емес бөлімдерді жасырыңыз. Таңдау осы құрылғыда ғана сақталады.',
-    stats: 'Платформа статистикасы', learning: 'Оқу бөлімдері', continue: 'Оқуды жалғастыру', favorites: 'Таңдаулы кейстер', recommendations: 'Сізге ұсынылады', daily: 'Күн кейсі', question: 'Күн сұрағы', recent: 'Соңғы ашылғандар', about: 'Жоба туралы', updates: 'Сайт жаңартулары', up: 'Жоғары жылжыту', down: 'Төмен жылжыту', hide: 'Жасыру', show: 'Көрсету', siteHidden: 'Сайт баптауында жасырылған',
+    stats: 'Платформа статистикасы', learning: 'Оқу бөлімдері', continue: 'Оқуды жалғастыру', favorites: 'Таңдаулы кейстер', recommendations: 'Сізге ұсынылады', daily: 'Күн кейсі', question: 'Күн сұрағы', recent: 'Соңғы ашылғандар', about: 'Жоба туралы', up: 'Жоғары жылжыту', down: 'Төмен жылжыту', hide: 'Жасыру', show: 'Көрсету', siteHidden: 'Сайт баптауында жасырылған',
     groupDashboard: 'Басты бет бөлімдері', groupModules: 'Оқу сервистері', reset: 'Сайт баптауларына қайтару', close: 'Жабу', saved: 'Басты бет баптаулары осы құрылғыда сақталды.', restored: 'Сайттың бастапқы баптаулары қалпына келтірілді.', moved: 'Бөлімдердің реті жаңартылды.', storageError: 'Баптауларды осы құрылғыда сақтау мүмкін болмады.', recentStorageError: 'Соңғы бөлімдер тарихын тазалау мүмкін болмады.',
     recentNote: 'Қоғамдық бөлімдерге соңғы өту осы құрылғыда ғана сақталады.', recentClear: 'Тарихты тазалау', recentEmpty: 'Әзірге басқа бөлім ашылған жоқ.', recentCleared: 'Соңғы бөлімдер тазартылды.'
   },
   ru: {
     open: 'Настроить главную', title: 'Настроить главную', intro: 'Меняйте порядок разделов и скрывайте те, которые не нужны. Настройки сохраняются только на этом устройстве.',
-    stats: 'Статистика платформы', learning: 'Разделы обучения', continue: 'Продолжить обучение', favorites: 'Избранные кейсы', recommendations: 'Рекомендация для вас', daily: 'Кейс дня', question: 'Вопрос дня', recent: 'Недавно открывали', about: 'О проекте', updates: 'Обновления сайта', up: 'Переместить вверх', down: 'Переместить вниз', hide: 'Скрыть', show: 'Показать', siteHidden: 'Скрыт настройкой сайта',
+    stats: 'Статистика платформы', learning: 'Разделы обучения', continue: 'Продолжить обучение', favorites: 'Избранные кейсы', recommendations: 'Рекомендация для вас', daily: 'Кейс дня', question: 'Вопрос дня', recent: 'Недавно открывали', about: 'О проекте', up: 'Переместить вверх', down: 'Переместить вниз', hide: 'Скрыть', show: 'Показать', siteHidden: 'Скрыт настройкой сайта',
     groupDashboard: 'Разделы главной', groupModules: 'Учебные сервисы', reset: 'Вернуть настройки сайта', close: 'Закрыть', saved: 'Настройки главной сохранены на этом устройстве.', restored: 'Настройки сайта восстановлены.', moved: 'Порядок разделов изменён.', storageError: 'Не удалось сохранить настройки на этом устройстве.', recentStorageError: 'Не удалось очистить историю недавних разделов.',
     recentNote: 'Недавние переходы по открытым разделам хранятся только на этом устройстве.', recentClear: 'Очистить историю', recentEmpty: 'Вы ещё не открывали другие разделы.', recentCleared: 'История недавних разделов очищена.'
   },
   en: {
     open: 'Customize home', title: 'Customize home', intro: 'Reorder sections or hide the ones you do not need. These settings are stored on this device only.',
-    stats: 'Platform statistics', learning: 'Learning sections', continue: 'Continue learning', favorites: 'Saved cases', recommendations: 'Recommended for you', daily: 'Case of the day', question: 'Question of the day', recent: 'Recently opened', about: 'About the project', updates: 'Site updates', up: 'Move up', down: 'Move down', hide: 'Hide', show: 'Show', siteHidden: 'Hidden by site settings',
+    stats: 'Platform statistics', learning: 'Learning sections', continue: 'Continue learning', favorites: 'Saved cases', recommendations: 'Recommended for you', daily: 'Case of the day', question: 'Question of the day', recent: 'Recently opened', about: 'About the project', up: 'Move up', down: 'Move down', siteHidden: 'Hidden by site settings',
     groupDashboard: 'Homepage sections', groupModules: 'Learning services', reset: 'Restore site settings', close: 'Close', saved: 'Home settings saved on this device.', restored: 'The site defaults were restored.', moved: 'Section order updated.', storageError: 'Could not save settings on this device.', recentStorageError: 'Could not clear recent section history.',
     recentNote: 'Recent visits to public sections are stored on this device only.', recentClear: 'Clear history', recentEmpty: 'You have not opened other sections yet.', recentCleared: 'Recent section history cleared.'
   }
@@ -45,8 +45,7 @@ const blockLabels = {
   recommendations: { kk: 'Ұсынымдар', ru: 'Рекомендации', en: 'Recommendations' },
   about: { kk: 'Жоба туралы', ru: 'О проекте', en: 'About the project' },
   stats: { kk: 'Платформа статистикасы', ru: 'Статистика платформы', en: 'Platform statistics' },
-  feedback: { kk: 'Кері байланыс', ru: 'Обратная связь', en: 'Feedback' },
-  updates: { kk: 'Сайт жаңартулары', ru: 'Обновления сайта', en: 'Site updates' }
+  feedback: { kk: 'Кері байланыс', ru: 'Обратная связь', en: 'Feedback' }
 };
 const labels = (id, locale) => blockLabels[id][locale];
 const RECENT_KEY = 'lc_site_recent_pages';
@@ -199,7 +198,7 @@ function start() {
     rows.replaceChildren();
 
     for (const group of [
-      { ids: HOME_DASHBOARD_IDS, label: t.groupDashboard },
+      { ids: HOME_PUBLIC_DASHBOARD_IDS, label: t.groupDashboard },
       { ids: HOME_MODULE_IDS, label: t.groupModules }
     ]) {
       const heading = document.createElement('h3');

@@ -13,11 +13,11 @@ function homeSnapshot(path) {
   };
 }
 
-test('published KZ/RU and English homepages have the same 24 customizable blocks in the same order', () => {
+test('published KZ/RU and English homepages have the same 23 public blocks in the same order', () => {
   const summary = summarizePublicHome({ localPage:homeSnapshot('index.html'), englishPage:homeSnapshot('en.html') });
-  assert.equal(summary.local.blockCount, 24);
-  assert.equal(summary.english.blockCount, 24);
-  assert.equal(summary.sharedBlockCount, 24);
+  assert.equal(summary.local.blockCount, 23);
+  assert.equal(summary.english.blockCount, 23);
+  assert.equal(summary.sharedBlockCount, 23);
   assert.equal(summary.sameOrder, true);
   assert.deepEqual(summary.local.missing, []);
   assert.deepEqual(summary.english.missing, []);

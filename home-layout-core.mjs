@@ -1,7 +1,9 @@
 export const HOME_LAYOUT_KEY = 'lc_home_layout_v1';
 export const HOME_MODULE_IDS = Object.freeze(['legal-case', 'legal-ai', 'academy', 'legal-code', 'legal-shield', 'legal-help', 'campus', 'case-pro', 'legal-index', 'arena', 'university', 'responsibility']);
 export const HOME_DASHBOARD_IDS = Object.freeze(['case-day', 'question-day', 'news', 'progress', 'certificates', 'quick-actions', 'favorites', 'recommendations', 'about', 'stats', 'feedback', 'updates']);
+export const HOME_PUBLIC_DASHBOARD_IDS = Object.freeze(HOME_DASHBOARD_IDS.filter((id) => id !== 'updates'));
 export const HOME_BLOCK_IDS = Object.freeze(['progress', 'stats', ...HOME_MODULE_IDS, 'quick-actions', 'favorites', 'recommendations', 'case-day', 'question-day', 'news', 'certificates', 'feedback', 'about', 'updates']);
+export const HOME_PUBLIC_BLOCK_IDS = Object.freeze(HOME_BLOCK_IDS.filter((id) => id !== 'updates'));
 export const HOME_BLOCK_LABELS = Object.freeze({
   'legal-case': { kk: 'Кейстер каталогы', ru: 'Каталог кейсов', en: 'Case library' },
   'legal-ai': { kk: 'LEGAL AI', ru: 'LEGAL AI', en: 'LEGAL AI' },
@@ -65,7 +67,7 @@ export function serializeHomeLayout(value) {
 
 export function moveHomeBlock(value, blockId, delta) {
   const layout = normalizeHomeLayout({ version: 2, order: value, hidden: [] });
-  const group = HOME_DASHBOARD_IDS.includes(blockId)
+  const group = HOME_PUBLIC_DASHBOARD_IDS.includes(blockId)
     ? HOME_DASHBOARD_IDS
     : HOME_MODULE_IDS.includes(blockId) ? HOME_MODULE_IDS : null;
   if (!group || ![-1, 1].includes(delta)) return layout.order;

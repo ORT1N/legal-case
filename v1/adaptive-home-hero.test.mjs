@@ -49,10 +49,10 @@ test('personal hero resumes only the last published case and uses versioned offl
   assert.match(home, /const personalContinue = \$\('homePersonalContinue'\)/);
   assert.match(home, /personalContinue\.href = link\.href/);
   assert.match(home, /publishedCases\.find\(\(item\) => item\.id === lastCaseId\)/);
-  assert.match(read('index.html'), /ed-home\.css\?v=home-24-redesign-1/);
-  assert.match(read('en.html'), /ed-home\.css\?v=home-24-redesign-1/);
+  assert.match(read('index.html'), /ed-home\.css\?v=home-25-redesign-1/);
+  assert.match(read('en.html'), /ed-home\.css\?v=home-25-redesign-1/);
   assert.match(read('index.html'), /ed-home\.js\?v=global-redesign-6/);
   assert.match(read('en.html'), /ed-home\.js\?v=global-redesign-6/);
-  assert.match(read('sw.js'), /legal-case-learning-shell-v169/);
+  assert.match(read('sw.js'), /legal-case-learning-shell-v170/);
   assert.match(read('sw.js'), /app\.js\?v=global-redesign-40-casepro-clear-isolation/);
 });

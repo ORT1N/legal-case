@@ -1,15 +1,16 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { HOME_BLOCK_IDS, HOME_DASHBOARD_IDS, HOME_LAYOUT_KEY, HOME_MODULE_IDS, mergeHomeLayouts, moveHomeBlock, normalizeHomeLayout, serializeHomeLayout } from '../home-layout-core.mjs';
+import { HOME_BLOCK_IDS, HOME_PUBLIC_BLOCK_IDS, HOME_DASHBOARD_IDS, HOME_LAYOUT_KEY, HOME_MODULE_IDS, mergeHomeLayouts, moveHomeBlock, normalizeHomeLayout, serializeHomeLayout } from '../home-layout-core.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (file) => readFileSync(new URL(file, root), 'utf8');
 
-test('home layout has the twelve service tiles and twelve dashboard blocks', () => {
+test('home layout preserves all twelve dashboard blocks for existing server layouts', () => {
   assert.equal(HOME_MODULE_IDS.length, 12);
   assert.equal(HOME_DASHBOARD_IDS.length, 12);
   assert.equal(HOME_BLOCK_IDS.length, 24);
+  assert.equal(HOME_PUBLIC_BLOCK_IDS.length, 23);
 });
 
 test('legacy device settings migrate without losing hidden sections or order', () => {
@@ -57,12 +58,13 @@ test('homepage block movement stays inside its dashboard or service group', () =
   assert.deepEqual(moveHomeBlock(order, serviceOrder.at(-1), 1), order);
 });
 
-test('KZ/RU and EN homes expose each of the 24 blocks exactly once', () => {
+test('KZ/RU and EN homes expose each of the 23 public blocks exactly once', () => {
   for (const file of ['index.html', 'en.html']) {
     const html = read(file);
     assert.match(html, /id="homeCustomizeButton"/);
     assert.match(html, /home-layout-controls\.mjs\?v=12/);
-    for (const id of HOME_BLOCK_IDS) assert.equal((html.match(new RegExp(`data-home-block="${id}"`, 'g')) || []).length, 1, `${file}: ${id}`);
+    for (const id of HOME_PUBLIC_BLOCK_IDS) assert.equal((html.match(new RegExp(`data-home-block="${id}"`, 'g')) || []).length, 1, `${file}: ${id}`);
+    assert.doesNotMatch(html, /data-home-block="updates"/);
     assert.match(html, /id="homeRecentItems"/);
     assert.match(html, /home-feedback\.mjs/);
   }
