@@ -1,5 +1,9 @@
 # v1-next alpha.25 release gate — NO GO (rechecked 8 December 2026)
 
+## Official legal resources in candidate — implemented (8 December 2026)
+
+Expanded `/legal/` in all three interface languages with direct official links to Adilet for regulatory acts, eGov for public services, and eOtinish for electronic appeals. The page explains each destination and states that appeals are submitted to the government service, not through LEGAL CASE. External links open in a separate tab with `noopener noreferrer`. The information is navigational and does not claim to provide individualized legal advice. Validation: v1-next tests **76/76**, TypeScript, and the static candidate build pass. No Supabase data or user records were accessed or changed.
+
 ## GitHub Pages preview asset routing — live verified (8 December 2026)
 
 After refreshing the isolated `/candidate/` artifact, its HTML returned HTTP 200 but GitHub Pages returned 404 for `candidate/_next/static/...` chunks. A temporary root `.nojekyll` marker exposed those chunks but disabled Liquid processing in root `build-info.json`; the live route then returned the literal template instead of a revision. The final `_config.yml` includes `_next` by directory basename, matching Jekyll's nested-entry filtering while preserving Liquid processing. Deployment `48095819655` now lists the nested `_next/static/chunks` files; live `/candidate/study/` and its JavaScript chunk return HTTP 200, the localized due-review text is present, and `/build-info.json` reports the deployed commit `52caa91386d0f5b6886c2d3207a13276bf66b40e`. LEGAL CASE validation, LEGAL ADMIN safety, and Pages deployment all succeeded. The candidate remains isolated from the production root.
