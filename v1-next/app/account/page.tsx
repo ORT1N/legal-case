@@ -73,7 +73,7 @@ function AccountForm({client, session, callbackError, recoveredUser}: {
       }
 
       const address = email.trim();
-    const redirectTo = new URL(sitePath('/account'), window.location.origin).href;
+      const redirectTo = new URL(sitePath('/account/'), window.location.origin).href;
       if (mode === 'sendRecovery') {
         const {error} = await client.auth.resetPasswordForEmail(address, {redirectTo});
         if (error) throw error;
