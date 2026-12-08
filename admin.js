@@ -3426,9 +3426,13 @@
     const values = [
       ['analyticsRegistered', snapshot.registrations.confirmedTotal],
       ['analyticsNew7', snapshot.registrations.new7Days],
+      ['analyticsNew7Prev', snapshot.registrations.previous7Days],
       ['analyticsNew30', snapshot.registrations.new30Days],
+      ['analyticsNew30Prev', snapshot.registrations.previous30Days],
       ['analyticsActive7', snapshot.learning.accounts7Days],
+      ['analyticsActive7Prev', snapshot.learning.previousAccounts7Days],
       ['analyticsActive30', snapshot.learning.accounts30Days],
+      ['analyticsActive30Prev', snapshot.learning.previousAccounts30Days],
       ['analyticsCaseRecords', snapshot.learning.caseAnswerRecords],
       ['analyticsExamAttempts', snapshot.learning.examAttempts],
       ['analyticsExamAverage', snapshot.learning.averageExamScore === null ? null : `${new Intl.NumberFormat(lang, { maximumFractionDigits:1 }).format(snapshot.learning.averageExamScore)} / 100`],

@@ -1,4 +1,8 @@
 const count = value => Number.isSafeInteger(value) && value >= 0 ? value : null;
+const cohortCount = value => {
+  const result = count(value);
+  return result !== null && result >= 5 ? result : null;
+};
 
 export function normalizeAnalyticsSnapshot(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new TypeError('Invalid analytics payload');
@@ -18,15 +22,23 @@ export function normalizeAnalyticsSnapshot(value) {
   return Object.freeze({
     asOf,
     privacyThreshold: 5,
-    registrations: Object.freeze({ confirmedTotal: count(registrations.confirmedTotal), new7Days: count(registrations.new7Days), new30Days: count(registrations.new30Days) }),
+    registrations: Object.freeze({
+      confirmedTotal: cohortCount(registrations.confirmedTotal),
+      new7Days: cohortCount(registrations.new7Days),
+      previous7Days: cohortCount(registrations.previous7Days),
+      new30Days: cohortCount(registrations.new30Days),
+      previous30Days: cohortCount(registrations.previous30Days)
+    }),
     learning: Object.freeze({
-      accounts7Days: count(learning.accounts7Days),
-      accounts30Days: count(learning.accounts30Days),
-      caseAnswerRecords: count(learning.caseAnswerRecords),
-      examAttempts: count(learning.examAttempts),
+      accounts7Days: cohortCount(learning.accounts7Days),
+      previousAccounts7Days: cohortCount(learning.previousAccounts7Days),
+      accounts30Days: cohortCount(learning.accounts30Days),
+      previousAccounts30Days: cohortCount(learning.previousAccounts30Days),
+      caseAnswerRecords: cohortCount(learning.caseAnswerRecords),
+      examAttempts: cohortCount(learning.examAttempts),
       averageExamScore: Number.isFinite(average) && average >= 0 && average <= 100 ? average : null
     }),
-    ai: Object.freeze({ requestsToday: count(ai.requestsToday) }),
+    ai: Object.freeze({ requestsToday: cohortCount(ai.requestsToday) }),
     popularCases: popularCases && Object.freeze(popularCases),
     notCollected: Object.freeze(notCollected)
   });

@@ -81,7 +81,7 @@ test('admin module readiness inventory matches the connected module entry points
   assert.doesNotMatch(script, /moduleStatusReady:'(?:Инструмент работает|Құрал жұмыс істейді|Tool available)'/);
   assert.match(html, /admin\.css\?v=admin-notifications-1/);
   assert.match(html, /admin\.js\?v=admin-academy-source-v4&amp;feature-inventory=1/);
-  assert.match(html, /admin-analytics-copy\.js\?v=1/);
+  assert.match(html, /admin-analytics-copy\.js\?v=2/);
   assert.match(html, /id="analyticsPanel"/);
   assert.match(html, /id="caseProReviewPanel"/);
   assert.match(html, /caseProReviewMetrics/);
