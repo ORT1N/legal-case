@@ -6,6 +6,7 @@ import {verifyNoPrivilegedKeys} from './verify-public-bundle-secrets.mjs';
 import {verifyStaticReferences} from './verify-static-references.mjs';
 
 const root = new URL('../out/', import.meta.url);
+const siteBasePath = process.env.NEXT_PUBLIC_SITE_BASE_PATH || '/legal-case';
 const precacheFiles = writePrecacheManifest(fileURLToPath(root));
 const required = [
   'index.html',
@@ -36,9 +37,13 @@ for (const path of required) {
 }
 
 const home = readFileSync(new URL('index.html', root), 'utf8');
-assert.match(home, /\/legal-case\/_next\//, 'Next assets must resolve beneath the GitHub Pages project path');
-assert.match(home, /\/legal-case\/manifest\.webmanifest/, 'PWA manifest must resolve beneath the project path');
+assert.ok(home.includes(`${siteBasePath}/_next/`), 'Next assets must resolve beneath the configured GitHub Pages project path');
+assert.ok(home.includes(`${siteBasePath}/manifest.webmanifest`), 'PWA manifest must resolve beneath the configured project path');
 assert.doesNotMatch(home, /(?:src|href)="\/(?:_next|manifest\.webmanifest|sw\.js)/, 'the export must not point to origin-root assets');
+const manifest = JSON.parse(readFileSync(new URL('manifest.webmanifest', root), 'utf8'));
+assert.equal(manifest.start_url, `${siteBasePath}/`);
+assert.equal(manifest.scope, `${siteBasePath}/`);
+assert.equal(manifest.icons[0]?.src, `${siteBasePath}/icon.svg`);
 const legacyAdmin = readFileSync(new URL('legacy/admin.html', root), 'utf8');
 const legacyAdminScript = readFileSync(new URL('legacy/admin.js', root), 'utf8');
 const legacyCloudConfig = readFileSync(new URL('legacy/cloud-config.js', root), 'utf8');
@@ -53,6 +58,6 @@ moduleNames.push(...[...legacyAdminScript.matchAll(/connectedModuleSlugs\.add\('
 assert.equal(new Set(moduleNames).size, 40, 'the legacy compatibility route must retain all 40 connected admin modules');
 const roleList = legacyRoleCore.match(/ADMIN_ROLE_CATALOG = Object\.freeze\(\[([\s\S]*?)\]\);/);
 assert.equal(roleList ? [...roleList[1].matchAll(/\bid:'[^']+'/g)].length : 0, 12, 'the legacy compatibility route must retain all 12 admin roles');
-const referenceReport = verifyStaticReferences(fileURLToPath(root));
+const referenceReport = verifyStaticReferences(fileURLToPath(root), {basePath: siteBasePath});
 assert.deepEqual(referenceReport.failures, [], `static export has unresolved local references: ${JSON.stringify(referenceReport.failures.slice(0, 20))}`);
 console.log(`Verified ${required.length} required static files, ${referenceReport.pagesChecked} HTML pages, ${referenceReport.referencesChecked} same-origin references, ${precacheFiles.length} offline assets, and GitHub Pages base-path references.`);

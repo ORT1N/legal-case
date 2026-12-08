@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="ru" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta id="themeColorMeta" name="theme-color" content="#0B1528">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>Администрирование · LEGAL CASE</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('lc_admin_theme_v1');
+        document.documentElement.dataset.theme = ['dark', 'light', 'system'].includes(saved) ? saved : 'system';
+        const savedMotion = localStorage.getItem('lc_admin_motion_v1');
+        const motion = savedMotion === 'off' ? 'off' : 'system';
+        const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false;
+        document.documentElement.dataset.motion = motion === 'off' || reduce ? 'off' : 'on';
+      } catch { document.documentElement.dataset.theme = 'system'; }
+    })();
+  </script>
+  <link rel="stylesheet" href="typography-fonts.css?v=local-fonts-1" />
+  <link rel="stylesheet" href="admin.css?v=admin-notifications-1&amp;revision=case-draft-editor-2&amp;publication=1&amp;pins=1&amp;density=1&amp;quick-search=1&amp;saved-filters=1&amp;grant-term-365d=1&amp;user-directory=1&amp;feature-control=1&amp;homepage-control=2&amp;module-card-actions=1&amp;directory-copy-id=1">
+  <script defer src="vendor/supabase-js-2.120.0.js"></script>
+  <script defer src="legal-icons.js?v=icons-2"></script>
+  <script defer src="cloud-config.js?v=production-1"></script>
+  <script defer src="legal-help-data.js?v=1"></script>
+  <script defer src="admin-analytics-copy.js?v=2"></script>
+  <script defer src="admin.js?v=admin-academy-source-v4&amp;feature-inventory=1&amp;platform-review=1&amp;moderation=1&amp;ai-runtime=3&amp;revision=backup-center-1&amp;case-export=1&amp;case-import=1&amp;case-publication=1&amp;module-copy=1&amp;pins=1&amp;density=1&amp;quick-search=1&amp;saved-filters=1&amp;grant-term-365d=1&amp;user-directory=1&amp;user-directory-training=1&amp;feature-control=1&amp;shield-drills=1&amp;shield-assessment=1&amp;homepage-layout=2&amp;module-status-copy=1&amp;analytics-periods=1&amp;directory-copy-id=1&amp;account-errors=3&amp;user-gate-codes=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent" data-copy="skip">Перейти к содержимому</a>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="LEGAL CASE — на главную">
+      <img src="logo.png" alt="" width="40" height="40">
+      <span>LEGAL CASE <small data-copy="admin">Администрирование</small></span>
+    </a>
+    <div class="top-actions">
+      <select id="adminThemeSelect" class="theme-select" data-copy-label="theme" aria-label="Тема административной панели">
+        <option value="system" data-copy="themeSystem">Системная</option>
+        <option value="light" data-copy="themeLight">Светлая</option>
+        <option value="dark" data-copy="themeDark">Тёмная</option>
+      </select>
+      <select id="adminMotionSelect" class="theme-select" data-copy-label="motion" aria-label="Анимация административной панели">
+        <option value="system" data-copy="motionSystem">Как в системе</option>
+        <option value="off" data-copy="motionOff">Отключить анимацию</option>
+      </select>
+      <nav class="languages" aria-label="Language" data-copy-label="language">
+        <button type="button" data-lang="kk" aria-pressed="false">KZ</button>
+        <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </nav>
+      <a class="home-link" href="index.html" data-copy="home">На главную</a>
+    </div>
+  </header>
+
+  <main class="page-shell" id="mainContent" tabindex="-1">
+    <section id="loginView" class="panel auth-panel" hidden aria-labelledby="loginTitle">
+      <p class="eyebrow">LEGAL CASE · SECURE ACCESS</p>
+      <h1 id="loginTitle" data-copy="loginTitle">Вход в административную панель</h1>
+      <p class="intro" data-copy="loginIntro">Используйте подтверждённый аккаунт LEGAL CASE. Для доступа к панели потребуется приложение-аутентификатор.</p>
+      <form id="loginForm" novalidate>
+        <label for="email" data-copy="email">Электронная почта</label>
+        <input id="email" name="email" type="email" autocomplete="username" autocapitalize="none" required>
+        <label for="password" data-copy="password">Пароль</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button id="loginButton" class="button primary" type="submit" data-copy="login">Войти</button>
+      </form>
+      <p class="muted small" data-copy="securityNote">Пароль вводится только в Supabase Auth и не сохраняется этой страницей.</p>
+    </section>
+
+    <section id="mfaView" class="panel auth-panel" hidden aria-labelledby="mfaTitle">
+      <p class="eyebrow">LEGAL CASE · MFA</p>
+      <h1 id="mfaTitle" data-copy="mfaTitle">Подтвердите вход</h1>
+      <p id="mfaIntro" class="intro" data-copy="mfaIntro">Введите одноразовый код из приложения-аутентификатора.</p>
+      <button id="mfaSetupButton" class="button primary" type="button" data-copy="setupMfa" hidden>Настроить приложение-аутентификатор</button>
+      <div id="enrollBox" hidden>
+        <p class="notice" data-copy="enrollNotice">Для OWNER требуется многофакторная авторизация. Добавьте LEGAL CASE в приложение-аутентификатор, затем подтвердите код.</p>
+        <img id="qrCode" class="qr-code" alt="QR-код настройки приложения-аутентификатора" hidden>
+        <div class="secret-wrap">
+          <span class="field-label" data-copy="manualKey">Ключ для ручной настройки</span>
+          <code id="manualSecret" class="secret"></code>
+          <button id="copySecret" class="button secondary" type="button" data-copy="copyKey">Скопировать ключ</button>
+        </div>
+      </div>
+      <form id="mfaForm" novalidate>
+        <label for="mfaCode" data-copy="otpLabel">Код из приложения</label>
+        <input id="mfaCode" name="mfaCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" required>
+        <button id="mfaButton" class="button primary" type="submit" data-copy="verify">Подтвердить</button>
+      </form>
+      <button id="mfaCancel" class="button quiet" type="button" data-copy="cancel">Выйти</button>
+    </section>
+
+    <section id="deniedView" class="panel auth-panel" hidden aria-labelledby="deniedTitle">
+      <p class="eyebrow">LEGAL CASE · ACCESS</p>
+      <h1 id="deniedTitle" data-copy="deniedTitle">Нет активных прав администратора</h1>
+      <p id="deniedText" class="intro" data-copy="deniedIntro">Аккаунт авторизован, но активный доступ к административным модулям не найден.</p>
+      <div class="actions"><a class="button secondary" href="index.html" data-copy="home">На главную</a><button id="deniedLogout" class="button quiet" type="button" data-copy="logout">Выйти</button></div>
+    </section>
+
+    <section id="loadingView" class="panel auth-panel loading-panel" aria-live="polite">
+      <span class="loader" aria-hidden="true"></span>
+      <p id="loadingText" data-copy="loading">Проверяем защищённую сессию…</p>
+    </section>
+
+    <section id="dashboardView" hidden aria-labelledby="dashboardTitle">
+      <div class="dashboard-heading">
+        <div>
+          <p class="eyebrow">LEGAL CASE · OWNER CONSOLE</p>
+          <h1 id="dashboardTitle" data-copy="dashboardTitle">Центр управления</h1>
+          <p class="intro" data-copy="dashboardIntro">Права панели проверены сервером для текущей многофакторной сессии.</p>
+        </div>
+        <button id="logout" class="button secondary" type="button" data-copy="logout">Выйти</button>
+      </div>
+      <section class="panel account-panel" aria-label="Account status">
+        <div><span class="field-label" data-copy="signedInAs">Вы вошли как</span><strong id="accountEmail" dir="auto"></strong></div>
+        <div><span class="field-label" data-copy="secureSession">Защищённая сессия</span><strong class="secure-status"><span aria-hidden="true">●</span> <span data-copy="mfaVerified">MFA подтверждена</span></strong></div>
+        <div><span class="field-label" data-copy="activeModules">Активные модули</span><strong><span id="moduleCount">0</span> / 40</strong></div>
+      </section>
+      <div class="section-heading">
+        <div><h2 data-copy="modulesTitle">Административные модули</h2><p class="muted" data-copy="modulesIntro">Список получен из Supabase после проверки сессии и полномочий.</p></div>
+        <button id="refreshModules" class="button secondary" type="button" data-copy="refresh">Обновить список</button>
+      </div>
+      <div class="module-toolbar">
+        <div class="module-filter-field">
+          <label for="moduleSearch" data-copy="moduleSearchLabel">Поиск по доступным модулям</label>
+          <input id="moduleSearch" type="search" maxlength="100" autocomplete="off" aria-describedby="moduleSearchShortcut" data-copy-placeholder="moduleSearchPlaceholder" placeholder="Название модуля">
+          <p id="moduleSearchShortcut" class="module-search-shortcut" data-copy="moduleSearchShortcut">Быстрый поиск: Ctrl+K или ⌘K</p>
+        </div>
+        <div class="module-filter-field">
+          <label for="moduleGroupFilter" data-copy="moduleGroupLabel">Группа модулей</label>
+          <select id="moduleGroupFilter" data-copy-label="moduleGroupLabel">
+            <option value="all" data-copy="moduleAllGroups">Все группы</option>
+            <option value="groupOverview" data-copy="groupOverview">Обзор</option>
+            <option value="groupUsers" data-copy="groupUsers">Пользователи и доступ</option>
+            <option value="groupEducation" data-copy="groupEducation">Образование и практика</option>
+            <option value="groupLegal" data-copy="groupLegal">Правовые сервисы</option>
+            <option value="groupContent" data-copy="groupContent">Контент и оформление</option>
+            <option value="groupCommunication" data-copy="groupCommunication">Коммуникации</option>
+            <option value="groupSecurity" data-copy="groupSecurity">Безопасность</option>
+            <option value="groupAnalytics" data-copy="groupAnalytics">Аналитика</option>
+            <option value="groupInfra" data-copy="groupInfra">Инфраструктура</option>
+          </select>
+        </div>
+        <p id="moduleResults" class="module-results" role="status" aria-live="polite"></p>
+      </div>
+      <div class="module-saved-filter-toolbar">
+        <div class="module-filter-field">
+          <label for="savedModuleFilter" data-copy="savedModuleFilters">Сохранённые фильтры</label>
+          <select id="savedModuleFilter"><option value="" data-copy="savedModuleFiltersEmpty">Сохранённых представлений пока нет</option></select>
+        </div>
+        <button id="saveModuleFilter" class="button secondary" type="button" data-copy="saveModuleFilter">Сохранить текущий фильтр</button>
+        <button id="removeModuleFilter" class="button secondary" type="button" data-copy="removeModuleFilter" disabled>Удалить фильтр</button>
+      </div>
+      <p id="moduleFilterStatus" class="module-filter-status" role="status" aria-live="polite" hidden></p>
+      <div id="moduleGroups" class="module-groups" aria-live="polite"></div>
+      <p id="modulePinStatus" class="module-pin-status" role="status" aria-live="polite" hidden></p>
+      <p id="moduleNotice" class="notice footer-notice" data-copy="moduleRoadmap">Панели модулей открывают инструменты в пределах проверенных прав. Некоторые разделы доступны только для просмотра, а черновики не публикуются автоматически.</p>
+      <section id="translationPanel" class="panel translation-panel" hidden aria-labelledby="translationTitle">
+        <div class="translation-heading"><div><h2 id="translationTitle" data-copy="translationTitle">Центр переводов</h2><p class="muted" data-copy="translationDraftOnly">Сохранённые версии остаются черновиками и не меняют опубликованный сайт.</p></div><button id="closeTranslation" class="button secondary" type="button" data-copy="translationClose">К модулям</button></div>
+        <form id="translationLoadForm" class="translation-load-form">
+          <div class="translation-fields">
+            <div><label for="translationKey" data-copy="translationKey">Ключ ресурса</label><input id="translationKey" name="translationKey" type="text" autocomplete="off" maxlength="120" pattern="[a-z][a-z0-9_.-]{0,119}" placeholder="home.hero.title" required></div>
+            <div><label for="translationLocale" data-copy="translationLocale">Язык</label><select id="translationLocale" name="translationLocale"><option value="kk">Қазақша (KZ)</option><option value="ru">Русский (RU)</option><option value="en">English (EN)</option></select></div>
+          </div>
+          <button id="loadTranslation" class="button secondary" type="submit" data-copy="translationLoad">Загрузить историю</button>
+        </form>
+        <form id="translationEditForm" class="translation-edit-form" hidden>
+          <label for="translationBody" data-copy="translationBody">Текст черновика</label>
+          <textarea id="translationBody" name="translationBody" minlength="1" maxlength="4000" rows="8" required></textarea>
+          <div class="translation-save-row"><span class="muted small" data-copy="translationLimit">До 4 000 символов</span><button id="saveTranslation" class="button primary" type="submit" data-copy="translationSave">Сохранить новую версию</button></div>
+        </form>
+        <div class="translation-history"><h3 data-copy="translationHistory">История версий</h3><ol id="translationHistoryList" class="translation-history-list"></ol></div>
+      </section>
+      <section id="auditPanel" class="panel audit-panel" hidden aria-labelledby="auditTitle">
+        <div class="translation-heading">
+          <div><h2 id="auditTitle" data-copy="auditTitle">Журнал действий администраторов</h2><p id="auditIntro" class="muted" data-copy="auditIntro">Доступен только аккаунтам с защищённой MFA-сессией и правом Audit Center. Журнал фиксирует сохранение версии черновика перевода, но не хранит его текст.</p></div>
+          <button id="closeAudit" class="button secondary" type="button" data-copy="auditClose">К модулям</button>
+        </div>
+        <div class="audit-toolbar"><p id="auditStatus" class="muted" role="status" aria-live="polite"></p><div><div class="audit-density-control"><label for="adminTableDensity" data-copy="auditTableDensity">Плотность таблицы</label><select id="adminTableDensity"><option value="compact" data-copy="densityCompact">Компактная</option><option value="standard" data-copy="densityStandard" selected>Обычная</option><option value="comfortable" data-copy="densityComfortable">Свободная</option></select></div><button id="auditRefresh" class="button secondary" type="button" data-copy="auditRefresh">Обновить</button><button id="auditOlder" class="button secondary" type="button" data-copy="auditOlder" hidden>Более старые записи</button></div></div>
+        <div class="audit-table-scroll" tabindex="0" role="region" aria-label="Audit log">
+          <table class="audit-table">
+            <thead><tr><th scope="col" data-copy="auditTime">Время</th><th scope="col" data-copy="auditActor">ID аккаунта</th><th scope="col" data-copy="auditAction">Действие</th><th scope="col" data-copy="auditResource">Ресурс</th><th scope="col" data-copy="auditRevision">Версия</th></tr></thead>
+            <tbody id="auditRows"></tbody>
+          </table>
+        </div>
+      </section>
+      <section id="notificationPanel" class="panel translation-panel" hidden aria-labelledby="notificationTitle">
+        <div class="translation-heading"><div><h2 id="notificationTitle" data-copy="notificationTitle">Центр уведомлений</h2><p id="notificationIntro" class="muted" data-copy="notificationIntro">Публикация покажет сообщение всем посетителям сайта. Ничего не отправляется автоматически.</p></div><button id="closeNotifications" class="button secondary" type="button" data-copy="notificationClose">К модулям</button></div>
+        <p id="notificationStatus" class="muted" role="status" aria-live="polite"></p>
+        <form id="notificationForm" class="notification-form">
+          <input id="notificationId" type="hidden"><input id="notificationRevision" type="hidden">
+          <label for="notificationTitleKk" data-copy="notificationTitleKk">Заголовок · Қазақша</label><input id="notificationTitleKk" maxlength="120" required>
+          <label for="notificationTitleRu" data-copy="notificationTitleRu">Заголовок · Русский</label><input id="notificationTitleRu" maxlength="120" required>
+          <label for="notificationTitleEn" data-copy="notificationTitleEn">Заголовок · English</label><input id="notificationTitleEn" maxlength="120" required>
+          <label for="notificationBodyKk" data-copy="notificationBodyKk">Сообщение · Қазақша</label><textarea id="notificationBodyKk" maxlength="2000" rows="3" required></textarea>
+          <label for="notificationBodyRu" data-copy="notificationBodyRu">Сообщение · Русский</label><textarea id="notificationBodyRu" maxlength="2000" rows="3" required></textarea>
+          <label for="notificationBodyEn" data-copy="notificationBodyEn">Сообщение · English</label><textarea id="notificationBodyEn" maxlength="2000" rows="3" required></textarea>
+          <div class="translation-fields"><div><label for="notificationSeverity" data-copy="notificationSeverity">Важность</label><select id="notificationSeverity"><option value="info" data-copy="notificationInfo">Информация</option><option value="warning" data-copy="notificationWarning">Предупреждение</option><option value="critical" data-copy="notificationCritical">Критическое</option></select></div><div><label for="notificationLink" data-copy="notificationLink">Внутренняя ссылка (необязательно)</label><input id="notificationLink" maxlength="240" placeholder="/cases.html"></div></div>
+          <div class="translation-fields"><div><label for="notificationStarts" data-copy="notificationStarts">Начало показа</label><input id="notificationStarts" type="datetime-local" required></div><div><label for="notificationEnds" data-copy="notificationEnds">Конец показа</label><input id="notificationEnds" type="datetime-local" required></div></div>
+          <div class="notification-actions"><button class="button secondary" type="submit" data-notification-action="draft" data-copy="notificationSaveDraft">Сохранить черновик</button><button class="button primary" type="submit" data-notification-action="publish" data-copy="notificationPublish">Опубликовать сообщение</button></div>
+        </form>
+        <div class="translation-history"><h3 data-copy="notificationList">Сообщения</h3><ul id="notificationList" class="health-list"></ul></div>
+      </section>
+      <section id="systemHealthPanel" class="panel health-panel" hidden aria-labelledby="systemHealthTitle">
+        <div class="translation-heading">
+          <div><h2 id="systemHealthTitle" data-copy="healthTitle">Состояние системы</h2><p class="muted" data-copy="healthIntro">Проверяются только публичная доступность сайта и ваша защищённая сессия. Пользовательские данные не читаются.</p></div>
+          <button id="closeHealth" class="button secondary" type="button" data-copy="healthClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="healthStatus" class="muted" role="status" aria-live="polite"></p><button id="healthRefresh" class="button secondary" type="button" data-copy="healthRefresh">Проверить снова</button></div>
+        <ul id="healthRows" class="health-list" data-copy-label="healthChecks"></ul>
+      </section>
+      <section id="releasePanel" class="panel release-panel" hidden aria-labelledby="releaseTitle">
+        <div class="translation-heading">
+          <div><h2 id="releaseTitle" data-copy="releaseTitle">Центр релизов</h2><p class="muted" data-copy="releaseIntro">Показывается только публичная ревизия опубликованного сайта. Данные аккаунтов не читаются.</p></div>
+          <button id="closeRelease" class="button secondary" type="button" data-copy="releaseClose">К модулям</button>
+        </div>
+        <div class="release-current">
+          <strong id="releaseCurrent" data-copy="releaseCurrent">Текущая опубликованная ревизия</strong>
+          <a id="releaseRevision" hidden target="_blank" rel="noopener noreferrer" data-copy-label="releaseCommitLabel"></a>
+        </div>
+        <p id="releaseStatus" class="muted" role="status" aria-live="polite"></p>
+        <p><a href="updates.html" data-copy="releaseHistory">История обновлений сайта</a></p>
+        <button id="releaseRefresh" class="button secondary" type="button" data-copy="releaseRefresh">Проверить снова</button>
+      </section>
+      <section id="reportPanel" class="panel health-panel" hidden aria-labelledby="reportTitle">
+        <div class="translation-heading">
+          <div><h2 id="reportTitle" data-copy="reportTitle">Отчёт по открытому контенту</h2><p class="muted" data-copy="reportIntro">Отчёт проверяет только опубликованные кейсы и открытый правовой словарь. Он не оценивает юридическую точность или активность учащихся.</p></div>
+          <button id="closeReport" class="button secondary" type="button" data-copy="reportClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="reportStatus" class="muted" role="status" aria-live="polite"></p><button id="reportRefresh" class="button secondary" type="button" data-copy="reportRefresh">Пересчитать</button></div>
+        <ul id="reportMetrics" class="health-list"></ul>
+      </section>
+      <section id="legalCodePanel" class="panel health-panel legal-code-panel" hidden aria-labelledby="legalCodeTitle">
+        <div class="translation-heading">
+          <div><h2 id="legalCodeTitle" data-copy="legalCodeTitle">Центр LEGAL CODE</h2><p class="muted" data-copy="legalCodeIntro">Поиск по открытому словарю и проверка полноты терминов на казахском, русском и английском. Обзор не означает публикацию или юридическую экспертизу.</p></div>
+          <button id="closeLegalCode" class="button secondary" type="button" data-copy="legalCodeClose">К модулям</button>
+        </div>
+        <div class="legal-code-toolbar">
+          <div><label for="legalCodeLocale" data-copy="legalCodeLanguage">Язык словаря</label><select id="legalCodeLocale"><option value="kk">Қазақша · KZ</option><option value="ru">Русский · RU</option><option value="en">English · EN</option></select></div>
+          <div><label for="legalCodeSearch" data-copy="legalCodeSearch">Поиск терминов</label><input id="legalCodeSearch" type="search" maxlength="100" autocomplete="off" data-copy-placeholder="legalCodeSearchPlaceholder" placeholder="Термин или определение"></div>
+          <button id="legalCodeRefresh" class="button secondary" type="button" data-copy="legalCodeRefresh">Проверить заново</button>
+        </div>
+        <p id="legalCodeStatus" class="muted" role="status" aria-live="polite"></p>
+        <ol id="legalCodeEntries" class="legal-code-entries" aria-live="polite"></ol>
+      </section>
+      <section id="academyReviewPanel" class="panel health-panel academy-review-panel" hidden aria-labelledby="academyReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="academyReviewTitle" data-copy="academyReviewTitle">Каталог курсов Академии</h2><p class="muted" data-copy="academyReviewIntro">Показываются только опубликованные учебные кейсы и открытые разделы. Личные данные и прогресс учащихся не читаются; содержимое не изменяется.</p></div>
+          <button id="closeAcademyReview" class="button secondary" type="button" data-copy="academyReviewClose">К модулям</button>
+        </div>
+        <div class="academy-review-toolbar">
+          <label for="academyReviewSearch" data-copy="academyReviewSearch">Поиск курсов</label>
+          <input id="academyReviewSearch" type="search" maxlength="100" autocomplete="off" data-copy-placeholder="academyReviewSearchPlaceholder" placeholder="Отрасль права">
+          <button id="academyReviewRefresh" class="button secondary" type="button" data-copy="academyReviewRefresh">Пересчитать</button>
+        </div>
+        <p id="academyReviewStatus" class="muted" role="status" aria-live="polite"></p>
+        <ul id="academyReviewTracks" class="academy-review-tracks" aria-live="polite"></ul>
+      </section>
+      <section id="caseReviewPanel" class="panel health-panel academy-review-panel" hidden aria-labelledby="caseReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="caseReviewTitle" data-copy="caseReviewTitle">Проверка каталога опубликованных кейсов</h2><p class="muted" data-copy="caseReviewIntro">Проверяется полнота текстов KZ/RU/EN, категорий и повторяющихся ID только у опубликованных учебных кейсов. Проверка не оценивает юридическую точность и не меняет материалы.</p></div>
+          <button id="closeCaseReview" class="button secondary" type="button" data-copy="caseReviewClose">К модулям</button>
+        </div>
+        <section id="caseDraftWorkspace" class="case-draft-workspace" hidden aria-labelledby="caseDraftTitle">
+          <div class="translation-heading"><div><h3 id="caseDraftTitle" data-copy="caseDraftTitle">Рабочее пространство черновиков</h3><p class="muted" data-copy="caseDraftIntro">Черновики и история версий хранятся отдельно. Они не меняют опубликованные кейсы, прогресс и не передаются ИИ.</p></div><button id="closeCaseDraftWorkspace" class="button secondary" type="button" data-copy="caseDraftClose">К проверке каталога</button></div>
+          <section id="caseDraftReviewQueue" class="case-draft-review" hidden aria-labelledby="caseDraftReviewQueueTitle"><h4 id="caseDraftReviewQueueTitle" data-copy="caseDraftReviewQueueTitle">Очередь экспертной проверки</h4><p class="muted small" data-copy="caseDraftReviewQueueIntro">Показываются последние версии, кроме отправленных самим проверяющим.</p><ol id="caseDraftReviewQueueList" aria-live="polite"></ol></section>
+          <div class="case-draft-toolbar"><div><label for="caseDraftSelect" data-copy="caseDraftSelect">Черновик</label><select id="caseDraftSelect"><option value="" data-copy="caseDraftNone">Новый черновик</option></select></div><div><label for="caseDraftSource" data-copy="caseDraftSource">Начать с опубликованного кейса</label><select id="caseDraftSource"><option value="" data-copy="caseDraftBlank">Пустая основа</option></select></div><button id="caseDraftNew" class="button secondary" type="button" data-copy="caseDraftNew">Новый</button><button id="caseDraftImport" class="button secondary" type="button" data-copy="caseDraftImport">Импорт JSON</button><input id="caseDraftImportFile" type="file" accept=".json,application/json" hidden></div>
+          <form id="caseDraftForm" class="case-draft-form">
+            <div class="case-draft-basic"><div><label for="caseDraftCategory" data-copy="caseDraftCategory">Категория</label><select id="caseDraftCategory" required></select></div><div><label for="caseDraftLaw" data-copy="caseDraftLaw">Правовая основа</label><input id="caseDraftLaw" maxlength="1000" autocomplete="off" required></div><div><label for="caseDraftLawUrl" data-copy="caseDraftOfficialSource">Официальный источник Adilet</label><input id="caseDraftLawUrl" type="url" inputmode="url" maxlength="1000" placeholder="https://adilet.zan.kz/rus/docs/..." autocomplete="url"></div><div><label for="caseDraftCorrect" data-copy="caseDraftCorrect">Правильный вариант</label><select id="caseDraftCorrect"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div></div>
+            <fieldset class="case-draft-formats"><legend data-copy="caseDraftFormats">Форматы упражнения</legend><label><input type="checkbox" value="multiple-choice" data-draft-format checked> <span data-copy="caseDraftFormatChoice">Выбор ответа</span></label><label><input type="checkbox" value="guided-analysis" data-draft-format> <span data-copy="caseDraftFormatGuided">Пошаговый разбор</span></label><label><input type="checkbox" value="document" data-draft-format> <span data-copy="caseDraftFormatDocument">Работа с документом</span></label><label><input type="checkbox" value="branching" data-draft-format> <span data-copy="caseDraftFormatBranching">Сценарий с ветвлением</span></label></fieldset>
+            <div id="caseDraftLocaleTabs" class="case-draft-locale-tabs" role="group" aria-label="Язык черновика" data-copy-label="caseDraftLocaleLabel"><button class="button secondary" type="button" data-draft-locale="kk" aria-pressed="true" data-copy="caseDraftKk">Қазақша</button><button class="button secondary" type="button" data-draft-locale="ru" aria-pressed="false" data-copy="caseDraftRu">Русский</button><button class="button secondary" type="button" data-draft-locale="en" aria-pressed="false" data-copy="caseDraftEn">English</button></div>
+            <div class="case-draft-local-fields"><div><label for="caseDraftTitleText" data-copy="caseDraftTitleLabel">Заголовок кейса</label><input id="caseDraftTitleText" maxlength="5000" required></div><div><label for="caseDraftDescription" data-copy="caseDraftDescription">Ситуация</label><textarea id="caseDraftDescription" rows="5" maxlength="5000" required></textarea></div><fieldset class="case-draft-options"><legend data-copy="caseDraftOptions">Варианты ответа</legend><div><label for="caseDraftOption0">A</label><textarea id="caseDraftOption0" rows="2" maxlength="2000" required></textarea></div><div><label for="caseDraftOption1">B</label><textarea id="caseDraftOption1" rows="2" maxlength="2000" required></textarea></div><div><label for="caseDraftOption2">C</label><textarea id="caseDraftOption2" rows="2" maxlength="2000" required></textarea></div><div><label for="caseDraftOption3">D</label><textarea id="caseDraftOption3" rows="2" maxlength="2000" required></textarea></div></fieldset><div><label for="caseDraftExplanation" data-copy="caseDraftExplanation">Пояснение ответа</label><textarea id="caseDraftExplanation" rows="5" maxlength="5000" required></textarea></div></div>
+            <section class="case-draft-readiness" aria-labelledby="caseDraftReadinessTitle"><h4 id="caseDraftReadinessTitle" data-copy="caseDraftReadinessTitle">Проверка заполнения</h4><p id="caseDraftReadinessStatus" class="muted" role="status" aria-live="polite"></p><ul id="caseDraftReadinessLocales" class="case-draft-readiness-list"></ul><p class="muted small" data-copy="caseDraftReadinessNote">Проверяется только заполненность полей, а не юридическая точность. Черновик остаётся неопубликованным.</p></section>
+            <section class="case-draft-preview" aria-labelledby="caseDraftPreviewTitleLabel"><h4 id="caseDraftPreviewTitleLabel" data-copy="caseDraftPreview">Предпросмотр</h4><strong id="caseDraftPreviewHeading"></strong><p id="caseDraftPreviewStory"></p><ol id="caseDraftPreviewOptions"></ol><p id="caseDraftPreviewAnswer" class="muted small"></p></section>
+            <div class="case-draft-actions"><p class="muted small" data-copy="caseDraftFormHelp">Заполните обязательные поля на всех трёх языках. Черновик не публикуется.</p><button id="caseDraftSave" class="button primary" type="submit" data-copy="caseDraftSave">Сохранить новую версию</button><button id="caseDraftSubmitReview" class="button secondary" type="button" data-copy="caseDraftSubmitReview" hidden>Отправить эксперту на проверку</button><button id="caseDraftArchive" class="button secondary" type="button" data-copy="caseDraftArchive" hidden>В архив</button></div>
+          </form>
+          <p id="caseDraftStatus" class="muted" role="status" aria-live="polite"></p><h4 data-copy="caseDraftHistory">История версий</h4><ol id="caseDraftHistoryList" class="case-draft-history" aria-live="polite"></ol>
+          <section id="caseDraftComparePanel" class="case-draft-compare" hidden aria-labelledby="caseDraftCompareTitle"><h4 id="caseDraftCompareTitle" data-copy="caseDraftCompareTitle">Сравнение версий</h4><ol id="caseDraftCompareList" aria-live="polite"></ol></section>
+          <section id="caseDraftReviewPanel" class="case-draft-review" hidden aria-labelledby="caseDraftReviewTitle"><h4 id="caseDraftReviewTitle" data-copy="caseDraftReviewTitle">Экспертное согласование</h4><p class="muted small" data-copy="caseDraftReviewIntro">Публикация доступна только после одобрения экспертом актуальной версии.</p><div class="case-draft-toolbar"><div><label for="caseDraftPublishAt" data-copy="caseDraftPublishAt">Дата публикации</label><input id="caseDraftPublishAt" type="datetime-local"></div><p class="muted small" data-copy="caseDraftPublishHelp">Оставьте дату пустой для немедленной публикации. Будут опубликованы три языка и ссылка на Adilet.</p></div><ol id="caseDraftReviewList" aria-live="polite"></ol></section>
+          <section id="caseDraftPublicationPanel" class="case-draft-review" hidden aria-labelledby="caseDraftPublicationTitle"><h4 id="caseDraftPublicationTitle" data-copy="caseDraftPublicationTitle">Публикации и история</h4><ol id="caseDraftPublicationList" aria-live="polite"></ol></section>
+        </section>
+        <div id="caseCatalogReview">
+        <div class="academy-review-toolbar">
+          <label for="caseReviewSearch" data-copy="caseReviewSearch">Поиск категории</label>
+          <input id="caseReviewSearch" type="search" maxlength="100" autocomplete="off" data-copy-placeholder="caseReviewSearchPlaceholder" placeholder="Название категории">
+          <button id="caseReviewRefresh" class="button secondary" type="button" data-copy="caseReviewRefresh">Пересчитать</button>
+        </div>
+        <p id="caseReviewStatus" class="muted" role="status" aria-live="polite"></p>
+        <ul id="caseReviewTracks" class="academy-review-tracks" aria-live="polite"></ul>
+        </div>
+      </section>
+      <section id="moderationReviewPanel" class="panel health-panel" hidden aria-labelledby="moderationReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="moderationReviewTitle" data-copy="moderationReviewTitle">Безопасность опубликованного контента</h2><p class="muted" data-copy="moderationReviewIntro">Локальная эвристическая проверка открытого каталога на возможные ИИН, адреса электронной почты и телефоны. Найденный шаблон требует ручной проверки и сам по себе не доказывает наличие личных данных.</p></div>
+          <button id="closeModerationReview" class="button secondary" type="button" data-copy="moderationReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="moderationReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="moderationReviewRefresh" class="button secondary" type="button" data-copy="moderationReviewRefresh">Проверить снова</button></div>
+        <ul id="moderationReviewMetrics" class="health-list" aria-live="polite"></ul>
+        <p class="muted small" data-copy="moderationReviewScope">Сканируется только опубликованный учебный каталог в памяти этой страницы. Обращения, аккаунты, ИИН пользователей, прогресс, заметки и Supabase не читаются. Проверка не сохраняет результаты, не вызывает ИИ и ничего не редактирует.</p>
+      </section>
+      <section id="backupCenterPanel" class="panel health-panel" hidden aria-labelledby="backupCenterTitle">
+        <div class="translation-heading">
+          <div><h2 id="backupCenterTitle" data-copy="backupCenterTitle">Резервирование базы и восстановление</h2><p class="muted" data-copy="backupCenterIntro">Безопасная памятка по резервированию. Эта панель не создаёт, не загружает и не восстанавливает копии.</p></div>
+          <button id="closeBackupCenter" class="button secondary" type="button" data-copy="backupCenterClose">К модулям</button>
+        </div>
+        <p id="backupCenterStatus" class="notice" role="status" aria-live="polite" data-copy="backupCenterStatus">Сайт не видит тариф проекта и состояние резервных копий. Проверьте их в Supabase.</p>
+        <div class="backup-center-links">
+          <a id="backupCenterDashboardLink" class="button primary" target="_blank" rel="noopener noreferrer" hidden data-copy="backupCenterDashboardLink">Открыть раздел резервных копий</a>
+          <a class="button secondary" href="https://supabase.com/docs/guides/platform/backups" target="_blank" rel="noopener noreferrer" data-copy="backupCenterDocsLink">Официальная инструкция Supabase</a>
+        </div>
+        <ul class="health-list">
+          <li data-copy="backupCenterDaily">Автоматические ежедневные копии доступны на платных планах; сроки хранения зависят от плана.</li>
+          <li data-copy="backupCenterManual">Для бесплатного плана Supabase рекомендует ручной экспорт через CLI и хранение копии вне проекта.</li>
+          <li data-copy="backupCenterDumpLimits">Экспорт базы через CLI не включает схемы Auth и Storage. Объекты Storage нужно сохранять отдельно; файл базы сам по себе не восстанавливает учётные записи и загруженные файлы.</li>
+          <li data-copy="backupCenterRestore">Восстановление может заменить текущие данные и временно сделать проект недоступным. Сначала проверяйте копию в отдельном проекте или среде.</li>
+        </ul>
+        <p class="muted small" data-copy="backupCenterSecrets">Не вводите пароль базы или токен доступа в этот сайт, GitHub или чат. Панель резервирования их не запрашивает и не хранит.</p>
+        <p id="backupCenterLinkUnavailable" class="muted" role="status" hidden data-copy="backupCenterLinkUnavailable">Не удалось безопасно определить ссылку проекта. Откройте резервирование через Supabase Dashboard вручную.</p>
+      </section>
+      <section id="caseProReviewPanel" class="panel health-panel" hidden aria-labelledby="caseProReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="caseProReviewTitle" data-copy="caseProReviewTitle">Проверка покрытия CASE PRO</h2><p class="muted" data-copy="caseProReviewIntro">Проверяет, для скольких опубликованных кейсов доступны упражнения CASE PRO, а также языки, границы хранения и офлайн-файлы. Инструмент ничего не меняет и не оценивает юридическую точность.</p></div>
+          <button id="closeCaseProReview" class="button secondary" type="button" data-copy="caseProReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="caseProReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="caseProReviewRefresh" class="button secondary" type="button" data-copy="caseProReviewRefresh">Проверить снова</button></div>
+        <ul id="caseProReviewMetrics" class="health-list" aria-live="polite"></ul>
+        <p class="muted small" data-copy="caseProReviewScope">Сначала сервер проверяет право на модуль. Затем анализируются только ограниченные открытые файлы сайта; аккаунты, ИИН, прогресс, заметки и таблицы Supabase не читаются.</p>
+      </section>
+      <section id="legalHelpPanel" class="panel health-panel legal-help-panel" hidden aria-labelledby="legalHelpTitle">
+        <div class="translation-heading">
+          <div><h2 id="legalHelpTitle" data-copy="legalHelpTitle">LEGAL HELP Center</h2><p class="muted" data-copy="legalHelpIntro">Просмотр опубликованных общих ответов KZ/RU/EN. Личные обращения и данные учеников не читаются; публикация и редактирование здесь недоступны.</p></div>
+          <button id="closeLegalHelp" class="button secondary" type="button" data-copy="legalHelpClose">К модулям</button>
+        </div>
+        <div class="academy-review-toolbar legal-help-toolbar">
+          <div><label for="legalHelpLocale" data-copy="legalHelpLanguage">Язык ответа</label><select id="legalHelpLocale"><option value="kk">Қазақша · KZ</option><option value="ru">Русский · RU</option><option value="en">English · EN</option></select></div>
+          <div><label for="legalHelpTopic" data-copy="legalHelpTopic">Тема</label><select id="legalHelpTopic"><option value="all" data-copy="legalHelpAll">Все темы</option><option value="about" data-copy="legalHelpAbout">Платформа</option><option value="learning" data-copy="legalHelpLearning">Обучение</option><option value="account" data-copy="legalHelpAccount">Аккаунт</option><option value="privacy" data-copy="legalHelpPrivacy">Данные и приватность</option><option value="ai" data-copy="legalHelpAi">LEGAL AI</option></select></div>
+          <div><label for="legalHelpAdminSearch" data-copy="legalHelpSearch">Поиск по вопросам</label><input id="legalHelpAdminSearch" type="search" maxlength="100" autocomplete="off" data-copy-placeholder="legalHelpSearchPlaceholder" placeholder="Текст вопроса или ответа"></div>
+          <button id="legalHelpRefresh" class="button secondary" type="button" data-copy="legalHelpRefresh">Обновить обзор</button>
+        </div>
+        <p id="legalHelpAdminStatus" class="muted" role="status" aria-live="polite"></p>
+        <ol id="legalHelpEntries" class="legal-help-entries" aria-live="polite"></ol>
+      </section>
+      <section id="designReviewPanel" class="panel health-panel design-review-panel" hidden aria-labelledby="designReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="designReviewTitle" data-copy="designReviewTitle">Проверка дизайн-системы</h2><p class="muted" data-copy="designReviewIntro">Проверяются общие открытые таблицы стилей: токены, карточки, точки адаптации и поддержка уменьшения анимации. Это не проверка каждой страницы и не подтверждение соответствия WCAG.</p></div>
+          <button id="closeDesignReview" class="button secondary" type="button" data-copy="designReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="designReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="designReviewRefresh" class="button secondary" type="button" data-copy="designReviewRefresh">Проверить снова</button></div>
+        <ul id="designReviewMetrics" class="health-list" aria-live="polite"></ul>
+      </section>
+      <section id="navigationReviewPanel" class="panel health-panel navigation-review-panel" hidden aria-labelledby="navigationReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="navigationReviewTitle" data-copy="navigationReviewTitle">Обзор навигации</h2><p class="muted" data-copy="navigationReviewIntro">Сравниваются верхние меню и переключатели языка опубликованных главных страниц KZ/RU и EN. Проверка не открывает маршруты и не охватывает все ссылки сайта.</p></div>
+          <button id="closeNavigationReview" class="button secondary" type="button" data-copy="navigationReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="navigationReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="navigationReviewRefresh" class="button secondary" type="button" data-copy="navigationReviewRefresh">Проверить снова</button></div>
+        <ul id="navigationReviewMetrics" class="health-list" aria-live="polite"></ul>
+      </section>
+      <section id="homeReviewPanel" class="panel health-panel" hidden aria-labelledby="homeReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="homeReviewTitle" data-copy="homeReviewTitle">Обзор главной страницы</h2><p class="muted" data-copy="homeReviewIntro">Проверяется исходная разметка блоков главной KZ/RU и EN, их порядок и наличие настройки блоков. Визуальный вид и поведение страницы здесь не проверяются.</p></div>
+          <button id="closeHomeReview" class="button secondary" type="button" data-copy="homeReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="homeReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="homeReviewRefresh" class="button secondary" type="button" data-copy="homeReviewRefresh">Проверить снова</button></div>
+        <ul id="homeReviewMetrics" class="health-list" aria-live="polite"></ul>
+        <section class="health-subpanel" aria-labelledby="homeLayoutAdminTitle">
+          <h3 id="homeLayoutAdminTitle" data-copy="homeLayoutAdminTitle">Управление блоками главной</h3>
+          <p class="muted" data-copy="homeLayoutAdminIntro">Это порядок и видимость по умолчанию для посетителей и новых устройств. Личные настройки на устройстве сохраняются отдельно. Каталог кейсов и Академия остаются доступны.</p>
+          <p id="homeLayoutAdminStatus" class="muted" role="status" aria-live="polite"></p>
+          <ul id="homeLayoutAdminRows" class="health-list"></ul>
+          <div class="health-toolbar">
+            <button id="homeLayoutAdminReset" class="button secondary" type="button" data-copy="homeLayoutAdminReset">Вернуть порядок по умолчанию</button>
+            <button id="homeLayoutAdminSave" class="button primary" type="button" data-copy="homeLayoutAdminSave" disabled>Сохранить для сайта</button>
+          </div>
+        </section>
+      </section>
+      <section id="featureInventoryPanel" class="panel health-panel" hidden aria-labelledby="featureInventoryTitle">
+        <div class="translation-heading">
+          <div><h2 id="featureInventoryTitle" data-copy="featureInventoryTitle">Управление модулями администратора</h2><p class="muted" data-copy="featureInventoryIntro">Отключение временно сохраняет все ролевые назначения модуля и закрывает доступ на сервере. При повторном включении назначения восстанавливаются. ADMIN DASHBOARD и FEATURE CONTROL всегда доступны.</p></div>
+          <button id="closeFeatureInventory" class="button secondary" type="button" data-copy="featureInventoryClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="featureInventoryStatus" class="muted" role="status" aria-live="polite"></p><button id="featureInventoryRefresh" class="button secondary" type="button" data-copy="featureInventoryRefresh">Проверить снова</button></div>
+        <ul class="health-list" aria-live="polite">
+          <li class="health-item"><strong data-copy="featureInventoryCount">Всего модулей администратора</strong><span id="featureInventoryCountValue">—</span></li>
+          <li class="health-item"><strong data-copy="featureInventoryConnected">Включено</strong><span id="featureInventoryConnectedValue">—</span></li>
+          <li class="health-item"><strong data-copy="featureInventoryPending">Отключено</strong><span id="featureInventoryPendingValue">—</span></li>
+        </ul>
+        <ul id="featureInventoryRows" class="health-list" aria-live="polite"></ul>
+        <h3 data-copy="featureInventoryEvents">Последние изменения</h3>
+        <p id="featureInventoryEventsStatus" class="muted" role="status" aria-live="polite"></p>
+        <ul id="featureInventoryEventRows" class="health-list" aria-live="polite"></ul>
+      </section>
+      <section id="platformReviewPanel" class="panel health-panel" hidden aria-labelledby="platformReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="platformReviewTitle" data-copy="platformReviewTitle">Проверка конфигурации платформы</h2><p class="muted" data-copy="platformReviewIntro">Проверяются ревизия опубликованного сайта, языки и PWA shell. Это режим чтения: системные настройки не меняются, пользовательские данные не читаются.</p><p class="muted" data-copy="platformReviewScope">Читаются только фиксированные публичные файлы того же сайта. Таблицы Supabase, аккаунты, ИИН, учебный прогресс, ключи и секреты не читаются.</p></div>
+          <button id="closePlatformReview" class="button secondary" type="button" data-copy="platformReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="platformReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="platformReviewRefresh" class="button secondary" type="button" data-copy="platformReviewRefresh">Проверить снова</button></div>
+        <ul id="platformReviewMetrics" class="health-list" aria-live="polite"></ul>
+      </section>
+      <section id="privacyReviewPanel" class="panel health-panel" hidden aria-labelledby="privacyReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="privacyReviewTitle" data-copy="privacyReviewTitle">Обзор уведомления о приватности</h2><p class="muted" data-copy="privacyReviewIntro">Проверяются переход к уведомлению на опубликованных страницах и наличие текстов KZ/RU/EN. Проверка не читает базу, аккаунты и учебные данные, а также не оценивает юридическое соответствие.</p></div>
+          <button id="closePrivacyReview" class="button secondary" type="button" data-copy="privacyReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="privacyReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="privacyReviewRefresh" class="button secondary" type="button" data-copy="privacyReviewRefresh">Проверить снова</button></div>
+        <ul id="privacyReviewMetrics" class="health-list" aria-live="polite"></ul>
+      </section>
+      <section id="responsibilityReviewPanel" class="panel health-panel" hidden aria-labelledby="responsibilityReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="responsibilityReviewTitle" data-copy="responsibilityReviewTitle">Обзор ответственного использования</h2><p class="muted" data-copy="responsibilityReviewIntro">Проверяются основные публичные предупреждения об AI, SHIELD и приватности. Это не юридическая экспертиза и не чтение аккаунтов или учебных записей.</p></div>
+          <button id="closeResponsibilityReview" class="button secondary" type="button" data-copy="responsibilityReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="responsibilityReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="responsibilityReviewRefresh" class="button secondary" type="button" data-copy="responsibilityReviewRefresh">Проверить снова</button></div>
+        <ul id="responsibilityReviewMetrics" class="health-list" aria-live="polite"></ul>
+        <p class="muted small" data-copy="responsibilityScope">Проверяется только опубликованный код и текст; это не проверка всего поведения, внешнего провайдера или юридического соответствия.</p>
+      </section>
+      <section id="legalIndexReviewPanel" class="panel health-panel" hidden aria-labelledby="legalIndexReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="legalIndexReviewTitle" data-copy="legalIndexReviewTitle">Проверка каталога официальных ресурсов</h2><p class="muted" data-copy="legalIndexReviewIntro">Проверяются опубликованные ссылки, их безопасное открытие, тексты KZ/RU/EN и уведомления о сторонних сервисах. Доступность внешних сайтов здесь не проверяется.</p></div>
+          <button id="closeLegalIndexReview" class="button secondary" type="button" data-copy="legalIndexReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="legalIndexReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="legalIndexReviewRefresh" class="button secondary" type="button" data-copy="legalIndexReviewRefresh">Проверить снова</button></div>
+        <ul id="legalIndexReviewMetrics" class="health-list" aria-live="polite"></ul>
+      </section>
+      <section id="securityReviewPanel" class="panel health-panel" hidden aria-labelledby="securityReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="securityReviewTitle" data-copy="securityReviewTitle">Проверка публичных признаков безопасности</h2><p class="muted" data-copy="securityReviewIntro">Проверяются публичная конфигурация, согласие для AI, блокировка ИИН-подобных номеров и исключение админ-страницы из офлайн-кэша. Это не аудит базы Supabase или всех работающих сред.</p></div>
+          <button id="closeSecurityReview" class="button secondary" type="button" data-copy="securityReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="securityReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="securityReviewRefresh" class="button secondary" type="button" data-copy="securityReviewRefresh">Проверить снова</button></div>
+        <ul id="securityReviewMetrics" class="health-list" aria-live="polite"></ul>
+        <p class="muted small" data-copy="securityScope">Читается только ограниченный набор публичных исходников. Это не аудит базы/RLS, настроек Auth, серверных функций, HTTP-заголовков, полного runtime или внешних сервисов.</p>
+      </section>
+      <section id="shieldReviewPanel" class="panel health-panel" hidden aria-labelledby="shieldReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="shieldReviewTitle" data-copy="shieldReviewTitle">Обзор содержания LEGAL SHIELD</h2><p class="muted" data-copy="shieldReviewIntro">Проверяет языки опубликованной памятки, самопроверку, сценарии, официальные ссылки и границы работы с данными. Доступность внешних сайтов и юридическая точность здесь не проверяются.</p></div>
+          <button id="closeShieldReview" class="button secondary" type="button" data-copy="shieldReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="shieldReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="shieldReviewRefresh" class="button secondary" type="button" data-copy="shieldReviewRefresh">Проверить снова</button></div>
+        <ul id="shieldReviewMetrics" class="health-list" aria-live="polite"></ul>
+        <p class="muted small" data-copy="shieldScope">Проверяется только опубликованный HTML, CSS и скрипт. Это не полный тест на устройстве и не юридическая экспертиза.</p>
+      </section>
+      <section id="campusReviewPanel" class="panel health-panel" hidden aria-labelledby="campusReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="campusReviewTitle" data-copy="campusReviewTitle">Проверка учебного сценария LEGAL CAMPUS</h2><p class="muted" data-copy="campusReviewIntro">Проверяет языки опубликованного вымышленного сценария, варианты ответов, обратную связь и границы работы с данными. Реальные обращения не принимаются.</p></div>
+          <button id="closeCampusReview" class="button secondary" type="button" data-copy="campusReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="campusReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="campusReviewRefresh" class="button secondary" type="button" data-copy="campusReviewRefresh">Проверить снова</button></div>
+        <ul id="campusReviewMetrics" class="health-list" aria-live="polite"></ul>
+        <p class="muted small" data-copy="campusScope">Читается только утверждённый набор опубликованных файлов. Это не приём реальных обращений и не проверка базы данных.</p>
+      </section>
+      <section id="arenaReviewPanel" class="panel health-panel" hidden aria-labelledby="arenaReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="arenaReviewTitle" data-copy="arenaReviewTitle">LEGAL ARENA оқу раундын шолу</h2><p class="muted" data-copy="arenaReviewIntro">Жария оқу раундының үш тілдегі мазмұнын, есептеу тәртібін және деректер шекараларын тексереді. Бұл нақты жарысты басқармайды.</p></div>
+          <button id="closeArenaReview" class="button secondary" type="button" data-copy="arenaReviewClose">Модульдерге оралу</button>
+        </div>
+        <div class="health-toolbar"><p id="arenaReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="arenaReviewRefresh" class="button secondary" type="button" data-copy="arenaReviewRefresh">Қайта тексеру</button></div>
+        <ul id="arenaReviewMetrics" class="health-list" aria-live="polite"></ul>
+        <p class="muted small" data-copy="arenaReviewScope">Оқылатындар — бекітілген тізімдегі ашық сайт файлдары. Қатысушылар, өтінімдер, Supabase деректері немесе конкурс нәтижелері қаралмайды.</p>
+      </section>
+      <section id="universityReviewPanel" class="panel health-panel" hidden aria-labelledby="universityReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="universityReviewTitle" data-copy="universityReviewTitle">Проверка учебных направлений LEGAL UNIVERSITY</h2><p class="muted" data-copy="universityReviewIntro">Проверяет три языка, расчёт только по опубликованным кейсам, ссылки на обучение, доступность и границы работы с данными. Это не правовая экспертиза содержания.</p></div>
+          <button id="closeUniversityReview" class="button secondary" type="button" data-copy="universityReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="universityReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="universityReviewRefresh" class="button secondary" type="button" data-copy="universityReviewRefresh">Проверить снова</button></div>
+        <ul id="universityReviewMetrics" class="health-list" aria-live="polite"></ul>
+        <p class="muted small" data-copy="universityScope">Читаются только фиксированные публичные HTML, JS, CSS и исходные данные обучения. Это не полная проверка мобильных устройств, правовой точности или содержания уроков.</p>
+      </section>
+      <section id="examReviewPanel" class="panel health-panel" hidden aria-labelledby="examReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="examReviewTitle" data-copy="examReviewTitle">Проверка пробного экзамена</h2><p class="muted" data-copy="examReviewIntro">Проверяет языки опубликованного пробного экзамена, ограничения времени и баллов, опубликованные кейсы и предупреждения о результатах. Результаты участников не читаются.</p></div>
+          <button id="closeExamReview" class="button secondary" type="button" data-copy="examReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="examReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="examReviewRefresh" class="button secondary" type="button" data-copy="examReviewRefresh">Проверить снова</button></div>
+        <ul id="examReviewMetrics" class="health-list" aria-live="polite"></ul>
+        <p class="muted small" data-copy="examScope">Проверяется только публичный HTML/JS/CSS экзамена. Это не проверка юридической точности вопросов, качества ответов или результатов в аккаунтах.</p>
+      </section>
+      <section id="certificateReviewPanel" class="panel health-panel" hidden aria-labelledby="certificateReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="certificateReviewTitle" data-copy="certificateReviewTitle">Проверка безопасности сертификатов</h2><p class="muted" data-copy="certificateReviewIntro">Проверяет, что неподтверждённые сертификаты не выдаются, старые локальные записи сохраняются и конфиденциальные поля маскируются.</p></div>
+          <button id="closeCertificateReview" class="button secondary" type="button" data-copy="certificateReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="certificateReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="certificateReviewRefresh" class="button secondary" type="button" data-copy="certificateReviewRefresh">Проверить снова</button></div>
+        <ul id="certificateReviewMetrics" class="health-list" aria-live="polite"></ul>
+        <p class="muted small" data-copy="certificateScope">Читается только публичный исходный код app.js; профили, значения ИИН, результаты обучения и база данных не читаются.</p>
+      </section>
+      <section id="legalAiReviewPanel" class="panel health-panel" hidden aria-labelledby="aiReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="aiReviewTitle" data-copy="aiReviewTitle">Проверка безопасности LEGAL AI</h2><p class="muted" data-copy="aiReviewIntro">Проверяет публичные предупреждения, согласие перед отправкой вопроса, фильтр ИИН, проверку аккаунта и секретный ключ на сервере. Значение API-ключа не читается, запрос к AI не отправляется.</p></div>
+          <button id="closeLegalAiReview" class="button secondary" type="button" data-copy="aiReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="legalAiReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="legalAiReviewRefresh" class="button secondary" type="button" data-copy="aiReviewRefresh">Проверить снова</button></div>
+        <div class="health-toolbar"><p id="legalAiRuntimeStatus" class="muted" role="status" aria-live="polite"></p><button id="legalAiRuntimeCheck" class="button secondary" type="button" data-copy="aiRuntimeButton">Проверить состояние</button></div>
+        <p class="muted small" data-copy="aiRuntimeScope">Кнопка делает один аутентифицированный запрос к Supabase Edge Function. Она не отправляет вопрос в OpenAI, не расходует его токены и не читает ключ; один вызов может учитываться в лимите Supabase.</p>
+        <ul id="legalAiReviewMetrics" class="health-list" aria-live="polite"></ul>
+        <p class="muted small" data-copy="aiScope">Проверяются только три публичные страницы, клиентский скрипт и доступный исходный код обработчика. Значение/наличие API-ключа, среда Supabase и фактическая доступность API не проверяются.</p>
+      </section>
+      <section id="resourceReviewPanel" class="panel health-panel" hidden aria-labelledby="resourceReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="resourceReviewTitle" data-copy="resourceReviewTitle">Проверка ресурсов PWA</h2><p class="muted" data-copy="resourceReviewIntro">Проверяет опубликованные исходники офлайн-оболочки и манифеста приложения. Это не испытание кэша на устройстве.</p></div>
+          <button id="closeResourceReview" class="button secondary" type="button" data-copy="resourceReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="resourceReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="resourceReviewRefresh" class="button secondary" type="button" data-copy="resourceReviewRefresh">Проверить снова</button></div>
+        <ul id="resourceReviewMetrics" class="health-list" aria-live="polite"></ul>
+        <p class="muted small" data-copy="resourceScope">Читается только публичное содержимое sw.js и webmanifest. Реальный офлайн-режим на устройстве отдельно не проверяется.</p>
+      </section>
+      <section id="newsReviewPanel" class="panel health-panel" hidden aria-labelledby="newsReviewTitle">
+        <div class="translation-heading">
+          <div><h2 id="newsReviewTitle" data-copy="newsReviewTitle">Проверка истории обновлений сайта</h2><p class="muted" data-copy="newsReviewIntro">Проверяет структуру опубликованной истории, совпадение записей на трёх языках и отличие от юридических новостей. Это не редактор и не публикация.</p></div>
+          <button id="closeNewsReview" class="button secondary" type="button" data-copy="newsReviewClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="newsReviewStatus" class="muted" role="status" aria-live="polite"></p><button id="newsReviewRefresh" class="button secondary" type="button" data-copy="newsReviewRefresh">Проверить снова</button></div>
+        <ul id="newsReviewMetrics" class="health-list" aria-live="polite"></ul>
+        <p class="muted small" data-copy="newsReviewScope">Читаются только публичные updates.html и updates.js. Контент не меняется, данные пользователей и база не затрагиваются.</p>
+      </section>
+      <section id="mediaLibraryPanel" class="panel health-panel media-library-panel" hidden aria-labelledby="mediaTitle">
+        <div class="translation-heading">
+          <div><h2 id="mediaTitle" data-copy="mediaTitle">Медиатека</h2><p class="muted" data-copy="mediaIntro">Просматривайте опубликованные логотип, значок сайта и встроенные SVG-символы; копируйте путь к файлу или имя символа. Каталог не загружает и не публикует файлы.</p></div>
+          <button id="closeMediaLibrary" class="button secondary" type="button" data-copy="mediaClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="mediaLibraryStatus" class="muted" role="status" aria-live="polite"></p><button id="mediaLibraryRefresh" class="button secondary" type="button" data-copy="mediaRefresh">Проверить снова</button></div>
+        <label class="media-search-label" for="mediaLibrarySearch" data-copy="mediaSearch">Поиск по медиатеке</label>
+        <input id="mediaLibrarySearch" class="media-search" type="search" autocomplete="off" maxlength="80" data-copy-placeholder="mediaSearchPlaceholder" placeholder="Логотип, значок или SVG-символ">
+        <ul id="mediaLibraryMetrics" class="health-list" aria-live="polite"></ul>
+        <div id="mediaLibraryGrid" class="media-library-grid" role="list" aria-label="Публичные медиа-ресурсы"></div>
+        <p class="muted small" data-copy="mediaScope">Используются только файлы сайта и встроенные SVG-символы. Каталог не загружает файлы и не обращается к данным аккаунта.</p>
+      </section>
+      <section id="analyticsPanel" class="panel health-panel" hidden aria-labelledby="analyticsTitle">
+        <div class="translation-heading">
+          <div><h2 id="analyticsTitle" data-copy="analyticsTitle">Обезличенная аналитика</h2><p class="muted" data-copy="analyticsIntro">Сводные показатели из защищённых источников. Группы менее пяти аккаунтов скрыты.</p></div>
+          <button id="closeAnalytics" class="button secondary" type="button" data-copy="analyticsClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="analyticsStatus" class="muted" role="status" aria-live="polite"></p><button id="analyticsRefresh" class="button secondary" type="button" data-copy="analyticsRefresh">Пересчитать</button></div>
+        <p id="analyticsUpdated" class="muted small"></p>
+        <ul id="analyticsMetrics" class="health-list analytics-metrics" aria-live="polite"></ul>
+        <h3 data-copy="analyticsCasesTitle">Кейсы с наибольшим числом участников</h3>
+        <ul id="analyticsCases" class="health-list analytics-cases" aria-live="polite"></ul>
+        <p class="muted small" data-copy="analyticsScope">Учитываются только подтверждённые облачные аккаунты и сохранённые учебные записи. UUID, email, ИИН, отдельные ответы и профили не передаются.</p>
+      </section>
+      <section id="userManagementPanel" class="panel health-panel" hidden aria-labelledby="userManagementTitle">
+        <div class="translation-heading">
+          <div><h2 id="userManagementTitle" data-copy="userManagementTitle">Управление аккаунтами</h2><p class="muted" data-copy="userManagementIntro">Поиск только по ID аккаунта. Email, ИИН, метаданные и учебные записи не показываются.</p></div>
+          <button id="closeUserManagement" class="button secondary" type="button" data-copy="userManagementClose">К модулям</button>
+        </div>
+        <form id="userLookupForm" class="user-management-toolbar">
+          <div><label for="userLookupId" data-copy="userManagementSearchLabel">ID аккаунта · UUID</label><input id="userLookupId" name="accountId" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="36" data-copy-placeholder="userManagementSearchPlaceholder" placeholder="00000000-0000-0000-0000-000000000000" required></div>
+          <button class="button secondary" type="submit" data-copy="userManagementSearchButton">Найти</button>
+        </form>
+        <p id="userManagementStatus" class="muted" role="status" aria-live="polite"></p>
+        <ul id="userManagementResult" class="health-list" aria-live="polite" hidden></ul>
+        <div class="user-directory-toolbar">
+          <button id="loadUserDirectory" class="button secondary" type="button" data-copy="userDirectoryOpen">Загрузить аккаунты</button>
+          <button id="userDirectoryTraining" class="button secondary" type="button" data-copy="userDirectoryTraining">Учебные данные (100)</button>
+          <div><label for="userDirectorySearch" data-copy="userDirectorySearchLabel">Поиск по ID в загруженной странице</label><input id="userDirectorySearch" type="search" autocomplete="off" spellcheck="false" data-copy-placeholder="userDirectorySearchPlaceholder" placeholder="00000000-0000-0000-0000-000000000000" disabled></div>
+          <div><label for="userDirectoryFilter" data-copy="userDirectoryFilterLabel">Фильтр загруженной страницы</label><select id="userDirectoryFilter" disabled>
+            <option value="all" data-copy="userDirectoryFilterAll">Все</option>
+            <option value="confirmed" data-copy="userDirectoryFilterConfirmed">Email подтверждён</option>
+            <option value="unconfirmed" data-copy="userDirectoryFilterUnconfirmed">Email не подтверждён</option>
+            <option value="restricted" data-copy="userDirectoryFilterRestricted">С ограничением</option>
+            <option value="unrestricted" data-copy="userDirectoryFilterUnrestricted">Без ограничения</option>
+          </select></div>
+          <button id="userDirectoryPrevious" class="button secondary" type="button" data-copy="userDirectoryPrevious" disabled>Назад</button>
+          <button id="userDirectoryNext" class="button secondary" type="button" data-copy="userDirectoryNext" disabled>Далее</button>
+        </div>
+        <p id="userDirectoryTrainingBanner" class="user-directory-training-note" role="status" hidden data-copy="userDirectoryTrainingBanner">Учебный режим: 100 синтетических аккаунтов созданы только в памяти страницы. Supabase Auth не вызывается, реальные аккаунты не читаются и не изменяются.</p>
+        <p id="userDirectoryStatus" class="muted" role="status" aria-live="polite"></p>
+        <ul id="userDirectoryResult" class="health-list" aria-live="polite" hidden></ul>
+        <p class="muted small" data-copy="userDirectoryScope">Каталог показывает только ID, дату создания, подтверждение email и наличие ограничения. ИИН, контакты, имена, метаданные и учебные записи не выводятся. Фильтр действует на загруженные 25 аккаунтов.</p>
+      </section>
+      <section id="sessionControlPanel" class="panel health-panel" hidden aria-labelledby="sessionControlTitle">
+        <div class="translation-heading">
+          <div><h2 id="sessionControlTitle" data-copy="sessionControlTitle">Защита сеансов администратора</h2><p class="muted" data-copy="sessionControlIntro">Текущий вход администратора на этом устройстве останется активным. Можно завершить сеансы этого аккаунта на других устройствах.</p></div>
+          <button id="closeSessionControl" class="button secondary" type="button" data-copy="sessionControlClose">К модулям</button>
+        </div>
+        <p class="muted small" data-copy="sessionControlScope">Действие затрагивает только другие сеансы вашего аккаунта администратора. Список сессий, токены и чужие аккаунты не просматриваются.</p>
+        <div class="health-toolbar"><p id="sessionControlStatus" class="muted" role="status" aria-live="polite"></p><button id="sessionControlAction" class="button secondary" type="button" data-copy="sessionControlAction">Завершить другие сеансы</button></div>
+      </section>
+      <section id="supportCenterPanel" class="panel health-panel" hidden aria-labelledby="supportCenterTitle">
+        <div class="translation-heading">
+          <div><h2 id="supportCenterTitle" data-copy="supportCenterTitle">Обращения в поддержку</h2><p class="muted" data-copy="supportCenterIntro">Показываются только ID аккаунта, тема и сообщения. ИИН и email не запрашиваются; тексты не отправляются по email.</p></div>
+          <button id="closeSupportCenter" class="button secondary" type="button" data-copy="supportCenterClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="supportCenterStatus" class="muted" role="status" aria-live="polite"></p><button id="supportCenterRefresh" class="button secondary" type="button" data-copy="supportCenterOpen">Обновить</button></div>
+        <ul id="adminSupportTicketList" class="health-list support-admin-list"></ul>
+        <section id="adminSupportConversation" class="support-admin-conversation" hidden aria-labelledby="adminSupportConversationTitle">
+          <h3 id="adminSupportConversationTitle"></h3>
+          <p id="adminSupportAccount" class="muted small"></p>
+          <ul id="adminSupportMessages" class="health-list"></ul>
+          <form id="adminSupportReplyForm">
+            <label for="adminSupportReply" data-copy="supportCenterReplyLabel">Ответ поддержки</label>
+            <textarea id="adminSupportReply" rows="4" maxlength="2000" minlength="20" required></textarea>
+            <button class="button secondary" type="submit" data-copy="supportCenterReply">Отправить ответ</button>
+          </form>
+          <button id="adminSupportStatusButton" class="button secondary" type="button" data-copy="supportCenterCloseTicket">Закрыть обращение</button>
+        </section>
+      </section>
+      <section id="roleCatalogPanel" class="panel health-panel" hidden aria-labelledby="roleCatalogTitle">
+        <div class="translation-heading">
+          <div><h2 id="roleCatalogTitle" data-copy="roleCatalogTitle">Справочник административных ролей</h2><p class="muted" data-copy="roleCatalogIntro">Обязанности 12 утверждённых ролей. Изменения доступа вступают в силу только после независимого подтверждения OWNER.</p></div>
+          <button id="closeRoleCatalog" class="button secondary" type="button" data-copy="roleCatalogClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="roleCatalogStatus" class="muted" role="status" aria-live="polite"></p><button id="roleCatalogRefresh" class="button secondary" type="button" data-copy="roleCatalogRefresh">Проверить снова</button></div>
+        <ul id="roleCatalogList" class="health-list role-catalog-list"></ul>
+      </section>
+      <section id="accessCenterPanel" class="panel health-panel" hidden aria-labelledby="accessCenterTitle">
+        <div class="translation-heading">
+          <div><h2 id="accessCenterTitle" data-copy="accessCenterTitle">Центр управления доступом</h2><p class="muted" data-copy="accessCenterIntro">Запросы, активные права и журнал доступа. Изменения подтверждает другой OWNER; самосогласование запрещено. Для поиска используется UUID аккаунта, ИИН не запрашивается.</p></div>
+          <button id="closeAccessCenter" class="button secondary" type="button" data-copy="accessCenterClose">К модулям</button>
+        </div>
+        <div class="health-toolbar"><p id="accessCenterStatus" class="muted" role="status" aria-live="polite"></p><button id="accessCenterRefresh" class="button secondary" type="button" data-copy="accessCenterRefresh">Обновить</button></div>
+        <section class="role-access-section" aria-labelledby="roleAccessTitle">
+          <h3 id="roleAccessTitle" data-copy="roleAccessTitle">Заявки на изменение доступа</h3>
+          <p class="muted" data-copy="roleAccessIntro">Каждое изменение должен независимо подтвердить другой OWNER. Нельзя выдать права себе или подтвердить собственную заявку. Здесь используется только UUID аккаунта; ИИН и email не запрашиваются.</p>
+          <form id="roleAccessForm" class="role-access-form">
+            <div><label for="roleAccessTarget" data-copy="roleAccessTarget">UUID аккаунта</label><input id="roleAccessTarget" name="targetAccountId" type="text" inputmode="text" autocomplete="off" maxlength="36" pattern="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}" required></div>
+            <div><label for="roleAccessAction" data-copy="roleAccessAction">Действие</label><select id="roleAccessAction" name="action"><option value="grant" data-copy="roleAccessGrant">Запросить выдачу</option><option value="revoke" data-copy="roleAccessRevoke">Запросить отзыв</option></select></div>
+            <div><label for="roleAccessRole" data-copy="roleAccessRole">Роль</label><select id="roleAccessRole" name="roleName" required></select></div>
+            <div><label for="roleAccessModule" data-copy="roleAccessModule">Модуль в пределах ваших прав</label><select id="roleAccessModule" name="moduleSlug" required></select></div>
+            <div id="roleAccessExpiryField"><label for="roleAccessExpiry" data-copy="roleAccessExpiry">Доступ до</label><input id="roleAccessExpiry" name="expiresAt" type="datetime-local" required><small class="field-hint" data-copy="roleAccessExpiryMax">Срок выдаваемого административного доступа не может превышать 365 дней.</small></div>
+            <div><label for="roleAccessReason" data-copy="roleAccessReason">Основание</label><select id="roleAccessReason" name="reasonCode" required><option value="role_delegation" data-copy="roleReasonDelegation">Делегирование роли</option><option value="temporary_access" data-copy="roleReasonTemporary">Временный доступ</option><option value="role_change" data-copy="roleReasonChange">Изменение доступа</option></select></div>
+            <label class="role-access-confirm"><input id="roleAccessIdentityConfirmed" type="checkbox" required><span data-copy="roleAccessIdentityConfirm">Я отдельно сверил(а) UUID с нужным аккаунтом. ИИН для этого не используется.</span></label>
+            <button class="button primary" type="submit" data-copy="roleAccessSubmit">Отправить на независимое подтверждение</button>
+          </form>
+          <p id="roleAccessStatus" class="muted" role="status" aria-live="polite"></p>
+          <h3 data-copy="roleAccessCurrent">Текущие разрешения</h3>
+          <ul id="roleAccessGrantList" class="health-list"></ul>
+          <h3 data-copy="roleAccessRequestsTitle">Заявки</h3>
+          <ul id="roleAccessRequestList" class="health-list"></ul>
+          <h3 data-copy="roleAccessAuditTitle">Журнал доступа</h3>
+          <ul id="roleAccessAuditList" class="health-list"></ul>
+        </section>
+      </section>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+  </main>
+  <footer class="page-footer"><span>LEGAL CASE</span><span data-copy="privatePanel">Закрытая административная зона</span></footer>
+</body>
+</html>

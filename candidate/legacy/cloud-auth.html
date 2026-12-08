@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="kk">
+<head><meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>Бұлттық аккаунт · LEGAL CASE</title>
+  <link rel="stylesheet" href="style.css?v=v1-design-2">
+  <link rel="stylesheet" href="cloud-auth.css?v=5.3.9">
+  <link rel="stylesheet" href="visual.css?v=global-redesign-12">
+  <link rel="stylesheet" href="typography-fonts.css?v=local-fonts-1" />
+  <link rel="stylesheet" href="global-design.css?v=phase13">
+  <script defer src="vendor/supabase-js-2.120.0.js"></script>
+  <script defer src="cloud-config.js?v=production-1"></script>
+  <script defer src="case-progress-sync.js?v=1"></script>
+  <script defer src="cloud-auth.js?v=production-13"></script>
+  <script type="module" src="local-learning-export.mjs?v=1"></script>
+  <script type="module" src="local-learning-import.mjs?v=4"></script>
+  <script src="legal-icons.js?v=icons-2"></script>
+  <script defer src="visual.js?v=design-system-13"></script>
+  <script defer src="design-controls.js?v=3"></script>
+  <link rel="stylesheet" href="site-footer.css?v=1">
+</head>
+<body class="theme-navy">
+  <a class="skip-link" href="#mainContent" data-i18n="skip_main">Мазмұнға өту</a>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="" class="brand-logo">
+        <span class="brand-text"><span class="brand-title">LEGAL CASE</span><span class="brand-sub" data-text="brand">Құқықтық тренажер</span></span>
+      </a>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="KZ / RU / EN">
+          <button class="lang-btn" type="button" data-lang="kk" lang="kk" aria-label="Қазақша">KZ</button>
+          <button class="lang-btn" type="button" data-lang="ru" lang="ru" aria-label="Русский">RU</button>
+          <button class="lang-btn" type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="cloud-main container" id="mainContent" tabindex="-1">
+    <a class="cloud-back" href="index.html" data-text="home">← Басты бет</a>
+    <section class="cloud-card card" aria-labelledby="heading">
+      <h1 id="heading" data-text="title">Бұлттық аккаунт</h1>
+      <p class="cloud-intro" data-text="intro">Войдите по электронной почте. Ответы хранятся в этом браузере и попадут в облако только по вашему выбору.</p>
+      <a class="cloud-admin-link" href="admin.html" data-text="adminPanel">Әкімші панеліне кіру</a>
+      <details class="cloud-disclosure">
+      <summary data-text="localToolsTitle">Құрылғыдағы деректерді басқару</summary>
+      <section id="localDataExport" class="account-data-export" aria-labelledby="localDataExportTitle">
+        <h2 id="localDataExportTitle" data-local-export-title>Жергілікті оқу деректерін жүктеу</h2>
+        <p data-local-export-intro>Таңдалған браузер профилінің жауаптары, таңдаулылары, кейс жазбалары және Академия прогресі JSON файлына көшіріледі. ИИН, аты-жөні, байланыс деректері, құпиясөздер, сертификаттар және басқа профильдердің деректері кірмейді. Деректер серверге жіберілмейді. Файлды құпия сақтаңыз.</p>
+        <label for="localExportSource" data-local-export-source>Дерек көзі</label>
+        <select id="localExportSource"></select>
+        <label for="localAcademySource" data-local-export-academy-source>Академия прогресі</label>
+        <select id="localAcademySource"></select>
+        <button id="exportLocalData" type="button" class="btn btn-outline">Жергілікті деректерді жүктеу</button>
+        <p id="localExportStatus" role="status" aria-live="polite"></p>
+      </section>
+      <section id="localDataImport" class="account-data-export" aria-labelledby="localDataImportTitle">
+        <h2 id="localDataImportTitle" data-local-import-title>Жергілікті оқу деректерін қалпына келтіру</h2>
+        <p data-local-import-intro>Өз браузеріңізге бұрын жүктелген LEGAL CASE JSON файлын таңдаңыз. Деректер тек қонақ профиліне біріктіріледі, бар жауаптар мен жазбалар ауыстырылмайды және ешқайда жіберілмейді. Жазбаларда жеке мәлімет болуы мүмкін.</p>
+        <p class="local-transfer-note" data-local-import-transfer-note>Бұл импорт файлдағы деректерді таңдалған профильге осы құрылғыда ғана біріктіреді. Кейін кейс жауаптарын бұлтқа жібергіңіз келсе, аккаунтқа кіріп, прогресті салыстырып, бөлек растаңыз. Таңдаулылар мен жазбалар құрылғыда қалады.</p>
+        <label for="importLocalTarget" data-local-import-target-label>Қабылдайтын профиль</label>
+        <select id="importLocalTarget"></select>
+        <label for="academyImportTarget" data-local-import-academy-label>Академия прогресінің профилі</label>
+        <select id="academyImportTarget"></select>
+        <label for="importLocalFile" data-local-import-file-label>Экспорт файлы</label>
+        <input id="importLocalFile" type="file" accept=".json,application/json">
+        <button id="importLocalData" type="button" class="btn btn-outline" disabled>Деректерді қонақ профиліне біріктіру</button>
+        <p id="localImportStatus" role="status" aria-live="polite"></p>
+      </section>
+      </details>
+      <div id="guest" hidden>
+        <div class="cloud-modes" role="group" id="modes">
+          <button class="btn btn-outline" type="button" data-mode="login" data-text="login">Кіру</button>
+          <button class="btn btn-outline" type="button" data-mode="signup" data-text="signup">Тіркелу</button>
+        </div>
+        <form id="credentials" novalidate>
+          <div class="form-group">
+            <label for="email" data-text="email">Электрондық пошта</label>
+            <input id="email" name="email" type="email" autocomplete="email" autocapitalize="none" required>
+          </div>
+          <div class="form-group">
+            <label for="password" data-text="password">Құпиясөз</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <button id="submit" type="submit" class="btn btn-gold btn-full" disabled>Кіру</button>
+        </form>
+        <button id="resend" type="button" class="link-btn" data-text="resend" hidden>Хатты қайта жіберу</button>
+        <button id="forgotPassword" type="button" class="link-btn" data-text="forgotPassword">Құпиясөзді ұмыттыңыз ба?</button>
+      </div>
+      <section id="passwordRecovery" class="password-recovery" aria-labelledby="passwordRecoveryTitle" hidden>
+        <h2 id="passwordRecoveryTitle" data-text="recoveryTitle">Жаңа құпиясөз</h2>
+        <p data-text="recoveryIntro">Жаңа құпиясөзді екі рет енгізіңіз.</p>
+        <form id="passwordRecoveryForm" novalidate>
+          <div class="form-group">
+            <label for="newPassword" data-text="newPassword">Жаңа құпиясөз</label>
+            <input id="newPassword" name="newPassword" type="password" autocomplete="new-password" required>
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword" data-text="confirmPassword">Жаңа құпиясөзді қайталаңыз</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required>
+          </div>
+          <button id="saveNewPassword" type="submit" class="btn btn-gold btn-full" data-text="savePassword">Құпиясөзді сақтау</button>
+        </form>
+      </section>
+      <div id="account" hidden>
+        <h2 data-text="signedIn">Аккаунтқа кірдіңіз</h2>
+        <p id="account-email" dir="auto"></p>
+        <section id="accountUidPanel" class="account-uid" aria-labelledby="accountUidTitle" hidden>
+          <h3 id="accountUidTitle" data-text="accountUidTitle">ID аккаунта · UUID</h3>
+          <p data-text="accountUidIntro">UID поможет администратору найти именно ваш аккаунт. Это не пароль и не даёт доступ к аккаунту.</p>
+          <div class="account-uid-row"><code id="accountUidValue" dir="ltr"></code><button id="copyAccountUid" type="button" class="btn btn-outline" data-text="copyAccountUid">Скопировать UID</button></div>
+          <p id="accountUidStatus" role="status" aria-live="polite"></p>
+        </section>
+        <div class="cloud-actions">
+          <a href="cases.html" class="btn btn-gold" data-text="trainer">Тренажерге өту</a>
+          <button id="logout" type="button" class="btn btn-outline" data-text="logout">Шығу</button>
+        </div>
+      <details class="cloud-disclosure cloud-account-tools">
+      <summary data-text="accountToolsTitle">Қосымша аккаунт баптаулары</summary>
+        <section id="accountDeletionRequest" class="account-data-export" aria-labelledby="accountDeletionRequestTitle" hidden>
+          <h2 id="accountDeletionRequestTitle" data-text="deletionRequestTitle">Аккаунтты жою туралы өтініш</h2>
+          <p data-text="deletionRequestIntro">Бұл сұрау аккаунтты немесе оқу деректерін жоймайды. Ол қорғалған қолдау кезегіне аккаунт ID-ін, тақырыпты және тұрақты мәтінді жібереді. ЖСН немесе қосымша жеке мәлімет жіберілмейді. Жауапты Қолдау орталығынан көресіз.</p>
+          <button id="requestAccountDeletion" type="button" class="btn btn-outline" data-text="deletionRequestButton">Жою мүмкіндігін қарастыруды сұрау</button>
+          <p id="accountDeletionStatus" role="status" aria-live="polite"></p>
+          <a id="supportAccountDeletionLink" href="support.html?lang=kk" hidden data-text="deletionSupportLink">Қолдау орталығындағы өтініштерімді ашу</a>
+        </section>
+        <section id="accountDataExport" class="account-data-export" aria-labelledby="accountDataExportTitle" hidden>
+          <h2 id="accountDataExportTitle" data-text="exportTitle">Скачать данные аккаунта</h2>
+          <p data-text="exportIntro">В файл войдут данные аккаунта, сохранённые в облаке. Локальные данные браузера не включаются. Файл скачивается на это устройство; храните его конфиденциально.</p>
+          <button id="exportAccountData" type="button" class="btn btn-outline" data-text="exportButton">Скачать облачные данные</button>
+          <p id="exportStatus" role="status" aria-live="polite"></p>
+        </section>
+        <section id="designSync" class="design-sync" aria-labelledby="designSyncTitle" hidden>
+          <h2 id="designSyncTitle" data-text="designSyncTitle">Дизайн баптауларын синхрондау</h2>
+          <p data-text="designSyncIntro">Аккаунтқа тек осы құрылғының көрініс баптаулары сақталады. Жауаптар мен жеке деректер қосылмайды.</p>
+          <div class="design-sync-actions">
+            <button id="designSave" type="button" class="btn btn-outline" data-text="designSave">Осы құрылғы баптауларын аккаунтқа сақтау</button>
+            <button id="designRestore" type="button" class="btn btn-outline" data-text="designRestore">Аккаунт баптауларын осы құрылғыға қолдану</button>
+          </div>
+          <p id="designSyncStatus" role="status" aria-live="polite"></p>
+        </section>
+        <section id="progressSync" class="progress-sync" aria-labelledby="syncTitle" hidden>
+          <h2 id="syncTitle" data-text="syncTitle">Синхронизация прогресса</h2>
+          <p data-text="syncIntro">Переносите ответы только по своему выбору. Данные локального профиля и ИИН не передаются.</p>
+          <label for="syncSource" data-text="syncSourceLabel">Локальные данные</label>
+          <select id="syncSource" aria-describedby="syncPrivacy"></select>
+          <p id="syncPrivacy" class="sync-privacy" data-text="syncPrivacy">Передаются только идентификатор кейса и номер выбранного ответа. Существующие ответы не заменяются без отдельного подтверждения.</p>
+          <label class="sync-consent"><input id="syncConsent" type="checkbox"><span data-text="syncConsent">Понимаю, какие ответы будут переданы между этим браузером и облачным аккаунтом.</span></label>
+          <div class="sync-actions">
+            <button id="syncAnalyze" type="button" class="btn btn-outline" data-text="syncAnalyze">Сравнить данные</button>
+            <button id="syncUpload" type="button" class="btn btn-gold" data-text="syncUpload" disabled>Сохранить отсутствующие в облаке</button>
+            <button id="syncReplace" type="button" class="btn btn-outline" data-text="syncReplace" disabled>Заменить отличающиеся ответы</button>
+            <button id="syncRestore" type="button" class="btn btn-outline" data-text="syncRestore" disabled>Добавить отсутствующие в этот браузер</button>
+          </div>
+          <p id="syncSummary" role="status" aria-live="polite"></p>
+        </section>
+      </details>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+      <noscript>JavaScript қосыңыз. / Включите JavaScript.</noscript>
+    </section>
+  </main>
+  <script defer src="mobile-navigation.js?v=2"></script>
+  <script type="module" src="navigation-preferences.js?v=2"></script>
+  <script defer src="site-footer.js?v=7"></script>
+</body>
+</html>

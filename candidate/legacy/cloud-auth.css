@@ -1,0 +1,70 @@
+.cloud-main { max-width: 540px; padding-top: clamp(24px, 7vh, 80px); padding-bottom: 40px; }
+.cloud-back { display: inline-block; color: var(--ink-muted); margin-bottom: 16px; }
+.cloud-card { padding: clamp(20px, 5vw, 36px); }
+.cloud-disclosure { margin: 18px 0; border: 1px solid var(--line); border-radius: var(--radius-lg, 16px); background: color-mix(in srgb, var(--surface) 72%, transparent); }
+.cloud-disclosure > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 12px 16px; color: var(--ink-muted); font-weight: 650; cursor: pointer; list-style: none; }
+.cloud-disclosure > summary::-webkit-details-marker { display: none; }
+.cloud-disclosure > summary::after { content: '＋'; color: var(--gold); font-size: 1.2em; }
+.cloud-disclosure[open] > summary::after { content: '−'; }
+.cloud-disclosure > summary:focus-visible { outline: 3px solid var(--focus-ring, var(--gold)); outline-offset: 3px; border-radius: inherit; }
+.cloud-disclosure[open] > :not(summary) { margin-right: 16px; margin-left: 16px; }
+.cloud-disclosure[open] > :last-child { margin-bottom: 16px; }
+.cloud-card h1 { margin: 0 0 8px; font-size: clamp(24px, 5vw, 32px); line-height: 1.2; }
+.cloud-card h2 { margin: 1.2em 0 .25em; font-size: 18px; }
+.cloud-card .cloud-intro { margin-bottom: 24px; }
+.cloud-admin-link { display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0 20px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--ink); text-decoration: none; }
+.cloud-admin-link:hover { border-color: var(--gold); color: var(--gold); }
+.cloud-admin-link:focus-visible { outline: 3px solid var(--focus-ring, var(--gold)); outline-offset: 3px; }
+.cloud-modes, .cloud-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.cloud-modes { margin-bottom: 20px; }
+.cloud-modes button { flex: 1; }
+.cloud-modes [aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+.cloud-card .form-group input { width: 100%; min-height: 44px; font-size: 16px; }
+.cloud-card button, .cloud-actions a { min-height: 44px; }
+.cloud-card [hidden] { display: none; }
+.password-recovery { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+.password-recovery h2 { margin-top: 0; }
+.password-recovery p { color: var(--ink-muted); line-height: 1.5; }
+.password-recovery .form-group input { width: 100%; min-height: 44px; font-size: 16px; }
+.password-recovery button { width: 100%; margin-top: 12px; white-space: normal; }
+.cloud-actions { margin-top: 16px; }
+.account-uid { margin-top: 20px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
+.account-uid h3 { margin: 0 0 8px; font-size: 1rem; }
+.account-uid > p { color: var(--ink-muted); line-height: 1.5; overflow-wrap: anywhere; }
+.account-uid-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; gap: 8px; }
+.account-uid-row code { display: flex; align-items: center; min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--ink); font-size: .82rem; overflow-wrap: anywhere; user-select: all; }
+.account-uid-row button { max-width: 100%; padding: 8px 12px; white-space: normal; }
+#accountUidStatus { min-height: 1.5em; margin-bottom: 0; overflow-wrap: anywhere; }
+.account-data-export { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.account-data-export h2 { margin-top: 0; }
+.account-data-export p { color: var(--ink-muted); line-height: 1.5; }
+.account-data-export button { width: 100%; padding: 10px 12px; white-space: normal; }
+.account-data-export input[type="file"] { display: block; width: 100%; min-height: 44px; margin: 0 0 12px; padding: 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--ink); font: inherit; }
+.account-data-export input[type="file"]::file-selector-button { min-height: 30px; margin-right: 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); font: inherit; }
+.account-data-export label { display: block; margin: 0 0 6px; font-weight: 600; }
+.account-data-export select { width: 100%; min-height: 44px; margin: 0 0 12px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; }
+#exportStatus { min-height: 1.5em; margin-bottom: 0; overflow-wrap: anywhere; }
+#localImportStatus { min-height: 1.5em; margin-bottom: 0; overflow-wrap: anywhere; }
+#resend, #status:not(:empty) { margin-top: 16px; }
+#status, #account-email { color: var(--ink); overflow-wrap: anywhere; }
+#status[data-error="true"] { color: var(--danger); }
+.cloud-card button:disabled { opacity: .6; cursor: wait; }
+.design-sync { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.design-sync h2 { margin-top: 0; }
+.design-sync > p { color: var(--ink-muted); line-height: 1.5; }
+.design-sync-actions { display: grid; gap: 8px; margin-top: 14px; }
+.design-sync-actions button { width: 100%; padding: 10px 12px; white-space: normal; }
+#designSyncStatus { min-height: 1.5em; margin-bottom: 0; overflow-wrap: anywhere; }
+.progress-sync { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+.progress-sync h2 { margin-top: 0; }
+.progress-sync > p { color: var(--ink-muted); line-height: 1.5; }
+.progress-sync select { display: block; width: 100%; min-height: 44px; margin-top: 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); }
+.sync-consent { display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; color: var(--ink-muted); line-height: 1.45; }
+.sync-consent input { width: 18px; height: 18px; flex: 0 0 18px; margin-top: 2px; accent-color: var(--gold); }
+.sync-actions { display: grid; gap: 8px; margin-top: 14px; }
+.sync-actions button { width: 100%; padding: 10px 12px; white-space: normal; }
+#syncSummary { padding: 0; margin-bottom: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .account-uid-row { grid-template-columns: 1fr; }
+  .account-uid-row button { width: 100%; }
+}

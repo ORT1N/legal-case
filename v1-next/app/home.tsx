@@ -6,6 +6,9 @@ import HomeFaq from './home-faq';
 import {messages} from './messages';
 import {LanguageSelect, useLocale} from './locale';
 import {ThemeSelect} from './theme';
+import {SITE_BASE_PATH} from '../lib/site-path';
+
+const isPreview = SITE_BASE_PATH.endsWith('/candidate');
 
 const featuredRoutes = ['/cases', '/academy', '/legal#legislation', '/simulator', '/exam', '/legal#literacy'];
 const routes = [
@@ -45,6 +48,7 @@ const copy = {
     profile: 'Профиль',
     admin: 'Администрирование',
     legalShort: 'Құқық',
+    preview: 'Алдын ала нұсқа · тек STAGING тест жобасына қосылған.',
   },
   ru: {
     country: 'ПРАВО КАЗАХСТАНА',
@@ -71,6 +75,7 @@ const copy = {
     profile: 'Профиль',
     admin: 'Администрирование',
     legalShort: 'Право',
+    preview: 'Предварительная версия · данные для проверки размещены в STAGING.',
   },
   en: {
     country: 'KAZAKHSTAN LAW',
@@ -97,6 +102,7 @@ const copy = {
     profile: 'Profile',
     admin: 'Administration',
     legalShort: 'Law',
+    preview: 'Preview · test data is stored in STAGING.',
   },
 } as const;
 
@@ -125,6 +131,7 @@ export default function Home({caseTitles}: {caseTitles: readonly DailyCaseEntry[
       {nav(false)}
       <div className="controls"><Link className="header-account" href="/account">{home.login}</Link><LanguageSelect/><ThemeSelect/></div>
     </header>
+    {isPreview && <aside className="preview-banner" role="status">{home.preview}</aside>}
     {nav(true)}
     <main id="home" className="home-page" tabIndex={-1}>
       <section className="home-hero" aria-labelledby="home-title">

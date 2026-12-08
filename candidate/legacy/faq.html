@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head><meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <title data-i18n="page_faq_title">Legal Case — FAQ / Вопросы и ответы</title>
+  <link rel="stylesheet" href="style.css?v=v1-design-3" />
+<link rel="stylesheet" href="visual.css?v=global-redesign-12" />
+<link rel="stylesheet" href="typography-fonts.css?v=local-fonts-1" />
+<link rel="stylesheet" href="global-design.css?v=phase13" />
+  <link rel="stylesheet" href="card-system.css?v=card-system-2">
+  <link rel="stylesheet" href="breadcrumbs.css?v=breadcrumbs-1">
+  <link rel="stylesheet" href="legal-help.css?v=2" />
+  <link rel="stylesheet" href="site-footer.css?v=1">
+</head>
+<body class="theme-navy">
+  <a class="skip-link" href="#mainContent" data-i18n="skip_main">Мазмұнға өту</a>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="Legal Case Logo" class="brand-logo" onerror="this.style.display='none'" />
+        <div class="brand-text">
+          <span class="brand-title">LEGAL CASE</span>
+          <span class="brand-sub" data-i18n="brand_sub">Құқықтық тренажер</span>
+        </div>
+      </a>
+
+      <nav class="nav" id="mainNav">
+        <a href="index.html" data-i18n="nav_home">Басты</a>
+        <a href="goals.html" data-i18n="nav_goals">Мақсаттар</a>
+        <a href="methodology.html" data-i18n="nav_method">Әдістеме</a>
+        <a href="cases.html" data-i18n="nav_cases">Кейстер</a>
+        <a href="faq.html" class="active" data-i18n="nav_faq">FAQ</a>
+        <a href="team.html" data-i18n="nav_team">Команда</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="kk">KZ</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <div id="userStatusArea" class="user-area"></div>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+<div class="container v5-tools" id="v5Tools"></div>
+  <aside id="demoNotice" class="lc-demo" role="note">Оқу нұсқасы</aside>
+
+  <main class="section" id="mainContent" tabindex="-1">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">04 / LEGAL CASE</span>
+        <h1 data-i18n="faq_title">Жиі қойылатын сұрақтар (FAQ)</h1>
+        <p data-i18n="faq_sub">Платформа жұмысы, тіркелу және дербес деректерді қорғау туралы жиі қойылатын сұрақтар.</p>
+      </div>
+      <div class="legal-help-tools" aria-label="LEGAL HELP">
+        <div class="legal-help-topic">
+          <label for="legalHelpTopic"><span data-help-label="topicLabel"></span></label>
+          <select id="legalHelpTopic" aria-controls="faqList">
+            <option value="all" data-help-topic="all">Барлық тақырып</option>
+            <option value="about" data-help-topic="about">Платформа</option>
+            <option value="learning" data-help-topic="learning">Оқу және кейстер</option>
+            <option value="account" data-help-topic="account">Аккаунт</option>
+            <option value="privacy" data-help-topic="privacy">Деректер және құпиялық</option>
+            <option value="ai" data-help-topic="ai">LEGAL AI</option>
+          </select>
+        </div>
+        <div class="legal-help-search">
+          <label for="legalHelpSearch"><span data-help-label="label"></span></label>
+          <input id="legalHelpSearch" type="search" autocomplete="off" aria-controls="faqList" />
+          <button id="legalHelpClear" type="button" hidden></button>
+        </div>
+        <p class="legal-help-meta" id="legalHelpCount" role="status" aria-live="polite"></p>
+        <div class="legal-help-links" aria-label="Quick links">
+          <a href="cases.html"><span data-help-kk="Кейстер" data-help-ru="Кейсы" data-help-en="Cases">Кейстер</span></a>
+          <a href="legal-code.html"><span data-help-kk="Құқықтық база" data-help-ru="Правовая база" data-help-en="Legal terms">Құқықтық база</span></a>
+          <a href="cloud-auth.html"><span data-help-kk="Кіру және тіркелу" data-help-ru="Вход и регистрация" data-help-en="Sign in / Create account">Кіру және тіркелу</span></a>
+          <a href="support.html"><span data-help-kk="Қолдау қызметі" data-help-ru="Поддержка сайта" data-help-en="Platform support">Қолдау қызметі</span></a>
+        </div>
+        <p class="legal-help-empty" id="legalHelpEmpty" role="status" hidden></p>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </main>
+
+  <div id="sharedModalsRoot"></div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>LEGAL CASE</strong> — <span data-i18n="footer_rights">Барлық құқықтар қорғалған. Қазақстан Республикасы.</span></div>
+      <div class="footer-links">
+        <button type="button" class="link-btn" id="openPrivacyFooterBtn" data-i18n="privacy_link">Дербес деректерді өңдеу келісімі</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="cases.js?v=5.2.4"></script>
+  <script src="glossary.js?v=5.0"></script>
+<script src="legal-help-data.js?v=1"></script>
+<script src="cloud-config.js?v=production-1"></script>
+<script src="case-publication-client.js?v=1"></script>
+<script src="app.js?v=global-redesign-40-casepro-clear-isolation&amp;modal-a11y=1"></script>
+<script src="legal-icons.js?v=icons-2"></script>
+  <script src="visual.js?v=design-system-13"></script>
+  <script defer src="design-controls.js?v=3"></script>
+  <script src="legal-help.js?v=3"></script>
+  <script defer src="breadcrumbs-v2.js?v=1"></script>
+
+  <script type="module" src="site-search.js?v=5"></script>
+  <script defer src="mobile-navigation.js?v=2"></script>
+  <script type="module" src="navigation-preferences.js?v=2"></script>
+  <script defer src="site-footer.js?v=7"></script>
+</body>
+</html>

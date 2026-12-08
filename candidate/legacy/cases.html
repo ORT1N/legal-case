@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head><meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <title data-i18n="cases_page_title">Legal Case — Кейстер / Кейсы</title>
+  <link rel="stylesheet" href="style.css?v=v1-design-2-en" />
+<style>
+.clean-trainer .clean-actions{display:flex;gap:10px;justify-content:flex-end;margin-bottom:16px}.clean-actions button{padding:10px 16px;border:1px solid #a58a50;border-radius:8px;background:transparent;color:inherit;cursor:pointer}.clean-trainer .trainer-layout{display:block;max-width:850px;margin:auto}.clean-trainer .case-list-panel{display:none}.clean-trainer .case-workspace{width:100%;min-width:0}.clean-trainer .section-head{margin-bottom:20px}.clean-trainer .section-kicker,.clean-trainer #demoNotice,.clean-trainer #v5Tools{display:none}.clean-trainer.catalog-mode #categoryFilters{display:flex;flex-wrap:wrap;gap:8px}.clean-trainer.catalog-mode .filter-chip{min-height:40px}.clean-trainer.catalog-mode .trainer-layout,.clean-trainer.catalog-mode .clean-stats,.clean-trainer.catalog-mode #cleanBack{display:none}.clean-trainer:not(.catalog-mode) #categoryFilters,.clean-trainer:not(.catalog-mode) .subfilter-bar,.clean-trainer:not(.catalog-mode) #caseExplorer{display:none}.clean-stats{margin:12px 0}.clean-stats summary{cursor:pointer}.clean-trainer #learningDashboard,.clean-trainer #v5Achievements{display:none}.clean-trainer.clean-light{background:#f4f6f9;color:#17263b;--ink:#17263b;--ink-muted:#475569}.clean-light .case-workspace,.clean-light .filter-chip,.clean-light .option-btn,.clean-light .header{background:#fff;color:#17263b}.clean-light .option-btn.is-correct{background:#d1fae5}.clean-light .option-btn.is-wrong{background:#fee2e2}@media(max-width:600px){.clean-trainer.catalog-mode #categoryFilters{display:flex;flex-wrap:wrap;gap:8px}.clean-trainer .case-workspace{padding:14px}.clean-trainer .clean-actions{flex-wrap:wrap}.clean-trainer .ws-meta{flex-wrap:wrap}}
+</style>
+<style>
+.case-draft-panel{display:grid;gap:10px;margin:20px 0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.case-draft-panel>label{font-weight:700;color:var(--ink)}
+.case-draft-panel textarea{width:100%;min-height:120px;resize:vertical;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg-dark);color:var(--ink);font:inherit;line-height:1.55}
+.case-draft-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.case-draft-status{margin:0;max-width:62ch;color:var(--ink-muted);font-size:13px;line-height:1.5}
+.case-draft-actions button{min-height:44px}
+.case-draft-actions button[hidden]{display:none}
+.case-pro-panel{margin:18px 0;padding:16px;border:1px solid #a58a50;border-radius:14px;background:linear-gradient(145deg,rgba(196,157,63,.09),var(--surface))}
+.case-pro-panel>summary{cursor:pointer;font-weight:750;color:var(--ink);padding:4px 0}
+.case-pro-privacy,.case-pro-hint{color:var(--ink-muted);font-size:13px;line-height:1.55}
+.case-pro-progress{font-size:13px;font-weight:700;margin:12px 0 6px}
+.case-pro-meter{display:block;width:100%;height:8px;accent-color:#c49d3f;margin-bottom:14px}
+.case-pro-label{display:block;font-weight:750;color:var(--ink)}
+.case-pro-panel textarea{box-sizing:border-box;width:100%;min-height:108px;resize:vertical;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg-dark);color:var(--ink);font:inherit;line-height:1.55}
+.case-pro-status{min-height:1.4em;color:var(--ink-muted);font-size:13px}
+.case-pro-actions{display:flex;flex-wrap:wrap;gap:9px}
+.case-pro-actions button[hidden]{display:none}
+.case-pro-review{margin-top:16px;padding:14px;border-radius:10px;background:rgba(196,157,63,.1)}
+.case-pro-review li{margin:10px 0;line-height:1.5}.case-pro-review li p{white-space:pre-wrap;overflow-wrap:anywhere}
+.case-pro-review[hidden]{display:none}
+.case-pro-document{margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.case-pro-document>summary{cursor:pointer;font-weight:750;color:var(--ink);padding:4px 0}
+.case-pro-document>p,.case-pro-document-outline{color:var(--ink-muted);font-size:13px;line-height:1.6}
+.case-pro-document-source{margin:12px 0;color:var(--ink-muted)}
+.case-pro-document textarea{box-sizing:border-box;width:100%;min-height:150px;resize:vertical;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg-dark);color:var(--ink);font:inherit;line-height:1.55}
+.case-pro-document button[hidden]{display:none}
+.case-pro-branch{margin:16px 0;padding:16px;border:1px solid #a58a50;border-radius:14px;background:linear-gradient(145deg,rgba(196,157,63,.07),var(--surface))}
+.case-pro-branch>summary{cursor:pointer;font-weight:750;color:var(--ink);padding:4px 0}
+.case-pro-branch>p,.case-pro-branch-reply,.case-pro-branch-feedback{color:var(--ink-muted);font-size:13px;line-height:1.6}
+.case-pro-branch-paths,.case-pro-branch-options{display:grid;gap:9px;margin:12px 0}
+.case-pro-branch-path,.case-pro-branch-option{width:100%;min-height:48px;padding:11px 13px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--bg-dark);color:var(--ink);font:inherit;line-height:1.5;cursor:pointer}
+.case-pro-branch-path.is-selected{border-color:#c49d3f;box-shadow:inset 0 0 0 1px #c49d3f}
+.case-pro-branch-option.is-correct{border-color:#198754;background:rgba(25,135,84,.12)}
+.case-pro-branch-option.is-wrong{border-color:#b42318;background:rgba(180,35,24,.1)}
+.case-pro-branch button:focus-visible{outline:3px solid #e7bc56;outline-offset:2px}
+.case-pro-roleplay{margin:16px 0;padding:16px;border:1px solid #a58a50;border-radius:14px;background:linear-gradient(145deg,rgba(196,157,63,.06),var(--surface))}
+.case-pro-roleplay>summary{cursor:pointer;font-weight:750;color:var(--ink);padding:4px 0}
+.case-pro-roleplay>p,.case-pro-roleplay-turn,.case-pro-roleplay-followup,.case-pro-roleplay-checklist{color:var(--ink-muted);font-size:13px;line-height:1.6}
+.case-pro-roleplay blockquote{margin:8px 0 14px;padding:10px 14px;border-inline-start:3px solid #c49d3f;background:rgba(196,157,63,.08);color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.case-pro-roleplay textarea{box-sizing:border-box;width:100%;min-height:108px;resize:vertical;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg-dark);color:var(--ink);font:inherit;line-height:1.55}
+.case-pro-roleplay button{min-height:44px}
+.case-pro-roleplay-followup{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg-dark)}
+.case-pro-roleplay-followup p{margin:6px 0 0;color:var(--ink)}
+.case-pro-roleplay-followup[hidden],.case-pro-roleplay button[hidden]{display:none!important}
+.case-pro-roleplay button:focus-visible{outline:3px solid #e7bc56;outline-offset:2px}
+.case-pro-roleplay-checklist{padding-inline-start:22px}
+.case-filter-note{grid-column:1/-1;margin:0;color:var(--ink-muted);font-size:.82rem;line-height:1.45}
+.case-explorer-metadata{display:flex;flex-wrap:wrap;gap:6px;color:var(--ink-muted);font-size:.78rem;line-height:1.35}
+.case-explorer-metadata span{padding:4px 8px;border:1px solid var(--line);border-radius:999px;background:var(--bg-dark)}
+.exam-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.exam-actions button{min-height:44px}
+.clean-light .case-draft-panel{background:#fff;color:#17263b}
+.clean-light .case-draft-panel textarea{background:#fff;color:#17263b}
+@media(max-width:480px){.case-draft-panel{padding:12px}.case-draft-actions{align-items:stretch;flex-direction:column}.case-draft-actions button,.exam-actions button{width:100%}}
+</style>
+<link rel="stylesheet" href="visual.css?v=global-redesign-12" /><link rel="stylesheet" href="typography-fonts.css?v=local-fonts-1" />
+<link rel="stylesheet" href="global-design.css?v=phase13" />
+  <link rel="stylesheet" href="trainer-responsive.css?v=1" />
+  <link rel="stylesheet" href="card-system.css?v=card-system-2">
+  <link rel="stylesheet" href="breadcrumbs.css?v=breadcrumbs-1">
+  <link rel="stylesheet" href="site-footer.css?v=1">
+</head>
+<body class="theme-navy clean-trainer catalog-mode">
+  <a class="skip-link" href="#caseWorkspace" data-i18n="skip_main">Мазмұнға өту</a>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="Legal Case Logo" class="brand-logo" onerror="this.style.display='none'" />
+        <div class="brand-text">
+          <span class="brand-title">LEGAL CASE</span>
+          <span class="brand-sub" data-i18n="brand_sub">Құқықтық тренажер</span>
+        </div>
+      </a>
+
+      <nav class="nav" id="mainNav">
+        <a href="index.html" data-i18n="nav_home">Басты</a>
+        <a href="goals.html" data-i18n="nav_goals">Мақсаттар</a>
+        <a href="methodology.html" data-i18n="nav_method">Әдістеме</a>
+        <a href="cases.html" class="active" data-i18n="nav_cases">Кейстер</a>
+        <a href="faq.html" data-i18n="nav_faq">FAQ</a>
+        <a href="team.html" data-i18n="nav_team">Команда</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="kk">KZ</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <div id="userStatusArea" class="user-area"></div>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+<div class="container v5-tools" id="v5Tools"></div>
+  <aside id="demoNotice" class="lc-demo" role="note">Учебная версия. Не вводите реальные персональные данные.</aside>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+      <span class="section-kicker">03 / LEGAL CASE</span>
+        <h1 data-i18n="cases_title">Интерактивті кейс-тренажер</h1>
+        <p data-i18n="cases_sub">Құқық саласын таңдап, практикалық есептерді шешіңіз.</p>
+        <a class="btn btn-outline cloud-entry" href="cloud-auth.html"><span lang="kk">Бұлттық аккаунт</span><span lang="ru">Облачный аккаунт</span><span lang="en">Cloud account</span></a>
+        <p class="lc-note" id="caseLanguageNotice" hidden></p>
+      </div>
+
+      <div class="clean-actions"><button id="cleanBack" type="button" data-i18n="back_catalog">← Каталог / Каталог</button></div><div class="filter-bar" id="categoryFilters"></div>
+
+      <div class="subfilter-bar">
+        <div class="status-pills" id="statusFilterGroup">
+          <button type="button" class="status-pill active" data-stfilter="all" data-i18n="st_all">Барлығы</button>
+          <button type="button" class="status-pill" data-stfilter="unsolved" data-i18n="st_unsolved">Шешілмегендер</button>
+          <button type="button" class="status-pill" data-stfilter="wrong" data-i18n="st_wrong">Қатемен</button>
+          <button type="button" class="status-pill" data-stfilter="bookmarked" data-i18n="st_bookmarked">Таңдаулы</button>
+        </div>
+        <label class="case-sort-control" for="caseDifficultyFilter">
+          <span data-i18n="case_difficulty_label">Сложность</span>
+          <select id="caseDifficultyFilter" aria-label="Сложность" data-i18n-aria-label="case_difficulty_label">
+            <option value="all" data-i18n="case_filter_all">Все кейсы</option>
+            <option value="intermediate" data-i18n="case_difficulty_intermediate">Средний уровень</option>
+            <option value="unrated" data-i18n="case_difficulty_unrated">Сложность не оценена</option>
+          </select>
+        </label>
+        <label class="case-sort-control" for="caseFormatFilter">
+          <span data-i18n="case_format_label">Формат задания</span>
+          <select id="caseFormatFilter" aria-label="Формат задания" data-i18n-aria-label="case_format_label">
+            <option value="all" data-i18n="case_filter_all">Все кейсы</option>
+            <option value="standard" data-i18n="case_format_standard">Выбор ответа</option>
+            <option value="extended" data-i18n="case_format_extended">Расширенная практика</option>
+            <option value="guided-analysis" data-i18n="case_format_guided">Разбор с подсказками</option>
+            <option value="document" data-i18n="case_format_document">Задание с документом</option>
+            <option value="branching" data-i18n="case_format_branching">Ветвящийся сценарий</option>
+          </select>
+        </label>
+        <label class="case-sort-control" for="caseTimeFilter">
+          <span data-i18n="case_time_label">Примерное время</span>
+          <select id="caseTimeFilter" aria-label="Примерное время" data-i18n-aria-label="case_time_label">
+            <option value="all" data-i18n="case_filter_all">Все кейсы</option>
+            <option value="short" data-i18n="case_time_short">До 3 минут</option>
+            <option value="long" data-i18n="case_time_long">Более 3 минут</option>
+          </select>
+        </label>
+        <p class="case-filter-note" data-i18n="case_metadata_note">Время — приблизительный ориентир по объёму текста и формату задания. Сложность отмечена только там, где она задана в материалах.</p>
+        <div class="case-search-box">
+          <input type="text" id="publicCaseSearch" aria-label="Поиск по тексту кейса или правовой норме" data-i18n-aria-label="case_search_placeholder" placeholder="Іздеу / Поиск по тексту или статье..." data-i18n-placeholder="case_search_placeholder" />
+        </div>
+        <label class="case-sort-control" for="caseSortSelect">
+          <span data-i18n="sort_label">Реттеу / Сортировка</span>
+          <select id="caseSortSelect" aria-label="Реттеу / Сортировка" data-i18n-aria-label="sort_label">
+            <option value="default" data-i18n="sort_default">Әдепкі / По умолчанию</option>
+            <option value="title-asc" data-i18n="sort_title_asc">Атауы: A–Я / Название: А–Я</option>
+            <option value="title-desc" data-i18n="sort_title_desc">Атауы: Я–A / Название: Я–А</option>
+          </select>
+        </label>
+        <label class="case-sort-control" for="caseContentLanguage">
+          <span data-i18n="case_content_language">Язык кейса</span>
+          <select id="caseContentLanguage" aria-label="Язык кейса" data-i18n-aria-label="case_content_language">
+            <option value="all" data-i18n="case_language_all">Все языки</option>
+            <option value="kk" data-i18n="case_language_kk">Казахский</option>
+            <option value="ru" data-i18n="case_language_ru">Русский</option>
+            <option value="en" data-i18n="case_language_en">Английский</option>
+          </select>
+        </label>
+        <div class="case-catalog-view" role="group" aria-label="Вид каталога" data-i18n-aria-label="catalog_view_label">
+          <span data-i18n="catalog_view_label">Вид карточек</span>
+          <div class="case-catalog-view-buttons">
+            <button type="button" class="btn btn-outline" data-catalog-layout="grid" aria-pressed="true" data-i18n="catalog_view_grid">Сетка</button>
+            <button type="button" class="btn btn-outline" data-catalog-layout="list" aria-pressed="false" data-i18n="catalog_view_list">Список</button>
+          </div>
+        </div>
+        <label class="case-sort-control case-catalog-density" for="caseCatalogDensity">
+          <span data-i18n="catalog_density_label">Плотность карточек</span>
+          <select id="caseCatalogDensity" aria-label="Плотность карточек" data-i18n-aria-label="catalog_density_label">
+            <option value="comfortable" data-i18n="density_comfortable">Свободная</option>
+            <option value="standard" data-i18n="density_standard">Обычная</option>
+            <option value="compact" data-i18n="density_compact">Компактная</option>
+          </select>
+        </label>
+      </div>
+
+      <section id="caseExplorer" class="case-explorer" aria-label="Каталог кейсов">
+        <div id="caseExplorerMeta" class="case-explorer-meta" role="status" aria-live="polite"></div>
+        <p id="caseExplorerFeedback" class="case-explorer-feedback" role="status" aria-live="polite"></p>
+        <div id="caseExplorerGrid" class="case-explorer-grid"></div>
+        <nav id="caseExplorerPagination" class="case-explorer-pagination" aria-label="Страницы каталога"></nav>
+      </section>
+
+      <details class="clean-stats"><summary>Мои результаты / Менің нәтижелерім</summary><div class="trainer-status-bar">
+        <div class="trainer-user-info" id="trainerUserBanner">
+          <span data-i18n="guest_notice">Қонақ режимі: нәтижелерді сақтау үшін тіркеліңіз.</span>
+        </div>
+        <div class="trainer-score">
+          <span data-i18n="score_label">Дұрыс жауаптар:</span>
+          <strong id="scoreDisplay">0 / 0 (0%)</strong>
+          <button type="button" class="btn btn-gold btn-xs" id="claimCertBtn" style="display:none;" data-i18n="btn_claim_cert">Сертификат алу</button>
+          <button type="button" class="btn btn-outline btn-xs" id="resetProgressBtn" data-i18n="btn_reset">Қайта бастау</button>
+        </div>
+      </div>
+
+      <div class="progress-track-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="trainerProgressFill" style="width:0%"></div>
+        </div>
+        <div class="progress-meta" id="trainerProgressMeta">0% • Сертификат: &gt;95% (мин. 10 кейс)</div>
+      </div>
+
+      </details><div class="v5-tools"><button class="btn btn-gold" id="v5ExamStart">Exam</button><button class="btn btn-outline" id="v5Wrong">Review</button></div><p id="v5Achievements" class="lc-note"></p><section id="v5Exam" class="v5-exam" hidden></section><section id="learningDashboard" class="lc-dashboard" aria-label="Learning analytics"></section>
+      <div class="trainer-layout">
+        <aside class="case-list-panel">
+          <div class="panel-header">
+            <span data-i18n="case_list_title">Кейстер тізімі</span>
+            <span class="pill" id="filteredCount">0</span>
+          </div>
+          <div class="case-list" id="caseList"></div>
+        </aside>
+        <main class="case-workspace" id="caseWorkspace" tabindex="-1"></main>
+      </div>
+    </div>
+  </section>
+
+  <div id="sharedModalsRoot"></div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>LEGAL CASE</strong> — <span data-i18n="footer_rights">Барлық құқықтар қорғалған. Қазақстан Республикасы.</span></div>
+      <div class="footer-links">
+        <button type="button" class="link-btn" id="openPrivacyFooterBtn" data-i18n="privacy_link">Дербес деректерді өңдеу келісімі</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="cases.js?v=5.2.4"></script>
+  <script src="case-translations.en.js?v=25"></script>
+  <script src="case-language-filter.js?v=1"></script>
+  <script src="case-explorer-metadata.js?v=2"></script>
+  <script src="glossary.js?v=5.0"></script>
+<script src="cloud-config.js?v=production-1"></script>
+<script src="case-publication-client.js?v=1"></script>
+<script src="app.js?v=global-redesign-40-casepro-clear-isolation&amp;modal-a11y=1"></script>
+<script>
+(()=>{try{document.body.classList.toggle('clean-light',localStorage.getItem('lc_clean_theme')==='light')}catch(e){}})();
+</script><script src="legal-icons.js?v=icons-2"></script>
+  <script src="visual.js?v=design-system-13"></script>
+  <script defer src="design-controls.js?v=3"></script>
+  <script defer src="breadcrumbs-v2.js?v=1"></script>
+
+  <script type="module" src="site-search.js?v=5"></script>
+  <script defer src="mobile-navigation.js?v=2"></script>
+  <script type="module" src="navigation-preferences.js?v=2"></script>
+  <script defer src="site-footer.js?v=7"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head><meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <title>LEGAL CASE · Жоба туралы</title>
+  <link rel="stylesheet" href="style.css?v=v1-design-2" />
+<link rel="stylesheet" href="visual.css?v=global-redesign-12" />
+<link rel="stylesheet" href="typography-fonts.css?v=local-fonts-1" />
+<link rel="stylesheet" href="global-design.css?v=phase13" />
+  <link rel="stylesheet" href="card-system.css?v=card-system-2">
+  <link rel="stylesheet" href="breadcrumbs.css?v=breadcrumbs-1">
+  <link rel="stylesheet" href="site-footer.css?v=1">
+</head>
+<body class="theme-navy">
+  <a class="skip-link" href="#mainContent" data-i18n="skip_main">Мазмұнға өту</a>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="Legal Case Logo" class="brand-logo" onerror="this.style.display='none'" />
+        <div class="brand-text">
+          <span class="brand-title">LEGAL CASE</span>
+          <span class="brand-sub" data-i18n="brand_sub">Құқықтық тренажер</span>
+        </div>
+      </a>
+
+      <nav class="nav" id="mainNav">
+        <a href="index.html" data-i18n="nav_home">Басты</a>
+        <a href="goals.html" data-i18n="nav_goals">Мақсаттар</a>
+        <a href="methodology.html" data-i18n="nav_method">Әдістеме</a>
+        <a href="cases.html" data-i18n="nav_cases">Кейстер</a>
+        <a href="project.html" class="active" aria-current="page">О проекте</a>
+        <a href="team.html" data-i18n="nav_team">Команда</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="kk">KZ</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <div id="userStatusArea" class="user-area"></div>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <aside id="demoNotice" class="lc-demo" role="note">Учебная версия. Не вводите реальные персональные данные.</aside>
+
+  <main class="container v5-project" id="mainContent" tabindex="-1"><h1 id="projectTitle">Жоба паспорты</h1><p id="v5Passport"></p><p id="projectStats">150 жарияланған оқу кейсі • 16 құқық саласы • KZ / RU / EN</p>
+  <p class="project-credit"><span id="developerCreditLabel">Сайт әзірлеушісі</span><strong>Оспанов Әділет</strong></p>
+  <script>
+    (() => {
+      const label = document.getElementById('developerCreditLabel');
+      const update = () => {
+        const lang = document.documentElement.lang;
+        label.textContent = lang === 'ru' ? 'Разработчик сайта' : lang === 'en' ? 'Website developer' : 'Сайт әзірлеушісі';
+      };
+      update();
+      new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    })();
+  </script><h2 id="projectGlossaryTitle">Құқықтық ұғымдар</h2><label for="v5Search" id="projectGlossarySearchLabel">Сөздіктен іздеу</label><input id="v5Search" placeholder="Терминді іздеңіз" aria-label="Сөздіктен іздеу"><div id="v5Glossary"></div><p><a id="projectOfficialSource" href="https://adilet.zan.kz/">Әділет — ресми құқықтық дереккөз</a></p></main><div id="sharedModalsRoot"></div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>LEGAL CASE</strong> — <span data-i18n="footer_rights">Барлық құқықтар қорғалған. Қазақстан Республикасы.</span></div>
+      <div class="footer-links">
+        <button type="button" class="link-btn" id="openPrivacyFooterBtn" data-i18n="privacy_link">Дербес деректерді өңдеу келісімі</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="cases.js?v=5.2.4"></script>
+  <script src="glossary.js?v=5.0"></script>
+  <script src="cloud-config.js?v=production-1"></script>
+<script src="case-publication-client.js?v=1"></script>
+<script src="app.js?v=global-redesign-40-casepro-clear-isolation&amp;modal-a11y=1"></script>
+<script src="legal-icons.js?v=icons-2"></script>
+  <script src="visual.js?v=design-system-13"></script>
+  <script defer src="design-controls.js?v=3"></script>
+  <script defer src="breadcrumbs-v2.js?v=1"></script>
+
+  <script type="module" src="site-search.js?v=5"></script>
+  <script defer src="mobile-navigation.js?v=2"></script>
+  <script type="module" src="navigation-preferences.js?v=2"></script>
+  <script defer src="site-footer.js?v=7"></script>
+  <script>
+    (() => {
+      const copy = {
+        kk: { title:'LEGAL CASE · Жоба туралы',heading:'Жоба паспорты',stats:'150 жарияланған оқу кейсі · 16 құқық саласы · KZ / RU / EN',developer:'Сайт әзірлеушісі',glossary:'Құқықтық ұғымдар',searchLabel:'Сөздіктен іздеу',searchPlaceholder:'Терминді іздеңіз',official:'Әділет — ресми құқықтық дереккөз',nav:'Жоба туралы' },
+        ru: { title:'LEGAL CASE · О проекте',heading:'Паспорт проекта',stats:'150 опубликованных учебных кейсов · 16 отраслей права · KZ / RU / EN',developer:'Разработчик сайта',glossary:'Правовые понятия',searchLabel:'Поиск по словарю',searchPlaceholder:'Введите термин',official:'Әділет — официальный источник права',nav:'О проекте' },
+        en: { title:'LEGAL CASE · About the project',heading:'Project profile',stats:'150 published practice cases · 16 areas of law · KZ / RU / EN',developer:'Website developer',glossary:'Legal concepts',searchLabel:'Search the glossary',searchPlaceholder:'Enter a term',official:'Adilet — official legal source',nav:'About the project' }
+      };
+      const elements = {
+        heading: document.getElementById('projectTitle'), stats: document.getElementById('projectStats'),
+        developer: document.getElementById('developerCreditLabel'), glossary: document.getElementById('projectGlossaryTitle'),
+        searchLabel: document.getElementById('projectGlossarySearchLabel'), official: document.getElementById('projectOfficialSource'),
+        nav: document.querySelector('.nav a[aria-current="page"]')
+      };
+      const input = document.getElementById('v5Search');
+      const glossary = document.getElementById('v5Glossary');
+      const renderGlossary = () => {
+        const locale = document.documentElement.lang;
+        const region = locale === 'kk' ? 'kk-KZ' : locale === 'en' ? 'en-US' : 'ru-RU';
+        const query = input.value.trim().toLocaleLowerCase(region);
+        const entries = (window.LEGAL_CASE_GLOSSARY || []).filter(item => [item.ru, item.kk, item.en, item.desc?.ru, item.desc?.kk, item.desc?.en]
+          .filter(Boolean).join(' ').toLocaleLowerCase(region).includes(query));
+        const fragment = document.createDocumentFragment();
+        for (const entry of entries) {
+          const article = document.createElement('article');
+          const heading = document.createElement('h3');
+          const description = document.createElement('p');
+          heading.textContent = entry[locale] || entry.ru;
+          description.textContent = entry.desc?.[locale] || entry.desc?.ru || '';
+          article.append(heading, description);
+          fragment.append(article);
+        }
+        glossary.replaceChildren(fragment);
+      };
+      const update = () => {
+        const text = copy[document.documentElement.lang] || copy.kk;
+        document.title = text.title;
+        for (const [key, element] of Object.entries(elements)) if (element) element.textContent = text[key];
+        input.placeholder = text.searchPlaceholder;
+        input.setAttribute('aria-label', text.searchLabel);
+        input.oninput = renderGlossary;
+        renderGlossary();
+      };
+      update();
+      new MutationObserver(update).observe(document.documentElement, { attributes:true, attributeFilter:['lang'] });
+    })();
+  </script>
+</body>
+</html>

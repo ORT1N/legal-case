@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1528">
+  <meta name="description" content="LEGAL ARENA — демонстрация учебных форматов соревнования по решению правовых кейсов.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="stylesheet" href="style.css?v=v1-design-3">
+  <link rel="stylesheet" href="visual.css?v=global-redesign-12">
+  <link rel="stylesheet" href="typography-fonts.css?v=local-fonts-1" />
+  <link rel="stylesheet" href="global-design.css?v=phase13">
+  <link rel="stylesheet" href="card-system.css?v=card-system-2">
+  <link rel="stylesheet" href="breadcrumbs.css?v=breadcrumbs-1">
+  <link rel="stylesheet" href="university.css?v=1">
+  <link rel="stylesheet" href="arena.css?v=2">
+  <link rel="stylesheet" href="site-footer.css?v=1">
+  <title>LEGAL ARENA · LEGAL CASE</title>
+</head>
+<body class="theme-navy academy-page arena-page">
+  <a class="skip-link" href="#mainContent" data-arena-copy="skip">Перейти к основному содержимому</a>
+  <header class="academy-header">
+    <a class="academy-brand" href="index.html?lang=ru" aria-label="LEGAL CASE · Главная"><span class="academy-brand-mark" aria-hidden="true">⚖</span><span><strong>LEGAL CASE</strong><small>LEGAL ARENA</small></span></a>
+    <nav class="academy-nav" id="mainNav" aria-label="LEGAL CASE">
+      <a href="index.html?lang=ru" data-arena-copy="home">Главная</a><a href="cases.html" data-arena-copy="cases">Кейсы</a><a href="academy-preview.html" data-arena-copy="academy">Академия</a><a href="university.html" data-arena-copy="university">Учебные направления</a><a href="arena.html" aria-current="page">LEGAL ARENA</a>
+    </nav>
+    <div class="academy-actions header-actions">
+      <div class="academy-languages" id="arenaLanguageSwitch" role="group" aria-label="Язык"><button type="button" data-lang="kk" aria-pressed="false">KZ</button><button type="button" data-lang="ru" aria-pressed="true">RU</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+      <a class="btn btn-gold btn-sm" href="cloud-auth.html?lang=ru" data-arena-copy="account">Войти / регистрация</a>
+    </div>
+  </header>
+  <main class="university-main arena-main" id="mainContent" tabindex="-1">
+    <section class="university-hero arena-hero" aria-labelledby="arenaTitle">
+      <p class="ed-kicker" data-arena-copy="kicker">LEGAL CASE · УЧЕБНОЕ СОРЕВНОВАНИЕ</p>
+      <h1 id="arenaTitle" data-arena-copy="title">LEGAL ARENA</h1>
+      <p data-arena-copy="intro">Изучите форматы учебных раундов и посмотрите, как может выглядеть прозрачная система начисления баллов.</p>
+      <div class="arena-hero-tags"><span data-arena-copy="tagCases">Правовые кейсы</span><span data-arena-copy="tagFair">Понятные критерии</span><span data-arena-copy="tagPractice">Командная практика</span></div>
+    </section>
+    <p class="university-notice arena-notice" role="note" data-arena-copy="notice">Демонстрационный макет. Реальные участники, соревнования, публикации и рейтинги здесь не подключены. Баллы ниже — вымышленные примеры, а не утверждённый регламент конкурса.</p>
+    <section class="arena-section" aria-labelledby="formatsTitle">
+      <div class="arena-section-heading"><div><p class="ed-kicker" data-arena-copy="formatsKicker">ФОРМАТЫ</p><h2 id="formatsTitle" data-arena-copy="formatsTitle">Выберите учебный раунд</h2></div><p data-arena-copy="formatsIntro">Карточки показывают возможные сценарии; они не создают заявки и не сохраняют ответы.</p></div>
+      <div class="arena-format-grid" id="arenaFormats"></div>
+    </section>
+    <section class="arena-round" aria-labelledby="roundTitle">
+      <div class="arena-round-intro"><p class="ed-kicker" data-arena-copy="roundKicker">ПРАКТИКА</p><h2 id="roundTitle" data-arena-copy="roundTitle">Попробуйте учебный раунд</h2><p data-arena-copy="roundIntro">Ответьте на три коротких вопроса и получите пояснения. Это личная тренировка, не конкурсный результат.</p></div>
+      <div class="arena-round-panel">
+        <button id="arenaRoundStart" class="btn btn-gold" type="button" data-arena-copy="roundStart">Начать пример раунда</button>
+        <div id="arenaRoundPlay" hidden>
+          <p id="arenaRoundProgress" class="arena-round-progress" aria-live="polite"></p>
+          <h3 id="arenaRoundQuestion" tabindex="-1"></h3>
+          <div id="arenaRoundChoices" class="arena-round-choices"></div>
+          <p id="arenaRoundFeedback" class="arena-round-feedback" role="status" aria-live="polite" hidden></p>
+          <button id="arenaRoundNext" class="btn btn-outline" type="button" hidden></button>
+        </div>
+        <div id="arenaRoundResult" class="arena-round-result" role="status" aria-live="polite" hidden>
+          <h3 id="arenaRoundResultTitle" tabindex="-1"></h3><p id="arenaRoundResultText"></p><button id="arenaRoundRestart" class="btn btn-outline" type="button" data-arena-copy="roundRestart">Пройти ещё раз</button>
+        </div>
+      </div>
+    </section>
+    <section class="arena-score" aria-labelledby="scoreTitle">
+      <div><p class="ed-kicker" data-arena-copy="scoreKicker">ПРИМЕР РАСЧЁТА</p><h2 id="scoreTitle" data-arena-copy="scoreTitle">Как читается результат</h2><p data-arena-copy="scoreIntro">Используйте ползунок, чтобы посмотреть вымышленный пример. Значение остаётся только на этой странице и не отправляется.</p></div>
+      <div class="arena-score-panel"><label for="arenaScoreInput"><span data-arena-copy="scoreLabel">Учебный балл</span><output id="arenaScoreOutput" for="arenaScoreInput">70</output></label><input id="arenaScoreInput" type="range" min="0" max="100" value="70"><div class="arena-score-meter" aria-hidden="true"><span id="arenaScoreMeter"></span></div><p id="arenaScoreStatus" role="status" aria-live="polite"></p></div>
+    </section>
+    <section class="arena-principles" aria-labelledby="principlesTitle"><h2 id="principlesTitle" data-arena-copy="principlesTitle">Принципы честного учебного раунда</h2><ul><li data-arena-copy="principle1">Одинаковые исходные материалы и время для всех участников.</li><li data-arena-copy="principle2">Критерии оценки опубликованы до начала раунда.</li><li data-arena-copy="principle3">Обратная связь объясняет сильные стороны и зоны роста.</li><li data-arena-copy="principle4">Персональные данные и реальные обращения не собираются этой демонстрацией.</li></ul></section>
+  </main>
+  <footer class="academy-footer"><div><strong>LEGAL CASE</strong> · <span>LEGAL ARENA</span></div><div><a href="project.html" data-arena-copy="about">О проекте</a><span aria-hidden="true"> · </span><a href="faq.html" data-arena-copy="help">Помощь</a></div></footer>
+  <script src="legal-icons.js?v=icons-2"></script>
+  <script type="module" src="arena-v4.js"></script>
+  <script defer src="breadcrumbs-v4.js"></script>
+
+  <script type="module" src="site-search.js?v=5"></script>
+  <script defer src="mobile-navigation.js?v=2"></script>
+  <script type="module" src="navigation-preferences.js?v=2"></script>
+  <script defer src="site-footer.js?v=7"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+.university-main { width: min(1100px, 100% - 32px); margin: 0 auto; padding: clamp(20px, 4vw, 48px) 0 56px; }
+.university-hero { display: grid; gap: 16px; padding: clamp(22px, 5vw, 48px); border: 1px solid var(--line, #344966); border-radius: 20px; background: linear-gradient(135deg, #142844, #0d1a2e); }
+.university-hero h1 { max-width: 18ch; margin: 0; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.08; }
+.university-hero p { max-width: 68ch; margin: 0; color: var(--muted, #bfd0e4); line-height: 1.65; }
+.university-hero-actions, .university-track-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.university-notice { margin: 18px 0 32px; padding: 14px 16px; border-inline-start: 4px solid #d4af37; border-radius: 8px; background: var(--surface, #17253a); line-height: 1.55; }
+.university-catalog { display: grid; gap: 16px; }
+.university-catalog h2 { margin: 0; }
+.university-catalog-intro { max-width: 75ch; margin: 0; color: var(--muted, #bfd0e4); line-height: 1.6; }
+.university-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, .65fr); gap: 12px; }
+.university-filters label { display: grid; gap: 6px; font-weight: 600; }
+.university-filters input, .university-filters select { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--line, #344966); border-radius: 10px; background: var(--surface, #17253a); color: inherit; font: inherit; }
+.university-summary { min-height: 1.5em; margin: 0; color: var(--muted, #bfd0e4); }
+.university-track-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+.university-track { display: grid; align-content: start; gap: 12px; padding: 18px; }
+.university-track h3 { margin: 0; font-size: 1.2rem; }
+.university-track-count { margin: 0; color: var(--muted, #bfd0e4); }
+.university-track-actions .btn { flex: 1 1 160px; min-height: 44px; }
+.university-empty { grid-column: 1 / -1; padding: 20px; }
+@media (max-width: 600px) { .university-main { width: min(100% - 24px, 1100px); } .university-filters { grid-template-columns: 1fr; } .university-track-actions { display: grid; } .university-track-actions .btn { width: 100%; } }

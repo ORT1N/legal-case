@@ -1,0 +1,1 @@
+window.LEGAL_CASE_CLOUD_CONFIG = Object.freeze({"projectUrl":"https://rtnhwidbopocjpaxtnrb.supabase.co","publishableKey":"sb_publishable_xNaWfzKRkYuVPJ-YcA9FKA_ZyM-l_mF","storageKey":"legal-case-cloud-candidate-v1"});

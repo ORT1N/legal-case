@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Ссылки на официальные правовые источники и государственные услуги Казахстана.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <title>LEGAL INDEX · Официальные правовые ресурсы</title>
+  <link rel="stylesheet" href="style.css?v=v1-design-3">
+  <link rel="stylesheet" href="visual.css?v=global-redesign-12">
+  <link rel="stylesheet" href="typography-fonts.css?v=local-fonts-1" />
+  <link rel="stylesheet" href="global-design.css?v=phase13">
+  <link rel="stylesheet" href="card-system.css?v=card-system-2">
+  <link rel="stylesheet" href="breadcrumbs.css?v=breadcrumbs-1">
+  <link rel="stylesheet" href="legal-index.css?v=legal-index-2">
+  <link rel="stylesheet" href="site-footer.css?v=1">
+  <script src="cases.js?v=5.2.4" defer></script>
+  <script src="case-translations.en.js?v=25" defer></script>
+  <script src="glossary.js?v=6.0" defer></script>
+  <script defer src="cloud-config.js?v=production-1"></script>
+<script defer src="case-publication-client.js?v=1"></script>
+<script src="app.js?v=global-redesign-40-casepro-clear-isolation&amp;modal-a11y=1" defer></script>
+  <script src="legal-icons.js?v=icons-2" defer></script>
+  <script src="visual.js?v=design-system-13" defer></script>
+  <script src="design-controls.js?v=3" defer></script>
+  <script type="module" src="legal-index.js?v=legal-index-3"></script>
+</head>
+<body class="theme-navy legal-index-page">
+  <a class="skip-link" href="#mainContent" data-index-copy="skip">Перейти к содержимому</a>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="LEGAL CASE" class="brand-logo" width="48" height="48">
+        <span class="brand-text"><span class="brand-title">LEGAL CASE</span><span class="brand-sub" data-i18n="brand_sub">Құқықтық тренажер</span></span>
+      </a>
+      <nav class="nav" id="mainNav" aria-label="Навигация" data-index-aria="navLabel">
+        <a href="index.html" data-i18n="nav_home">Главная</a>
+        <a href="cases.html" data-i18n="nav_cases">Кейсы</a>
+        <a href="academy-preview.html" data-i18n="nav_academy">Академия права</a>
+        <a href="legal-code.html" data-i18n="nav_legal_code">Правовые понятия</a>
+        <a href="legal-shield.html" data-index-copy="navShield">Цифровая безопасность</a>
+        <a href="legal-index.html" aria-current="page" data-index-copy="navIndex">Правовые ресурсы</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Язык" data-index-aria="langLabel">
+          <button type="button" class="lang-btn" data-lang="kk">KZ</button>
+          <button type="button" class="lang-btn active" data-lang="ru" aria-pressed="true">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <div id="userStatusArea" class="user-area"></div>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Меню" aria-controls="mainNav" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <div class="container v5-tools" id="v5Tools"></div>
+  <main class="section legal-index-main" id="mainContent" tabindex="-1">
+    <div class="container legal-index-layout">
+      <header class="legal-index-hero">
+        <p class="legal-index-kicker" data-index-copy="kicker">LEGAL INDEX · КАЗАХСТАН</p>
+        <h1 data-index-copy="title">Официальные правовые ресурсы</h1>
+        <p data-index-copy="intro">Ищите законодательство и государственные правовые сервисы в первоисточниках.</p>
+        <p class="legal-index-notice" data-index-copy="notice">Ссылки ведут на официальные сайты за пределами LEGAL CASE. Данные, которые вы отправите этим сервисам, обрабатываются их операторами. LEGAL CASE обращения не принимает.</p>
+      </header>
+      <section class="legal-index-assessment" aria-labelledby="assessmentTitle">
+        <div class="legal-index-assessment-intro">
+          <p class="legal-index-kicker" data-assessment-copy="assessmentKicker">Учебная самопроверка</p>
+          <h2 id="assessmentTitle" data-assessment-copy="assessmentTitle">Проверь знания на практических кейсах</h2>
+          <p data-assessment-copy="assessmentIntro">10 вопросов из опубликованных учебных кейсов. Результат — ориентир для обучения, не оценка юридической квалификации и не официальный экзамен.</p>
+        </div>
+        <div class="legal-index-assessment-actions">
+          <button type="button" class="legal-index-button" id="assessmentEntry" data-assessment-copy="assessmentEntry">Начальная проверка</button>
+          <button type="button" class="legal-index-button" id="assessmentFinal" data-assessment-copy="assessmentFinal">Итоговая проверка</button>
+        </div>
+        <label class="legal-index-history-consent"><input type="checkbox" id="assessmentHistoryConsent"><span data-assessment-copy="assessmentHistoryConsent">Сохранять результат и историю сравнений только в этом браузере</span></label>
+        <p class="legal-index-meta" id="assessmentHistoryStatus" role="status" aria-live="polite"></p>
+        <section class="legal-index-quiz" id="assessmentQuiz" aria-live="polite" hidden></section>
+        <section class="legal-index-result" id="assessmentResult" aria-live="polite" hidden></section>
+      </section>
+      <section class="legal-index-panel" aria-label="Поиск официальных ресурсов" data-index-aria="searchRegion">
+        <div class="legal-index-controls">
+          <label class="legal-index-field" for="legalIndexSearch"><span data-index-copy="searchLabel">Поиск по ресурсам</span><input id="legalIndexSearch" type="search" autocomplete="off" data-index-copy-placeholder="searchPlaceholder" placeholder="Например: закон, обращение, кибербезопасность"></label>
+          <label class="legal-index-field" for="legalIndexCategory"><span data-index-copy="categoryLabel">Категория</span><select id="legalIndexCategory"><option value="all">Все категории</option><option value="law">Законодательство</option><option value="public-services">Государственные сервисы</option><option value="rights">Права и защита</option><option value="digital-safety">Цифровая безопасность</option></select></label>
+        </div>
+        <p class="legal-index-meta" id="legalIndexStatus" role="status" aria-live="polite"></p>
+      </section>
+      <section class="legal-index-results" id="legalIndexResults" aria-label="Официальные ресурсы" data-index-aria="resultsRegion"></section>
+      <p class="legal-index-empty" id="legalIndexEmpty" role="status" hidden></p>
+      <p class="legal-index-meta" data-index-copy="sourceNote">Это каталог ссылок, а не правовая консультация. Доступность и актуальность сведений проверяйте у владельца ресурса.</p>
+    </div>
+  </main>
+  <div id="sharedModalsRoot"></div>
+  <footer class="footer"><div class="container footer-inner"><div><strong>LEGAL CASE</strong> · <span data-i18n="footer_rights">Республика Казахстан</span></div><div class="footer-links"><a href="faq.html" data-i18n="nav_faq">Помощь</a></div></div></footer>
+  <script defer src="breadcrumbs-v2.js?v=1"></script>
+
+  <script type="module" src="site-search.js?v=5"></script>
+  <script defer src="mobile-navigation.js?v=2"></script>
+  <script type="module" src="navigation-preferences.js?v=2"></script>
+  <script defer src="site-footer.js?v=7"></script>
+</body>
+</html>

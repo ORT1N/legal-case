@@ -2,7 +2,7 @@ import {readdirSync, readFileSync} from 'node:fs';
 import path from 'node:path';
 
 const SITE_ORIGIN = 'https://static-export.invalid';
-const SITE_BASE_PATH = '/legal-case';
+const DEFAULT_SITE_BASE_PATH = '/legal-case';
 
 function collectFiles(directory) {
   const files = [];
@@ -17,17 +17,17 @@ function collectFiles(directory) {
   return files;
 }
 
-function pageUrl(relative) {
+function pageUrl(relative, siteBasePath) {
   const normalized = relative.replace(/\\/g, '/');
   const route = normalized === 'index.html'
-    ? `${SITE_BASE_PATH}/`
+    ? `${siteBasePath}/`
     : normalized.endsWith('/index.html')
-      ? `${SITE_BASE_PATH}/${normalized.slice(0, -'index.html'.length)}`
-      : `${SITE_BASE_PATH}/${normalized}`;
+      ? `${siteBasePath}/${normalized.slice(0, -'index.html'.length)}`
+      : `${siteBasePath}/${normalized}`;
   return new URL(route, SITE_ORIGIN);
 }
 
-function localReference(value, baseUrl, source, failures) {
+function localReference(value, baseUrl, source, failures, siteBasePath) {
   const raw = value.trim();
   if (!raw || /^(?:#|[a-z][a-z0-9+.-]*:|\/\/)/i.test(raw)) return null;
   let target;
@@ -38,13 +38,13 @@ function localReference(value, baseUrl, source, failures) {
     return null;
   }
   if (target.origin !== SITE_ORIGIN) return null;
-  if (target.pathname !== SITE_BASE_PATH && !target.pathname.startsWith(`${SITE_BASE_PATH}/`)) {
-    failures.push({source, reference: raw, reason: 'missing /legal-case base path'});
+  if (target.pathname !== siteBasePath && !target.pathname.startsWith(`${siteBasePath}/`)) {
+    failures.push({source, reference: raw, reason: `missing ${siteBasePath} base path`});
     return null;
   }
   let relative;
   try {
-    relative = decodeURIComponent(target.pathname.slice(SITE_BASE_PATH.length).replace(/^\//, ''));
+    relative = decodeURIComponent(target.pathname.slice(siteBasePath.length).replace(/^\//, ''));
   } catch {
     failures.push({source, reference: raw, reason: 'invalid path encoding'});
     return null;
@@ -77,7 +77,9 @@ function cssReferences(text) {
   return refs;
 }
 
-export function verifyStaticReferences(directory) {
+export function verifyStaticReferences(directory, {basePath = process.env.NEXT_PUBLIC_SITE_BASE_PATH || DEFAULT_SITE_BASE_PATH} = {}) {
+  const siteBasePath = typeof basePath === 'string' ? basePath.replace(/\/+$/, '') : '';
+  if (!/^\/legal-case(?:\/[a-z0-9-]+)*$/.test(siteBasePath)) throw new Error('Static export base path must stay under /legal-case.');
   const files = collectFiles(directory);
   const exactFiles = new Set(files.map(file => file.relative));
   const lowerFiles = new Map(files.map(file => [file.relative.toLowerCase(), file.relative]));
@@ -89,10 +91,10 @@ export function verifyStaticReferences(directory) {
     const extension = path.posix.extname(file.relative).toLowerCase();
     if (extension !== '.html' && extension !== '.css') continue;
     const sourceText = readFileSync(file.absolute, 'utf8');
-    const baseUrl = extension === '.html' ? pageUrl(file.relative) : new URL(`${SITE_BASE_PATH}/${file.relative}`, SITE_ORIGIN);
+    const baseUrl = extension === '.html' ? pageUrl(file.relative, siteBasePath) : new URL(`${siteBasePath}/${file.relative}`, SITE_ORIGIN);
     const refs = extension === '.html' ? markupReferences(file.relative, sourceText) : cssReferences(sourceText);
     for (const ref of refs) {
-      const resolved = localReference(ref, baseUrl, file.relative, failures);
+      const resolved = localReference(ref, baseUrl, file.relative, failures, siteBasePath);
       if (!resolved) continue;
       referencesChecked += 1;
       const found = resolved.candidates.find(candidate => exactFiles.has(candidate));

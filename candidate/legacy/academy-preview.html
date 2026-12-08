@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="kk">
+<head><meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#081528" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <title>LEGAL ACADEMY · LEGAL CASE</title>
+  <link rel="stylesheet" href="style.css?v=v1-design-2" />
+  <link rel="stylesheet" href="visual.css?v=global-redesign-12" />
+  <link rel="stylesheet" href="academy-preview-v1.1.15.css?v=v1.1.15" />
+  <link rel="stylesheet" href="typography-fonts.css?v=local-fonts-1" />
+  <link rel="stylesheet" href="global-design.css?v=phase13" />
+  <link rel="stylesheet" href="card-system.css?v=card-system-2">
+  <link rel="stylesheet" href="breadcrumbs.css?v=breadcrumbs-1">
+  <link rel="stylesheet" href="site-footer.css?v=1">
+</head>
+<body class="theme-navy academy-page">
+  <a class="skip-link" href="#mainContent" data-i18n="skip_main">Мазмұнға өту</a>
+  <header class="academy-header">
+    <a class="academy-brand" href="index.html" aria-label="LEGAL CASE home">
+      <span class="academy-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M3 7h18M6 7l-4 8h8zM18 7l-4 8h8z"/></svg></span>
+      <span><strong>LEGAL CASE</strong><small>LEGAL ACADEMY</small></span>
+    </a>
+    <nav class="academy-nav" id="mainNav" aria-label="LEGAL CASE">
+      <a href="index.html" data-ui="home"></a>
+      <a href="cases.html" data-ui="trainer"></a>
+      <a href="academy-preview.html" aria-current="page" data-ui="academy"></a>
+      <a href="university.html" data-ui="university"></a>
+      <a href="legal-code.html" data-ui="library"></a>
+    </nav>
+    <div class="academy-actions header-actions">
+      <div class="academy-languages" role="group" aria-label="Language">
+        <button type="button" data-lang="kk" aria-pressed="true">KZ</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn-gold btn-sm" href="cloud-auth.html" data-ui="account"></a>
+    </div>
+  </header>
+
+  <section class="academy-hero">
+    <div>
+      <p class="ed-kicker">LEGAL CASE · LEARNING</p>
+      <h1 id="academyTitle"></h1>
+      <p id="academySubtitle"></p>
+    </div>
+  </section>
+
+  <p class="academy-notice" id="notice" role="note"></p>
+  <p class="academy-notice" id="englishNotice" role="note" hidden></p>
+
+  <main class="academy-layout" id="mainContent" tabindex="-1">
+    <aside class="academy-panel academy-sidebar">
+      <h2 id="courseCatalogTitle"></h2>
+      <p id="courseCatalogSub" class="academy-empty"></p>
+      <div class="academy-course-list" id="courseCatalog"></div>
+    </aside>
+
+    <div class="academy-content">
+      <section class="academy-panel academy-course-heading">
+        <div>
+          <h2 id="courseHeading"></h2>
+          <p id="courseMeta"></p>
+          <progress id="courseProgress" class="academy-progress" max="100" value="0" aria-label="Course progress"></progress>
+          <p id="saveStatus" class="academy-empty" role="status" aria-live="polite"></p>
+        </div>
+        <button id="continueCourse" class="btn btn-gold" type="button"></button>
+      </section>
+
+      <section class="academy-panel academy-cloud-progress" id="academyCloudProgress" aria-labelledby="academyCloudTitle">
+        <div>
+          <h2 id="academyCloudTitle"></h2>
+          <p id="academyCloudIntro"></p>
+        </div>
+        <a id="academyCloudSignIn" class="btn btn-outline" href="cloud-auth.html"></a>
+        <div class="academy-cloud-actions" id="academyCloudActions" hidden>
+          <button id="academyCloudSave" class="btn btn-outline" type="button"></button>
+          <button id="academyCloudRestore" class="btn btn-outline" type="button"></button>
+          <p id="academyExamSyncNote" class="academy-empty"></p>
+          <button id="academyExamSyncSave" class="btn btn-outline" type="button"></button>
+          <button id="academyExamSyncRestore" class="btn btn-outline" type="button"></button>
+          <button id="academyExamSyncDelete" class="btn btn-outline" type="button"></button>
+          <p id="academyAnswerSyncNote" class="academy-empty"></p>
+          <button id="academyAnswerSyncSave" class="btn btn-outline" type="button"></button>
+          <button id="academyAnswerSyncRestore" class="btn btn-outline" type="button"></button>
+        </div>
+        <p id="academyCloudStatus" class="academy-empty" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="academy-panel academy-cloud-progress" id="academyLegacyMigration" aria-labelledby="academyLegacyTitle" hidden>
+        <div>
+          <h2 id="academyLegacyTitle"></h2>
+          <p id="academyLegacyIntro"></p>
+        </div>
+        <button id="academyLegacyImport" class="btn btn-outline" type="button"></button>
+        <p id="academyLegacyStatus" class="academy-empty" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="academy-panel academy-lesson">
+        <div class="academy-lesson-top">
+          <span id="lessonBadge" class="academy-badge"></span>
+          <span id="lessonNumber"></span>
+        </div>
+        <h3 id="lessonTitle"></h3>
+        <p id="lessonDesc" class="academy-lesson-desc"></p>
+        <p id="lessonLaw" class="academy-law"></p>
+        <details id="lessonGuide" class="academy-lesson-guide">
+          <summary id="lessonGuideTitle"></summary>
+          <p id="lessonGuideNote"></p>
+          <ol id="lessonGuideSteps"></ol>
+          <p class="academy-lesson-guide-source"><a id="lessonGuideSources" href="legal-index.html"></a></p>
+        </details>
+        <div id="lessonChoices" class="academy-choices"></div>
+        <div id="lessonFeedback" class="academy-feedback" role="status" hidden></div>
+        <button id="nextLesson" class="btn btn-outline" type="button" hidden></button>
+      </section>
+
+      <div class="academy-secondary-grid">
+        <section class="academy-panel academy-section">
+          <h2 id="libraryTitle"></h2>
+          <label for="query" id="searchLabel"></label>
+          <input id="query" class="academy-search" type="search" autocomplete="off" />
+          <div id="results" class="academy-results" aria-live="polite"></div>
+        </section>
+
+        <section class="academy-panel academy-section">
+          <h2 id="examTitle"></h2>
+          <div class="academy-exam-controls">
+            <label id="categoryLabel" for="category"></label>
+            <label id="passLabel" for="pass"></label>
+            <select id="category"></select>
+            <input id="pass" type="number" min="1" max="100" value="70" />
+            <button id="start" class="btn btn-gold" type="button"></button>
+          </div>
+          <p id="timer" class="academy-timer" role="status"></p>
+          <h3 id="question"></h3>
+          <div id="choices" class="academy-choices"></div>
+          <div id="review"></div>
+          <section class="academy-exam-history" aria-labelledby="examHistoryTitle">
+            <h3 id="examHistoryTitle"></h3>
+            <p id="examHistoryNote" class="academy-empty"></p>
+            <ol id="examHistory" class="academy-exam-history-list" aria-live="polite"></ol>
+          </section>
+        </section>
+      </div>
+
+      <section class="academy-panel academy-daily">
+        <p class="ed-kicker" id="dailyKicker"></p>
+        <h2 id="dailyTitle"></h2>
+        <p id="daily"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="academy-footer">
+    <div><strong>LEGAL CASE</strong> · <span>LEGAL ACADEMY</span></div>
+    <div>
+      <a href="project.html" data-ui="about"></a>
+      <span aria-hidden="true"> · </span>
+      <a href="faq.html" data-ui="help"></a>
+    </div>
+  </footer>
+
+  <script defer src="vendor/supabase-js-2.120.0.js"></script>
+  <script defer src="cloud-config.js?v=production-1"></script>
+  <script src="cases.js?v=5.2.4"></script>
+  <script src="case-translations.en.js?v=25"></script>
+  <script src="legal-icons.js?v=icons-2"></script>
+  <script type="module" src="academy-preview-v1.5.3.mjs?v=v1.5.3"></script>
+  <script type="module" src="academy-cloud-progress.mjs?v=v1.2.0"></script>
+  <script src="visual.js?v=design-system-13"></script>
+  <script defer src="design-controls.js?v=3"></script>
+  <script defer src="breadcrumbs-v2.js?v=1"></script>
+
+  <script type="module" src="site-search.js?v=5"></script>
+  <script defer src="mobile-navigation.js?v=2"></script>
+  <script type="module" src="navigation-preferences.js?v=2"></script>
+  <script defer src="site-footer.js?v=7"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1528">
+  <title>LEGAL AI · Правовые источники</title>
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css?v=v1-design-2">
+  <link rel="stylesheet" href="visual.css?v=global-redesign-12">
+  <link rel="stylesheet" href="typography-fonts.css?v=local-fonts-1" />
+  <link rel="stylesheet" href="global-design.css?v=phase13">
+  <link rel="stylesheet" href="card-system.css?v=card-system-2">
+  <link rel="stylesheet" href="breadcrumbs.css?v=breadcrumbs-1">
+  <link rel="stylesheet" href="site-footer.css?v=1">
+  <link rel="stylesheet" href="legal-ai.css?v=secure-ai-4">
+  <script defer src="vendor/supabase-js-2.120.0.js"></script>
+  <script defer src="cloud-config.js?v=production-1"></script>
+  <script defer src="legal-ai-client.js?v=secure-ai-6"></script>
+</head>
+<body class="theme-navy">
+  <a class="skip-link" href="#mainContent">Перейти к содержимому</a>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html?lang=ru">
+        <img src="logo.png" alt="" class="brand-logo">
+        <span class="brand-title">LEGAL CASE</span>
+      </a>
+      <nav class="nav" id="mainNav" aria-label="Основная навигация">
+        <a href="index.html?lang=ru">Главная</a>
+        <a href="cases.html">Кейсы</a>
+        <a href="academy-preview.html">Академия права</a>
+        <a href="legal-code.html">Правовые понятия</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Выбор языка">
+          <a class="lang-btn" href="legal-ai-kk.html" lang="kk" hreflang="kk">KZ</a>
+          <a class="lang-btn active" href="legal-ai-ru.html" lang="ru" hreflang="ru" aria-current="page">RU</a>
+          <a class="lang-btn" href="legal-ai-en.html" lang="en" hreflang="en">EN</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="container section" id="mainContent" tabindex="-1">
+    <div class="section-head">
+      <p>LEGAL AI</p>
+      <h1>Правовые источники и учебный помощник</h1>
+      <p>Проверяйте нормы по официальным источникам. Если LEGAL AI не настроен, сайт сообщит об этом.</p>
+    </div>
+    <ul>
+      <li><a href="https://adilet.zan.kz/rus/" rel="noopener noreferrer">Законодательство Казахстана · Әділет</a></li>
+      <li><a href="https://egov.kz/cms/ru" rel="noopener noreferrer">Государственные услуги · eGov</a></li>
+    </ul>
+    <section class="legal-ai-panel" aria-labelledby="legalAiTitle">
+      <h2 id="legalAiTitle" data-ai="title">LEGAL AI — учебный помощник</h2>
+      <p data-ai="notice">Это учебный инструмент, а не юридическая консультация. Не отправляйте реальные обстоятельства дела, конфиденциальные сведения, пароли или ИИН. При отправке текст вопроса передаётся OpenAI для подготовки ответа. Сайт не сохраняет историю чата. Проверяйте ответ по официальным источникам.</p>
+      <p id="legalAiStatus" class="legal-ai-status" role="status" aria-live="polite" data-ai="checking">Проверяем защищённый AI-сервис…</p>
+      <p id="legalAiQuota" class="legal-ai-quota" hidden></p>
+      <a id="legalAiLogin" class="btn btn-outline" href="cloud-auth.html" data-ai="login" hidden>Войдите в аккаунт, чтобы продолжить</a>
+      <div id="legalAiChatTools" class="legal-ai-chat-tools" hidden>
+        <div class="legal-ai-chat-actions"><button id="legalAiNewChat" class="btn btn-outline btn-sm" type="button" data-ai="newChat">Новый чат</button><button id="legalAiClearHistory" class="btn btn-outline btn-sm" type="button" data-ai="clearHistory">Очистить историю</button></div>
+        <section class="legal-ai-history" aria-labelledby="legalAiHistoryTitle"><h3 id="legalAiHistoryTitle" data-ai="history">Чаты в этой сессии</h3><p id="legalAiHistoryEmpty" data-ai="noHistory">В этой сессии пока нет чатов.</p><ol id="legalAiHistory" aria-label="История чатов"></ol></section>
+      </div>
+      <form id="legalAiForm" class="legal-ai-form" hidden>
+        <label for="legalAiQuestion" data-ai="questionLabel">Гипотетический вопрос</label>
+        <textarea id="legalAiQuestion" name="question" maxlength="1400" rows="5" required data-ai-placeholder="questionPlaceholder" placeholder="Задайте общий вопрос без личных данных"></textarea>
+        <label class="legal-ai-consent"><input id="legalAiConsent" type="checkbox" required><span data-ai="consent">Согласен отправить только текст этого вопроса в OpenAI для ответа.</span></label>
+        <label id="legalAiSearchConsentWrap" class="legal-ai-consent" hidden><input id="legalAiSearchConsent" type="checkbox"><span data-ai="searchConsent">Согласен искать этот гипотетический вопрос только по официальным источникам Әділет. Это отдельная платная функция поиска; поиск и токены модели оплачиваются по тарифу API.</span></label>
+        <p id="legalAiSearchPricingWrap" class="legal-ai-search-price" hidden><a href="https://developers.openai.com/api/docs/pricing/" target="_blank" rel="noopener noreferrer" data-ai="searchPricing">Тарифы OpenAI</a></p>
+        <button id="legalAiSubmit" class="btn btn-gold" type="submit" data-ai="send">Отправить вопрос</button>
+        <button id="legalAiCancel" class="btn btn-outline" type="button" data-ai="cancel" hidden>Остановить ответ</button>
+      </form>
+      <p class="legal-ai-source-limit" data-ai="sourceLimit">Ответ AI автоматически не сверяется с правовыми источниками ниже. Самостоятельно проверьте действующую редакцию нормы.</p>
+      <ol id="legalAiMessages" class="legal-ai-messages" aria-live="polite"></ol>
+    </section>
+    <a class="btn btn-outline" href="index.html?lang=ru">Вернуться на главную</a>
+  </main>
+  <script src="legal-icons.js?v=icons-2"></script>
+  <script defer src="visual.js?v=design-system-13"></script>
+  <script defer src="design-controls.js?v=3"></script>
+  <script type="module" src="site-search.js?v=5"></script>
+  <script defer src="breadcrumbs-v2.js?v=1"></script>
+
+  <script defer src="mobile-navigation.js?v=2"></script>
+  <script type="module" src="navigation-preferences.js?v=2"></script>
+  <script defer src="site-footer.js?v=7"></script>
+</body>
+</html>

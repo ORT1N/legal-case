@@ -12,9 +12,33 @@ const EXCLUDED_DIRECTORIES = new Set([
 ]);
 
 function stripLegacyPwaRegistration(html) {
-  return html
+  let result = html
     .replace(/<link\b[^>]*\brel=["']?manifest["']?[^>]*>/gi, '')
     .replace(/<script\b[^>]*\bsrc=["'][^"']*\bpwa\.js(?:[?#][^"']*)?["'][^>]*>\s*<\/script\s*>/gi, '');
+  if (!/<meta\b[^>]*\bname=["']robots["']/i.test(result)) result = result.replace(/<head\b[^>]*>/i, match => `${match}<meta name="robots" content="noindex, nofollow">`);
+  return result;
+}
+
+export function normalizeSiteBasePath(value = '/legal-case') {
+  const basePath = typeof value === 'string' ? value.replace(/\/+$/, '') : '';
+  if (!/^\/legal-case(?:\/[a-z0-9-]+)*$/.test(basePath)) {
+    throw new Error('Site base path must stay under the GitHub Pages /legal-case path.');
+  }
+  return basePath;
+}
+
+function rewriteManifest(outputRoot, siteBasePath) {
+  const manifestPath = path.join(outputRoot, 'manifest.webmanifest');
+  if (!existsSync(manifestPath)) throw new Error('Static export is missing manifest.webmanifest.');
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  manifest.id = `${siteBasePath}/`;
+  manifest.start_url = `${siteBasePath}/`;
+  manifest.scope = `${siteBasePath}/`;
+  manifest.icons = Array.isArray(manifest.icons) ? manifest.icons.map(icon => ({
+    ...icon,
+    src: `${siteBasePath}/${path.posix.basename(String(icon.src || 'icon.svg'))}`,
+  })) : [];
+  writeFileSync(manifestPath, JSON.stringify(manifest));
 }
 
 export function normalizeLegacyCloudConfig(value) {
@@ -56,9 +80,10 @@ function legacyCloudConfigScript(config) {
   return `window.LEGAL_CASE_CLOUD_CONFIG = Object.freeze(${JSON.stringify(config)});`;
 }
 
-export function copyLegacySite({sourceRoot, outputRoot, cloudConfig = null}) {
+export function copyLegacySite({sourceRoot, outputRoot, cloudConfig = null, siteBasePath = process.env.NEXT_PUBLIC_SITE_BASE_PATH || '/legal-case'}) {
   const source = path.resolve(sourceRoot);
   const output = path.resolve(outputRoot);
+  const normalizedBasePath = normalizeSiteBasePath(siteBasePath);
   const destination = path.join(output, 'legacy');
   const relative = path.relative(output, destination);
   if (!source || !output || relative.startsWith('..') || path.isAbsolute(relative)) {
@@ -97,6 +122,7 @@ export function copyLegacySite({sourceRoot, outputRoot, cloudConfig = null}) {
   }
 
   copyTree(source);
+  rewriteManifest(output, normalizedBasePath);
   for (const required of [
     'admin.html', 'admin.js', 'admin.css', 'cloud-config.js',
     'admin-role-core.mjs', 'vendor/supabase-js-2.120.0.js',
@@ -105,7 +131,7 @@ export function copyLegacySite({sourceRoot, outputRoot, cloudConfig = null}) {
       throw new Error(`Legacy compatibility bundle is missing ${required}.`);
     }
   }
-  return {destination, copied};
+  return {destination, copied, siteBasePath: normalizedBasePath};
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -115,7 +141,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const localEnvPath = path.resolve(scriptDirectory, '../.env.local');
   const localEnvText = existsSync(localEnvPath) ? readFileSync(localEnvPath, 'utf8') : '';
   const cloudConfig = candidateCloudConfigFromEnvironment(localEnvText);
-  const result = copyLegacySite({sourceRoot: repositoryRoot, outputRoot, cloudConfig});
+  const siteBasePath = normalizeSiteBasePath(process.env.NEXT_PUBLIC_SITE_BASE_PATH || '/legal-case');
+  const result = copyLegacySite({sourceRoot: repositoryRoot, outputRoot, cloudConfig, siteBasePath});
   console.log(`Copied ${result.copied} legacy static files to ${path.relative(outputRoot, result.destination)} (without its service-worker registration).`);
   console.log(cloudConfig ? 'Legacy admin Auth uses the candidate Supabase project with an isolated session key.' : 'Legacy admin Auth is disabled because candidate Supabase public configuration is missing or invalid.');
+  console.log(`Static routes use ${result.siteBasePath}.`);
 }

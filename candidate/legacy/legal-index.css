@@ -1,0 +1,40 @@
+.legal-index-main { padding-block: clamp(24px, 4vw, 56px); }
+.legal-index-layout { width: min(100%, 1040px); margin-inline: auto; display: grid; gap: 18px; }
+.legal-index-hero, .legal-index-panel { min-width: 0; padding: clamp(18px, 3vw, 30px); border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.legal-index-hero { background: linear-gradient(135deg, var(--surface), var(--surface-hover)); }
+.legal-index-kicker { margin: 0 0 8px; color: var(--gold); font-size: .78rem; font-weight: 800; letter-spacing: .08em; }
+.legal-index-hero h1 { max-width: 26ch; margin: 0 0 12px; color: var(--ink); font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.14; }
+.legal-index-hero p, .legal-index-panel p { max-width: 72ch; color: var(--ink-muted); }
+.legal-index-notice { margin: 16px 0 0; padding: 12px 14px; border-inline-start: 3px solid var(--gold); border-radius: 8px; background: var(--surface-hover); }
+.legal-index-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, .65fr); gap: 12px; align-items: end; }
+.legal-index-field { display: grid; gap: 7px; min-width: 0; }
+.legal-index-field input, .legal-index-field select { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; }
+.legal-index-field input:focus-visible, .legal-index-field select:focus-visible, .legal-index-card a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.legal-index-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.legal-index-card { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.legal-index-card h2 { margin: 0 0 8px; font-size: 1.08rem; line-height: 1.35; color: var(--ink); }
+.legal-index-card p { flex: 1; margin: 0 0 14px; }
+.legal-index-host { margin: 0 0 10px; color: var(--ink-muted); font-size: .84rem; overflow-wrap: anywhere; }
+.legal-index-card a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); font-weight: 700; text-decoration: none; }
+.legal-index-card a:hover, .legal-index-card a:focus-visible { border-color: var(--gold); background: var(--surface-hover); }
+.legal-index-empty { margin: 0; padding: 18px; border: 1px dashed var(--line); border-radius: 12px; color: var(--ink-muted); }
+.legal-index-meta { margin: 0; color: var(--ink-muted); font-size: .9rem; }
+.legal-index-assessment, .legal-index-result { min-width: 0; padding: clamp(18px, 3vw, 30px); border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.legal-index-assessment h2, .legal-index-assessment h3, .legal-index-result h3, .legal-index-result h4 { color: var(--ink); }
+.legal-index-assessment-intro p { max-width: 72ch; color: var(--ink-muted); }
+.legal-index-assessment-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 14px; }
+.legal-index-button { min-height: 44px; padding: 10px 16px; border: 1px solid var(--gold); border-radius: 10px; background: var(--gold); color: #111827; font: inherit; font-weight: 750; cursor: pointer; }
+.legal-index-button-secondary { border-color: var(--line); background: var(--surface-hover); color: var(--ink); }
+.legal-index-button:focus-visible, .legal-index-history-consent input:focus-visible, .legal-index-quiz input:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.legal-index-history-consent { display: flex; align-items: flex-start; gap: 10px; margin-block: 12px; color: var(--ink-muted); }
+.legal-index-history-consent input { width: 20px; height: 20px; flex: 0 0 20px; accent-color: var(--gold); }
+.legal-index-quiz fieldset { display: grid; gap: 10px; min-width: 0; margin: 14px 0; padding: 16px; border: 1px solid var(--line); border-radius: 12px; }
+.legal-index-quiz legend { padding-inline: 6px; color: var(--gold); font-weight: 750; }
+.legal-index-quiz fieldset > p { margin: 0; color: var(--ink); }
+.legal-index-quiz fieldset > label { display: flex; align-items: flex-start; gap: 10px; padding: 10px; border-radius: 8px; color: var(--ink); cursor: pointer; }
+.legal-index-quiz fieldset > label:hover { background: var(--surface-hover); }
+.legal-index-quiz input[type="radio"] { width: 20px; height: 20px; flex: 0 0 20px; margin: 0; accent-color: var(--gold); }
+.legal-index-assessment-score { color: var(--gold); font-size: clamp(1.3rem, 3vw, 2rem); font-weight: 800; }
+.legal-index-assessment [hidden], .legal-index-result[hidden] { display: none !important; }
+@media (max-width: 520px) { .legal-index-assessment-actions { flex-direction: column; } .legal-index-assessment-actions .legal-index-button { width: 100%; } }
+@media (max-width: 680px) { .legal-index-controls, .legal-index-results { grid-template-columns: minmax(0, 1fr); } .legal-index-panel { padding: 16px; } }

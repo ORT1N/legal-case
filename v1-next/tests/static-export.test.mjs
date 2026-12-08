@@ -5,6 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import {createPrecacheManifest} from '../scripts/generate-precache-manifest.mjs';
 import {candidateCloudConfigFromEnvironment, copyLegacySite, normalizeLegacyCloudConfig} from '../scripts/copy-legacy-site.mjs';
+import {publishPreview} from '../scripts/publish-preview.mjs';
 import {verifyNoPrivilegedKeys} from '../scripts/verify-public-bundle-secrets.mjs';
 import {verifyStaticReferences} from '../scripts/verify-static-references.mjs';
 
@@ -13,7 +14,12 @@ const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'
 test('Next build targets a static GitHub Pages project path and has no request-bound API routes', () => {
   const config = read('next.config.ts');
   assert.match(config, /output:\s*'export'/);
-  assert.match(config, /basePath:\s*'\/legal-case'/);
+  assert.match(config, /basePath:\s*siteBasePath/);
+  assert.match(read('lib/site-path.ts'), /NEXT_PUBLIC_SITE_BASE_PATH/);
+  assert.match(read('package.json'), /"build:preview": "node scripts\/build-preview\.mjs"/);
+  assert.match(read('scripts/build-preview.mjs'), /NEXT_PUBLIC_SITE_BASE_PATH: previewBasePath/);
+  assert.match(read('app/layout.tsx'), /index: false, follow: false/);
+  assert.match(read('app/home.tsx'), /Предварительная версия|Алдын ала нұсқа/);
   assert.match(config, /trailingSlash:\s*true/);
   assert.equal(existsSync(new URL('../app/api/progress/route.ts', import.meta.url)), false);
   assert.equal(existsSync(new URL('../app/api/account/config/route.ts', import.meta.url)), false);
@@ -58,7 +64,7 @@ test('static export rejects privileged Supabase keys and allows publishable keys
 });
 
 test('account callback and PWA paths include the GitHub Pages project prefix', () => {
-  assert.match(read('lib/site-path.ts'), /SITE_BASE_PATH = '\/legal-case'/);
+  assert.match(read('lib/site-path.ts'), /NEXT_PUBLIC_SITE_BASE_PATH \|\| '\/legal-case'/);
   assert.match(read('app/account/auth-client.ts'), /isAccountPath\(callbackUrl\.pathname\)/);
   assert.match(read('app/account/auth-client.ts'), /completeAccountCallback\(/);
   assert.match(read('app/account/page.tsx'), /sitePath\('\/account'\)/);
@@ -75,7 +81,7 @@ test('build script validates the static artifact after Next export', () => {
   assert.equal(pkg.version, '1.0.0-alpha.25');
   assert.match(pkg.scripts.build, /next build && node scripts\/copy-legacy-site\.mjs && node scripts\/verify-static-export\.mjs/);
   assert.match(read('scripts/verify-static-export.mjs'), /cases\/lc-1\/index\.html/);
-  assert.match(read('scripts/verify-static-export.mjs'), /Next assets must resolve beneath the GitHub Pages project path/);
+  assert.match(read('scripts/verify-static-export.mjs'), /Next assets must resolve beneath the configured GitHub Pages project path/);
   assert.match(read('scripts/verify-static-export.mjs'), /verifyNoPrivilegedKeys/);
   assert.match(read('scripts/verify-static-export.mjs'), /verifyStaticReferences/);
   assert.match(read('scripts/verify-static-export.mjs'), /writePrecacheManifest/);
@@ -103,13 +109,17 @@ test('static export preserves the existing admin panel as an isolated legacy rou
     writeFileSync(path.join(source, 'cloud-config.js'), 'publishable config');
     writeFileSync(path.join(source, 'admin-role-core.mjs'), 'export {};');
     writeFileSync(path.join(source, 'vendor/supabase-js-2.120.0.js'), 'vendor sdk');
+    writeFileSync(path.join(source, 'index.html'), '<html><head><title>Legacy</title></head><body>Site</body></html>');
     writeFileSync(path.join(source, 'v1/private.html'), 'private source');
     writeFileSync(path.join(source, 'node_modules/private.js'), 'dependency source');
+    writeFileSync(path.join(output, 'manifest.webmanifest'), JSON.stringify({start_url: '/legal-case/', scope: '/legal-case/', icons: [{src: '/legal-case/icon.svg'}]}));
 
     const config = {projectUrl: 'https://candidate-stage.supabase.co', publishableKey: `sb_publishable_${'a'.repeat(24)}`};
-    const result = copyLegacySite({sourceRoot: source, outputRoot: output, cloudConfig: config});
+    const result = copyLegacySite({sourceRoot: source, outputRoot: output, cloudConfig: config, siteBasePath: '/legal-case/candidate'});
     const admin = readFileSync(path.join(result.destination, 'admin.html'), 'utf8');
     const cloudConfig = readFileSync(path.join(result.destination, 'cloud-config.js'), 'utf8');
+    const legacyHome = readFileSync(path.join(result.destination, 'index.html'), 'utf8');
+    const manifest = JSON.parse(readFileSync(path.join(output, 'manifest.webmanifest'), 'utf8'));
     assert.equal(existsSync(path.join(result.destination, 'admin.js')), true);
     assert.equal(existsSync(path.join(result.destination, 'vendor/supabase-js-2.120.0.js')), true);
     assert.equal(existsSync(path.join(result.destination, 'v1/private.html')), false);
@@ -118,7 +128,13 @@ test('static export preserves the existing admin panel as an isolated legacy rou
     assert.match(cloudConfig, /candidate-stage\.supabase\.co/);
     assert.match(cloudConfig, /legal-case-cloud-candidate-v1/);
     assert.doesNotMatch(cloudConfig, /publishable config|legal-case-cloud-production-v1/);
-    assert.equal(result.copied, 7);
+    assert.match(admin, /name="robots" content="noindex, nofollow"/);
+    assert.match(legacyHome, /name="robots" content="noindex, nofollow"/);
+    assert.equal(manifest.start_url, '/legal-case/candidate/');
+    assert.equal(manifest.scope, '/legal-case/candidate/');
+    assert.equal(manifest.icons[0].src, '/legal-case/candidate/icon.svg');
+    assert.equal(result.siteBasePath, '/legal-case/candidate');
+    assert.equal(result.copied, 8);
   } finally {
     rmSync(directory, {recursive: true, force: true});
   }
@@ -220,6 +236,43 @@ test('static reference verifier catches case mismatches on case-sensitive Pages 
     const report = verifyStaticReferences(directory);
     assert.equal(report.failures.length, 1);
     assert.match(report.failures[0].reason, /case mismatch/);
+  } finally {
+    rmSync(directory, {recursive: true, force: true});
+  }
+});
+
+test('static reference verifier supports an isolated nested Pages preview path', () => {
+  const directory = mkdtempSync(path.join(os.tmpdir(), 'legal-case-preview-links-'));
+  try {
+    mkdirSync(path.join(directory, 'academy'), {recursive: true});
+    writeFileSync(path.join(directory, 'index.html'), '<a href="/legal-case/candidate/academy/">Academy</a><link href="/legal-case/candidate/site.css">');
+    writeFileSync(path.join(directory, 'academy', 'index.html'), '<a href="/legal-case/candidate/">Home</a>');
+    writeFileSync(path.join(directory, 'site.css'), 'body{background:url("/legal-case/candidate/icon.svg")}');
+    writeFileSync(path.join(directory, 'icon.svg'), '<svg/>');
+    const report = verifyStaticReferences(directory, {basePath: '/legal-case/candidate'});
+    assert.equal(report.failures.length, 0);
+    assert.ok(report.referencesChecked >= 4);
+  } finally {
+    rmSync(directory, {recursive: true, force: true});
+  }
+});
+
+test('preview publisher only replaces its own marked export directory', () => {
+  const directory = mkdtempSync(path.join(os.tmpdir(), 'legal-case-preview-publish-'));
+  const source = path.join(directory, 'out');
+  try {
+    mkdirSync(source, {recursive: true});
+    writeFileSync(path.join(source, 'index.html'), '<main>Preview</main>');
+    const first = publishPreview({sourceRoot: source, repositoryRoot: directory, revision: 'test-commit'});
+    assert.equal(first.copied, 1);
+    assert.equal(readFileSync(path.join(first.destination, 'index.html'), 'utf8'), '<main>Preview</main>');
+    assert.equal(JSON.parse(readFileSync(path.join(first.destination, 'preview-build.json'), 'utf8')).revision, 'test-commit');
+    writeFileSync(path.join(source, 'index.html'), '<main>Updated preview</main>');
+    const second = publishPreview({sourceRoot: source, repositoryRoot: directory, revision: 'next-commit'});
+    assert.equal(readFileSync(path.join(second.destination, 'index.html'), 'utf8'), '<main>Updated preview</main>');
+    const unmarked = path.join(directory, 'unmarked-root');
+    mkdirSync(path.join(unmarked, 'candidate'), {recursive: true});
+    assert.throws(() => publishPreview({sourceRoot: source, repositoryRoot: unmarked}), /unmarked candidate directory/);
   } finally {
     rmSync(directory, {recursive: true, force: true});
   }

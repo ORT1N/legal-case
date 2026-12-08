@@ -1,0 +1,32 @@
+.campus-main { padding-block: clamp(24px, 4vw, 56px); }
+.campus-layout { width: min(100%, 920px); margin-inline: auto; display: grid; gap: 18px; }
+.campus-hero, .campus-panel { min-width: 0; padding: clamp(18px, 3vw, 30px); border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.campus-hero { background: linear-gradient(135deg, var(--surface), var(--surface-hover)); }
+.campus-kicker { margin: 0 0 8px; color: var(--gold); font-size: .78rem; font-weight: 800; letter-spacing: .08em; }
+.campus-hero h1 { max-width: 24ch; margin: 0 0 12px; color: var(--ink); font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.14; }
+.campus-intro, .campus-panel > p { max-width: 72ch; color: var(--ink-muted); }
+.campus-scenario-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.campus-scenario-heading h2 { max-width: 35ch; margin: 4px 0 12px; color: var(--ink); font-size: clamp(1.25rem, 3vw, 1.7rem); }
+.campus-fiction { display: inline-flex; margin: 0; padding: 5px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-muted); font-size: .78rem; font-weight: 700; }
+.campus-mark { display: grid; flex: 0 0 48px; width: 48px; height: 48px; place-items: center; border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--line)); border-radius: 14px; color: var(--gold); font-size: .8rem; font-weight: 800; }
+.campus-context { margin-block: 8px 22px; padding: 14px 16px; border-inline-start: 3px solid var(--gold); border-radius: 8px; background: var(--surface-hover); line-height: 1.6; }
+.campus-question { margin: 0 0 12px; color: var(--ink); font-size: 1.05rem; }
+.campus-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.campus-choice { min-width: 0; min-height: 88px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); font: inherit; font-weight: 650; line-height: 1.45; text-align: start; cursor: pointer; }
+.campus-choice:hover, .campus-choice[aria-pressed="true"] { border-color: var(--gold); background: var(--surface-hover); }
+.campus-choice:focus-visible, .campus-reset:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.campus-feedback { margin-top: 18px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-hover); }
+.campus-feedback h3 { margin: 0 0 8px; color: var(--ink); }
+.campus-feedback p { margin: 0; color: var(--ink-muted); line-height: 1.6; }
+.campus-principles { display: grid; gap: 12px; padding-inline-start: 1.5rem; color: var(--ink); }
+.campus-principles li { padding-inline-start: 4px; line-height: 1.6; }
+.campus-privacy { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink-muted); font-size: .92rem; line-height: 1.55; }
+.campus-reset { justify-self: start; }
+.campus-languages { display: flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; }
+.campus-lang { display: grid; min-width: 36px; min-height: 36px; padding-inline: 8px; place-items: center; border-radius: 999px; color: var(--ink-muted); font-size: .82rem; font-weight: 700; text-decoration: none; }
+.campus-lang:hover, .campus-lang[aria-current="page"] { background: var(--gold); color: #111827; }
+.campus-page .header-actions { display: flex; align-items: center; gap: 10px; }
+.campus-page .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+@media (max-width: 760px) { .campus-choices { grid-template-columns: 1fr; } .campus-choice { min-height: 60px; } }
+@media (max-width: 600px) { .campus-layout { gap: 12px; } .campus-hero, .campus-panel { padding: 16px; } .campus-scenario-heading { gap: 10px; } .campus-mark { flex-basis: 40px; width: 40px; height: 40px; } }
+@media (prefers-reduced-motion: reduce) { .campus-page *, .campus-page *::before, .campus-page *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
