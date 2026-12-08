@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import {useEffect, useState} from 'react';
 import {grade} from '../../lib/case-engine.mjs';
-import {readLocalLearningData, toggleLocalBookmark, writeLocalCaseDraft} from '../../lib/local-learning-data.mjs';
+import {readLocalLearningData, recordLocalAnswerAttempt, toggleLocalBookmark, writeLocalCaseDraft} from '../../lib/local-learning-data.mjs';
 import {LearningProgress} from '../learning-progress';
 import {hasConfirmedEmail, useAccount} from '../account/auth-client';
 import {LanguageSelect, useLocale} from '../locale';
@@ -61,7 +61,10 @@ function Exercise({exercise, position, onSelect, localScope}: {exercise: Practic
         </label>
       ))}
     </fieldset>
-    <button type="button" disabled={position === 0} onClick={() => setChecked(position)}>{controls[locale].check}</button>
+    <button type="button" disabled={position === 0} onClick={() => {
+      setChecked(position);
+      try { if (localScope) recordLocalAnswerAttempt(window.localStorage, 'cases', exercise.id, position - 1, exercise.answers[position - 1] === exercise.correct, Date.now(), undefined, localScope); } catch {}
+    }}>{controls[locale].check}</button>
     <div role="status">{result !== null && <p><strong>{result === 100 ? controls[locale].right : controls[locale].wrong}</strong> {t.explanation}</p>}</div>
     <p><strong>{controls[locale].law}:</strong> {exercise.law[locale]}</p>
     {exercise.sourceUrl && <p><a href={exercise.sourceUrl} target="_blank" rel="noopener noreferrer">{controls[locale].source}</a></p>}

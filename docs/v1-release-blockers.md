@@ -1,5 +1,9 @@
 # v1-next alpha.25 release gate — NO GO (rechecked 8 December 2026)
 
+## Local answer-attempt history in candidate — implemented, awaiting publication check (8 December 2026)
+
+Added an account-scoped, browser-local history for explicitly checked answers in Academy and the case trainer. Each event stores only a published case ID, selected option index, correctness, route module, and timestamp; the journal is capped at the latest 500 events. The profile shows the total and ten most recent attempts in KZ/RU/EN. The history round-trips through validated local export/import and duplicate imports are de-duplicated. No cloud write, schema change, account lookup, or migration is involved. Candidate suite passes **80/80**, TypeScript passes, and the static build verifies **194 HTML pages, 4,771 same-origin references, and 702 offline assets**. Candidate remains isolated; no root app switch is implied.
+
 ## Official legal resources in candidate — implemented (8 December 2026)
 
 Expanded `/legal/` in all three interface languages with direct official links to Adilet for regulatory acts, eGov for public services, and eOtinish for electronic appeals. The page explains each destination and states that appeals are submitted to the government service, not through LEGAL CASE. External links open in a separate tab with `noopener noreferrer`. The information is navigational and does not claim to provide individualized legal advice. Validation: v1-next tests **76/76**, TypeScript, and the static candidate build pass. No Supabase data or user records were accessed or changed.

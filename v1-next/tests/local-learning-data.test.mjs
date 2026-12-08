@@ -5,6 +5,7 @@ import {
   LEGACY_GUEST_ACADEMY_KEY, LEGACY_GUEST_BOOKMARKS_KEY, LEGACY_GUEST_PROGRESS_KEY,
   migrateLegacyGuestData, parseLegacyLearningExport, readLocalLearningData, readLocalPosition,
   toggleLocalBookmark, writeLocalCaseDraft, writeLocalPosition, writeLocalReview, dueLocalReviews,
+  recordLocalAnswerAttempt,
 } from '../lib/local-learning-data.mjs';
 
 const options = {'lc-1': 3, 'lc-2': 4, 'lc-3': 2};
@@ -117,6 +118,38 @@ test('keeps a bounded, exportable history of review ratings and upgrades older s
   const restored = storage();
   mergeLegacyLearningExport(restored, parseLegacyLearningExport(JSON.stringify(serialized), options), options);
   assert.deepEqual(readLocalLearningData(restored, options).reviewSchedule['lc-1'].history, schedule.history);
+});
+
+test('answer history is local, scoped, bounded, validated, and survives export and merge', () => {
+  const store = storage();
+  assert.equal(recordLocalAnswerAttempt(store, 'cases', 'lc-1', 1, true, 1000, options, 'account-a'), true);
+  assert.equal(recordLocalAnswerAttempt(store, 'academy', 'lc-2', 3, false, 2000, options, 'account-a'), true);
+  assert.equal(recordLocalAnswerAttempt(store, 'study', 'lc-1', 1, true, 3000, options), false);
+  assert.equal(recordLocalAnswerAttempt(store, 'cases', 'unknown', 0, true, 3000, options), false);
+  assert.equal(recordLocalAnswerAttempt(store, 'cases', 'lc-1', 3, false, 3000, options), false);
+  assert.equal(readLocalLearningData(store, options, 'guest').answerHistory.length, 0);
+  const history = readLocalLearningData(store, options, 'account-a').answerHistory;
+  assert.deepEqual(history, [
+    {module: 'cases', caseId: 'lc-1', selectedOption: 1, correct: true, attemptedAt: 1000},
+    {module: 'academy', caseId: 'lc-2', selectedOption: 3, correct: false, attemptedAt: 2000},
+  ]);
+  const exported = buildLocalLearningExport(store, options, '2026-12-08T12:00:00Z', 'account-a');
+  assert.deepEqual(exported.learning.answerHistory, history);
+  assert.doesNotMatch(JSON.stringify(exported), /"(?:email|iin|password|user_id)"\s*:/i);
+  const restored = storage();
+  mergeLegacyLearningExport(restored, parseLegacyLearningExport(JSON.stringify(exported), options), options, 'account-a');
+  assert.deepEqual(readLocalLearningData(restored, options, 'account-a').answerHistory, history);
+  mergeLegacyLearningExport(restored, parseLegacyLearningExport(JSON.stringify(exported), options), options, 'account-a');
+  assert.deepEqual(readLocalLearningData(restored, options, 'account-a').answerHistory, history);
+});
+
+test('answer history retains only the latest 500 valid events', () => {
+  const store = storage();
+  for (let i = 0; i < 510; i++) assert.equal(recordLocalAnswerAttempt(store, 'cases', 'lc-1', i % 3, i % 2 === 0, i + 1, options), true);
+  const history = readLocalLearningData(store, options).answerHistory;
+  assert.equal(history.length, 500);
+  assert.equal(history[0].attemptedAt, 11);
+  assert.equal(history.at(-1).attemptedAt, 510);
 });
 
 test('review import discards unknown cases and invalid dates or ratings', () => {

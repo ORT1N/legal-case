@@ -2,6 +2,8 @@
 
 import {useEffect, useState} from 'react';
 import {academyCategories, lessons, published, score} from '../../lib/academy.mjs';
+import {recordLocalAnswerAttempt} from '../../lib/local-learning-data.mjs';
+import {hasConfirmedEmail, useAccount} from '../account/auth-client';
 import type {Locale} from '../messages';
 import {LearningProgress} from '../learning-progress';
 import {LanguageSelect, useLocale} from '../locale';
@@ -12,11 +14,12 @@ const copy = {
   en: {title: 'Legal Academy', intro: 'Published practice cases across 16 areas of law.', search: 'Search practice cases', all: 'Case lessons', empty: 'No lessons match this search.', choose: 'Answer choices', check: 'Check answer', right: 'Correct answer.', wrong: 'That answer is incorrect.', law: 'Legal reference', source: 'Open official source', note: 'Learning material is not individual legal advice. Check the current law against an official source.'},
 } satisfies Record<Locale, Record<string, string>>;
 
-function LessonExercise({lesson, position, setPosition, locale}: {
+function LessonExercise({lesson, position, setPosition, locale, localScope}: {
   lesson: (typeof lessons)[number];
   position: number;
   setPosition: (value: number) => void;
   locale: Locale;
+  localScope: string | null;
 }) {
   const t = copy[locale];
   const [checked, setChecked] = useState(false);
@@ -34,7 +37,10 @@ function LessonExercise({lesson, position, setPosition, locale}: {
         </label>
       ))}
     </fieldset>
-    <button type="button" disabled={!position} onClick={() => setChecked(true)}>{t.check}</button>
+    <button type="button" disabled={!position} onClick={() => {
+      setChecked(true);
+      try { if (localScope) recordLocalAnswerAttempt(window.localStorage, 'academy', lesson.id, position - 1, position - 1 === lesson.correct, Date.now(), undefined, localScope); } catch {}
+    }}>{t.check}</button>
     <div role="status" aria-live="polite">
       {result !== null && <p><strong>{result === 100 ? t.right : t.wrong}</strong> {lesson.explanation[locale]}</p>}
     </div>
@@ -45,6 +51,10 @@ function LessonExercise({lesson, position, setPosition, locale}: {
 
 export default function Academy() {
   const locale = useLocale();
+  const {state} = useAccount();
+  const localScope = state.status === 'ready'
+    ? (state.session && hasConfirmedEmail(state.session) ? state.session.user.id : 'guest')
+    : state.status === 'disabled' ? 'guest' : null;
   const t = copy[locale];
   const available = published(lessons);
   const [category, setCategory] = useState(academyCategories[0]?.id || '');
@@ -94,7 +104,7 @@ export default function Academy() {
       {selected && <>
         <h2>{selected.title[locale]}</h2>
         <LearningProgress module="academy" item={selected.id} maximum={selected.choices[locale].length}>
-          {(position, setPosition) => <LessonExercise key={selected.id} lesson={selected} position={position} setPosition={setPosition} locale={locale}/>}
+          {(position, setPosition) => <LessonExercise key={selected.id} lesson={selected} position={position} setPosition={setPosition} locale={locale} localScope={localScope}/>}
         </LearningProgress>
       </>}
     </> : <p role="status">{t.empty}</p>}

@@ -7,9 +7,9 @@ import { canonicalRecentPath, normalizeRecentPaths } from './recent-pages-core.m
   const nav = document.getElementById('mainNav');
   const language = () => root.lang === 'en' ? 'en' : root.lang === 'kk' ? 'kk' : 'ru';
   const labels = {
-    kk: { search: 'Іздеу', title: 'LEGAL CASE бойынша іздеу', hint: 'Бөлімді, курсты немесе құралды іздеңіз', close: 'Жабу', empty: 'Ештеңе табылмады', results: 'Нәтиже', recent: 'Соңғы ашылғандар', recentHint: 'Соңғы бөлімдер осы құрылғыда ғана сақталады.', clearRecent: 'Тарихты тазалау', recentCleared: 'Соңғы бөлімдер тазартылды', commands: 'Жылдам пәрмендер', toggleTheme: 'Тақырыпты ауыстыру', openAppearance: 'Көрініс баптауларын ашу', themeChanged: 'Тақырып ауыстырылды' },
-    ru: { search: 'Поиск', title: 'Поиск по LEGAL CASE', hint: 'Найдите раздел, курс или инструмент', close: 'Закрыть', empty: 'Ничего не найдено', results: 'Результатов', recent: 'Недавно открывали', recentHint: 'Недавние разделы хранятся только на этом устройстве.', clearRecent: 'Очистить историю', recentCleared: 'История недавних разделов очищена', commands: 'Быстрые команды', toggleTheme: 'Переключить тему', openAppearance: 'Открыть настройки оформления', themeChanged: 'Тема переключена' },
-    en: { search: 'Search', title: 'Search LEGAL CASE', hint: 'Find a section, course, or tool', close: 'Close', empty: 'No results found', results: 'Results', recent: 'Recently opened', recentHint: 'Recent sections are stored on this device only.', clearRecent: 'Clear history', recentCleared: 'Recent sections cleared', commands: 'Quick commands', toggleTheme: 'Switch theme', openAppearance: 'Open appearance settings', themeChanged: 'Theme switched' }
+    kk: { search: 'Іздеу', title: 'LEGAL CASE бойынша іздеу', hint: 'Бөлімді, курсты немесе құралды іздеңіз', close: 'Жабу', empty: 'Ештеңе табылмады', results: 'Нәтиже', recent: 'Соңғы ашылғандар', recentHint: 'Соңғы бөлімдер осы құрылғыда ғана сақталады.', clearRecent: 'Тарихты тазалау', recentCleared: 'Соңғы бөлімдер тазартылды', commands: 'Жылдам пәрмендер', openAppearance: 'Көрініс баптауларын ашу' },
+    ru: { search: 'Поиск', title: 'Поиск по LEGAL CASE', hint: 'Найдите раздел, курс или инструмент', close: 'Закрыть', empty: 'Ничего не найдено', results: 'Результатов', recent: 'Недавно открывали', recentHint: 'Недавние разделы хранятся только на этом устройстве.', clearRecent: 'Очистить историю', recentCleared: 'История недавних разделов очищена', commands: 'Быстрые команды', openAppearance: 'Открыть настройки оформления' },
+    en: { search: 'Search', title: 'Search LEGAL CASE', hint: 'Find a section, course, or tool', close: 'Close', empty: 'No results found', results: 'Results', recent: 'Recently opened', recentHint: 'Recent sections are stored on this device only.', clearRecent: 'Clear history', recentCleared: 'Recent sections cleared', commands: 'Quick commands', openAppearance: 'Open appearance settings' }
   };
   const pages = [
     { paths: ['index.html', 'en.html'], hrefFor: (lang) => lang === 'en' ? 'en.html' : `index.html?lang=${lang}`, names: ['Басты бет', 'Главная', 'Home'], words: 'платформа үй басты бет learning platform home' },
@@ -26,6 +26,7 @@ import { canonicalRecentPath, normalizeRecentPaths } from './recent-pages-core.m
     { paths: ['faq.html'], href: 'faq.html', names: ['Жиі қойылатын сұрақтар', 'Частые вопросы', 'FAQ'], words: 'көмек сұрақ жауап помощь вопросы ответы help questions' },
     { paths: ['team.html'], href: 'team.html', names: ['Команда', 'Команда', 'Team'], words: 'команда разработчик team project author' },
     { paths: ['cloud-auth.html'], href: 'cloud-auth.html', names: ['Аккаунт', 'Аккаунт', 'Account'], words: 'кіру тіркелу войти регистрация account sign in register', track: false },
+    { paths: ['study-review.html'], hrefFor: (lang) => `study-review.html?lang=${lang}`, names: ['Кейстерді қайталау', 'Повторение кейсов', 'Case review'], words: 'қайталау карточки повторение интервалы review spaced repetition flashcards' },
     { paths: ['legal-ai-kk.html', 'legal-ai-ru.html', 'legal-ai-en.html'], hrefFor: (lang) => `legal-ai-${lang}.html`, names: ['LEGAL AI', 'LEGAL AI', 'LEGAL AI'], words: 'жасанды интеллект искусственный интеллект artificial intelligence' },
     { paths: ['project.html'], href: 'project.html', names: ['Жоба паспорты', 'Паспорт проекта', 'Project guide'], words: 'жоба паспорт словарь құжаттар documents glossary' },
     { paths: ['responsibility.html'], hrefFor: (lang) => `responsibility.html?lang=${lang}`, names: ['Жауапты пайдалану', 'Ответственное использование', 'Responsible use'], words: 'жауапкершілік жауапты пайдалану шектеулер персональные данные персональные данные конфиденциальность ответственность приватность ответственное использование responsible use privacy limits educational disclaimer' },
@@ -36,7 +37,6 @@ import { canonicalRecentPath, normalizeRecentPaths } from './recent-pages-core.m
   let returnFocusTarget = null;
 
   const quickCommands = [
-    { key: 'toggleTheme', words: { kk: 'тақырып түс жарық қараңғы', ru: 'тема цвет светлая тёмная темная', en: 'theme color light dark' }, run: () => document.querySelector('.site-theme-toggle')?.click() },
     { key: 'openAppearance', words: { kk: 'көрініс баптау дизайн', ru: 'оформление настройки дизайн', en: 'appearance settings design' }, run: () => {
       const settings = document.querySelector('.lc-settings');
       const summary = settings?.querySelector('summary');
@@ -163,8 +163,7 @@ import { canonicalRecentPath, normalizeRecentPaths } from './recent-pages-core.m
       button.className = 'lc-search-command';
       button.textContent = text[command.key];
       button.addEventListener('click', () => {
-        if (command.run() === false) return;
-        if (command.key === 'toggleTheme') status.textContent = text.themeChanged;
+        command.run();
       });
       item.append(button);
       commandResults.append(item);

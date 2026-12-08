@@ -55,3 +55,15 @@ test('profile surfaces local review cards and opens the selected card directly i
   assert.match(study, /setCategory\(target\.category\)/);
   assert.match(study, /setIndex\(Math\.max\(0, categoryCards\.findIndex\(item => item\.id === target\.id\)\)\)/);
 });
+
+test('checked Academy and case answers feed a bounded local history on the profile', () => {
+  const academy = read('app/academy/page.tsx');
+  const practice = read('app/cases/practice.tsx');
+  const profile = read('app/profile/dashboard.tsx');
+  assert.match(academy, /recordLocalAnswerAttempt\(window\.localStorage, 'academy'/);
+  assert.match(practice, /recordLocalAnswerAttempt\(window\.localStorage, 'cases'/);
+  assert.match(profile, /data\.answerHistory/);
+  assert.match(profile, /История ответов/);
+  assert.match(profile, /Answer history/);
+  assert.match(profile, /Жауаптар тарихы/);
+});

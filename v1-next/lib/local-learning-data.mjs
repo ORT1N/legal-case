@@ -10,6 +10,7 @@ const MAX_BYTES = 5 * 1024 * 1024;
 const MAX_CASES = 10000;
 const MAX_DRAFTS = 1000;
 const MAX_DRAFT_LENGTH = 4000;
+const MAX_ANSWER_ATTEMPTS = 500;
 const SAFE_ID = /^[A-Za-z0-9_-]{1,80}$/;
 const MODULES = new Set(['academy', 'cases', 'simulator', 'exam', 'study']);
 const DEFAULT_CASE_OPTIONS = Object.fromEntries(catalog.cases.map(item => [item.id, item.copy.kk.choices.length]));
@@ -151,6 +152,24 @@ function normalizeReviewSchedule(input, options) {
   return schedule;
 }
 
+function normalizeAnswerHistory(input, options) {
+  if (!Array.isArray(input)) return [];
+  return input.filter(item => item && ['academy', 'cases'].includes(item.module)
+    && options[item.caseId] && Number.isInteger(item.selectedOption)
+    && item.selectedOption >= 0 && item.selectedOption < options[item.caseId]
+    && typeof item.correct === 'boolean' && Number.isSafeInteger(item.attemptedAt)
+    && item.attemptedAt >= 0 && item.attemptedAt <= 253402300799999)
+    .slice(-MAX_ANSWER_ATTEMPTS)
+    .map(item => ({module: item.module, caseId: item.caseId, selectedOption: item.selectedOption,
+      correct: item.correct, attemptedAt: item.attemptedAt}));
+}
+
+function mergeAnswerHistory(incoming, existing, options) {
+  const events = [...normalizeAnswerHistory(incoming, options), ...normalizeAnswerHistory(existing, options)];
+  const unique = new Map(events.map(item => [JSON.stringify(item), item]));
+  return [...unique.values()].sort((a, b) => a.attemptedAt - b.attemptedAt).slice(-MAX_ANSWER_ATTEMPTS);
+}
+
 function parseStore(raw, options) {
   let source = {};
   try { source = record(JSON.parse(raw || '{}')); } catch {}
@@ -165,6 +184,7 @@ function parseStore(raw, options) {
     academyAnswers: {...flattenAcademyAnswers(academy), ...normalizeAnswers(source.academyAnswers, options)},
     positions: normalizePositions(source.positions),
     reviewSchedule: normalizeReviewSchedule(source.reviewSchedule, options),
+    answerHistory: normalizeAnswerHistory(source.answerHistory, options),
   };
 }
 
@@ -189,6 +209,7 @@ export function parseLegacyLearningExport(text, caseOptions = DEFAULT_CASE_OPTIO
     academyAnswers: flattenAcademyAnswers(academy),
     positions: normalizePositions(learning.positions),
     reviewSchedule: normalizeReviewSchedule(learning.reviewSchedule, options),
+    answerHistory: normalizeAnswerHistory(learning.answerHistory, options),
   };
 }
 
@@ -235,6 +256,7 @@ export function mergeLegacyLearningExport(storage, imported, caseOptions = DEFAU
     academyAnswers: {...imported.academyAnswers, ...current.academyAnswers},
     positions: {...imported.positions, ...current.positions},
     reviewSchedule: mergeReviewSchedule(imported.reviewSchedule, current.reviewSchedule, options),
+    answerHistory: mergeAnswerHistory(imported.answerHistory, current.answerHistory, options),
   };
   storage.setItem(key, JSON.stringify(next));
   notifyLocalDataUpdate();
@@ -364,6 +386,20 @@ export function writeLocalReview(storage, caseId, rating, reviewedAt = Date.now(
   return true;
 }
 
+export function recordLocalAnswerAttempt(storage, module, caseId, selectedOption, correct, attemptedAt = Date.now(), caseOptions = DEFAULT_CASE_OPTIONS, scope = 'guest') {
+  const options = caseOptionsMap(caseOptions);
+  const key = scopedStorageKey(scope);
+  if (!storage || !key || !['academy', 'cases'].includes(module) || !options[caseId]
+    || !Number.isInteger(selectedOption) || selectedOption < 0 || selectedOption >= options[caseId]
+    || typeof correct !== 'boolean' || !Number.isSafeInteger(attemptedAt) || attemptedAt < 0
+    || attemptedAt > 253402300799999) return false;
+  const data = readLocalLearningData(storage, options, scope);
+  data.answerHistory = [...data.answerHistory, {module, caseId, selectedOption, correct, attemptedAt}].slice(-MAX_ANSWER_ATTEMPTS);
+  storage.setItem(key, JSON.stringify(data));
+  notifyLocalDataUpdate();
+  return true;
+}
+
 export function dueLocalReviews(storage, now = Date.now(), caseOptions = DEFAULT_CASE_OPTIONS, scope = 'guest') {
   if (!Number.isSafeInteger(now) || now < 0) return [];
   const data = readLocalLearningData(storage, caseOptions, scope);
@@ -416,6 +452,7 @@ export function buildLocalLearningExport(storage, caseOptions = DEFAULT_CASE_OPT
       academy: data.academy,
       positions: data.positions,
       reviewSchedule: data.reviewSchedule,
+      answerHistory: data.answerHistory,
     },
   };
 }

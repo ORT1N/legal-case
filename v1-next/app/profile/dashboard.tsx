@@ -24,6 +24,7 @@ const copy = {
     reviews: 'Қайталау карточкалары', dueReviews: (count: number) => `Қайталау уақыты келген карточка: ${count}.`,
     reviewDue: 'Қайталау керек қазір', reviewAt: (date: string) => `Қайталау: ${date}`,
     reviewRatings: ['Қиын', 'Қалыпты', 'Оңай', 'Білемін'], openReview: 'Карточканы ашу',
+    history: 'Жауаптар тарихы', attemptSummary: (total: number, correct: number) => `Әрекет: ${total}. Дұрыс жауап: ${correct}.`, attemptCorrect: 'Дұрыс', attemptIncorrect: 'Қате',
   },
   ru: {
     profile: 'Профиль', appearance: 'Оформление', positions: 'Сохранённые учебные позиции',
@@ -36,6 +37,7 @@ const copy = {
     reviews: 'Карточки для повторения', dueReviews: (count: number) => `Пора повторить карточек: ${count}.`,
     reviewDue: 'Пора повторить', reviewAt: (date: string) => `Повторить: ${date}`,
     reviewRatings: ['Сложно', 'Нормально', 'Легко', 'Знаю'], openReview: 'Открыть карточку',
+    history: 'История ответов', attemptSummary: (total: number, correct: number) => `Попыток: ${total}. Верных ответов: ${correct}.`, attemptCorrect: 'Верно', attemptIncorrect: 'Ошибка',
   },
   en: {
     profile: 'Profile', appearance: 'Appearance', positions: 'Saved learning positions',
@@ -48,6 +50,7 @@ const copy = {
     reviews: 'Cards to review', dueReviews: (count: number) => `Cards due now: ${count}.`,
     reviewDue: 'Due now', reviewAt: (date: string) => `Review: ${date}`,
     reviewRatings: ['Hard', 'Okay', 'Easy', 'Know it'], openReview: 'Open card',
+    history: 'Answer history', attemptSummary: (total: number, correct: number) => `Attempts: ${total}. Correct answers: ${correct}.`, attemptCorrect: 'Correct', attemptIncorrect: 'Incorrect',
   },
 };
 
@@ -77,8 +80,12 @@ function LocalLearningSummary({exercises, caseOptions, scope}: {exercises: Exerc
     const exercise = byId.get(id);
     return exercise ? [{exercise, entry}] : [];
   }).sort((a, b) => a.entry.dueAt - b.entry.dueAt);
+  const attempts = data.answerHistory.flatMap((attempt, index) => {
+    const exercise = byId.get(attempt.caseId);
+    return exercise ? [{attempt, index, exercise}] : [];
+  });
   const dueCount = reviews.filter(({entry}) => entry.dueAt <= Date.now()).length;
-  if (!answerIds.length && !bookmarkIds.length && !noteIds.length && !reviews.length) return <section aria-labelledby="local-learning-title">
+  if (!answerIds.length && !bookmarkIds.length && !noteIds.length && !reviews.length && !attempts.length) return <section aria-labelledby="local-learning-title">
     <h2 id="local-learning-title">{t.local}</h2><p>{t.localEmpty}</p>
   </section>;
   return <section aria-labelledby="local-learning-title">
@@ -110,6 +117,15 @@ function LocalLearningSummary({exercises, caseOptions, scope}: {exercises: Exerc
         </Link></li>
       ))}</ul>
       <Link className="button" href="/study">{t.learning}</Link>
+    </section>}
+    {attempts.length > 0 && <section aria-labelledby="answer-history-title">
+      <h3 id="answer-history-title">{t.history}</h3>
+      <p>{t.attemptSummary(attempts.length, attempts.filter(({attempt}) => attempt.correct).length)}</p>
+      <ol className="learning-links local-records">{attempts.slice(-10).reverse().map(({attempt, index, exercise}) => (
+        <li key={`${attempt.attemptedAt}-${attempt.module}-${attempt.caseId}-${index}`}><Link className="tile" href={attempt.module === 'academy' ? `/academy?caseId=${encodeURIComponent(attempt.caseId)}` : `/cases/${attempt.caseId}`}>
+          {exercise.title[locale]}<span className="local-note-preview">{attempt.correct ? t.attemptCorrect : t.attemptIncorrect} · {new Intl.DateTimeFormat(locale, {dateStyle: 'medium', timeStyle: 'short'}).format(attempt.attemptedAt)}</span>
+        </Link></li>
+      ))}</ol>
     </section>}
   </section>;
 }

@@ -2,7 +2,11 @@
   'use strict';
 
   const config = window.LEGAL_CASE_CLOUD_CONFIG;
-  if (!config?.storageKey) return;
+  if (!config?.storageKey) {
+    window.LEGAL_CASE_HOME_AUTHENTICATED = false;
+    window.LEGAL_CASE_HOME_AUTH_STATUS = 'ready';
+    return;
+  }
 
   const eventName = 'legal-case-home-auth-state';
   let client = null;
@@ -11,6 +15,7 @@
 
   function publish(authenticated) {
     window.LEGAL_CASE_HOME_AUTHENTICATED = authenticated;
+    window.LEGAL_CASE_HOME_AUTH_STATUS = 'ready';
     document.dispatchEvent(new CustomEvent(eventName, { detail: { authenticated } }));
   }
 
@@ -18,6 +23,8 @@
     try { return Boolean(localStorage.getItem(config.storageKey)); }
     catch { return false; }
   }
+
+  window.LEGAL_CASE_HOME_AUTH_STATUS = hasStoredSession() ? 'checking' : 'ready';
 
   function loadClientLibrary() {
     if (window.supabase?.createClient) return Promise.resolve();

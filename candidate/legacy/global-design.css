@@ -272,7 +272,6 @@ body.theme-navy .status-pill:hover {
   border-color: var(--accent-action);
   color: var(--accent-action-ink);
 }
-body.theme-navy .site-theme-toggle { color: var(--gold); }
 body.theme-navy .law-icon { background: color-mix(in srgb, var(--gold) 14%, transparent); }
 body.theme-navy :where(a, button, input, select, textarea, summary) { accent-color: var(--gold); }
 body.theme-navy :where(button, input, select, textarea):disabled { opacity: .62; cursor: not-allowed; }
