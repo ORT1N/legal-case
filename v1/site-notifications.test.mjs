@@ -12,10 +12,10 @@ test('settings stay compact and do not fetch or render public notices', () => {
   assert.doesNotMatch(visual, /lc-site-notice|lc-public-notifications|site_notifications|Открыть историю обновлений|View update history/i);
   assert.doesNotMatch(css, /\.lc-public-notification-list/);
   assert.match(visual, /lc-settings-admin-entry/);
-  assert.match(visual, /site-theme-toggle/);
-  assert.match(worker, /visual\.js\?v=design-system-14/);
-  assert.match(worker, /visual\.css\?v=global-redesign-13/);
-  assert.match(worker, /legal-case-learning-shell-v177/);
+  assert.match(visual, /querySelectorAll\('\.site-theme-toggle'\)/);
+  assert.match(worker, /visual\.js\?v=design-system-15/);
+  assert.match(worker, /visual\.css\?v=global-redesign-14/);
+  assert.match(worker, /legal-case-learning-shell-v178/);
 });
 
 test('the standalone update history remains available in KZ/RU/EN', () => {

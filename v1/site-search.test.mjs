@@ -7,7 +7,7 @@ const read = (file) => readFileSync(new URL(file, root), 'utf8');
 
 test('public learning pages load the client-side site search', () => {
   const pages = ['academy-preview.html', 'university.html', 'arena.html', 'cases.html', 'campus.html', 'en.html', 'faq.html', 'goals.html', 'index.html', 'legal-ai-en.html', 'legal-ai-kk.html', 'legal-ai-ru.html', 'legal-code.html', 'legal-index.html', 'legal-shield.html', 'methodology.html', 'project.html', 'responsibility.html', 'team.html', 'updates.html'];
-  for (const page of pages) assert.match(read(page), /<script type="module" src="site-search\.js\?v=5">/, `${page} must load current site search module`);
+  for (const page of pages) assert.match(read(page), /<script type="module" src="site-search\.js\?v=6">/, `${page} must load current site search module`);
   assert.match(read('global-design.css'), /\.lc-search-dialog/);
   assert.match(read('global-design.css'), /\.lc-search-trigger/);
   assert.match(read('global-design.css'), /\.lc-search-command\s*\{[^}]*min-height:\s*44px/s);
@@ -30,8 +30,8 @@ test('site search is local, keyboard accessible, translated, and covers public d
   assert.match(search, /event\.key === 'Escape'/);
   assert.match(search, /stopImmediatePropagation\(\)/);
   assert.match(search, /recordCurrentPage\(\)/);
-  for (const command of ['Жылдам пәрмендер', 'Быстрые команды', 'Quick commands', 'Тақырыпты ауыстыру', 'Переключить тему', 'Switch theme', 'Көрініс баптауларын ашу', 'Открыть настройки оформления', 'Open appearance settings']) assert.ok(search.includes(command));
-  assert.match(search, /\.site-theme-toggle/);
+  for (const command of ['Жылдам пәрмендер', 'Быстрые команды', 'Quick commands', 'Көрініс баптауларын ашу', 'Открыть настройки оформления', 'Open appearance settings']) assert.ok(search.includes(command));
+  assert.doesNotMatch(search, /toggleTheme|themeChanged|\.site-theme-toggle/);
   assert.match(search, /\.lc-settings/);
   assert.match(search, /returnFocusTarget/);
   assert.match(search, /if \(nav && !nav\.querySelector/);

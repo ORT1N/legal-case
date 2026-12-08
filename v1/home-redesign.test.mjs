@@ -39,7 +39,7 @@ test('English home exposes the full English case catalog', () => {
   assert.doesNotMatch(english, /ORTAQ|December 4|December 10|December 11/i);
 });
 
-test('settings use one gold accent across languages and retain theme/admin controls', () => {
+test('settings lock the dark and gold appearance and keep administrator access', () => {
   const homeScript = read('ed-home.js');
   const designScript = read('visual.js');
   const designControls = read('design-controls.js');
@@ -50,7 +50,9 @@ test('settings use one gold accent across languages and retain theme/admin contr
   assert.match(designControls, /body\.dataset\.lcAccent = 'gold'/);
   assert.doesNotMatch(designScript, /lc-design-tools|Accent color|label\.htmlFor=select\.id/);
   assert.doesNotMatch(designControls, /Accent color|Цвет акцента|Изумрудный|accent-picker/i);
-  assert.match(designScript, /lang==='en'\?'Toggle theme'/);
+  assert.match(designScript, /dataset\.lcTheme='dark'/);
+  assert.match(designScript, /querySelectorAll\('\.site-theme-toggle'\).*button\.remove\(\)/);
+  assert.doesNotMatch(designControls, /lcThemeMode|lc_clean_theme|site-theme-toggle|Тема оформления|toggleTheme/);
   assert.match(designScript, /panel\.append\(title\)/);
   assert.match(designScript, /panel\.append\(adminEntry\)/);
   assert.match(designScript, /settings\.append\(settingsButton,panel\)/);

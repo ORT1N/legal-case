@@ -110,15 +110,19 @@ test('gold contrast remains accessible in dark, light, and high-contrast themes'
   }
 });
 
-test('design preferences include system theme, readable type, contrast and motion controls', () => {
+test('design settings lock the dark gold appearance and retain accessibility controls', () => {
   const controls = read('design-controls.js');
   const css = read('global-design.css');
+  const visual = read('visual.js');
 
-  assert.match(controls, /\['dark', 'light', 'system'\]/);
+  assert.match(controls, /dataset\.lcTheme = 'dark'/);
+  assert.match(controls, /dataset\.lcAccent = 'gold'/);
+  assert.doesNotMatch(controls, /lcThemeMode|lc_clean_theme|site-theme-toggle/);
+  assert.doesNotMatch(visual, /button\.onclick|createIcon\(light/);
+  assert.match(visual, /querySelectorAll\('\.site-theme-toggle'\)/);
   assert.match(controls, /lc_design_text_scale/);
   assert.match(controls, /lc_design_contrast/);
   assert.match(controls, /lc_design_motion/);
-  assert.match(controls, /prefers-color-scheme: dark/);
   assert.match(controls, /prefers-reduced-motion: reduce/);
   assert.match(css, /data-lc-contrast="more"/);
   assert.match(css, /data-lc-motion="off"/);
@@ -138,7 +142,7 @@ test('all redesigned public pages load the shared preference controls', () => {
   const pages = ['academy-preview.html', 'cases.html', 'cloud-auth.html', 'en.html', 'faq.html', 'goals.html', 'index.html', 'legal-code.html', 'methodology.html', 'project.html', 'team.html'];
 
   for (const page of pages) {
-    assert.match(read(page), /design-controls\.js\?v=3/, `${page} must load the design controls`);
+    assert.match(read(page), /design-controls\.js\?v=4/, `${page} must load the design controls`);
     assert.match(read(page), /global-design\.css\?v=phase13/, `${page} must load current shared design tokens`);
     assert.match(read(page), /href="favicon\.svg"/, `${page} must use the shared favicon`);
   }
@@ -154,8 +158,8 @@ test('LEGAL AI fallbacks share the localized navigation and appearance controls'
 
   for (const [page, language] of pages) {
     const html = read(page);
-    const visualIndex = html.indexOf('visual.js?v=design-system-14');
-    const controlsIndex = html.indexOf('design-controls.js?v=3');
+    const visualIndex = html.indexOf('visual.js?v=design-system-15');
+    const controlsIndex = html.indexOf('design-controls.js?v=4');
     assert.match(html, new RegExp(`<html lang="${language}">`), `${page} must declare its content language`);
     assert.match(html, /class="header-actions"/, `${page} must expose global settings controls`);
     assert.match(html, /class="nav"[^>]*aria-label=/, `${page} must expose the shared desktop navigation`);
