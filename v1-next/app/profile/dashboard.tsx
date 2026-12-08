@@ -43,7 +43,6 @@ const copy = {
 };
 
 const modules = [
-  {module: 'simulator', item: 'training-card-v1', href: '/simulator', title: {kk: 'Симулятор', ru: 'Симулятор', en: 'Simulator'}},
   {module: 'exam', item: 'published-case-practice-v1', href: '/exam', title: {kk: 'Оқу емтиханы', ru: 'Учебный экзамен', en: 'Practice exam'}},
 ];
 
@@ -130,6 +129,10 @@ function ProgressList({client, userId, exercises}: {client: SupabaseClient; user
       {
         module: 'cases', item: id, href: '/cases/' + id,
         title: {kk: `Кейс · ${title.kk}`, ru: `Кейс · ${title.ru}`, en: `Case · ${title.en}`},
+      },
+      {
+        module: 'simulator', item: id, href: `/simulator?caseId=${encodeURIComponent(id)}`,
+        title: {kk: `Симулятор · ${title.kk}`, ru: `Симулятор · ${title.ru}`, en: `Simulator · ${title.en}`},
       },
     ]),
   ];

@@ -36,9 +36,9 @@ test('profile saved positions match real Academy, case, simulator, and exam keys
   assert.match(profile, /module: 'exam', item: 'published-case-practice-v1'/);
   assert.match(profile, /module: 'academy', item: id, href: `\/academy\?caseId=/);
   assert.match(profile, /module: 'cases', item: id, href: '\/cases\/' \+ id/);
-  assert.match(profile, /module: 'simulator', item: 'training-card-v1'/);
+  assert.match(profile, /module: 'simulator', item: id, href: `\/simulator\?caseId=/);
   assert.match(profile, /entry\.href\.includes\('\?'\).*resume=1/);
-  assert.doesNotMatch(profile, /catalog-v1|classic-demo-v1|practice-questions-v1|learning-path-demo-v1/);
+  assert.doesNotMatch(profile, /catalog-v1|classic-demo-v1|practice-questions-v1|learning-path-demo-v1|training-card-v1/);
   assert.match(academy, /get\('caseId'\)/);
   assert.match(academy, /item => item\.id === caseId/);
   assert.match(academy, /setLessonIndex\(index\)/);

@@ -10,7 +10,7 @@ const copy = {
     modules: [
       ['Құқық академиясы', 'Пәндер мен деңгейлер каталогы'],
       ['Құқықтық кейстер', 'Жаттығулар және жауапты тексеру'],
-      ['Симулятор', 'Шешім қабылдаудың оқу сценарийі'],
+      ['Симулятор', 'Жарияланған кейстерді талдау және таңдалған әрекетті тексеру'],
       ['Емтихандар', 'Жарияланған кейстер бойынша уақытпен оқу сынағы'],
       ['Оқу құралдары', '16 құқық саласы бойынша оқу карточкалары және заң сөздігі'],
     ],
@@ -20,7 +20,7 @@ const copy = {
     modules: [
       ['Академия права', 'Каталог дисциплин и уровней'],
       ['Юридические кейсы', 'Учебные задания с проверкой ответов'],
-      ['Симулятор', 'Учебный сценарий принятия решений'],
+      ['Симулятор', 'Разбор опубликованных кейсов и проверка выбранного действия'],
       ['Экзамены', 'Учебный экзамен по опубликованным кейсам с ограничением времени'],
       ['Учебные инструменты', 'Карточки по кейсам 16 отраслей права и юридический словарь'],
     ],
@@ -30,7 +30,7 @@ const copy = {
     modules: [
       ['Law academy', 'Browse disciplines and levels'],
       ['Legal cases', 'Practise with exercises and check your answers'],
-      ['Simulator', 'Practise decision-making in a training scenario'],
+      ['Simulator', 'Work through published legal cases and check your chosen action'],
       ['Exams', 'Take a timed practice round from published learning cases'],
       ['Study tools', 'Review case flashcards across 16 areas of law and use the legal dictionary'],
     ],

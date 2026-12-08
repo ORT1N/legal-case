@@ -1,5 +1,9 @@
 # v1-next alpha.25 release gate — NO GO (rechecked 8 December 2026)
 
+## Case Simulator replaces the synthetic institution card (8 December 2026)
+
+The candidate Simulator now lets learners choose among the 150 published cases and 16 law areas, select an answer, check it against the catalog key, and review the explanation, legal reference, and available official source. Removed the fabricated training-centre scenario and ungrounded score tree. The simulator saves/restores per-case learning positions using the existing account-scoped local/Supabase flow; profile deep links resume the exact case. Existing `training-card-v1` rows are not deleted or overwritten, but the retired demo key is no longer presented as current progress. Validation: **71/71** tests, TypeScript, and the 167-route static build pass; verifier reports 193 HTML pages and 3,578 same-origin references. Candidate remains isolated from the root app.
+
 ## LEGAL ARENA practice round replaces synthetic standings (8 December 2026)
 
 The candidate Arena now offers a timed three-question personal round from three distinct areas in the published KZ/RU/EN case catalog, with question navigation and a local result review containing answers, explanations, legal references, and available official sources. Removed fixed sample scores, individual/team toggles, fabricated rating/league calculations, and unused client-side publishing/moderation helpers. No participant account, post, score, or ranking is created. The candidate explicitly keeps registration, forum, publishing, and messaging closed pending competition rules, moderation, and participant safeguards. All **71/71** v1-next tests, TypeScript, and the 167-route static build pass; verifier confirms 193 HTML pages and 3,578 same-origin references. Real events, teams, public rankings, and moderation remain release blockers; root app is not switched.
