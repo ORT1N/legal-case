@@ -1,5 +1,9 @@
 # v1-next alpha.25 release gate — NO GO (rechecked 8 December 2026)
 
+## Workspace verification refresh — 8 December 2026
+
+Re-ran the complete root legacy regression suite: **497/497 passed**. The candidate validation was also re-run using the installed Node.js tools directly because `npm` is not available in this workspace: the case-catalog generator reported 150 unchanged published cases, candidate tests passed **61/61**, TypeScript completed without errors, and Next.js statically generated all **166 routes**. The static-export verifier then passed for **168 HTML pages, 2,797 same-origin references, 697 offline assets, and GitHub Pages base-path references**. No tracked files changed during generation, validation, or build. This confirms code/build integrity only; it does not close the live Auth, backup/restore, legal editorial review, real-device, production-switch, or user-data migration gates below.
+
 ## Candidate homepage responsive browser review — verified locally (8 December 2026)
 
 The first browser-rendered review found the mobile header controls crowded and the bottom navigation used desktop-length labels. The candidate now places its account, language, and theme controls on a dedicated mobile row and uses four concise mobile destinations while retaining the full desktop navigation. After rebuilding the export, Chromium browser checks at 320, 360, 390, 520, 768, 1,024, and 1,440 CSS pixels across KZ/RU/EN reported `documentElement.scrollWidth === innerWidth` at all 21 locale/width combinations. Visual screenshots at 320 and 390 px show the complete hero, all three platform metrics, usable controls, and bottom navigation without horizontal clipping. The local change does not alter the live root-level site. This closes the candidate homepage responsive review only; other public routes, authenticated states, physical devices, PWA installation/installed-mode behavior, and accessibility/performance measurement remain open.
