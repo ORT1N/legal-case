@@ -36,5 +36,5 @@ test('signed-in account keeps its main actions visible and groups optional accou
   }
   assert.match(css, /\.cloud-disclosure > summary:focus-visible/);
   assert.match(html, /cloud-auth\.css\?v=5\.3\.9/);
-  assert.match(html, /cloud-auth\.js\?v=production-12/);
+  assert.match(html, /cloud-auth\.js\?v=production-13/);
 });

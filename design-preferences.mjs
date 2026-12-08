@@ -1,6 +1,5 @@
 const fields = Object.freeze({
   theme: { key: 'lc_clean_theme', values: ['dark', 'light', 'system'], fallback: 'dark' },
-  accent: { key: 'lc_design_accent', values: ['gold', 'emerald', 'blue'], fallback: 'gold' },
   textScale: { key: 'lc_design_text_scale', values: ['100', '112', '125'], fallback: '100' },
   contrast: { key: 'lc_design_contrast', values: ['off', 'on'], fallback: 'off' },
   motion: { key: 'lc_design_motion', values: ['system', 'off'], fallback: 'system' }

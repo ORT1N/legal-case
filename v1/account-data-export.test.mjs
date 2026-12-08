@@ -63,7 +63,7 @@ test('account export minimizes fields and excludes IIN, auth IDs, browser-only d
   assert.equal(result.learning.caseProgress[0].caseId, 'lc-1');
   assert.equal(result.learning.academyPositions[0].course, 'labor');
   assert.deepEqual(result.learning.academyExamResults[0], { attemptId:'a0000000-0000-4000-8000-000000000001',category:'labor',score:80,completedAt:'2026-12-03T00:00:00Z' });
-  assert.deepEqual(result.appearancePreferences, { version: 1, theme: 'dark', accent: 'gold', updatedAt: 10 });
+  assert.deepEqual(result.appearancePreferences, { version: 1, theme: 'dark', updatedAt: 10 });
   assert.match(serialized, /IIN and name fields/);
   assert.match(serialized, /cloud Academy practice exam results/);
   assert.doesNotMatch(serialized, /123456789012|Private Name|user_id|user-1|guest-progress/);
@@ -83,7 +83,7 @@ test('account UI explains export scope in three languages and verifies sessions 
   const worker = read('sw.js');
   assert.match(html, /id="accountDataExport"[^>]*hidden/);
   assert.match(html, /id="exportAccountData"/);
-  assert.match(html, /cloud-auth\.js\?v=production-12/);
+  assert.match(html, /cloud-auth\.js\?v=production-13/);
   for (const text of ['exportTitle', 'exportIntro', 'exportButton', 'exportWorking', 'exportSuccess', 'exportFailed']) assert.match(script, new RegExp(`${text}:`));
   assert.match(script, /await verifiedSyncUser\(\)/);
   assert.match(script, /latestUser\.id !== user\.id/);

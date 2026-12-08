@@ -21,10 +21,11 @@ function storage(initial = {}) {
   };
 }
 
-test('appearance preference metadata accepts only the versioned display allowlist', () => {
+test('appearance preference metadata accepts the supported display settings and ignores legacy accents', () => {
   assert.equal(sanitizeDesignPreferences(null), null);
   assert.equal(sanitizeDesignPreferences([]), null);
   assert.equal(sanitizeDesignPreferences({ role: 'owner', iin: '123', email: 'test@example.com' }), null);
+  assert.equal(sanitizeDesignPreferences({ accent: 'blue' }), null);
   assert.deepEqual(sanitizeDesignPreferences({
     version: 700,
     updatedAt: 1234,
@@ -35,13 +36,13 @@ test('appearance preference metadata accepts only the versioned display allowlis
     motion: 'off',
     role: 'owner',
     iin: '123456789012'
-  }), { version: 1, updatedAt: 1234, theme: 'light', accent: 'blue', textScale: '125', contrast: 'on', motion: 'off' });
+  }), { version: 1, updatedAt: 1234, theme: 'light', textScale: '125', contrast: 'on', motion: 'off' });
 });
 
 test('current local settings are read with safe defaults and applied without touching unrelated storage', () => {
   const local = storage({ lc_clean_theme: 'system', lc_design_accent: 'emerald', iin: 'preserve-me' });
   assert.deepEqual(readDesignPreferences(local), {
-    version: 1, updatedAt: 0, theme: 'system', accent: 'emerald', textScale: '100', contrast: 'off', motion: 'system'
+    version: 1, updatedAt: 0, theme: 'system', textScale: '100', contrast: 'off', motion: 'system'
   });
   const applied = applyDesignPreferences(local, { theme: 'light', textScale: '112', contrast: 'on', unknown: 'value' });
   assert.deepEqual(applied, { version: 1, updatedAt: 0, theme: 'light', textScale: '112', contrast: 'on' });
@@ -56,14 +57,15 @@ test('current local settings are read with safe defaults and applied without tou
 test('sync keeps the newest settings and does not upload fresh-device defaults', () => {
   const local = { version: 1, updatedAt: 120, theme: 'dark', accent: 'gold' };
   const remote = { version: 1, updatedAt: 100, theme: 'light', accent: 'blue' };
-  assert.deepEqual(resolveDesignPreferences(local, remote, true), { direction: 'save', preferences: local });
-  assert.deepEqual(resolveDesignPreferences({ ...local, updatedAt: 99 }, remote, true), { direction: 'restore', preferences: remote });
+  assert.deepEqual(resolveDesignPreferences(local, remote, true), { direction: 'save', preferences: { version: 1, updatedAt: 120, theme: 'dark' } });
+  assert.deepEqual(resolveDesignPreferences({ ...local, updatedAt: 99 }, remote, true), { direction: 'restore', preferences: { version: 1, updatedAt: 100, theme: 'light' } });
   assert.equal(resolveDesignPreferences({ ...local, updatedAt: 100 }, remote, true).direction, 'conflict');
   assert.equal(resolveDesignPreferences(local, null, false), null);
   assert.equal(resolveDesignPreferences(local, null, true).direction, 'save');
   const untouched = storage();
   assert.equal(hasSavedDesignPreferences(untouched), false);
   assert.equal(hasSavedDesignPreferences(storage({ lc_design_text_scale: '112' })), true);
+  assert.equal(hasSavedDesignPreferences(storage({ lc_design_accent: 'emerald' })), false);
 });
 
 test('cloud appearance sync is explicit, email-confirmed, localized, and presentation-only', () => {
@@ -79,6 +81,10 @@ test('cloud appearance sync is explicit, email-confirmed, localized, and present
   assert.match(auth, /user_metadata\?\.lc_design_preferences/);
   assert.match(auth, /window\.dispatchEvent\(new Event\('lc-design-preferences-updated'\)\)/);
   assert.match(controls, /lc-design-preferences-updated/);
+  for (const copy of ['Тек тақырып, мәтін өлшемі, контраст және анимация сақталады', 'Передаются только тема, размер текста, контраст и анимация', 'Only theme, text size, contrast and motion are stored']) {
+    assert.ok(auth.includes(copy), `Missing accurate preference-sync disclosure: ${copy}`);
+  }
+  assert.doesNotMatch(auth, /accent|акцент|екпін түсі/i);
   assert.match(html, /id="designSync"[^>]*hidden/);
   assert.match(html, /id="designSave"/);
   assert.match(html, /id="designRestore"/);
