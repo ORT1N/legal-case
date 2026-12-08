@@ -2,6 +2,7 @@
   "name": "legal-case-v1",
   "version": "1.0.0-alpha.22",
   "private": true,
+  "type": "module",
   "scripts": {
     "predev": "node scripts/generate-case-catalog.mjs",
     "dev": "next dev",
