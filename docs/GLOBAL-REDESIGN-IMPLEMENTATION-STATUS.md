@@ -1,3 +1,7 @@
+### Candidate exam vertical slice — local, not yet published (8 December 2026)
+
+The isolated v1-next Exam route no longer presents an abstract three-symbol technical test. It now builds a timed, ten-question practice round from ten distinct legal areas in the published case catalog, with KZ/RU/EN text, question navigation, in-tab answers, partial scoring, and a post-round explanation/source review. The UI states that this result is not official; answers are not sent to Supabase. Tests pass **66/66**, TypeScript checking passes, and the candidate export verifier passes for **193 HTML pages, 3,573 same-origin references, and 702 offline assets**. Official/server-authoritative assessment and content/editorial verification remain open; this update is not yet published.
+
 ### Two-account learner-data isolation and active-ban verification — STAGING, 8 December 2026
 
 A rollback-only integration exercise used two synthetic `example.invalid` accounts and sessions in STAGING. It verified that account B cannot read, update, or delete account A's case progress, Academy position, or exam result; B can write and read its own rows; and after account A receives a temporary Auth ban, its still-existing session cannot read or insert learner data. The transaction rolled back, and the post-check found **zero** synthetic accounts, case-progress rows, learning-position rows, or exam-result rows. PRODUCTION was not used or changed.

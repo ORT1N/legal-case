@@ -3,3 +3,10 @@ export const questions=[["Один ответ","Бір жауап","Single"],["�
 export const modes=[["Свободный","Еркін","Free"],["Самопроверка","Өзін тексеру","Self-check"],["Строгий","Қатаң","Strict"],["Диагностический","Диагностикалық","Diagnostic"],["Адаптивный","Бейімделген","Adaptive"],["Соревновательный","Жарыстық","Competitive"],["Ошибки","Қателер","Review"],["Профессиональный","Кәсіби","Professional"],["Экспресс","Жедел","Express"],["Настраиваемый","Бапталатын","Custom"]];
 export function remaining(deadline,now){return Number.isFinite(deadline)&&Number.isFinite(now)?Math.max(0,Math.ceil((deadline-now)/1000)):0}
 export function grade(key,answers){if(!Array.isArray(key)||!key.length||!key.every(x=>typeof x==='string'&&x.length>0)||!Array.isArray(answers)||answers.length!==key.length||!answers.every(x=>x===null||typeof x==='string'))return null;return Math.round(100*key.filter((x,i)=>x===answers[i]).length/key.length)}
+
+// Spread a short practice session across the published catalog without mutating it.
+export function selectPracticeQuestions(cases, count = 10) {
+  if (!Array.isArray(cases) || !Number.isInteger(count) || count < 1 || count > cases.length) return [];
+  const step = cases.length / count;
+  return Array.from({length: count}, (_, index) => cases[Math.floor(index * step)]);
+}

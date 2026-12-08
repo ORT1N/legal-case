@@ -1,5 +1,9 @@
 # v1-next alpha.25 release gate — NO GO (rechecked 8 December 2026)
 
+## Candidate practice exam — implemented locally, not yet published (8 December 2026)
+
+Replaced the candidate's three-symbol technical placeholder with a timed ten-question training round selected from ten different law areas in the 150 published cases. KZ/RU/EN question text, answer navigation, within-tab answer state, partial scoring on early finish or timeout, explanations, and official-source review are wired to the existing canonical catalog. The page labels the score as practice-only and does not submit answers to Supabase. Tests pass **66/66**, TypeScript passes, and the static candidate build verifies **193 HTML pages, 3,573 same-origin references, and 702 offline assets**. This is a candidate-only learning feature; official exam modes, server-authoritative grading, tamper resistance, editorial validation, and live deployment remain open. The change has not yet been committed or published.
+
 ## User-requested settings cleanup and isolated preview — verified locally (8 December 2026)
 
 The current published legacy site at revision `6a6dcada833de015a52eecc4a71c3347364bb0cb` omits the accent-color chooser, full-screen action, and homepage/settings update-history card. The shared design control fixes the accent to gold, and regression tests cover all three removals. The supplied screenshot shows an older settings panel; clients retaining an old service-worker cache may need a normal hard refresh or to reopen the page after the cache updates.
