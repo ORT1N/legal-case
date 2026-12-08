@@ -14,6 +14,10 @@ The current root-level application passes **479/479** tests. Added a consistency
 
 Commit `003d973c3de054fb9f81839ed30fb08c5aa8a9ba` changes the status badge for connected LEGAL ADMIN entries from “tool works” to “module panel available” in KZ/RU/EN. The 40/40 count means each entry has a connected protected panel; it does not claim that all modules are complete or writable. The live Pages `build-info.json` reports this exact commit, and the live admin page and cache-busted script contain the three updated translations. Local tests pass **479/479**; LEGAL CASE v1 validation run 597 and LEGAL ADMIN safety run 652 both succeeded. No account, learner record, Supabase setting, or database row changed.
 
+### v1-next account callback regression coverage — candidate only, 8 December 2026
+
+The isolated static-export candidate now handles PKCE callbacks through a testable account-route helper. Four focused tests cover password-recovery event capture, `sb_flow_id` forwarding, error/fragment cleanup before return to the page, exclusion of callback processing on non-account routes, and listener cleanup after exchange errors. Candidate tests pass **55/55**, TypeScript passes, and the static build produces 166 pages; the static-export verifier confirms ten required files, base-path references, and no privileged keys. This does not activate v1-next or exercise real email delivery, a real account, or the deployed Supabase Auth settings. No Supabase calls or data changes were made by these checks.
+
 ### Public-site release — event copy cleanup (8 December 2026)
 
 Commit `92aaf2c5892a7711fa2080d5d130a4c67b50327b` is published on `main` and GitHub Pages `build-info.json` reports the same revision. It replaces the stale competition-prototype notices on Goals, FAQ, Methodology, and Team with a neutral localized-by-runtime learning notice, and advances the offline shell to v163. No competition dates, ORTAQ event feature, account, case, learner record, or Supabase data was changed. The public-site regression suite passed **471/471** before publication; LEGAL CASE v1 validation run 587 and LEGAL ADMIN safety run 642 both completed successfully.

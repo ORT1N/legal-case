@@ -56,7 +56,8 @@ test('static export rejects privileged Supabase keys and allows publishable keys
 
 test('account callback and PWA paths include the GitHub Pages project prefix', () => {
   assert.match(read('lib/site-path.ts'), /SITE_BASE_PATH = '\/legal-case'/);
-  assert.match(read('app/account/auth-client.ts'), /isAccountPath\(current\.pathname\)/);
+  assert.match(read('app/account/auth-client.ts'), /isAccountPath\(callbackUrl\.pathname\)/);
+  assert.match(read('app/account/auth-client.ts'), /completeAccountCallback\(/);
   assert.match(read('app/account/page.tsx'), /sitePath\('\/account'\)/);
   assert.match(read('app/pwa.tsx'), /sitePath\('\/sw\.js'\)/);
   const manifest = JSON.parse(read('public/manifest.webmanifest'));

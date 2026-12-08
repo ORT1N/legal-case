@@ -3,6 +3,7 @@
 import type {Session, SupabaseClient} from '@supabase/supabase-js';
 import {useEffect, useState} from 'react';
 import {isAccountPath} from '../../lib/site-path';
+import {completeAccountCallback} from '../../lib/account-callback.mjs';
 import {getSupabaseBrowserClient} from '../../lib/supabase-browser';
 
 type Connection = {
@@ -18,33 +19,14 @@ function connect() {
     const client = getSupabaseBrowserClient();
     if (!client) return null;
 
-    const current = new URL(window.location.href);
-    const fragment = new URLSearchParams(current.hash.slice(1));
-    const isAccount = isAccountPath(current.pathname);
-    let callbackError = isAccount
-      ? current.searchParams.get('error_code') ?? fragment.get('error_code')
-      : null;
-    const code = isAccount ? current.searchParams.get('code') : null;
-    const flowId = current.searchParams.get('sb_flow_id');
-    let recoveredUser: string | null = null;
-    if (isAccount && (code || callbackError || current.searchParams.has('error') || fragment.has('error'))) {
-      if (!code) callbackError ??= 'link_error';
-      for (const param of ['code', 'error', 'error_code', 'error_description', 'sb_flow_id']) current.searchParams.delete(param);
-      current.hash = '';
-      window.history.replaceState(null, '', current);
-    }
-
-    if (code) {
-      const {data: {subscription}} = client.auth.onAuthStateChange((event, session) => {
-        if (event === 'PASSWORD_RECOVERY') recoveredUser = session?.user.id ?? null;
-      });
-      try {
-        const {error} = await client.auth.exchangeCodeForSession(code, flowId === null ? undefined : {flowId});
-        if (error) callbackError = error.code ?? 'link_error';
-      } finally {
-        subscription.unsubscribe();
-      }
-    }
+    const callbackUrl = new URL(window.location.href);
+    const isAccount = isAccountPath(callbackUrl.pathname);
+    const {callbackError, recoveredUser} = await completeAccountCallback({
+      auth: client.auth,
+      href: callbackUrl.href,
+      isAccount,
+      replaceState: (url: URL) => window.history.replaceState(null, '', url),
+    });
     return {client, callbackError, recoveredUser};
   })().catch(error => {
     connection = undefined;
