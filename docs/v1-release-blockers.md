@@ -1,8 +1,8 @@
 # v1-next alpha.25 release gate — NO GO (rechecked 8 December 2026)
 
-## GitHub Pages preview asset routing — targeted fix pending deployment (8 December 2026)
+## GitHub Pages preview asset routing — live verified (8 December 2026)
 
-After refreshing the isolated `/candidate/` artifact, its HTML returned HTTP 200 but GitHub Pages returned 404 for `candidate/_next/static/...` chunks. A temporary root `.nojekyll` marker exposed those chunks but disabled Liquid processing in root `build-info.json`; the live route then returned the literal template instead of a revision. Replaced that marker with `_config.yml` including `_next` by directory basename, which matches Jekyll's nested-entry filtering while preserving Liquid processing. Verify the preview chunks after the next Pages deployment. This does not promote the candidate to the production root.
+After refreshing the isolated `/candidate/` artifact, its HTML returned HTTP 200 but GitHub Pages returned 404 for `candidate/_next/static/...` chunks. A temporary root `.nojekyll` marker exposed those chunks but disabled Liquid processing in root `build-info.json`; the live route then returned the literal template instead of a revision. The final `_config.yml` includes `_next` by directory basename, matching Jekyll's nested-entry filtering while preserving Liquid processing. Deployment `48095819655` now lists the nested `_next/static/chunks` files; live `/candidate/study/` and its JavaScript chunk return HTTP 200, the localized due-review text is present, and `/build-info.json` reports the deployed commit `52caa91386d0f5b6886c2d3207a13276bf66b40e`. LEGAL CASE validation, LEGAL ADMIN safety, and Pages deployment all succeeded. The candidate remains isolated from the production root.
 
 ## LEGAL ADMIN module registry recheck — 8 December 2026
 
