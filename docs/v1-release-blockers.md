@@ -1,5 +1,9 @@
 # v1-next alpha.25 release gate — NO GO (rechecked 8 December 2026)
 
+## Candidate Auth callback route — deployed, redirect allowlist confirmed (8 December 2026)
+
+The account page now builds the exact trailing-slash callback `https://ort1n.github.io/legal-case/candidate/account/`, matching the static-export route. Source commit `b67802afca9f838abf1985a6d21a8e1adf288627` is included in the candidate artifact published by `6bce77b4d0b92a3bd59f3097107d657a00c298da`. The Supabase Dashboard was verified on `LEGAL CASE STAGING` (`rtnhwidbopocjpaxtnrb`): this exact URL is in Redirect URLs; Site URL remains unchanged. PRODUCTION was not modified. LEGAL CASE v1 validation run 708 and LEGAL ADMIN safety run 763 both succeeded. GitHub Pages `/build-info.json` reports `6bce77b4d0b92a3bd59f3097107d657a00c298da`, `/candidate/preview-build.json` reports source `b67802afca9f838abf1985a6d21a8e1adf288627`, and `/candidate/account/` returns HTTP 200. Candidate checks pass 81/81 tests, TypeScript, and static-export verification (194 HTML pages, 4,771 same-origin references, 702 offline assets). This verifies deployment and allowlist configuration only: a real confirmation email, registration, login, recovery, MFA, cloud round-trip, and cross-account RLS behavior remain unverified. No account or learner record was created or accessed.
+
 ## Current live root verification — 8 December 2026
 
 The root legacy site is deployed at `fa00593ea7d8cdf8d83046fdc7625854f1080fb5`. The GitHub Pages build metadata reports the same revision; the homepage and shared scripts return HTTP 200 and load `visual.js?v=design-system-17`, `design-controls.js?v=6`, and service-worker shell v181. The current shared settings code has no accent chooser, fullscreen action, or site-update card. LEGAL CASE run 705, LEGAL ADMIN run 760, and Pages deployment run 708 succeeded. The root regression suite passes **514/514** tests.
