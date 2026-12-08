@@ -13,10 +13,10 @@ test('shared settings do not expose or invoke full-screen mode', () => {
   assert.doesNotMatch(script, /fullscreen|полноэкранный режим|толық экран режимі/i);
   assert.doesNotMatch(styles, /\.lc-fullscreen-/);
   assert.doesNotMatch(casePage, /cleanFull|requestFullscreen|exitFullscreen|Toggle full screen/i);
-  assert.match(worker, /visual\.js\?v=design-system-13/);
+  assert.match(worker, /visual\.js\?v=design-system-14/);
   assert.match(worker, /design-controls\.js\?v=3/);
-  assert.match(worker, /visual\.css\?v=global-redesign-12/);
-  assert.match(worker, /legal-case-learning-shell-v175/);
+  assert.match(worker, /visual\.css\?v=global-redesign-13/);
+  assert.match(worker, /legal-case-learning-shell-v177/);
 });
 
 test('all shared public settings assets use the current cache versions', () => {
@@ -29,8 +29,8 @@ test('all shared public settings assets use the current cache versions', () => {
   ];
   for (const page of pages) {
     const html = read(page);
-    if (html.includes('visual.css?v=global-redesign-12')) assert.match(html, /visual\.css\?v=global-redesign-12/, page);
-    if (html.includes('visual.js')) assert.match(html, /visual\.js\?v=design-system-13/, page);
+    if (html.includes('visual.css?v=global-redesign-13')) assert.match(html, /visual\.css\?v=global-redesign-13/, page);
+    if (html.includes('visual.js')) assert.match(html, /visual\.js\?v=design-system-14/, page);
     if (html.includes('design-controls.js')) assert.match(html, /design-controls\.js\?v=3/, page);
   }
 });

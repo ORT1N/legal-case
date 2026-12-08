@@ -43,6 +43,7 @@ const allCases=(Array.isArray(INITIAL_CASES)?INITIAL_CASES:[]).filter(c=>c.statu
  let category='all',lessonIndex=0,lessonAnswered=false,exam=[],answers=[],examIndex=0,lastExamResult=null,deadline=0,examStartedAt=0,examCategory='all',timer=null,pass=70;const requestedCategory=new URLSearchParams(location.search).get('category');if(typeof requestedCategory==='string'&&LEGAL_CATEGORIES.some(item=>item.id===requestedCategory))category=requestedCategory;const activeExamKey=`${key}:active_exam_v1`;
 function t(k){return copy[lang][k]||copy.kk[k]||k}
 function notifyAcademyPage(eventName){window.dispatchEvent(new Event(eventName))}
+function setUiLabel(el,value){const icon=el.querySelector('svg.lc-nav-icon');if(icon)el.replaceChildren(icon,document.createTextNode(value));else el.textContent=value}
 function caseField(obj,item=null,field=''){if(item&&field&&typeof window.localizeLegalCaseField==='function')return window.localizeLegalCaseField(item,field,lang);if(Array.isArray(obj))return obj;if(!obj)return '';return obj[lang]||obj.ru||obj.kk||''}
 function catName(c){return lang==='en'?(enCategories[c.id]||c.en||c.ru||c.kk):c[lang]||c.ru||c.kk}
 function categoryData(id){return LEGAL_CATEGORIES.find(x=>x.id===id)||{id:'all',kk:t('all'),ru:t('all'),en:t('all')}}
@@ -52,7 +53,7 @@ function save(){try{localStorage.setItem(key,JSON.stringify(progress));$('saveSt
 function setText(id,value){const el=$(id);if(el)el.textContent=value}
 function renderLabels(){
  document.documentElement.lang=lang;document.title=t('pageTitle');document.querySelector('.academy-languages').setAttribute('aria-label',t('language'));$('courseProgress').setAttribute('aria-label',t('courseProgressLabel'));
- document.querySelectorAll('[data-ui]').forEach(el=>el.textContent=t(el.dataset.ui));
+ document.querySelectorAll('[data-ui]').forEach(el=>setUiLabel(el,t(el.dataset.ui)));
  setText('academyTitle',t('title'));setText('academySubtitle',t('subtitle'));setText('notice',t('notice'));$('englishNotice').hidden=lang!=='en';setText('englishNotice',t('englishNotice'));
  setText('courseCatalogTitle',t('catalog'));setText('courseCatalogSub',t('catalogSub'));setText('libraryTitle',t('libraryTitle'));setText('searchLabel',t('search'));$('query').placeholder=t('searchPlaceholder');
   setText('examTitle',t('exam'));setText('categoryLabel',t('category'));setText('passLabel',t('pass'));setText('start',t('start'));setText('dailyKicker',t('daily'));setText('continueCourse',t('continue'));setText('examHistoryTitle',t('examHistory'));setText('examHistoryNote',t('examHistoryNote'));setText('academyExamSyncNote',t('examSyncNote'));setText('academyExamSyncSave',t('examSyncSave'));setText('academyExamSyncRestore',t('examSyncRestore'));setText('academyExamSyncDelete',t('examSyncDelete'));setText('academyAnswerSyncNote',t('academyAnswerSyncNote'));setText('academyAnswerSyncSave',t('academyAnswerSyncSave'));setText('academyAnswerSyncRestore',t('academyAnswerSyncRestore'));if($('saveStatus').textContent)setText('saveStatus',t('saved'));

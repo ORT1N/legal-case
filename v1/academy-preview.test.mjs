@@ -31,7 +31,7 @@ test('academy explains local-by-default practice history and account sync in all
 test('academy uses verified English case translations when a published case has them', () => {
   const html = read('academy-preview.html');
   const script = read('academy-preview-v1.5.3.mjs');
-  assert.ok(html.indexOf('case-translations.en.js?v=25') < html.indexOf('academy-preview-v1.5.3.mjs?v=v1.5.3'));
+  assert.ok(html.indexOf('case-translations.en.js?v=25') < html.indexOf('academy-preview-v1.5.3.mjs?v=v1.5.4'));
   assert.match(script, /function caseField\(obj,item=null,field=''/);
   assert.match(script, /caseField\(current\.title,current,'title'\)/);
   assert.match(script, /caseField\(current\.desc,current,'desc'\)/);
@@ -58,7 +58,7 @@ test('academy lesson guide covers five reasoning steps in Kazakh, Russian, and E
   const moduleSource = read('academy-lesson-guide.mjs');
   assert.match(html, /<details id="lessonGuide"[\s\S]*?<summary id="lessonGuideTitle"><\/summary>[\s\S]*?<ol id="lessonGuideSteps"><\/ol>[\s\S]*?<a id="lessonGuideSources" href="legal-index\.html"><\/a>[\s\S]*?<\/details>/);
   assert.match(html, /academy-preview-v1\.1\.15\.css\?v=v1\.1\.15/);
-  assert.match(html, /academy-preview-v1\.5\.3\.mjs\?v=v1\.5\.3/);
+  assert.match(html, /academy-preview-v1\.5\.3\.mjs\?v=v1\.5\.4/);
   assert.match(worker, /academy-lesson-guide\.mjs/);
   assert.match(script, /renderLessonGuide\(document,lang\)/);
   assert.doesNotMatch(moduleSource, /localStorage|sessionStorage|fetch\(/);

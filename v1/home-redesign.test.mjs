@@ -50,7 +50,7 @@ test('settings use one gold accent across languages and retain theme/admin contr
   assert.match(designControls, /body\.dataset\.lcAccent = 'gold'/);
   assert.doesNotMatch(designScript, /lc-design-tools|Accent color|label\.htmlFor=select\.id/);
   assert.doesNotMatch(designControls, /Accent color|Цвет акцента|Изумрудный|accent-picker/i);
-  assert.match(designScript, /language === 'en' \? 'Toggle theme'/);
+  assert.match(designScript, /lang==='en'\?'Toggle theme'/);
   assert.match(designScript, /panel\.append\(title\)/);
   assert.match(designScript, /panel\.append\(adminEntry\)/);
   assert.match(designScript, /settings\.append\(settingsButton,panel\)/);

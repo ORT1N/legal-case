@@ -4,19 +4,18 @@ import test from 'node:test';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
-test('settings stay compact and do not fetch or render release notices', () => {
+test('settings stay compact and do not fetch or render public notices', () => {
   const visual = read('visual.js');
   const css = read('visual.css');
   const worker = read('sw.js');
 
-  assert.doesNotMatch(visual, /lc-site-notice|Открыть историю обновлений|View update history/i);
-  assert.match(visual, /lc-public-notifications/);
-  assert.match(css, /\.lc-public-notification-list/);
+  assert.doesNotMatch(visual, /lc-site-notice|lc-public-notifications|site_notifications|Открыть историю обновлений|View update history/i);
+  assert.doesNotMatch(css, /\.lc-public-notification-list/);
   assert.match(visual, /lc-settings-admin-entry/);
   assert.match(visual, /site-theme-toggle/);
-  assert.match(worker, /visual\.js\?v=design-system-13/);
-  assert.match(worker, /visual\.css\?v=global-redesign-12/);
-  assert.match(worker, /legal-case-learning-shell-v175/);
+  assert.match(worker, /visual\.js\?v=design-system-14/);
+  assert.match(worker, /visual\.css\?v=global-redesign-13/);
+  assert.match(worker, /legal-case-learning-shell-v177/);
 });
 
 test('the standalone update history remains available in KZ/RU/EN', () => {
