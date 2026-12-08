@@ -1,5 +1,9 @@
 ## Current verified release and remaining delivery limits — 8 December 2026
 
+### `v1-next` module-format warning cleanup — candidate only (8 December 2026)
+
+Commit `726b62445d6ff2ded743a88f9a13e4ca0be3ad49` declares the isolated `v1-next` package as ES modules, removing Node's module-format warnings when its TypeScript modules are imported by the native test runner. Verification: root suite **480/480**; candidate suite **55/55**; TypeScript check passed; Next.js static build generated **166 pages**; static-export verifier confirmed **10 required files** and GitHub Pages base-path references; `git diff --check` passed. GitHub Actions LEGAL CASE v1 validation run **603** and LEGAL ADMIN safety checks run **658** succeeded. This candidate-only configuration change does not activate `v1-next` or change the current public app, accounts, learner data, or Supabase.
+
 ### Account UID and current published baseline — live (8 December 2026)
 
 Commit `f19308d06ec849eb5708a1464e0b1c21d5a10449` is published on `main` and GitHub Pages. The authenticated cloud-account page now shows the signed-in non-anonymous user's own UUID, provides a copy action, and localizes the panel in Kazakh, Russian, and English. The UUID is not sent to another endpoint or persisted by this feature. The complete local suite passed **476/476**; LEGAL CASE validation, LEGAL ADMIN safety checks, and Pages deployment all succeeded for this exact commit. Cache-busted live requests returned HTTP 200 for the account page, script, and stylesheet; `build-info.json` reports the same full revision.
