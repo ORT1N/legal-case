@@ -2,7 +2,6 @@ import './globals.css';
 import type {ReactNode} from 'react';
 import Pwa from './pwa';
 import {LocaleProvider} from './locale';
-import {ThemeProvider} from './theme';
 import SharedNavigation from './shared-navigation';
 import {SITE_BASE_PATH, sitePath} from '../lib/site-path';
 
@@ -13,7 +12,7 @@ export const metadata = {
 };
 
 export default function Layout({children}: {children: ReactNode}) {
-  return <html lang="kk"><body>
-    <LocaleProvider><ThemeProvider><Pwa/><SharedNavigation/>{children}</ThemeProvider></LocaleProvider>
+  return <html lang="kk" data-theme="dark"><body>
+    <LocaleProvider><Pwa/><SharedNavigation/>{children}</LocaleProvider>
   </body></html>;
 }

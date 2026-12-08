@@ -5,7 +5,6 @@ import DailyCase, {type DailyCaseEntry} from './daily-case';
 import HomeFaq from './home-faq';
 import {messages} from './messages';
 import {LanguageSelect, useLocale} from './locale';
-import {ThemeSelect} from './theme';
 import {SITE_BASE_PATH} from '../lib/site-path';
 
 const isPreview = SITE_BASE_PATH.endsWith('/candidate');
@@ -129,7 +128,7 @@ export default function Home({caseTitles}: {caseTitles: readonly DailyCaseEntry[
     <header className="site-header">
       <Link className="brand" href="#home" aria-label="LEGAL CASE">LEGAL CASE</Link>
       {nav(false)}
-      <div className="controls"><Link className="header-account" href="/account">{home.login}</Link><LanguageSelect/><ThemeSelect/></div>
+      <div className="controls"><Link className="header-account" href="/account">{home.login}</Link><LanguageSelect/></div>
     </header>
     {isPreview && <aside className="preview-banner" role="status">{home.preview}</aside>}
     {nav(true)}
