@@ -78,6 +78,52 @@ test('shared text, accent, button, and focus token pairs meet WCAG contrast thre
   }
 });
 
+test('contrast remains accessible across every accent in dark, light, and high-contrast themes', () => {
+  const css = read('global-design.css');
+  const palettes = [
+    {
+      name: 'dark', surfaces: ['#0B1528', '#10213E'], primary: '#FFFFFF', muted: '#C2CBD8',
+      accents: ['#D4AF37', '#68D5A8', '#93C5FD'], actions: [['#091326', '#D4AF37'], ['#062619', '#37AE80'], ['#FFFFFF', '#245A9C']],
+      focus: ['#F1CE69', '#A1F0D0', '#BFDBFE']
+    },
+    {
+      name: 'dark high contrast', surfaces: ['#000000', '#080808'], primary: '#FFFFFF', muted: '#F2F2F2',
+      accents: ['#D4AF37', '#68D5A8', '#93C5FD'], actions: [['#091326', '#D4AF37'], ['#062619', '#37AE80'], ['#FFFFFF', '#245A9C']],
+      focus: ['#F1CE69', '#A1F0D0', '#BFDBFE']
+    },
+    {
+      name: 'light', surfaces: ['#F8F5ED', '#FFFFFF'], primary: '#17243B', muted: '#4F5C70',
+      accents: ['#805F0D', '#176747', '#1D4ED8'], actions: [['#091326', '#D4AF37'], ['#FFFFFF', '#287C5B'], ['#FFFFFF', '#245A9C']],
+      focus: ['#23486F', '#176747', '#1D4ED8']
+    },
+    {
+      name: 'light high contrast', surfaces: ['#FFFFFF', '#F2F2F2'], primary: '#000000', muted: '#171717',
+      accents: ['#4B3900', '#4B3900', '#4B3900'], actions: [['#000000', '#FFDF00'], ['#000000', '#FFDF00'], ['#000000', '#FFDF00']],
+      focus: ['#000000', '#000000', '#000000']
+    }
+  ];
+
+  for (const palette of palettes) {
+    for (const surface of palette.surfaces) {
+      for (const [role, foreground] of [['primary', palette.primary], ['muted', palette.muted], ...palette.accents.map((value, index) => [`accent ${index + 1}`, value])]) {
+        assert.ok(css.includes(foreground), `${palette.name} ${role} token ${foreground} must exist`);
+        const ratio = contrastRatio(foreground, surface);
+        assert.ok(ratio >= 4.5, `${palette.name} ${role} on ${surface}: ${ratio.toFixed(2)} must be at least 4.5:1`);
+      }
+      for (const [index, [foreground, background]] of palette.actions.entries()) {
+        assert.ok(css.includes(foreground) && css.includes(background), `${palette.name} action ${index + 1} tokens must exist`);
+        const ratio = contrastRatio(foreground, background);
+        assert.ok(ratio >= 4.5, `${palette.name} action ${index + 1}: ${ratio.toFixed(2)} must be at least 4.5:1`);
+      }
+      for (const [index, foreground] of palette.focus.entries()) {
+        assert.ok(css.includes(foreground), `${palette.name} focus ${index + 1} token ${foreground} must exist`);
+        const ratio = contrastRatio(foreground, surface);
+        assert.ok(ratio >= 3, `${palette.name} focus ${index + 1} on ${surface}: ${ratio.toFixed(2)} must be at least 3:1`);
+      }
+    }
+  }
+});
+
 test('design preferences include system theme, readable type, contrast and motion controls', () => {
   const controls = read('design-controls.js');
   const css = read('global-design.css');
