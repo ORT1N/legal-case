@@ -1,5 +1,9 @@
 ## Current verified release and remaining delivery limits — 8 December 2026
 
+### Mobile language controls — live verified 8 December 2026
+
+Commit `3b3fab6a398979b3a5e41b96304efb5d211d7a99` improves the shared mobile header at widths up to 420 px: account/menu/settings controls wrap cleanly and each KZ/RU/EN language option has a 44 × 44 px minimum touch target. Local browser checks at 320 and 390 px found no horizontal overflow; the language options and settings control measured 44 × 44 px. The full local suite passed **491/491**. GitHub Actions `LEGAL CASE v1 validation` and `LEGAL ADMIN safety checks` both succeeded. GitHub Pages `build-info.json` reports this exact SHA; the live homepage, stylesheet and service worker return HTTP 200, and the published stylesheet and shell expose the expected release markers. The live homepage also confirms that the accent chooser, fullscreen action, and homepage updates card/history link remain absent. No account, learner progress, local data, or Supabase state changed. This is an emulated viewport check, not a physical-device accessibility assessment.
+
 ### Упрощение настроек и главной — live, commit `a618066a6370a2390dedde6f8090ed65971a8da7`
 
 В дополнение к ранее опубликованному удалению выбора акцента, полноэкранного режима и карточки выпуска из шестерёнки удалена отдельная карточка обновлений с главной KZ/RU и EN. Она исключена из интерфейса персональной настройки главной, но идентификатор `updates` сохранён во внутренней модели раскладки, чтобы не менять принятую схему и сохранённую 24-блочную конфигурацию Supabase. Страница истории остаётся самостоятельным маршрутом; ни строки уведомлений, ни пользовательские данные не изменялись. Обновлён PWA shell до v170 и ресурс `ed-home.css` до `home-25-redesign-1`.
