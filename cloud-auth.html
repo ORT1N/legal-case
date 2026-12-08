@@ -7,14 +7,14 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>Бұлттық аккаунт · LEGAL CASE</title>
   <link rel="stylesheet" href="style.css?v=v1-design-2">
-  <link rel="stylesheet" href="cloud-auth.css?v=5.3.8">
+  <link rel="stylesheet" href="cloud-auth.css?v=5.3.9">
   <link rel="stylesheet" href="visual.css?v=global-redesign-10">
   <link rel="stylesheet" href="typography-fonts.css?v=local-fonts-1" />
   <link rel="stylesheet" href="global-design.css?v=phase12">
   <script defer src="vendor/supabase-js-2.120.0.js"></script>
   <script defer src="cloud-config.js?v=production-1"></script>
   <script defer src="case-progress-sync.js?v=1"></script>
-  <script defer src="cloud-auth.js?v=production-11"></script>
+  <script defer src="cloud-auth.js?v=production-12"></script>
   <script type="module" src="local-learning-export.mjs?v=1"></script>
   <script type="module" src="local-learning-import.mjs?v=3"></script>
   <script src="legal-icons.js?v=icons-1"></script>
@@ -45,6 +45,8 @@
       <h1 id="heading" data-text="title">Бұлттық аккаунт</h1>
       <p class="cloud-intro" data-text="intro">Войдите по электронной почте. Ответы хранятся в этом браузере и попадут в облако только по вашему выбору.</p>
       <a class="cloud-admin-link" href="admin.html" data-text="adminPanel">Әкімші панеліне кіру</a>
+      <details class="cloud-disclosure">
+      <summary data-text="localToolsTitle">Құрылғыдағы деректерді басқару</summary>
       <section id="localDataExport" class="account-data-export" aria-labelledby="localDataExportTitle">
         <h2 id="localDataExportTitle" data-local-export-title>Жергілікті оқу деректерін жүктеу</h2>
         <p data-local-export-intro>Таңдалған браузер профилінің жауаптары, таңдаулылары, кейс жазбалары және Академия прогресі JSON файлына көшіріледі. ИИН, аты-жөні, байланыс деректері, құпиясөздер, сертификаттар және басқа профильдердің деректері кірмейді. Деректер серверге жіберілмейді. Файлды құпия сақтаңыз.</p>
@@ -67,6 +69,7 @@
         <button id="importLocalData" type="button" class="btn btn-outline" disabled>Деректерді қонақ профиліне біріктіру</button>
         <p id="localImportStatus" role="status" aria-live="polite"></p>
       </section>
+      </details>
       <div id="guest" hidden>
         <div class="cloud-modes" role="group" id="modes">
           <button class="btn btn-outline" type="button" data-mode="login" data-text="login">Кіру</button>
@@ -114,6 +117,8 @@
           <a href="cases.html" class="btn btn-gold" data-text="trainer">Тренажерге өту</a>
           <button id="logout" type="button" class="btn btn-outline" data-text="logout">Шығу</button>
         </div>
+      <details class="cloud-disclosure cloud-account-tools">
+      <summary data-text="accountToolsTitle">Қосымша аккаунт баптаулары</summary>
         <section id="accountDeletionRequest" class="account-data-export" aria-labelledby="accountDeletionRequestTitle" hidden>
           <h2 id="accountDeletionRequestTitle" data-text="deletionRequestTitle">Аккаунтты жою туралы өтініш</h2>
           <p data-text="deletionRequestIntro">Бұл сұрау аккаунтты немесе оқу деректерін жоймайды. Ол қорғалған қолдау кезегіне аккаунт ID-ін, тақырыпты және тұрақты мәтінді жібереді. ЖСН немесе қосымша жеке мәлімет жіберілмейді. Жауапты Қолдау орталығынан көресіз.</p>
@@ -151,6 +156,7 @@
           </div>
           <p id="syncSummary" role="status" aria-live="polite"></p>
         </section>
+      </details>
       </div>
       <p id="status" role="status" aria-live="polite"></p>
       <noscript>JavaScript қосыңыз. / Включите JavaScript.</noscript>

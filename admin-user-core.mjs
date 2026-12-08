@@ -26,8 +26,14 @@ export function normalizeAccountId(value) {
   return ACCOUNT_ID_PATTERN.test(id) ? id.toLowerCase() : null;
 }
 
-export function classifyUserManagementFailure(error, data) {
-  if (data?.error === 'forbidden' || error?.context?.status === 403) return 'forbidden';
+export async function classifyUserManagementFailure(error, data) {
+  let details = data;
+  if (!details && typeof error?.context?.clone === 'function') {
+    try { details = await error.context.clone().json(); } catch { /* retain the status fallback */ }
+  }
+  if (details?.code === 'second_factor_required') return 'second-factor';
+  if (error?.context?.status === 503 || details?.error === 'access_check_unavailable') return 'unavailable';
+  if (details?.error === 'forbidden' || error?.context?.status === 403) return 'forbidden';
   if (error?.context?.status === 401) return 'session';
   return 'unavailable';
 }

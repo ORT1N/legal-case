@@ -2565,6 +2565,14 @@
     }
     list.hidden = false;
   }
+  function userManagementFailureMessage(failure) {
+    if (failure === 'second-factor') {
+      if (lang === 'kk') return 'Бұл әрекет үшін екі фактор расталған әкімші сессиясына қайта кіріңіз.';
+      if (lang === 'en') return 'Sign in again and complete two-factor verification to use this tool.';
+      return 'Войдите заново и подтвердите второй фактор для работы с этим инструментом.';
+    }
+    return t('userManagementAccessDenied');
+  }
   async function loadUserManagement(event) {
     event?.preventDefault();
     const requestId = ++userManagementRequestId;
@@ -2597,9 +2605,9 @@
       }
       const { data, error } = await client.functions.invoke('user-management', { body:{ action:'lookup', accountId } });
       if (requestId !== userManagementRequestId) return;
-      const failure = classifyUserManagementFailure(error, data);
-      if (failure === 'forbidden') {
-        byId('userManagementStatus').textContent = t('userManagementAccessDenied');
+      const failure = await classifyUserManagementFailure(error, data);
+      if (failure === 'forbidden' || failure === 'second-factor') {
+        byId('userManagementStatus').textContent = userManagementFailureMessage(failure);
         return;
       }
       if (failure === 'session') {
@@ -2722,8 +2730,8 @@
         result = normalizeAdminAccountPage(createTrainingAccountPage(page));
       } else {
         const { data, error } = await client.functions.invoke('user-management', { body:{ action:'list', page } });
-        const failure = classifyUserManagementFailure(error, data);
-        if (failure === 'forbidden') {
+        const failure = await classifyUserManagementFailure(error, data);
+        if (failure === 'forbidden' || failure === 'second-factor') {
         userDirectoryAccounts = [];
         userDirectoryHasNext = false;
         userDirectoryLoaded = false;
@@ -2731,7 +2739,7 @@
         byId('userDirectoryResult').hidden = true;
         byId('userDirectorySearch').disabled = true;
         byId('userDirectoryFilter').disabled = true;
-          byId('userDirectoryStatus').textContent = t('userManagementAccessDenied');
+          byId('userDirectoryStatus').textContent = userManagementFailureMessage(failure);
           return;
         }
         if (failure === 'session') {

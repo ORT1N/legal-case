@@ -3,7 +3,7 @@
 
   const copy = {
     kk: {
-      brand: 'Құқықтық тренажер', home: '← Басты бет', title: 'Бұлттық аккаунт',
+      brand: 'Құқықтық тренажер', home: '← Басты бет', localToolsTitle: 'Құрылғыдағы деректерді басқару', accountToolsTitle: 'Қосымша аккаунт баптаулары', title: 'Бұлттық аккаунт',
       intro: 'Электрондық пошта арқылы кіріңіз. Жауаптар осы браузерде сақталады және оларды аккаунтқа тек өзіңіз көшіресіз.',
       login: 'Кіру', signup: 'Тіркелу', email: 'Электрондық пошта', password: 'Құпиясөз',
       modes: 'Аккаунтқа кіру немесе тіркелу', resend: 'Растау хатын қайта жіберу', forgotPassword: 'Құпиясөзді ұмыттыңыз ба?',
@@ -73,7 +73,7 @@
       deletionRequestBody: 'Аккаунтымды жою мүмкіндігін қарастыруыңызды сұраймын. Жауапты қорғалған қолдау бетінде күтемін.'
     },
     ru: {
-      brand: 'Правовой тренажёр', home: '← На главную', title: 'Облачный аккаунт',
+      brand: 'Правовой тренажёр', home: '← На главную', localToolsTitle: 'Данные на этом устройстве', accountToolsTitle: 'Дополнительные настройки аккаунта', title: 'Облачный аккаунт',
       intro: 'Войдите по электронной почте. Ответы хранятся в этом браузере и попадут в облако только по вашему выбору.',
       login: 'Войти', signup: 'Зарегистрироваться', email: 'Электронная почта', password: 'Пароль',
       modes: 'Вход или регистрация', resend: 'Отправить письмо подтверждения ещё раз', forgotPassword: 'Забыли пароль?',
@@ -143,7 +143,7 @@
       deletionRequestBody: 'Прошу рассмотреть удаление моего аккаунта. Жду ответ в защищённом разделе поддержки.'
     },
     en: {
-      brand: 'Legal learning platform', home: '← Home', title: 'Cloud account',
+      brand: 'Legal learning platform', home: '← Home', localToolsTitle: 'Data on this device', accountToolsTitle: 'Additional account settings', title: 'Cloud account',
       intro: 'Sign in with email. Answers stay in this browser until you explicitly sync them to your cloud account.',
       login: 'Sign in', signup: 'Create account', email: 'Email address', password: 'Password',
       modes: 'Sign in or create an account', resend: 'Resend confirmation email', forgotPassword: 'Forgot your password?',

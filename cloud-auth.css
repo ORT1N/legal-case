@@ -1,6 +1,14 @@
 .cloud-main { max-width: 540px; padding-top: clamp(24px, 7vh, 80px); padding-bottom: 40px; }
 .cloud-back { display: inline-block; color: var(--ink-muted); margin-bottom: 16px; }
 .cloud-card { padding: clamp(20px, 5vw, 36px); }
+.cloud-disclosure { margin: 18px 0; border: 1px solid var(--line); border-radius: var(--radius-lg, 16px); background: color-mix(in srgb, var(--surface) 72%, transparent); }
+.cloud-disclosure > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 12px 16px; color: var(--ink-muted); font-weight: 650; cursor: pointer; list-style: none; }
+.cloud-disclosure > summary::-webkit-details-marker { display: none; }
+.cloud-disclosure > summary::after { content: '＋'; color: var(--gold); font-size: 1.2em; }
+.cloud-disclosure[open] > summary::after { content: '−'; }
+.cloud-disclosure > summary:focus-visible { outline: 3px solid var(--focus-ring, var(--gold)); outline-offset: 3px; border-radius: inherit; }
+.cloud-disclosure[open] > :not(summary) { margin-right: 16px; margin-left: 16px; }
+.cloud-disclosure[open] > :last-child { margin-bottom: 16px; }
 .cloud-card h1 { margin: 0 0 8px; font-size: clamp(24px, 5vw, 32px); line-height: 1.2; }
 .cloud-card h2 { margin: 1.2em 0 .25em; font-size: 18px; }
 .cloud-card .cloud-intro { margin-bottom: 24px; }

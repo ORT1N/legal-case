@@ -13,15 +13,18 @@ export default {
     if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
     const claims = context.userClaims as { sub?: unknown; aal?: unknown } | undefined;
     const requesterId = typeof claims?.sub === "string" ? claims.sub.toLowerCase() : "";
-    if (!UUID.test(requesterId) || claims?.aal !== "aal2") return json({ error: "forbidden" }, 403);
+    if (!UUID.test(requesterId)) return json({ error: "forbidden" }, 403);
+    if (claims?.aal !== "aal2") return json({ error: "forbidden", code: "second_factor_required" }, 403);
 
     const { data: modules, error: moduleError } = await context.supabase.rpc("lc_my_admin_modules");
-    if (moduleError || !Array.isArray(modules) || !modules.some((module: { slug?: unknown }) => module.slug === "user-management")) {
+    if (moduleError) return json({ error: "access_check_unavailable" }, 503);
+    if (!Array.isArray(modules) || !modules.some((module: { slug?: unknown }) => module.slug === "user-management")) {
       return json({ error: "forbidden" }, 403);
     }
 
     const { data: grants, error: grantError } = await context.supabase.rpc("lc_role_access_grants");
-    if (grantError || !Array.isArray(grants) || !grants.some((grant: { target_account_id?: unknown; role_name?: unknown; module_slug?: unknown; is_active?: unknown }) =>
+    if (grantError) return json({ error: "access_check_unavailable" }, 503);
+    if (!Array.isArray(grants) || !grants.some((grant: { target_account_id?: unknown; role_name?: unknown; module_slug?: unknown; is_active?: unknown }) =>
       typeof grant.target_account_id === "string"
       && grant.target_account_id.toLowerCase() === requesterId
       && grant.role_name === "owner"

@@ -40,8 +40,8 @@ test('copying the account UID uses the current signed-in ID and never sends or s
   assert.match(handler, /accountUidCopyFailed/);
   assert.doesNotMatch(handler, /fetch\(|localStorage|sessionStorage|sendBeacon/i);
   assert.match(app, /accountUidNotice = ''/);
-  assert.match(html, /cloud-auth\.js\?v=production-11/);
-  assert.match(html, /cloud-auth\.css\?v=5\.3\.8/);
+  assert.match(html, /cloud-auth\.js\?v=production-12/);
+  assert.match(html, /cloud-auth\.css\?v=5\.3\.9/);
 });
 
 test('the account UID wraps safely and its copy button stays usable on phones', () => {
