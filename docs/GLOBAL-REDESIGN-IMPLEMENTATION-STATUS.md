@@ -10,6 +10,10 @@
 
 Глобальная разработка продолжается. Полная работа всех 40 административных модулей не подтверждена; полное резервирование/восстановление требует отдельного изолированного контура, а вход владельца в админку требует проверки в его активной MFA-сессии.
 
+### Изолированная проверка конкурсного гостевого пути — 8 декабря 2026
+
+На актуальном `main` (`2ffc13303fac1828df988fad05f4909e01e20774`) выполнен ручной smoke-test на локальном `127.0.0.1`, отдельном от опубликованного origin и пользовательских данных. Проверено: RU-главная → каталог с 150 кейсами и 13 страницами → решение кейса `lc-4` с правильной обратной связью и правовым основанием → Академия → ответ в первом уроке, где интерфейс показал `1 / 150` и локальное сохранение прогресса. Auth и облачная синхронизация не использовались; предупреждений и ошибок консоли не было, временный сервер остановлен. Это smoke-test гостевого happy path, а не проверка всех ошибок, регистрации, восстановления после перезагрузки или мобильного физического устройства.
+
 ### LEGAL ADMIN analytics period comparison — live (commit `527a79fe286ffcce7130e721bb940902481dafd9`, 8 December 2026)
 
 The protected analytics summary now supports adjacent current/previous 7-day and 30-day registration and learning-activity windows. Each cohort is independently suppressed below five accounts in SQL, and the browser normalizer applies the same minimum as defense in depth. The existing Edge Function still requires a signed-in user, AAL2, an active `analytics-center` module grant, and delegates aggregate retrieval through `service_role`; the RPC remains unavailable to `anon` and `authenticated` directly. Production and STAGING both record `admin_analytics_period_comparison` (their generated migration versions differ). Read-only execution checks confirmed all new fields, the five-account threshold, identifier-free output, fixed `search_path`, and unchanged function grants. No accounts, learning rows, policies, or other database objects were changed. A function-only rollback is in `docs/sql/rollback-admin-analytics-period-comparison.sql`.

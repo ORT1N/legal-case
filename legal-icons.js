@@ -50,6 +50,27 @@
     moon: 'M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z'
   });
 
+  const navigationRoutes = Object.freeze({
+    'index.html':'home', 'en.html':'home', 'goals.html':'constitutional', 'methodology.html':'roman',
+    'cases.html':'all', 'faq.html':'help', 'team.html':'team', 'project.html':'team',
+    'academy-preview.html':'academy', 'university.html':'university', 'legal-code.html':'book',
+    'arena.html':'trophy', 'campus.html':'campus', 'legal-ai-kk.html':'ai', 'legal-ai-ru.html':'ai',
+    'legal-ai-en.html':'ai', 'legal-shield.html':'shield', 'legal-index.html':'index',
+    'responsibility.html':'responsibility', 'updates.html':'calendar', 'support.html':'support',
+    'accessibility.html':'accessibility', 'cloud-auth.html':'user', 'admin.html':'settings'
+  });
+
+  function navigationIconForHref(href, baseHref = 'https://legal-case.invalid/') {
+    if (typeof href !== 'string' || !href.trim()) return null;
+    try {
+      const route = new URL(href, baseHref).pathname.split('/').pop().toLowerCase();
+      const icon = navigationRoutes[route];
+      return icon && Object.prototype.hasOwnProperty.call(paths, icon) ? icon : null;
+    } catch {
+      return null;
+    }
+  }
+
   const sizes = new Set([16, 20, 24, 32]);
 
   function createIcon(name, options = {}) {
@@ -86,6 +107,7 @@
   window.LEGAL_CASE_ICONS = Object.freeze({
     names: Object.freeze(Object.keys(paths)),
     createIcon,
+    navigationIconForHref,
     has: (name) => Object.prototype.hasOwnProperty.call(paths, name)
   });
 })();

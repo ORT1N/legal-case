@@ -67,12 +67,12 @@ test('public consumers load the original offline-ready icon library before using
   ];
   for (const file of pages) {
     const html = read(file);
-    const iconIndex = html.indexOf('legal-icons.js?v=icons-1');
-    const consumer = file === 'academy-preview.html' ? 'academy-preview-v1.5.3.mjs?v=v1.5.3' : 'visual.js?v=design-system-10';
+    const iconIndex = html.indexOf('legal-icons.js?v=icons-2');
+    const consumer = file === 'academy-preview.html' ? 'academy-preview-v1.5.3.mjs?v=v1.5.3' : 'visual.js?v=design-system-11';
     assert.ok(iconIndex >= 0, `${file} must load the icon library`);
     assert.ok(iconIndex < html.indexOf(consumer), `${file} must load icons before its consumer`);
   }
-  assert.match(read('sw.js'), /'\.\/legal-icons\.js\?v=icons-1'/);
+  assert.match(read('sw.js'), /'\.\/legal-icons\.js\?v=icons-2'/);
 });
 
 test('Kazakh/Russian and English home learning cards use named legal SVG icons', () => {
@@ -101,6 +101,6 @@ test('shared icons also power mobile navigation and public appearance controls',
   assert.doesNotMatch(visual, /settingsButton\.innerHTML=.*<svg/);
   for (const page of ['index.html', 'en.html', 'cases.html', 'academy-preview.html']) {
     const html = read(page);
-    assert.ok(html.indexOf('legal-icons.js?v=icons-1') < html.indexOf('mobile-navigation.js?v=2'), `${page} must load icons before mobile navigation`);
+    assert.ok(html.indexOf('legal-icons.js?v=icons-2') < html.indexOf('mobile-navigation.js?v=2'), `${page} must load icons before mobile navigation`);
   }
 });

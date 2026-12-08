@@ -169,7 +169,7 @@ test('LEGAL AI fallbacks share the localized navigation and appearance controls'
 
   for (const [page, language] of pages) {
     const html = read(page);
-    const visualIndex = html.indexOf('visual.js?v=design-system-10');
+    const visualIndex = html.indexOf('visual.js?v=design-system-11');
     const controlsIndex = html.indexOf('design-controls.js?v=2');
     assert.match(html, new RegExp(`<html lang="${language}">`), `${page} must declare its content language`);
     assert.match(html, /class="header-actions"/, `${page} must expose global settings controls`);

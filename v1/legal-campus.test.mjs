@@ -37,7 +37,7 @@ test('public CAMPUS route exposes an explicitly fictional, input-free decision e
   assert.doesNotMatch(html, /<form\b|<textarea\b|<input\b|type="file"/i);
   for (const language of campusLanguages) assert.ok(html.includes(`campus.html?lang=${language}`));
   assert.match(html, /pwa\.js\?v=3/);
-  assert.ok(html.indexOf('legal-icons.js?v=icons-1') < html.indexOf('mobile-navigation.js?v=2'));
+  assert.ok(html.indexOf('legal-icons.js?v=icons-2') < html.indexOf('mobile-navigation.js?v=2'));
   assert.match(read('index.html'), /href="campus\.html"/);
   assert.match(read('en.html'), /href="campus\.html"/);
 });
@@ -45,6 +45,6 @@ test('public CAMPUS route exposes an explicitly fictional, input-free decision e
 test('offline shell precaches only the public CAMPUS learning experience', () => {
   const worker = read('sw.js');
   for (const asset of ['./campus.html','./campus.css?v=campus-1','./campus.js?v=campus-1','./campus-core.mjs']) assert.ok(worker.includes(asset));
-  assert.match(worker, /legal-case-learning-shell-v166/);
+  assert.match(worker, /legal-case-learning-shell-v167/);
   assert.doesNotMatch(worker, /'\.\/admin\.html'|'\.\/cloud-auth\.html'/);
 });
