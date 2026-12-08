@@ -1,6 +1,6 @@
 'use client';
 
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {academyCategories, lessons, published, score} from '../../lib/academy.mjs';
 import type {Locale} from '../messages';
 import {LearningProgress} from '../learning-progress';
@@ -50,6 +50,16 @@ export default function Academy() {
   const [category, setCategory] = useState(academyCategories[0]?.id || '');
   const [query, setQuery] = useState('');
   const [lessonIndex, setLessonIndex] = useState(0);
+  useEffect(() => {
+    const caseId = new URLSearchParams(window.location.search).get('caseId');
+    if (!caseId) return;
+    const lesson = available.find(item => item.id === caseId);
+    if (!lesson) return;
+    const index = available.filter(item => item.category === lesson.category).findIndex(item => item.id === lesson.id);
+    if (index < 0) return;
+    setCategory(lesson.category);
+    setLessonIndex(index);
+  }, []);
   const search = query.trim().toLocaleLowerCase(locale);
   const categoryLessons = available.filter(item => item.category === category);
   const results = categoryLessons.filter(item => item.title[locale].toLocaleLowerCase(locale).includes(search)

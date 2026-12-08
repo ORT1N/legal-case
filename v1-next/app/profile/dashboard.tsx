@@ -43,11 +43,8 @@ const copy = {
 };
 
 const modules = [
-  {module: 'academy', item: 'catalog-v1', href: '/academy', title: {kk: 'Құқық академиясы', ru: 'Академия права', en: 'Law academy'}},
-  {module: 'cases', item: 'classic-demo-v1', href: '/cases', title: {kk: 'Классикалық кейс көрсетілімі', ru: 'Демонстрация классического кейса', en: 'Classic case demo'}},
   {module: 'simulator', item: 'training-card-v1', href: '/simulator', title: {kk: 'Симулятор', ru: 'Симулятор', en: 'Simulator'}},
-  {module: 'exam', item: 'practice-questions-v1', href: '/exam', title: {kk: 'Оқу емтиханы', ru: 'Учебный экзамен', en: 'Practice exam'}},
-  {module: 'study', item: 'learning-path-demo-v1', href: '/study', title: {kk: 'Оқу бағытының көрсетілімі', ru: 'Демонстрация учебного маршрута', en: 'Learning path demo'}},
+  {module: 'exam', item: 'published-case-practice-v1', href: '/exam', title: {kk: 'Оқу емтиханы', ru: 'Учебный экзамен', en: 'Practice exam'}},
 ];
 
 type Exercises = readonly {id: string; title: Record<Locale, string>; answerCount: number}[];
@@ -123,9 +120,19 @@ function ProgressList({client, userId, exercises}: {client: SupabaseClient; user
     return () => controller.abort();
   }, [client, userId, attempt]);
 
-  const available = [...modules, ...exercises.map(({id, title}) => ({
-    module: 'cases', item: id, href: '/cases/' + id, title,
-  }))];
+  const available = [
+    ...modules,
+    ...exercises.flatMap(({id, title}) => [
+      {
+        module: 'academy', item: id, href: `/academy?caseId=${encodeURIComponent(id)}`,
+        title: {kk: `Академия · ${title.kk}`, ru: `Академия · ${title.ru}`, en: `Academy · ${title.en}`},
+      },
+      {
+        module: 'cases', item: id, href: '/cases/' + id,
+        title: {kk: `Кейс · ${title.kk}`, ru: `Кейс · ${title.ru}`, en: `Case · ${title.en}`},
+      },
+    ]),
+  ];
   const saved = result.kind === 'ready'
     ? available.filter(entry => result.saved.has(entry.module + ':' + entry.item))
     : [];
@@ -147,7 +154,7 @@ function ProgressList({client, userId, exercises}: {client: SupabaseClient; user
     {result.kind === 'ready' && (saved.length ? (
       <ul className="grid learning-links">
         {saved.map(entry => <li key={entry.module + ':' + entry.item}>
-          <Link className="tile" href={{pathname: entry.href, query: {resume: "1"}}}>{entry.title[locale]}</Link>
+          <Link className="tile" href={entry.href + (entry.href.includes('?') ? '&' : '?') + 'resume=1'}>{entry.title[locale]}</Link>
         </li>)}
       </ul>
     ) : <>

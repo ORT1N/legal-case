@@ -29,3 +29,17 @@ test('profile provides an explicit validated local import/export flow with no ne
   assert.match(read('app/profile/dashboard.tsx'), /<LocalDataTransfer scope=\{localScope\}\/\>/);
   assert.match(transfer, /scope === 'guest'/);
 });
+
+test('profile saved positions match real Academy, case, simulator, and exam keys', () => {
+  const profile = read('app/profile/dashboard.tsx');
+  const academy = read('app/academy/page.tsx');
+  assert.match(profile, /module: 'exam', item: 'published-case-practice-v1'/);
+  assert.match(profile, /module: 'academy', item: id, href: `\/academy\?caseId=/);
+  assert.match(profile, /module: 'cases', item: id, href: '\/cases\/' \+ id/);
+  assert.match(profile, /module: 'simulator', item: 'training-card-v1'/);
+  assert.match(profile, /entry\.href\.includes\('\?'\).*resume=1/);
+  assert.doesNotMatch(profile, /catalog-v1|classic-demo-v1|practice-questions-v1|learning-path-demo-v1/);
+  assert.match(academy, /get\('caseId'\)/);
+  assert.match(academy, /item => item\.id === caseId/);
+  assert.match(academy, /setLessonIndex\(index\)/);
+});

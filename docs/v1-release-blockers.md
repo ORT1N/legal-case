@@ -1,5 +1,9 @@
 # v1-next alpha.25 release gate — NO GO (rechecked 8 December 2026)
 
+## Profile learning-position resume — implemented in candidate (8 December 2026)
+
+Aligned the saved-position list with the actual Academy case IDs, case-practice IDs, simulator key, and practice-exam key. Removed stale entries for demo/catalog keys and the former Study Tools demo. Profile links for Academy positions now open the matching lesson and request an explicit resume; Academy reads the validated `caseId` deep link and restores only that lesson's own bounded position. TypeScript and all **68/68** v1-next tests pass; the 167-route export and static verifier pass. Candidate remains separate from the live root site.
+
 ## Study tools case cards — implemented in candidate (8 December 2026)
 
 Replaced the `/study/` technical demonstration with real KZ/RU/EN flashcards derived from the 150 published Academy cases across all 16 categories. Learners can browse categories, reveal the keyed answer, explanation, legal reference, and official source, and open the full practice case. Removed fabricated progress percentages, spaced-repetition timing, and wrong-answer queue from this route. Review scheduling, answer-history tracking, curated resource library, and career guidance are still not implemented. Validation: v1-next suite **67/67**, TypeScript, and static preview build covering 167 routes passed. The candidate has not been promoted to the root Pages app; authenticated learning-data behavior and legal/editorial review remain release gates.
