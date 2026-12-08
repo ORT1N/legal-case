@@ -6,8 +6,7 @@ body.theme-navy{overflow-wrap:anywhere}.header-inner{min-height:64px;gap:8px;pad
 @media(max-width:380px){.brand-sub{display:none}.brand-logo{height:30px;max-width:34px}.brand-title{font-size:11px}.header-actions{gap:4px}.site-theme-toggle,.burger{width:36px;min-width:36px}.lang-btn{padding:8px 5px}.hero h1{font-size:23px}}
 
 .lc-settings summary{position:relative}
-  .lc-public-notifications{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}.lc-public-notifications h3{font-size:14px;margin:0;color:var(--ink)}.lc-public-notification-list{display:grid;gap:8px;list-style:none;margin:0;padding:0;max-height:310px;overflow:auto}.lc-public-notification-list li{display:grid;gap:6px;padding:10px;border:1px solid var(--line);border-inline-start:3px solid var(--gold);border-radius:10px;background:var(--surface-hover)}.lc-public-notification-list li[data-severity="warning"]{border-inline-start-color:#e6a23c}.lc-public-notification-list li[data-severity="critical"]{border-inline-start-color:var(--danger)}.lc-public-notification-list strong{font-size:13px;color:var(--ink)}.lc-public-notification-list p{font-size:12px;line-height:1.5;margin:0;color:var(--ink-muted);white-space:pre-wrap;overflow-wrap:anywhere}.lc-public-notification-list a{color:var(--ink);font-weight:650}
-.lc-settings summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .lc-settings summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media(max-width:380px){.lc-settings-panel{right:0;max-width:calc(100vw - 20px)}}
 
 /* Premium Legal phase 1 */
