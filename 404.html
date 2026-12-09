@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <base href="/legal-case/">
+  <link rel="stylesheet" href="site-footer.css?v=1">
+  <title>404 · LEGAL CASE</title>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:#0b1528;color:#f1f5fb;font-synthesis:none;text-rendering:optimizeLegibility}
+    *{box-sizing:border-box}
+    body{min-height:100vh;margin:0;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,#172b44 0,#0b1528 64%)}
+    .skip-link{position:absolute;top:12px;left:12px;z-index:2;padding:10px 14px;border-radius:10px;background:#d4af37;color:#0b1528;transform:translateY(-160%)}
+    .skip-link:focus{transform:translateY(0)}
+    .shell{width:min(100%,680px);padding:clamp(24px,6vw,48px);border:1px solid #344760;border-radius:24px;background:linear-gradient(145deg,#19283e,#132238 72%);box-shadow:0 24px 70px #0005}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:36px}
+    .brand{font-size:.86rem;font-weight:800;letter-spacing:.14em;color:#f1c65a}
+    .languages{display:flex;gap:4px;padding:4px;border:1px solid #344760;border-radius:999px}
+    .languages button{min-width:44px;min-height:40px;padding:7px 10px;border:0;border-radius:999px;background:transparent;color:#b7c4d7;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer}
+    .languages button[aria-pressed="true"]{background:#d9b343;color:#101827}
+    .eyebrow{margin:0 0 12px;color:#f1c65a;font-size:.82rem;font-weight:800;letter-spacing:.12em}
+    h1{max-width:14ch;margin:0;font-size:clamp(2rem,7vw,3.4rem);line-height:1.08;letter-spacing:-.035em}
+    .description{max-width:48ch;margin:18px 0 0;color:#c2cee0;font-size:clamp(1rem,2.5vw,1.12rem);line-height:1.65}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .actions a{display:inline-flex;min-height:48px;align-items:center;justify-content:center;padding:11px 18px;border:1px solid #52647a;border-radius:12px;color:#f1f5fb;text-decoration:none;font-weight:750;transition:background-color .15s,border-color .15s}
+    .actions .primary{border-color:#e2bc52;background:#e2bc52;color:#101827}
+    .actions a:hover{border-color:#f1c65a;background:#263954}
+    .actions .primary:hover{background:#f1c65a}
+    a:focus-visible,button:focus-visible{outline:3px solid #f1c65a;outline-offset:3px}
+    @media(max-width:420px){body{padding:16px}.shell{border-radius:18px}.top{align-items:flex-start;margin-bottom:30px}.actions{display:grid}.actions a{width:100%}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Негізгі мазмұнға өту</a>
+  <main id="mainContent" class="shell" tabindex="-1">
+    <div class="top">
+      <span class="brand">LEGAL CASE</span>
+      <div class="languages" role="group" aria-label="Тілді таңдау / Выбор языка / Language">
+        <button type="button" data-locale="kk" aria-pressed="true">KZ</button>
+        <button type="button" data-locale="ru" aria-pressed="false">RU</button>
+        <button type="button" data-locale="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <section aria-labelledby="notFoundTitle" aria-describedby="notFoundDescription">
+      <p class="eyebrow">404 · LEGAL CASE</p>
+      <h1 id="notFoundTitle" aria-live="polite">Бет табылмады</h1>
+      <p id="notFoundDescription" class="description">Бұл мекенжайда бет жоқ. Басты бетке оралыңыз немесе кейстер каталогын ашыңыз.</p>
+      <nav class="actions" aria-label="Бөлімдер">
+        <a class="primary" href="index.html" data-link="home">Басты бет</a>
+        <a href="cases.html" data-link="cases">Кейстер каталогы</a>
+      </nav>
+    </section>
+  </main>
+  <script>
+    (()=>{
+      const copy={
+        kk:{title:'Бет табылмады',description:'Бұл мекенжайда бет жоқ. Басты бетке оралыңыз немесе кейстер каталогын ашыңыз.',home:'Басты бет',cases:'Кейстер каталогы',sections:'Бөлімдер',skip:'Негізгі мазмұнға өту',language:'Тілді таңдау',documentTitle:'404 · LEGAL CASE'},
+        ru:{title:'Страница не найдена',description:'По этому адресу страницы нет. Вернитесь на главную или откройте каталог кейсов.',home:'Главная',cases:'Каталог кейсов',sections:'Разделы',skip:'Перейти к основному содержимому',language:'Выбор языка',documentTitle:'404 · LEGAL CASE'},
+        en:{title:'Page not found',description:'There is no page at this address. Return home or browse the case library.',home:'Home',cases:'Case library',sections:'Sections',skip:'Skip to main content',language:'Choose language',documentTitle:'404 · LEGAL CASE'}
+      };
+      const params=new URLSearchParams(location.search);
+      const browserLocale=(navigator.language||'').toLowerCase().split('-')[0];
+      const initial=params.get('lang')||(['kk','ru','en'].includes(browserLocale)?browserLocale:'kk');
+      const title=document.getElementById('notFoundTitle');
+      const description=document.getElementById('notFoundDescription');
+      const applyLocale=locale=>{
+        const lang=copy[locale]?locale:'kk';
+        const text=copy[lang];
+        document.documentElement.lang=lang;
+        document.title=text.documentTitle;
+        title.textContent=text.title;
+        description.textContent=text.description;
+        document.querySelector('[data-link="home"]').textContent=text.home;
+        document.querySelector('[data-link="cases"]').textContent=text.cases;
+        document.querySelector('nav.actions').setAttribute('aria-label',text.sections);
+        document.querySelector('.skip-link').textContent=text.skip;
+        document.querySelector('.languages').setAttribute('aria-label',text.language);
+        document.querySelectorAll('[data-locale]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.locale===lang)));
+      };
+      document.querySelectorAll('[data-locale]').forEach(button=>button.addEventListener('click',()=>applyLocale(button.dataset.locale)));
+      applyLocale(initial);
+    })();
+  </script>
+  <script defer src="site-footer.js?v=7"></script>
+</body>
+</html>

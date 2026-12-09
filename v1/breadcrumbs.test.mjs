@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const root = new URL('../', import.meta.url);
-const excludedPages = new Set(['index.html', 'en.html', 'cloud-auth.html', 'admin.html']);
+const excludedPages = new Set(['index.html', 'en.html', 'cloud-auth.html', 'admin.html', '404.html']);
 const specialAssets = { 'support.html': 'breadcrumbs-v3.js', 'arena.html': 'breadcrumbs-v4.js' };
 const pages = readdirSync(root)
   .filter((file) => file.endsWith('.html') && !excludedPages.has(file) && /<main\b/.test(read(file)))
