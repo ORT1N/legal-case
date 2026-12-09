@@ -102,6 +102,8 @@ test('training mode is localized, clearly synthetic, and uses local fixtures ins
   assert.match(app, /userDirectoryTrainingMode = false/);
   assert.match(app, /byId\('userDirectoryTraining'\)\.addEventListener\('click', toggleUserDirectoryTraining\)/);
   assert.match(html, /user-directory-training=1/);
+  const clear = app.slice(app.indexOf('function clearUserDirectory'), app.indexOf('function toggleUserDirectoryTraining'));
+  assert.match(clear, /byId\('userLookupId'\)\.value = ''/);
 });
 
 test('Edge Function projects account pages without email, phone, or metadata', () => {
