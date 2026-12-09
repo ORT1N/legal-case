@@ -35,6 +35,22 @@ test('profile provides an explicit validated local import/export flow with no ne
   assert.match(transfer, /scope === 'guest'/);
 });
 
+test('guest profile data is not read or displayed until the visitor explicitly reveals it', () => {
+  const profile = read('app/profile/dashboard.tsx');
+  const guest = profile.slice(profile.indexOf('function GuestLocalLearning'), profile.indexOf('function ProgressList'));
+  assert.match(guest, /useState\(false\)/);
+  assert.match(guest, /aria-expanded=\{open\} aria-controls="guest-local-data"/);
+  assert.match(guest, /<div id="guest-local-data" hidden=\{!open\}>\s*\{open &&/);
+  assert.match(guest, /LocalLearningSummary exercises=\{exercises\} caseOptions=\{caseOptions\} scope="guest"/);
+  assert.match(guest, /<LocalDataTransfer scope="guest"\/>/);
+  assert.doesNotMatch(guest, /readLocalLearningData|localStorage/);
+  assert.match(profile, /Көрсету тек сіздің осы сәттегі таңдауыңызбен іске қосылады/);
+  assert.match(profile, /Они будут показаны только по вашему выбору/);
+  assert.match(profile, /They are shown only when you choose to reveal them/);
+  assert.match(profile, /localScope === 'guest' && <GuestLocalLearning/);
+  assert.match(profile, /localScope && localScope !== 'guest'/);
+});
+
 test('profile saved positions match real Academy, case, simulator, and exam keys', () => {
   const profile = read('app/profile/dashboard.tsx');
   const academy = read('app/academy/page.tsx');

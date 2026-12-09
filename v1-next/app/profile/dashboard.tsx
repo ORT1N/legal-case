@@ -20,6 +20,8 @@ const copy = {
     failed: 'Оқу орындарын жүктеу мүмкін болмады.',
     learning: 'Оқуға өту',
     local: 'Осы құрылғыдағы оқу деректері', localEmpty: 'Бұл құрылғыда жауаптар, таңдаулылар немесе жазбалар әлі сақталмаған.',
+    guestLocalNotice: 'Қонақ профилінің оқу деректері осы браузерді пайдаланған басқа адамға тиесілі болуы мүмкін. Көрсету тек сіздің осы сәттегі таңдауыңызбен іске қосылады. Ортақ құрылғыда жұмысты аяқтаған соң деректерді жойыңыз. Деректерді жою аккаунтты немесе сервердегі жазбаларды өзгертпейді.',
+    showGuestLocal: 'Осы браузердегі қонақ деректерін көрсету', hideGuestLocal: 'Қонақ деректерін жасыру',
     answers: 'Жауаптар', bookmarks: 'Таңдаулылар', notes: 'Жазбалар',
     reviews: 'Қайталау карточкалары', dueReviews: (count: number) => `Қайталау уақыты келген карточка: ${count}.`,
     reviewDue: 'Қайталау керек қазір', reviewAt: (date: string) => `Қайталау: ${date}`,
@@ -33,6 +35,8 @@ const copy = {
     failed: 'Не удалось загрузить учебные позиции.',
     learning: 'Перейти к обучению',
     local: 'Учебные данные этого устройства', localEmpty: 'На этом устройстве пока нет сохранённых ответов, избранного или заметок.',
+    guestLocalNotice: 'Учебные записи гостевого профиля могут принадлежать другому человеку, который пользовался этим браузером. Они будут показаны только по вашему выбору. На общем устройстве удалите их после работы. Удаление не затрагивает аккаунт и записи на сервере.',
+    showGuestLocal: 'Показать гостевые данные этого браузера', hideGuestLocal: 'Скрыть гостевые данные',
     answers: 'Ответы', bookmarks: 'Избранное', notes: 'Заметки',
     reviews: 'Карточки для повторения', dueReviews: (count: number) => `Пора повторить карточек: ${count}.`,
     reviewDue: 'Пора повторить', reviewAt: (date: string) => `Повторить: ${date}`,
@@ -46,6 +50,8 @@ const copy = {
     failed: 'Could not load your learning positions.',
     learning: 'Go to learning',
     local: 'Learning data on this device', localEmpty: 'No answers, bookmarks, or notes are saved on this device yet.',
+    guestLocalNotice: 'Guest learning records may belong to someone else who used this browser. They are shown only when you choose to reveal them. On a shared device, delete them when you finish. Deletion does not affect an account or server records.',
+    showGuestLocal: 'Show this browser’s guest data', hideGuestLocal: 'Hide guest data',
     answers: 'Answers', bookmarks: 'Bookmarks', notes: 'Notes',
     reviews: 'Cards to review', dueReviews: (count: number) => `Cards due now: ${count}.`,
     reviewDue: 'Due now', reviewAt: (date: string) => `Review: ${date}`,
@@ -127,6 +133,24 @@ function LocalLearningSummary({exercises, caseOptions, scope}: {exercises: Exerc
         </Link></li>
       ))}</ol>
     </section>}
+  </section>;
+}
+
+function GuestLocalLearning({exercises, caseOptions}: {exercises: Exercises; caseOptions: CaseOptions}) {
+  const locale = useLocale();
+  const t = copy[locale];
+  const [open, setOpen] = useState(false);
+  return <section className="guest-local-learning" aria-label={t.local}>
+    <p>{t.guestLocalNotice}</p>
+    <button type="button" aria-expanded={open} aria-controls="guest-local-data" onClick={() => setOpen(value => !value)}>
+      {open ? t.hideGuestLocal : t.showGuestLocal}
+    </button>
+    <div id="guest-local-data" hidden={!open}>
+      {open && <>
+        <LocalLearningSummary exercises={exercises} caseOptions={caseOptions} scope="guest"/>
+        <LocalDataTransfer scope="guest"/>
+      </>}
+    </div>
   </section>;
 }
 
@@ -230,7 +254,10 @@ export default function Dashboard({exercises}: {exercises: Exercises}) {
     </>}
     {state.status !== 'ready' && <p role="status">{auth[state.status]}</p>}
     {state.status === 'unavailable' && <button type="button" onClick={reload}>{auth.retry}</button>}
-    <LocalLearningSummary exercises={exercises} caseOptions={caseOptions} scope={localScope}/>
-    {localScope && <LocalDataTransfer scope={localScope}/>}
+    {localScope === 'guest' && <GuestLocalLearning exercises={exercises} caseOptions={caseOptions}/>}
+    {localScope && localScope !== 'guest' && <>
+      <LocalLearningSummary exercises={exercises} caseOptions={caseOptions} scope={localScope}/>
+      <LocalDataTransfer scope={localScope}/>
+    </>}
   </section></main>;
 }
