@@ -2692,6 +2692,7 @@
   function clearUserDirectory() {
     userDirectoryRequestId += 1;
     userManagementRequestId += 1;
+    byId('userLookupId').value = '';
     userDirectoryPage = 1;
     userDirectoryHasNext = false;
     userDirectoryAccounts = [];
