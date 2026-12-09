@@ -1,18 +1,20 @@
 'use client';
 
 import {useEffect, useState} from 'react';
-import {academyCategories, lessons, published, score} from '../../lib/academy.mjs';
-import {recordLocalAnswerAttempt} from '../../lib/local-learning-data.mjs';
+import {academyCategories, countStartedLessons, lessons, published, score} from '../../lib/academy.mjs';
+import {readLocalLearningData, recordLocalAnswerAttempt} from '../../lib/local-learning-data.mjs';
 import {hasConfirmedEmail, useAccount} from '../account/auth-client';
 import type {Locale} from '../messages';
 import {LearningProgress} from '../learning-progress';
 import {LanguageSelect, useLocale} from '../locale';
 
 const copy = {
-  kk: {title: 'Құқық академиясы', intro: '16 құқық бағыты бойынша жарияланған оқу кейстері.', search: 'Кейстерді іздеу', all: 'Кейс-сабақтар', empty: 'Бұл іздеу бойынша сабақ табылмады.', choose: 'Жауап нұсқалары', check: 'Жауапты тексеру', right: 'Дұрыс жауап.', wrong: 'Жауап дұрыс емес.', law: 'Құқықтық негіз', source: 'Ресми дереккөзді ашу', note: 'Оқу материалы жеке заң көмегін алмастырмайды. Заңның қолданыстағы редакциясын ресми дереккөзден тексеріңіз.'},
-  ru: {title: 'Академия права', intro: 'Опубликованные учебные кейсы по 16 отраслям права.', search: 'Поиск учебных кейсов', all: 'Кейсы-уроки', empty: 'По этому запросу уроки не найдены.', choose: 'Варианты ответа', check: 'Проверить ответ', right: 'Ответ верный.', wrong: 'Ответ неверный.', law: 'Правовая основа', source: 'Открыть официальный источник', note: 'Учебный материал не заменяет индивидуальную юридическую помощь. Сверяйте действующую редакцию закона с официальным источником.'},
-  en: {title: 'Legal Academy', intro: 'Published practice cases across 16 areas of law.', search: 'Search practice cases', all: 'Case lessons', empty: 'No lessons match this search.', choose: 'Answer choices', check: 'Check answer', right: 'Correct answer.', wrong: 'That answer is incorrect.', law: 'Legal reference', source: 'Open official source', note: 'Learning material is not individual legal advice. Check the current law against an official source.'},
+  kk: {title: 'Құқық академиясы', intro: '16 құқық бағыты бойынша жарияланған оқу кейстері.', search: 'Кейстерді іздеу', all: 'Кейс-сабақтар', empty: 'Бұл іздеу бойынша сабақ табылмады.', choose: 'Жауап нұсқалары', check: 'Жауапты тексеру', right: 'Дұрыс жауап.', wrong: 'Жауап дұрыс емес.', law: 'Құқықтық негіз', source: 'Ресми дереккөзді ашу', note: 'Оқу материалы жеке заң көмегін алмастырмайды. Заңның қолданыстағы редакциясын ресми дереккөзден тексеріңіз.', started: 'Басталған сабақтар'},
+  ru: {title: 'Академия права', intro: 'Опубликованные учебные кейсы по 16 отраслям права.', search: 'Поиск учебных кейсов', all: 'Кейсы-уроки', empty: 'По этому запросу уроки не найдены.', choose: 'Варианты ответа', check: 'Проверить ответ', right: 'Ответ верный.', wrong: 'Ответ неверный.', law: 'Правовая основа', source: 'Открыть официальный источник', note: 'Учебный материал не заменяет индивидуальную юридическую помощь. Сверяйте действующую редакцию закона с официальным источником.', started: 'Начато уроков'},
+  en: {title: 'Legal Academy', intro: 'Published practice cases across 16 areas of law.', search: 'Search practice cases', all: 'Case lessons', empty: 'No lessons match this search.', choose: 'Answer choices', check: 'Check answer', right: 'Correct answer.', wrong: 'That answer is incorrect.', law: 'Legal reference', source: 'Open official source', note: 'Learning material is not individual legal advice. Check the current law against an official source.', started: 'Lessons started'},
 } satisfies Record<Locale, Record<string, string>>;
+
+const availableLessons = published(lessons);
 
 function LessonExercise({lesson, position, setPosition, locale, localScope}: {
   lesson: (typeof lessons)[number];
@@ -56,10 +58,32 @@ export default function Academy() {
     ? (state.session && hasConfirmedEmail(state.session) ? state.session.user.id : 'guest')
     : state.status === 'disabled' ? 'guest' : null;
   const t = copy[locale];
-  const available = published(lessons);
+  const available = availableLessons;
+  const [startedCount, setStartedCount] = useState(0);
   const [category, setCategory] = useState(academyCategories[0]?.id || '');
   const [query, setQuery] = useState('');
   const [lessonIndex, setLessonIndex] = useState(0);
+  useEffect(() => {
+    if (typeof window === 'undefined' || !localScope) {
+      setStartedCount(0);
+      return;
+    }
+    const refresh = () => {
+      try {
+        const data = readLocalLearningData(window.localStorage, undefined, localScope);
+        setStartedCount(countStartedLessons(data.academyAnswers, available));
+      } catch {
+        setStartedCount(0);
+      }
+    };
+    refresh();
+    window.addEventListener('storage', refresh);
+    window.addEventListener('legal-case-local-data-updated', refresh);
+    return () => {
+      window.removeEventListener('storage', refresh);
+      window.removeEventListener('legal-case-local-data-updated', refresh);
+    };
+  }, [available, localScope]);
   useEffect(() => {
     const caseId = new URLSearchParams(window.location.search).get('caseId');
     if (!caseId) return;
@@ -82,6 +106,11 @@ export default function Academy() {
     <h1>{t.title}</h1>
     <p>{t.intro}</p>
     <p role="note">{t.note}</p>
+    <section className="tile" aria-label={t.started}>
+      <p><strong>{t.started}</strong></p>
+      <p>{localScope ? startedCount : '—'} / {available.length}</p>
+      <progress max={available.length} value={localScope ? startedCount : 0} aria-label={t.started}/>
+    </section>
     <label className="case-search">{t.search}
       <input type="search" value={query} onChange={event => {setQuery(event.target.value); setLessonIndex(0);}}/>
     </label>

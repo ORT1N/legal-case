@@ -19,3 +19,4 @@ export const lessons: readonly AcademyLesson[];
 export function published(items?: readonly AcademyLesson[]): AcademyLesson[];
 export function score(key: readonly unknown[], answers: readonly unknown[]): number | null;
 export function progress(total: number, done: number): number | null;
+export function countStartedLessons(answers: Readonly<Record<string, unknown>> | null | undefined, items?: readonly AcademyLesson[]): number;

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {academyCategories, lessons, published, score, progress} from '../lib/academy.mjs';
+import {academyCategories, countStartedLessons, lessons, published, score, progress} from '../lib/academy.mjs';
 import {readFile} from 'node:fs/promises';
 
 test('the academy exposes the 150 published KZ/RU/EN case lessons in 16 translated areas', () => {
@@ -31,4 +31,18 @@ test('objective scoring and bounded progress reject malformed values', () => {
   assert.equal(progress(10, 3), 30);
   assert.equal(progress(0, 0), null);
   assert.equal(progress(2, 3), null);
+});
+
+test('Academy progress counts only valid selected answers for published lessons', () => {
+  assert.equal(countStartedLessons({[lessons[0].id]: 0, [lessons[1].id]: 99, unknown: 0, [lessons[2].id]: -1}), 1);
+  assert.equal(countStartedLessons(null), 0);
+  assert.equal(countStartedLessons({[lessons[0].id]: 0}, [{...lessons[0], status: 'draft'}]), 0);
+});
+
+test('Academy progress reads only the active profile and labels the count in all three languages', async () => {
+  const page = await readFile(new URL('../app/academy/page.tsx', import.meta.url), 'utf8');
+  assert.match(page, /readLocalLearningData\(window\.localStorage, undefined, localScope\)/);
+  assert.match(page, /legal-case-local-data-updated/);
+  assert.match(page, /setStartedCount\(countStartedLessons\(data\.academyAnswers, available\)\)/);
+  for (const label of ['Басталған сабақтар', 'Начато уроков', 'Lessons started']) assert.ok(page.includes(label));
 });

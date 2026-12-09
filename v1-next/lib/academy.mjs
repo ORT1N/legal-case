@@ -39,3 +39,12 @@ export function progress(total, done) {
     ? Math.round(100 * done / total)
     : null;
 }
+
+export function countStartedLessons(answers, items = lessons) {
+  if (!answers || typeof answers !== 'object' || Array.isArray(answers)) return 0;
+  const options = new Map(published(items).map(item => [item.id, item.choices.en.length]));
+  return Object.entries(answers).reduce((count, [id, answer]) => {
+    const maximum = options.get(id);
+    return count + (maximum && Number.isInteger(answer) && answer >= 0 && answer < maximum ? 1 : 0);
+  }, 0);
+}
