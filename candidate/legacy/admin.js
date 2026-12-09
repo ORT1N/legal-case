@@ -261,6 +261,9 @@
   Object.assign(copy.kk, { userDirectorySearchPlaceholder:'00000000-0000-0000-0000-000000000000' });
   Object.assign(copy.ru, { userDirectorySearchPlaceholder:'00000000-0000-0000-0000-000000000000' });
   Object.assign(copy.en, { userDirectorySearchPlaceholder:'00000000-0000-0000-0000-000000000000' });
+  Object.assign(copy.kk, { userManagementTrainingSearchLabel:'Оқу аккаунтының ID-і' });
+  Object.assign(copy.ru, { userManagementTrainingSearchLabel:'ID учебного аккаунта' });
+  Object.assign(copy.en, { userManagementTrainingSearchLabel:'Training account ID' });
   Object.assign(copy.kk, { userDirectoryTraining:'Оқу режимі · 100 аккаунт',userDirectoryTrainingExit:'Оқудан шығу',userDirectoryTrainingBanner:'Оқу режимі: 100 синтетикалық аккаунт тек осы бетте жасалды. Supabase Auth шақырылмайды; нақты аккаунттар оқылмайды және өзгертілмейді.',userDirectorySampleLoaded:'Оқу үлгісі жүктелді' });
   Object.assign(copy.ru, { userDirectoryTraining:'Учебный режим · 100 аккаунтов',userDirectoryTrainingExit:'Выйти из режима',userDirectoryTrainingBanner:'Учебный режим: 100 синтетических аккаунтов созданы только в этой странице. Supabase Auth не вызывается; реальные аккаунты не читаются и не изменяются.',userDirectorySampleLoaded:'Загружен учебный набор' });
   Object.assign(copy.en, { userDirectoryTraining:'Training mode · 100 accounts',userDirectoryTrainingExit:'Exit training mode',userDirectoryTrainingBanner:'Training mode: 100 synthetic accounts exist only in this page. Supabase Auth is not called; real accounts are not read or changed.',userDirectorySampleLoaded:'Training sample loaded' });
@@ -353,6 +356,12 @@
     document.querySelectorAll('[data-copy]').forEach(node => { node.textContent = t(node.dataset.copy); });
     document.querySelectorAll('[data-copy-label]').forEach(node => { node.setAttribute('aria-label', t(node.dataset.copyLabel)); });
     document.querySelectorAll('[data-copy-placeholder]').forEach(node => { node.setAttribute('placeholder', t(node.dataset.copyPlaceholder)); });
+    const userLookupLabel = byId('userLookupId').labels?.[0];
+    if (userLookupLabel) userLookupLabel.textContent = t(userDirectoryTrainingMode ? 'userManagementTrainingSearchLabel' : 'userManagementSearchLabel');
+    if (userDirectoryTrainingMode) {
+      byId('userLookupId').placeholder = 'TRAINING-ACCOUNT-0001';
+      byId('userDirectorySearch').placeholder = 'TRAINING-ACCOUNT-0001';
+    }
     byId('modulePinStatus').textContent = modulePinStatusKey ? t(modulePinStatusKey) : '';
     byId('modulePinStatus').hidden = !modulePinStatusKey;
     byId('moduleFilterStatus').textContent = moduleFilterStatusKey ? t(moduleFilterStatusKey) : '';
@@ -2587,15 +2596,17 @@
     results.replaceChildren();
     results.hidden = true;
     try {
-      const { classifyUserManagementFailure, normalizeAccountId, normalizeAdminAccount } = await import('./admin-user-core.mjs');
+      const { classifyUserManagementFailure, normalizeAccountId, normalizeTrainingAccountId, normalizeAdminAccount, normalizeTrainingAdminAccount } = await import('./admin-user-core.mjs?v=training-id-boundary-1');
       if (requestId !== userManagementRequestId) return;
-      const accountId = normalizeAccountId(byId('userLookupId').value);
+      const accountId = trainingMode
+        ? normalizeTrainingAccountId(byId('userLookupId').value)
+        : normalizeAccountId(byId('userLookupId').value);
       if (!accountId) {
         byId('userManagementStatus').textContent = t('userManagementInvalid');
         return;
       }
       if (trainingMode) {
-        const { createTrainingAccountPage, normalizeAdminAccount } = await import('./admin-user-core.mjs');
+        const { createTrainingAccountPage, normalizeTrainingAdminAccount } = await import('./admin-user-core.mjs?v=training-id-boundary-1');
         const sample = [];
         for (let page = 1; page <= 4; page += 1) sample.push(...createTrainingAccountPage(page).accounts);
         if (requestId !== userManagementRequestId) return;
@@ -2604,7 +2615,7 @@
           byId('userManagementStatus').textContent = t('userManagementNotFound');
           return;
         }
-        renderUserManagement(normalizeAdminAccount(account));
+        renderUserManagement(normalizeTrainingAdminAccount(account));
         byId('userManagementStatus').textContent = t('userDirectorySampleLoaded');
         return;
       }
@@ -2730,10 +2741,10 @@
     byId('userDirectoryPrevious').disabled = true;
     byId('userDirectoryNext').disabled = true;
     try {
-      const { classifyUserManagementFailure, normalizeAdminAccountPage, filterAdminAccounts, createTrainingAccountPage } = await import('./admin-user-core.mjs');
+      const { classifyUserManagementFailure, normalizeAdminAccountPage, normalizeTrainingAdminAccountPage, filterAdminAccounts, createTrainingAccountPage } = await import('./admin-user-core.mjs?v=training-id-boundary-1');
       let result;
       if (trainingMode) {
-        result = normalizeAdminAccountPage(createTrainingAccountPage(page));
+        result = normalizeTrainingAdminAccountPage(createTrainingAccountPage(page));
       } else {
         const { data, error } = await client.functions.invoke('user-management', { body:{ action:'list', page } });
         const failure = await classifyUserManagementFailure(error, data);
