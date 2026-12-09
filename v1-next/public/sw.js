@@ -1,4 +1,4 @@
-const CACHE = 'legal-public-alpha25';
+const CACHE = 'legal-candidate-public-alpha26';
 const scopeURL = new URL(self.registration.scope);
 const basePath = scopeURL.pathname.endsWith('/') ? scopeURL.pathname : `${scopeURL.pathname}/`;
 const offlineURL = new URL('offline.html', scopeURL);
@@ -35,12 +35,15 @@ function routeDataURL(url) {
   return dataURL.href;
 }
 
-self.addEventListener('install', event => event.waitUntil(precachePublicSite()));
+self.addEventListener('install', event => event.waitUntil(precachePublicSite().then(() => self.skipWaiting())));
 
 self.addEventListener('activate', event => event.waitUntil(
-  caches.keys().then(keys => Promise.all(
-    keys.filter(key => key.startsWith('legal-public-') && key !== CACHE).map(key => caches.delete(key)),
-  )),
+  caches.keys().then(async keys => {
+    await Promise.all(keys
+      .filter(key => key === 'legal-public-alpha25' || (key.startsWith('legal-candidate-public-') && key !== CACHE))
+      .map(key => caches.delete(key)));
+    await self.clients.claim();
+  }),
 ));
 
 self.addEventListener('fetch', event => {

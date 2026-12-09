@@ -182,7 +182,11 @@ test('offline manifest includes public exports and excludes the generated manife
 
 test('PWA caches same-origin public pages while bypassing authenticated requests', () => {
   const worker = read('public/sw.js');
+  assert.match(worker, /legal-candidate-public-alpha26/);
   assert.match(worker, /legal-public-alpha25/);
+  assert.match(worker, /self\.skipWaiting\(\)/);
+  assert.match(worker, /self\.clients\.claim\(\)/);
+  assert.match(worker, /key\.startsWith\('legal-candidate-public-'\)/);
   assert.match(worker, /precache-manifest\.json/);
   assert.match(worker, /for \(let index = 0; index < urls\.length; index \+= 24\)/);
   assert.match(worker, /request\.mode === 'navigate'/);
