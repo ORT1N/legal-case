@@ -10,6 +10,7 @@ import type {Locale} from '../messages';
 import {isVerifiedLearner} from '../../lib/learning-progress-core.mjs';
 import {readLocalLearningData, type CaseOptions} from '../../lib/local-learning-data.mjs';
 import LocalDataTransfer from './local-data-transfer';
+import AppearanceSettings from '../appearance-settings';
 
 const copy = {
   kk: {
@@ -221,6 +222,7 @@ export default function Dashboard({exercises}: {exercises: Exercises}) {
     </nav>
     <h1>{t.profile}</h1>
     <Link className="button" href="/learning">{t.learning}</Link>
+    <AppearanceSettings/>
     {session && state.status === 'ready' && <ProgressList key={session.user.id} client={state.client} userId={session.user.id} exercises={exercises}/>}
     {state.status === 'ready' && !session && <>
       <p>{t.guest}</p>
