@@ -1,4 +1,4 @@
 :HL["/legal-case/candidate/_next/static/chunks/103zs5qxt4eo0.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"community-arena","h":96,"c":"$Q2"}]]
-0:{"b":"Ztr1fbcKgmqKeBneCCon9","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"TGlQuJRbU9bmo6DpTRSLo","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
