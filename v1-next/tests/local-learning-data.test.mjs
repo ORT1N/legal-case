@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  LOCAL_LEARNING_DATA_KEY, buildLocalLearningExport, mergeLegacyLearningExport,
+  LOCAL_LEARNING_DATA_KEY, buildLocalLearningExport, clearLocalLearningData, mergeLegacyLearningExport,
   LEGACY_GUEST_ACADEMY_KEY, LEGACY_GUEST_BOOKMARKS_KEY, LEGACY_GUEST_PROGRESS_KEY,
   migrateLegacyGuestData, parseLegacyLearningExport, readLocalLearningData, readLocalPosition,
   toggleLocalBookmark, writeLocalCaseDraft, writeLocalPosition, writeLocalReview, dueLocalReviews,
@@ -23,6 +23,37 @@ function storage(initial = {}) {
 function oldExport(learning) {
   return JSON.stringify({format: 'LEGAL CASE local learning data export', schemaVersion: 1, learning});
 }
+
+test('clears only the selected local profile and removes legacy guest learning data only for guest scope', () => {
+  const store = storage({
+    [`${LOCAL_LEARNING_DATA_KEY}:account:account-a`]: '{"schemaVersion":1}',
+    [`${LOCAL_LEARNING_DATA_KEY}:account:account-b`]: '{"schemaVersion":1}',
+    [LOCAL_LEARNING_DATA_KEY]: '{"schemaVersion":1}',
+    [LEGACY_GUEST_PROGRESS_KEY]: 'legacy-progress',
+    [LEGACY_GUEST_BOOKMARKS_KEY]: 'legacy-bookmarks',
+    [LEGACY_GUEST_ACADEMY_KEY]: 'legacy-academy',
+    'site-language': 'en',
+  });
+
+  assert.equal(clearLocalLearningData(store, 'account-a'), true);
+  assert.equal(store.getItem(`${LOCAL_LEARNING_DATA_KEY}:account:account-a`), null);
+  assert.notEqual(store.getItem(`${LOCAL_LEARNING_DATA_KEY}:account:account-b`), null);
+  assert.notEqual(store.getItem(LOCAL_LEARNING_DATA_KEY), null);
+  assert.notEqual(store.getItem(LEGACY_GUEST_PROGRESS_KEY), null);
+  assert.equal(store.getItem('site-language'), 'en');
+
+  clearLocalLearningData(store, 'guest');
+  assert.equal(store.getItem(LOCAL_LEARNING_DATA_KEY), null);
+  assert.equal(store.getItem(LEGACY_GUEST_PROGRESS_KEY), null);
+  assert.equal(store.getItem(LEGACY_GUEST_BOOKMARKS_KEY), null);
+  assert.equal(store.getItem(LEGACY_GUEST_ACADEMY_KEY), null);
+  assert.notEqual(store.getItem(`${LOCAL_LEARNING_DATA_KEY}:account:account-b`), null);
+});
+
+test('refuses to clear data when the profile scope or storage cannot be verified', () => {
+  assert.throws(() => clearLocalLearningData(null, 'account-a'));
+  assert.throws(() => clearLocalLearningData(storage(), 'bad scope'));
+});
 
 test('imports only known cases and bounded answer, bookmark, note, and Academy data', () => {
   const imported = parseLegacyLearningExport(oldExport({
