@@ -16,6 +16,7 @@ const copy = {
     help: 'Көмек',
     faq: 'Жиі қойылатын сұрақтар',
     accessibility: 'Қолжетімділік',
+    privacy: 'Деректер мен құпиялық туралы',
     updates: 'Жаңарту тарихы',
     footerNav: 'Сайттың төменгі навигациясы',
     copyright: 'LEGAL CASE · Қазақстан құқығын үйрену платформасы',
@@ -32,6 +33,7 @@ const copy = {
     help: 'Помощь',
     faq: 'Частые вопросы',
     accessibility: 'Доступность',
+    privacy: 'Данные и конфиденциальность',
     updates: 'История обновлений',
     footerNav: 'Нижняя навигация сайта',
     copyright: 'LEGAL CASE · Платформа для изучения права Казахстана',
@@ -48,6 +50,7 @@ const copy = {
     help: 'Help',
     faq: 'Frequently asked questions',
     accessibility: 'Accessibility',
+    privacy: 'Privacy and data notice',
     updates: 'Update history',
     footerNav: 'Footer navigation',
     copyright: 'LEGAL CASE · A platform for learning Kazakhstan law',
@@ -83,6 +86,7 @@ export default function SiteFooter() {
           <div aria-label={t.help}>
             <h2>{t.help}</h2>
             <a href={localized('/legacy/faq.html')}>{t.faq}</a>
+            <a href={`${sitePath('/legacy/index.html')}?openPrivacy=1&lang=${locale}`}>{t.privacy}</a>
             <a href={localized('/legacy/accessibility.html')}>{t.accessibility}</a>
             <a href={localized('/legacy/updates.html')}>{t.updates}</a>
           </div>

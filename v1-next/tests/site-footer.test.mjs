@@ -11,8 +11,12 @@ test('the shared localized footer is present on every route and uses real projec
   assert.match(layout, /<SiteFooter\/>/);
   assert.doesNotMatch(home, /<footer/);
   for (const locale of ['kk', 'ru', 'en']) assert.match(footer, new RegExp(`^  ${locale}:`, 'm'));
-  for (const path of ['/cases/', '/academy/', '/legal/', '/legacy/faq.html', '/legacy/accessibility.html', '/legacy/updates.html', '/legacy/project.html', '/legacy/logo.png']) {
+  for (const path of ['/cases/', '/academy/', '/legal/', '/legacy/faq.html', '/legacy/index.html', '/legacy/accessibility.html', '/legacy/updates.html', '/legacy/project.html', '/legacy/logo.png']) {
     assert.ok(footer.includes(path), `missing footer path ${path}`);
+  }
+  assert.match(footer, /openPrivacy=1&lang=\$\{locale\}/);
+  for (const label of ['Деректер мен құпиялық туралы', 'Данные и конфиденциальность', 'Privacy and data notice']) {
+    assert.ok(footer.includes(label), `missing localized privacy label: ${label}`);
   }
   assert.ok(footer.includes("sitePath('/admin/')"));
   assert.doesNotMatch(footer, /href=["']#["']/);
