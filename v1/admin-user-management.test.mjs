@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { classifyUserManagementFailure, createTrainingAccountPage, filterAdminAccounts, normalizeAccountId, normalizeAdminAccount, normalizeAdminAccountPage, TRAINING_ACCOUNT_COUNT } from '../admin-user-core.mjs';
+import { classifyUserManagementFailure, createTrainingAccountPage, filterAdminAccounts, normalizeAccountId, normalizeAdminAccount, normalizeAdminAccountPage, normalizeTrainingAccountId, normalizeTrainingAdminAccountPage, TRAINING_ACCOUNT_COUNT } from '../admin-user-core.mjs';
 import { ACCOUNT_PAGE_SIZE, projectAdminAccountPage } from '../supabase/functions/user-management/core.mjs';
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -69,7 +69,7 @@ test('account directory filters only a loaded page by UUID and approved status f
 });
 
 test('USER MANAGEMENT training mode produces exactly 100 synthetic accounts across four local pages', () => {
-  const pages = [1, 2, 3, 4].map(page => normalizeAdminAccountPage(createTrainingAccountPage(page)));
+  const pages = [1, 2, 3, 4].map(page => normalizeTrainingAdminAccountPage(createTrainingAccountPage(page)));
   const accounts = pages.flatMap(page => page.accounts);
   assert.equal(TRAINING_ACCOUNT_COUNT, 100);
   assert.equal(accounts.length, 100);
@@ -78,6 +78,9 @@ test('USER MANAGEMENT training mode produces exactly 100 synthetic accounts acro
   assert.deepEqual(pages.map(page => page.hasNext), [true, true, true, false]);
   assert.equal(accounts.filter(account => account.emailConfirmed).length, 50);
   assert.equal(accounts.filter(account => account.restricted).length, 10);
+  assert.ok(accounts.every(account => normalizeAccountId(account.id) === null));
+  assert.ok(accounts.every(account => normalizeTrainingAccountId(account.id) === account.id));
+  assert.equal(normalizeTrainingAccountId('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'), null);
   assert.throws(() => createTrainingAccountPage(0), /Invalid training account page/);
   assert.throws(() => createTrainingAccountPage(5), /Invalid training account page/);
 });
@@ -95,12 +98,19 @@ test('training mode is localized, clearly synthetic, and uses local fixtures ins
   }
   const lookup = app.slice(app.indexOf('async function loadUserManagement'), app.indexOf('function renderUserDirectory'));
   assert.ok(lookup.indexOf('if (userDirectoryTrainingMode)') < lookup.indexOf("client.functions.invoke('user-management'"));
+  assert.match(lookup, /trainingMode\s*\?\s*normalizeTrainingAccountId/);
+  assert.match(lookup, /admin-user-core\.mjs\?v=training-id-boundary-1/);
   const directory = app.slice(app.indexOf('async function loadUserDirectory'), app.indexOf('function closeRoleCatalog'));
   assert.match(directory, /createTrainingAccountPage\(page\)/);
   assert.match(directory, /userDirectoryRequestId/);
   assert.match(directory, /if \(trainingMode\)/);
+  assert.match(directory, /normalizeTrainingAdminAccountPage\(createTrainingAccountPage\(page\)\)/);
   assert.match(app, /userDirectoryTrainingMode = false/);
   assert.match(app, /byId\('userDirectoryTraining'\)\.addEventListener\('click', toggleUserDirectoryTraining\)/);
+  const languageRenderer = app.slice(app.indexOf('function renderLanguage'), app.indexOf('function setBusy'));
+  assert.match(languageRenderer, /userManagementTrainingSearchLabel/);
+  assert.match(languageRenderer, /TRAINING-ACCOUNT-0001/);
+  assert.match(app, /userManagementTrainingSearchLabel:'ID учебного аккаунта'/);
   assert.match(html, /user-directory-training=1/);
   const clear = app.slice(app.indexOf('function clearUserDirectory'), app.indexOf('function toggleUserDirectoryTraining'));
   assert.match(clear, /byId\('userLookupId'\)\.value = ''/);
@@ -123,7 +133,7 @@ test('Edge Function projects account pages without email, phone, or metadata', (
 test('USER MANAGEMENT lookup is localized and calls only the protected Edge Function', () => {
   const html = read('admin.html');
   const app = read('admin.js');
-  assert.match(html, /admin\.js\?v=admin-academy-source-v4/);
+  assert.match(html, /admin\.js\?v=admin-academy-source-v5/);
   assert.match(html, /account-errors=3&amp;user-gate-codes=1/);
   assert.match(html, /id="userLookupForm"/);
   assert.match(html, /id="loadUserDirectory"/);

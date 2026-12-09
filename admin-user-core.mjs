@@ -1,4 +1,5 @@
 const ACCOUNT_ID_PATTERN = /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i;
+const TRAINING_ACCOUNT_ID_PATTERN = /^TRAINING-ACCOUNT-\d{4}$/i;
 const ACCOUNT_FIELDS = Object.freeze(['id', 'created_at', 'email_confirmed', 'restricted']);
 const MAX_ACCOUNT_PAGE_SIZE = 25;
 const ACCOUNT_FILTERS = new Set(['all', 'confirmed', 'unconfirmed', 'restricted', 'unrestricted']);
@@ -12,7 +13,7 @@ export function createTrainingAccountPage(page, now = Date.UTC(2026, 11, 1)) {
   const accounts = [];
   for (let index = first; index < end; index += 1) {
     accounts.push({
-      id: `00000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`,
+      id: `TRAINING-ACCOUNT-${String(index + 1).padStart(4, '0')}`,
       created_at: new Date(now - index * 86_400_000).toISOString(),
       email_confirmed: index % 2 === 0,
       restricted: index % 10 === 0
@@ -24,6 +25,11 @@ export function createTrainingAccountPage(page, now = Date.UTC(2026, 11, 1)) {
 export function normalizeAccountId(value) {
   const id = typeof value === 'string' ? value.trim() : '';
   return ACCOUNT_ID_PATTERN.test(id) ? id.toLowerCase() : null;
+}
+
+export function normalizeTrainingAccountId(value) {
+  const id = typeof value === 'string' ? value.trim() : '';
+  return TRAINING_ACCOUNT_ID_PATTERN.test(id) ? id.toUpperCase() : null;
 }
 
 export async function classifyUserManagementFailure(error, data) {
@@ -62,6 +68,29 @@ export function normalizeAdminAccountPage(record) {
     || typeof record.has_next !== 'boolean') throw new TypeError('Invalid account page');
   const accounts = record.accounts.map(normalizeAdminAccount);
   if (new Set(accounts.map(account => account.id)).size !== accounts.length) throw new TypeError('Duplicate account');
+  return { accounts, hasNext: record.has_next };
+}
+
+export function normalizeTrainingAdminAccount(record) {
+  if (!record || typeof record !== 'object' || Array.isArray(record)
+    || Object.keys(record).some(key => !ACCOUNT_FIELDS.includes(key))) {
+    throw new TypeError('Invalid training account');
+  }
+  const id = normalizeTrainingAccountId(record.id);
+  const createdAt = typeof record.created_at === 'string' ? Date.parse(record.created_at) : Number.NaN;
+  if (!id || !Number.isFinite(createdAt) || typeof record.email_confirmed !== 'boolean' || typeof record.restricted !== 'boolean') {
+    throw new TypeError('Invalid training account fields');
+  }
+  return { id, createdAt: new Date(createdAt).toISOString(), emailConfirmed: record.email_confirmed, restricted: record.restricted };
+}
+
+export function normalizeTrainingAdminAccountPage(record) {
+  if (!record || typeof record !== 'object' || Array.isArray(record)
+    || Object.keys(record).some(key => !['accounts', 'has_next'].includes(key))
+    || !Array.isArray(record.accounts) || record.accounts.length > MAX_ACCOUNT_PAGE_SIZE
+    || typeof record.has_next !== 'boolean') throw new TypeError('Invalid training account page');
+  const accounts = record.accounts.map(normalizeTrainingAdminAccount);
+  if (new Set(accounts.map(account => account.id)).size !== accounts.length) throw new TypeError('Duplicate training account');
   return { accounts, hasNext: record.has_next };
 }
 
