@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import DailyCase, {type DailyCaseEntry} from './daily-case';
+import HomeLearningPanel from './home-learning-panel';
 import HomeFaq from './home-faq';
 import {messages} from './messages';
 import {LanguageSelect, useLocale} from './locale';
@@ -146,6 +147,8 @@ export default function Home({caseTitles}: {caseTitles: readonly DailyCaseEntry[
           <article className="home-stat"><strong>3</strong><span>{home.languages}</span></article>
         </div>
       </section>
+
+      <HomeLearningPanel entries={caseTitles}/>
 
       <section id="learning" className="home-section" aria-labelledby="features-title">
         <div className="section-heading"><p className="eyebrow">01 · {home.sectionLearn}</p><h2 id="features-title">{home.featured}</h2></div>
