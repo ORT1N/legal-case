@@ -1,4 +1,4 @@
-:HL["/legal-case/candidate/_next/static/chunks/3vumc20w1aq1n.css","style"]
+:HL["/legal-case/candidate/_next/static/chunks/103zs5qxt4eo0.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"admin","h":96,"c":"$Q2"}]]
-0:{"b":"-CzdKnyKTxS2h5eCQO6e3","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"Ztr1fbcKgmqKeBneCCon9","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
