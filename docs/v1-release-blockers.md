@@ -1,6 +1,10 @@
 # v1-next alpha.25 release gate — NO GO (rechecked 9 December 2026)
 
-## Candidate local learning-data deletion — implemented, deployment pending (9 December 2026)
+## Candidate guest-profile privacy — implemented and deployed (9 December 2026)
+
+Guest learning records are no longer read or displayed automatically in the candidate profile. The visitor first sees a localized warning that records may belong to the prior user of this browser and a show/hide control. Only the explicit reveal mounts the local summary and export/delete controls; hiding unmounts those components. Account profiles remain scoped to the verified account's local key. Candidate tests pass **114/114**, TypeScript and static export pass (**195 HTML pages, 6,690 same-origin references, 710 offline assets**), and the delivered client bundle contains the disclosure and controls in KZ/RU/EN. PR #525 merged with source `6a9d5641`; Pages deployment `8f37796c` succeeded, live build metadata reports that artifact/source pair, and `/candidate/profile/` returns HTTP 200. The overall root-site cutover remains NO GO.
+
+## Candidate local learning-data deletion — implemented and deployed (9 December 2026)
 
 The profile now offers a confirmation-protected way to delete learning records from the active local browser profile. Account-scoped deletion removes only that account's local key; guest deletion also clears the three known legacy guest learning keys. Language settings, other local profiles, Supabase Auth, and server records are not touched. This is not account deletion or a cloud-data erasure request. Candidate tests pass **113/113**, TypeScript passes, and the production export verifier passes for **195 HTML pages, 6,689 same-origin references, and 709 offline assets**. Source is merged through PR #522 (`008ca9cd`). The refreshed Pages artifact from PR #523 (`de9834c4`) has a successful deployment status; live build metadata reports artifact `de9834c4` and candidate source `008ca9cd`, and the profile route returns HTTP 200 with the control visible. This does not affect the overall NO GO release gate.
 
