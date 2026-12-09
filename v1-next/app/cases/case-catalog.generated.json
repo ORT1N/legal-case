@@ -101,6 +101,14 @@
     {
       "id": "lc-1",
       "category": "labor",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice",
+        "guided-analysis",
+        "document",
+        "branching"
+      ],
+      "estimatedMinutes": 9,
       "correct": "2",
       "answers": [
         "0",
@@ -156,6 +164,13 @@
     {
       "id": "lc-2",
       "category": "labor",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice",
+        "guided-analysis",
+        "branching"
+      ],
+      "estimatedMinutes": 9,
       "correct": "0",
       "answers": [
         "0",
@@ -211,6 +226,13 @@
     {
       "id": "lc-3",
       "category": "consumer",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice",
+        "guided-analysis",
+        "branching"
+      ],
+      "estimatedMinutes": 9,
       "correct": "1",
       "answers": [
         "0",
@@ -266,6 +288,11 @@
     {
       "id": "lc-4",
       "category": "consumer",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -321,6 +348,11 @@
     {
       "id": "lc-5",
       "category": "digital",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -376,6 +408,11 @@
     {
       "id": "lc-6",
       "category": "digital",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -431,6 +468,11 @@
     {
       "id": "lc-7",
       "category": "civil",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -486,6 +528,11 @@
     {
       "id": "lc-8",
       "category": "civil",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -541,6 +588,11 @@
     {
       "id": "lc-9",
       "category": "admin",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -596,6 +648,11 @@
     {
       "id": "lc-10",
       "category": "admin",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -651,6 +708,11 @@
     {
       "id": "lc-11",
       "category": "criminal",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -706,6 +768,11 @@
     {
       "id": "lc-12",
       "category": "criminal",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -761,6 +828,11 @@
     {
       "id": "lc-13",
       "category": "constitutional",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -816,6 +888,11 @@
     {
       "id": "lc-14",
       "category": "constitutional",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -871,6 +948,11 @@
     {
       "id": "lc-15",
       "category": "roman",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -926,6 +1008,11 @@
     {
       "id": "lc-16",
       "category": "roman",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -981,6 +1068,11 @@
     {
       "id": "v5-1-1",
       "category": "labor",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -1036,6 +1128,11 @@
     {
       "id": "v5-1-2",
       "category": "labor",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -1091,6 +1188,11 @@
     {
       "id": "v5-1-3",
       "category": "labor",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -1146,6 +1248,11 @@
     {
       "id": "v5-1-4",
       "category": "labor",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -1201,6 +1308,11 @@
     {
       "id": "v5-1-5",
       "category": "labor",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -1256,6 +1368,11 @@
     {
       "id": "v5-1-6",
       "category": "labor",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -1311,6 +1428,11 @@
     {
       "id": "v5-2-1",
       "category": "labor",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -1366,6 +1488,11 @@
     {
       "id": "v5-2-2",
       "category": "labor",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -1421,6 +1548,11 @@
     {
       "id": "v5-2-3",
       "category": "labor",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -1476,6 +1608,11 @@
     {
       "id": "v5-2-4",
       "category": "labor",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -1531,6 +1668,11 @@
     {
       "id": "v5-2-5",
       "category": "labor",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -1586,6 +1728,11 @@
     {
       "id": "v5-2-6",
       "category": "labor",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -1641,6 +1788,11 @@
     {
       "id": "v5-3-1",
       "category": "civil",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -1696,6 +1848,11 @@
     {
       "id": "v5-3-2",
       "category": "civil",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -1751,6 +1908,11 @@
     {
       "id": "v5-3-3",
       "category": "civil",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -1806,6 +1968,11 @@
     {
       "id": "v5-3-4",
       "category": "civil",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -1861,6 +2028,11 @@
     {
       "id": "v5-3-5",
       "category": "civil",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -1916,6 +2088,11 @@
     {
       "id": "v5-3-6",
       "category": "civil",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -1971,6 +2148,11 @@
     {
       "id": "v5-4-1",
       "category": "civil",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -2026,6 +2208,11 @@
     {
       "id": "v5-4-2",
       "category": "civil",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -2081,6 +2268,11 @@
     {
       "id": "v5-4-3",
       "category": "civil",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -2136,6 +2328,11 @@
     {
       "id": "v5-4-4",
       "category": "civil",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -2191,6 +2388,11 @@
     {
       "id": "v5-4-5",
       "category": "civil",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -2246,6 +2448,11 @@
     {
       "id": "v5-4-6",
       "category": "civil",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -2301,6 +2508,11 @@
     {
       "id": "v5-5-1",
       "category": "consumer",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -2356,6 +2568,11 @@
     {
       "id": "v5-5-2",
       "category": "consumer",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -2411,6 +2628,11 @@
     {
       "id": "v5-5-3",
       "category": "consumer",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -2466,6 +2688,11 @@
     {
       "id": "v5-5-4",
       "category": "consumer",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -2521,6 +2748,11 @@
     {
       "id": "v5-5-5",
       "category": "consumer",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -2576,6 +2808,11 @@
     {
       "id": "v5-5-6",
       "category": "consumer",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -2631,6 +2868,11 @@
     {
       "id": "v5-6-1",
       "category": "consumer",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -2686,6 +2928,11 @@
     {
       "id": "v5-6-2",
       "category": "consumer",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -2741,6 +2988,11 @@
     {
       "id": "v5-6-3",
       "category": "consumer",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -2796,6 +3048,11 @@
     {
       "id": "v5-6-4",
       "category": "consumer",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -2851,6 +3108,11 @@
     {
       "id": "v5-6-5",
       "category": "consumer",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -2906,6 +3168,11 @@
     {
       "id": "v5-6-6",
       "category": "consumer",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -2961,6 +3228,11 @@
     {
       "id": "v5-7-1",
       "category": "digital",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -3016,6 +3288,11 @@
     {
       "id": "v5-7-2",
       "category": "digital",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -3071,6 +3348,11 @@
     {
       "id": "v5-7-3",
       "category": "digital",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -3126,6 +3408,11 @@
     {
       "id": "v5-7-4",
       "category": "digital",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -3181,6 +3468,11 @@
     {
       "id": "v5-7-5",
       "category": "digital",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -3236,6 +3528,11 @@
     {
       "id": "v5-7-6",
       "category": "digital",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -3291,6 +3588,11 @@
     {
       "id": "v5-8-1",
       "category": "digital",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -3346,6 +3648,11 @@
     {
       "id": "v5-8-2",
       "category": "digital",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -3401,6 +3708,11 @@
     {
       "id": "v5-8-3",
       "category": "digital",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -3456,6 +3768,11 @@
     {
       "id": "v5-8-4",
       "category": "digital",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -3511,6 +3828,11 @@
     {
       "id": "v5-8-5",
       "category": "digital",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -3566,6 +3888,11 @@
     {
       "id": "v5-8-6",
       "category": "digital",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -3621,6 +3948,11 @@
     {
       "id": "v5-9-1",
       "category": "admin",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -3676,6 +4008,11 @@
     {
       "id": "v5-9-2",
       "category": "admin",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -3731,6 +4068,11 @@
     {
       "id": "v5-9-3",
       "category": "admin",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -3786,6 +4128,11 @@
     {
       "id": "v5-9-4",
       "category": "admin",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -3841,6 +4188,11 @@
     {
       "id": "v5-9-5",
       "category": "admin",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -3896,6 +4248,11 @@
     {
       "id": "v5-9-6",
       "category": "admin",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -3951,6 +4308,11 @@
     {
       "id": "v5-10-1",
       "category": "criminal",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -4006,6 +4368,11 @@
     {
       "id": "v5-10-2",
       "category": "criminal",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -4061,6 +4428,11 @@
     {
       "id": "v5-10-3",
       "category": "criminal",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -4116,6 +4488,11 @@
     {
       "id": "v5-10-4",
       "category": "criminal",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -4171,6 +4548,11 @@
     {
       "id": "v5-10-5",
       "category": "criminal",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -4226,6 +4608,11 @@
     {
       "id": "v5-10-6",
       "category": "criminal",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -4281,6 +4668,11 @@
     {
       "id": "v5-11-1",
       "category": "constitutional",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -4336,6 +4728,11 @@
     {
       "id": "v5-11-2",
       "category": "constitutional",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -4391,6 +4788,11 @@
     {
       "id": "v5-11-3",
       "category": "constitutional",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -4446,6 +4848,11 @@
     {
       "id": "v5-11-4",
       "category": "constitutional",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -4501,6 +4908,11 @@
     {
       "id": "v5-11-5",
       "category": "constitutional",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -4556,6 +4968,11 @@
     {
       "id": "v5-11-6",
       "category": "constitutional",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -4611,6 +5028,11 @@
     {
       "id": "v5-12-1",
       "category": "roman",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -4666,6 +5088,11 @@
     {
       "id": "v5-12-2",
       "category": "roman",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -4721,6 +5148,11 @@
     {
       "id": "v5-12-3",
       "category": "roman",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -4776,6 +5208,11 @@
     {
       "id": "v5-12-4",
       "category": "roman",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -4831,6 +5268,11 @@
     {
       "id": "v5-12-5",
       "category": "roman",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -4886,6 +5328,11 @@
     {
       "id": "v5-12-6",
       "category": "roman",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -4941,6 +5388,11 @@
     {
       "id": "v5-13-1",
       "category": "family",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -4996,6 +5448,11 @@
     {
       "id": "v5-13-2",
       "category": "family",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -5051,6 +5508,11 @@
     {
       "id": "v5-13-3",
       "category": "family",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -5106,6 +5568,11 @@
     {
       "id": "v5-13-4",
       "category": "family",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -5161,6 +5628,11 @@
     {
       "id": "v5-13-5",
       "category": "family",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -5216,6 +5688,11 @@
     {
       "id": "v5-13-6",
       "category": "family",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -5271,6 +5748,11 @@
     {
       "id": "v5-14-1",
       "category": "land",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -5326,6 +5808,11 @@
     {
       "id": "v5-14-2",
       "category": "land",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -5381,6 +5868,11 @@
     {
       "id": "v5-14-3",
       "category": "land",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -5436,6 +5928,11 @@
     {
       "id": "v5-14-4",
       "category": "land",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -5491,6 +5988,11 @@
     {
       "id": "v5-14-5",
       "category": "land",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -5546,6 +6048,11 @@
     {
       "id": "v5-14-6",
       "category": "land",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -5601,6 +6108,11 @@
     {
       "id": "v5-15-1",
       "category": "environment",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -5656,6 +6168,11 @@
     {
       "id": "v5-15-2",
       "category": "environment",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -5711,6 +6228,11 @@
     {
       "id": "v5-15-3",
       "category": "environment",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -5766,6 +6288,11 @@
     {
       "id": "v5-15-4",
       "category": "environment",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -5821,6 +6348,11 @@
     {
       "id": "v5-15-5",
       "category": "environment",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -5876,6 +6408,11 @@
     {
       "id": "v5-15-6",
       "category": "environment",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -5931,6 +6468,11 @@
     {
       "id": "v5-16-1",
       "category": "tax",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -5986,6 +6528,11 @@
     {
       "id": "v5-16-2",
       "category": "tax",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -6041,6 +6588,11 @@
     {
       "id": "v5-16-3",
       "category": "tax",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -6096,6 +6648,11 @@
     {
       "id": "v5-16-4",
       "category": "tax",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -6151,6 +6708,11 @@
     {
       "id": "v5-16-5",
       "category": "tax",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -6206,6 +6768,11 @@
     {
       "id": "v5-16-6",
       "category": "tax",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -6261,6 +6828,11 @@
     {
       "id": "v5-17-1",
       "category": "procedure",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -6316,6 +6888,11 @@
     {
       "id": "v5-17-2",
       "category": "procedure",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -6371,6 +6948,11 @@
     {
       "id": "v5-17-3",
       "category": "procedure",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -6426,6 +7008,11 @@
     {
       "id": "v5-17-4",
       "category": "procedure",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -6481,6 +7068,11 @@
     {
       "id": "v5-17-5",
       "category": "procedure",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -6536,6 +7128,11 @@
     {
       "id": "v5-17-6",
       "category": "procedure",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -6591,6 +7188,11 @@
     {
       "id": "v5-18-1",
       "category": "international",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -6646,6 +7248,11 @@
     {
       "id": "v5-18-2",
       "category": "international",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -6701,6 +7308,11 @@
     {
       "id": "v5-18-3",
       "category": "international",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -6756,6 +7368,11 @@
     {
       "id": "v5-18-4",
       "category": "international",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -6811,6 +7428,11 @@
     {
       "id": "v5-18-5",
       "category": "international",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -6866,6 +7488,11 @@
     {
       "id": "v5-18-6",
       "category": "international",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -6921,6 +7548,11 @@
     {
       "id": "v5-19-1",
       "category": "ip",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -6976,6 +7608,11 @@
     {
       "id": "v5-19-2",
       "category": "ip",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -7031,6 +7668,11 @@
     {
       "id": "v5-19-3",
       "category": "ip",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -7086,6 +7728,11 @@
     {
       "id": "v5-19-4",
       "category": "ip",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -7141,6 +7788,11 @@
     {
       "id": "v5-19-5",
       "category": "ip",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -7196,6 +7848,11 @@
     {
       "id": "v5-19-6",
       "category": "ip",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -7251,6 +7908,11 @@
     {
       "id": "v5-20-1",
       "category": "business",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -7306,6 +7968,11 @@
     {
       "id": "v5-20-2",
       "category": "business",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -7361,6 +8028,11 @@
     {
       "id": "v5-20-3",
       "category": "business",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -7416,6 +8088,11 @@
     {
       "id": "v5-20-4",
       "category": "business",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -7471,6 +8148,11 @@
     {
       "id": "v5-20-5",
       "category": "business",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -7526,6 +8208,11 @@
     {
       "id": "v5-20-6",
       "category": "business",
+      "difficulty": "unrated",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -7581,6 +8268,11 @@
     {
       "id": "v51-user-1",
       "category": "roman",
+      "difficulty": "intermediate",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -7636,6 +8328,11 @@
     {
       "id": "v51-user-2",
       "category": "roman",
+      "difficulty": "intermediate",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -7691,6 +8388,11 @@
     {
       "id": "v51-user-3",
       "category": "roman",
+      "difficulty": "intermediate",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -7746,6 +8448,11 @@
     {
       "id": "v51-user-4",
       "category": "roman",
+      "difficulty": "intermediate",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -7801,6 +8508,11 @@
     {
       "id": "v51-user-5",
       "category": "admin",
+      "difficulty": "intermediate",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -7856,6 +8568,11 @@
     {
       "id": "v51-user-6",
       "category": "admin",
+      "difficulty": "intermediate",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -7911,6 +8628,11 @@
     {
       "id": "v51-user-7",
       "category": "admin",
+      "difficulty": "intermediate",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "2",
       "answers": [
         "0",
@@ -7966,6 +8688,11 @@
     {
       "id": "v51-user-8",
       "category": "admin",
+      "difficulty": "intermediate",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -8021,6 +8748,11 @@
     {
       "id": "v51-user-9",
       "category": "civil",
+      "difficulty": "intermediate",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -8076,6 +8808,11 @@
     {
       "id": "v51-user-10",
       "category": "civil",
+      "difficulty": "intermediate",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -8131,6 +8868,11 @@
     {
       "id": "v51-user-11",
       "category": "civil",
+      "difficulty": "intermediate",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "3",
       "answers": [
         "0",
@@ -8186,6 +8928,11 @@
     {
       "id": "v51-user-12",
       "category": "labor",
+      "difficulty": "intermediate",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",
@@ -8241,6 +8988,11 @@
     {
       "id": "v51-user-13",
       "category": "labor",
+      "difficulty": "intermediate",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "0",
       "answers": [
         "0",
@@ -8296,6 +9048,11 @@
     {
       "id": "v51-user-14",
       "category": "labor",
+      "difficulty": "intermediate",
+      "formats": [
+        "multiple-choice"
+      ],
+      "estimatedMinutes": 3,
       "correct": "1",
       "answers": [
         "0",

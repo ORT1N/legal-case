@@ -5,7 +5,10 @@ export const caseCategories = catalog.categories;
 
 export type PracticeCase = {
   category: string;
+  difficulty: 'beginner' | 'intermediate' | 'advanced' | 'unrated';
   id: string;
+  formats: readonly string[];
+  estimatedMinutes: number;
   answers: readonly string[];
   correct: string;
   sourceUrl: string | null;
@@ -19,4 +22,4 @@ export type PracticeCase = {
   }>;
 };
 
-export const cases: readonly PracticeCase[] = catalog.cases;
+export const cases = catalog.cases as readonly PracticeCase[];

@@ -12,6 +12,7 @@ export async function buildCaseCatalog() {
   const sources = [
     ['cases.js', new URL('cases.js', repositoryRoot)],
     ['case-translations.en.js', new URL('case-translations.en.js', repositoryRoot)],
+    ['case-explorer-metadata.js', new URL('case-explorer-metadata.js', repositoryRoot)],
   ];
 
   for (const [filename, url] of sources) {
@@ -22,7 +23,8 @@ export async function buildCaseCatalog() {
   const rawCases = window.INITIAL_CASES;
   const english = window.LEGAL_CASE_EN_TRANSLATIONS;
   const categories = window.LEGAL_CASE_PUBLIC_CATEGORIES;
-  if (!Array.isArray(rawCases) || !english || !Array.isArray(categories)) {
+  const explorerMetadata = window.LegalCaseExplorerMetadata;
+  if (!Array.isArray(rawCases) || !english || !Array.isArray(categories) || !explorerMetadata) {
     throw new Error('The canonical public case catalog could not be loaded.');
   }
 
@@ -36,6 +38,9 @@ export async function buildCaseCatalog() {
     }
     ids.add(item.id);
     const translated = english[item.id];
+    const difficulty = explorerMetadata.getDifficulty(item);
+    const formats = explorerMetadata.getFormats(item);
+    const estimatedMinutes = explorerMetadata.estimateMinutes(item, translated);
     const optionSets = {kk: item.options?.kk, ru: item.options?.ru, en: translated?.options};
     const sizes = Object.values(optionSets).map(options => Array.isArray(options) ? options.length : 0);
     if (sizes.some(size => size < 2) || !sizes.every(size => size === sizes[0])) {
@@ -62,6 +67,9 @@ export async function buildCaseCatalog() {
     return {
       id: item.id,
       category: item.category,
+      difficulty,
+      formats,
+      estimatedMinutes,
       correct: String(item.correct),
       answers: Array.from({length: sizes[0]}, (_, index) => String(index)),
       sourceUrl: translated.sourceUrl || null,
