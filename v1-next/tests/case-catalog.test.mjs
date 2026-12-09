@@ -52,3 +52,8 @@ test('case catalog favorites are local, profile-scoped, searchable, and localize
   assert.match(page, /legal-case-local-data-updated/);
   for (const label of ['Таңдаулыға қосу', 'В избранное', 'Add to favorites', 'favoritesOnly']) assert.ok(page.includes(label));
 });
+
+test('case catalog search and category controls fit narrow mobile columns', async () => {
+  const css = await readFile(new URL('../app/globals.css', import.meta.url), 'utf8');
+  assert.match(css, /\.case-search input,\.case-search select\{width:100%;min-width:0;/);
+});

@@ -34,7 +34,7 @@ button.primary{background:#d4af37;color:#0b1528}
 .case-answers label{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 0}
 .case-catalog{padding:0 0 24px}
 .case-search{display:grid;gap:4px;max-width:24rem;margin-bottom:16px}
-.case-search input{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--ink);background:var(--panel)}
+.case-search input,.case-search select{width:100%;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--ink);background:var(--panel)}
 .daily-case-links,.dictionary-links{display:flex;flex-wrap:wrap;gap:12px}
 .profile-appearance{max-width:28rem;margin-bottom:20px}
 .profile-appearance select{margin-top:12px}
