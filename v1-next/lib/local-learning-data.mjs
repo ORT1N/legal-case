@@ -242,6 +242,19 @@ export function readLocalLearningData(storage, caseOptions = DEFAULT_CASE_OPTION
   catch { return parseStore(null, caseOptions); }
 }
 
+export function clearLocalLearningData(storage, scope = 'guest') {
+  const key = scopedStorageKey(scope);
+  if (!storage || !key || typeof storage.removeItem !== 'function') throw new Error('Invalid local storage scope');
+  storage.removeItem(key);
+  if (scope === 'guest') {
+    storage.removeItem(LEGACY_GUEST_PROGRESS_KEY);
+    storage.removeItem(LEGACY_GUEST_BOOKMARKS_KEY);
+    storage.removeItem(LEGACY_GUEST_ACADEMY_KEY);
+  }
+  notifyLocalDataUpdate();
+  return true;
+}
+
 export function mergeLegacyLearningExport(storage, imported, caseOptions = DEFAULT_CASE_OPTIONS, scope = 'guest') {
   const key = scopedStorageKey(scope);
   if (!storage || !key || !imported || imported.schemaVersion !== 1) throw new Error('Invalid local import');

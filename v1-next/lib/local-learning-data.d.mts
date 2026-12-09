@@ -17,6 +17,7 @@ export const LEGACY_GUEST_BOOKMARKS_KEY: string;
 export const LEGACY_GUEST_ACADEMY_KEY: string;
 export function parseLegacyLearningExport(text: string, caseOptions?: CaseOptions): LocalLearningData;
 export function readLocalLearningData(storage: Pick<Storage, 'getItem' | 'setItem'> | null, caseOptions?: CaseOptions, scope?: string): LocalLearningData;
+export function clearLocalLearningData(storage: Pick<Storage, 'removeItem'>, scope?: string): true;
 export function mergeLegacyLearningExport(storage: Pick<Storage, 'getItem' | 'setItem'>, imported: LocalLearningData, caseOptions?: CaseOptions, scope?: string): {answers: number; bookmarks: number; notes: number; academyCourses: number};
 export function migrateLegacyGuestData(storage: Storage | null, caseOptions?: CaseOptions): {answers: number; bookmarks: number; notes: number; academyCourses: number};
 export function readLocalPosition(storage: Pick<Storage, 'getItem' | 'setItem'> | null, module: string, item: string, maximum: number, caseOptions?: CaseOptions, scope?: string): number;

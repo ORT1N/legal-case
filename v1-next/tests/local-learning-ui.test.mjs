@@ -24,6 +24,11 @@ test('profile provides an explicit validated local import/export flow with no ne
   assert.match(transfer, /mergeLegacyLearningExport\(window\.localStorage/);
   assert.match(transfer, /buildLocalLearningExport\(window\.localStorage/);
   assert.match(transfer, /window\.confirm\(t\.confirm\)/);
+  assert.match(transfer, /clearLocalLearningData\(window\.localStorage, scope\)/);
+  assert.match(transfer, /window\.confirm\(t\.clearConfirm\)/);
+  assert.match(transfer, /className="danger" type="button" onClick=\{clearLocalData\}/);
+  assert.match(transfer, /server data will not change|данные на сервере не изменяются|сервердегі деректер өзгермейді/i);
+  assert.match(transfer, /clear: 'Delete learning data from this device'/);
   assert.match(transfer, /accept="application\/json,\.json"/);
   assert.doesNotMatch(transfer, /fetch\(|XMLHttpRequest|sendBeacon|supabase/i);
   assert.match(read('app/profile/dashboard.tsx'), /<LocalDataTransfer scope=\{localScope\}\/\>/);
