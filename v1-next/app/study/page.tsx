@@ -6,6 +6,7 @@ import {academyCategories, lessons, published} from '../../lib/academy.mjs';
 import {dueLocalReviews, readLocalLearningData, writeLocalReview} from '../../lib/local-learning-data.mjs';
 import type {Locale} from '../messages';
 import {LanguageSelect, useLocale} from '../locale';
+import {SourceStatus} from '../source-status';
 import {hasConfirmedEmail, useAccount} from '../account/auth-client';
 
 type StudyCopy = {
@@ -154,7 +155,7 @@ export default function Study() {
           <p><strong>{t.correct}:</strong> {lesson.choices[locale][lesson.correct]}</p>
           <p><strong>{t.explanation}:</strong> {lesson.explanation[locale]}</p>
           <p><strong>{t.law}:</strong> {lesson.law[locale]}</p>
-          {lesson.sourceUrl && <p><a href={lesson.sourceUrl} target="_blank" rel="noopener noreferrer">{t.source} ↗</a></p>}
+          <p><SourceStatus locale={locale} url={lesson.sourceUrl}/></p>
         </div>}
         <div className="actions">
           <button type="button" onClick={() => setRevealed(value => !value)}>{revealed ? t.hide : t.reveal}</button>

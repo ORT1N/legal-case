@@ -6,6 +6,7 @@ import {lessons, published, score} from '../../lib/academy.mjs';
 import {selectPracticeQuestions} from '../../lib/exam.mjs';
 import {LearningProgress} from '../learning-progress';
 import {LanguageSelect, useLocale} from '../locale';
+import {SourceStatus} from '../source-status';
 import type {Locale} from '../messages';
 
 const copy = {
@@ -57,7 +58,7 @@ function PracticeExam({index, goTo, locale}: {
         <p>{t.correct}: {item.choices[locale][item.correct]}</p>
         <p><strong>{t.explanation}:</strong> {item.explanation[locale]}</p>
         <p><strong>{t.law}:</strong> {item.law[locale]}</p>
-        {item.sourceUrl && <p><a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{t.source}</a></p>}
+        <p><SourceStatus locale={locale} url={item.sourceUrl}/></p>
       </li>)}</ol>
       <button type="button" onClick={() => start(true)}>{t.restart}</button>
     </> : <>

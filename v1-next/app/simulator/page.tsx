@@ -5,6 +5,7 @@ import {useEffect, useState} from 'react';
 import {academyCategories, lessons, published, score} from '../../lib/academy.mjs';
 import {LearningProgress} from '../learning-progress';
 import {LanguageSelect, useLocale} from '../locale';
+import {SourceStatus} from '../source-status';
 import type {Locale} from '../messages';
 
 const copy = {
@@ -62,7 +63,7 @@ function CaseExercise({lesson, locale}: {lesson: (typeof available)[number]; loc
           <p><strong>{t.yourChoice}:</strong> {lesson.choices[locale][position - 1]}</p>
           <p><strong>{t.correct}:</strong> {lesson.choices[locale][lesson.correct]}</p>
           <p><strong>{t.law}:</strong> {lesson.law[locale]}</p>
-          {lesson.sourceUrl && <p><a href={lesson.sourceUrl} target="_blank" rel="noopener noreferrer">{t.source} ↗</a></p>}
+          <p><SourceStatus locale={locale} url={lesson.sourceUrl}/></p>
         </>}
         <p><Link className="button" href={'/cases/' + lesson.id}>{t.openCase}</Link></p>
       </article>;

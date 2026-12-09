@@ -4,6 +4,7 @@ import Link from 'next/link';
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {hasConfirmedEmail, useAccount} from '../account/auth-client';
 import {LanguageSelect, useLocale} from '../locale';
+import {SourceStatus} from '../source-status';
 import {caseCategories, cases} from './case-catalog';
 import {caseCatalogHasFilters, filterPracticeCases, getCaseExplorerState, paginateCases} from '../../lib/case-explorer.mjs';
 import {readLocalLearningData, toggleLocalBookmark} from '../../lib/local-learning-data.mjs';
@@ -191,7 +192,7 @@ export default function Cases() {
             <Link className="case-explorer-title" href={'/cases/' + item.id}>{item.copy[locale].title}</Link>
             <p>{item.copy[locale].scenario}</p>
             <div className="case-explorer-metadata"><span>{labels.difficulty(item.difficulty)}</span><span>{labels.format(item.formats)}</span><span>{t.approx.replace('{minutes}', String(item.estimatedMinutes))}</span></div>
-            <p className="case-explorer-law"><strong>{item.law[locale]}</strong>{item.sourceUrl && <> · <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{t.source} ↗</a></>}</p>
+            <p className="case-explorer-law"><strong>{item.law[locale]}</strong> · <SourceStatus locale={locale} url={item.sourceUrl}/></p>
             <div className="case-explorer-actions">
               <Link className="button primary" href={'/cases/' + item.id}>{t.open}</Link>
               <button type="button" disabled={!localScope} aria-pressed={isBookmarked} onClick={() => {

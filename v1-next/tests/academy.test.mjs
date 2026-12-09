@@ -21,7 +21,7 @@ test('Academy answers reveal feedback only after selection and use explicit acco
   assert.match(page, /result = checked && position > 0/);
   assert.match(page, /LearningProgress module="academy" item=\{selected\.id\}/);
   assert.match(page, /recordLocalAnswerAttempt\(window\.localStorage, 'academy'/);
-  assert.match(page, /sourceUrl &&/);
+  assert.match(page, /<SourceStatus locale=\{locale\} url=\{lesson\.sourceUrl\}\/>/);
   assert.match(page, /not individual legal advice|индивидуальную юридическую помощь|жеке заң көмегін алмастырмайды/);
 });
 

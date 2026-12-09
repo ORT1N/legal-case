@@ -7,6 +7,7 @@ import {readLocalLearningData, recordLocalAnswerAttempt, toggleLocalBookmark, wr
 import {LearningProgress} from '../learning-progress';
 import {hasConfirmedEmail, useAccount} from '../account/auth-client';
 import {LanguageSelect, useLocale} from '../locale';
+import {SourceStatus} from '../source-status';
 import type {PracticeCase} from './case-catalog';
 
 const controls = {
@@ -67,7 +68,7 @@ function Exercise({exercise, position, onSelect, localScope}: {exercise: Practic
     }}>{controls[locale].check}</button>
     <div role="status">{result !== null && <p><strong>{result === 100 ? controls[locale].right : controls[locale].wrong}</strong> {t.explanation}</p>}</div>
     <p><strong>{controls[locale].law}:</strong> {exercise.law[locale]}</p>
-    {exercise.sourceUrl && <p><a href={exercise.sourceUrl} target="_blank" rel="noopener noreferrer">{controls[locale].source}</a></p>}
+    <p><SourceStatus locale={locale} url={exercise.sourceUrl}/></p>
     <button type="button" disabled={!localScope} aria-pressed={bookmarked} onClick={() => {
       try { setBookmarked(toggleLocalBookmark(window.localStorage, exercise.id, undefined, localScope ?? undefined)); } catch {}
     }}>{bookmarked ? controls[locale].bookmarked : controls[locale].bookmark}</button>

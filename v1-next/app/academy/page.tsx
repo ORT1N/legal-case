@@ -7,6 +7,7 @@ import {hasConfirmedEmail, useAccount} from '../account/auth-client';
 import type {Locale} from '../messages';
 import {LearningProgress} from '../learning-progress';
 import {LanguageSelect, useLocale} from '../locale';
+import {SourceStatus} from '../source-status';
 
 const copy = {
   kk: {title: 'Құқық академиясы', intro: '16 құқық бағыты бойынша жарияланған оқу кейстері.', search: 'Кейстерді іздеу', all: 'Кейс-сабақтар', empty: 'Бұл іздеу бойынша сабақ табылмады.', choose: 'Жауап нұсқалары', check: 'Жауапты тексеру', right: 'Дұрыс жауап.', wrong: 'Жауап дұрыс емес.', law: 'Құқықтық негіз', source: 'Ресми дереккөзді ашу', note: 'Оқу материалы жеке заң көмегін алмастырмайды. Заңның қолданыстағы редакциясын ресми дереккөзден тексеріңіз.', started: 'Басталған сабақтар'},
@@ -47,7 +48,7 @@ function LessonExercise({lesson, position, setPosition, locale, localScope}: {
       {result !== null && <p><strong>{result === 100 ? t.right : t.wrong}</strong> {lesson.explanation[locale]}</p>}
     </div>
     <p><strong>{t.law}:</strong> {lesson.law[locale]}</p>
-    {lesson.sourceUrl && <p><a href={lesson.sourceUrl} target="_blank" rel="noopener noreferrer">{t.source}</a></p>}
+    <p><SourceStatus locale={locale} url={lesson.sourceUrl}/></p>
   </article>;
 }
 

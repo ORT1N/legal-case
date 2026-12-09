@@ -5,6 +5,7 @@ import {useEffect, useState} from 'react';
 import {lessons, published, score} from '../../lib/academy.mjs';
 import {selectPracticeQuestions, remaining} from '../../lib/exam.mjs';
 import {LanguageSelect, useLocale} from '../locale';
+import {SourceStatus} from '../source-status';
 import type {Locale} from '../messages';
 
 const copy = {
@@ -83,7 +84,7 @@ function PracticeRound({locale}: {locale: Locale}) {
         <p><strong>{t.correct}:</strong> {item.choices[locale][item.correct]}</p>
         <p><strong>{t.explanation}:</strong> {item.explanation[locale]}</p>
         <p><strong>{t.law}:</strong> {item.law[locale]}</p>
-        {item.sourceUrl && <p><a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{t.source} ↗</a></p>}
+        <p><SourceStatus locale={locale} url={item.sourceUrl}/></p>
       </li>)}</ol>
       <p role="note">{t.rules}</p>
       <button type="button" onClick={start}>{t.restart}</button>

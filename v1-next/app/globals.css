@@ -149,6 +149,7 @@ button.primary{background:#d4af37;color:#0b1528}
 .case-explorer-metadata span{padding:3px 8px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.82rem}
 .case-explorer-law{color:var(--muted);font-size:.9rem}
 .case-explorer-law a{text-decoration:underline;text-underline-offset:3px}
+.source-status-missing{color:var(--muted);font-size:.9em}
 .case-explorer-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
 .case-explorer-actions .button,.case-explorer-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px}
 .case-explorer-actions button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
