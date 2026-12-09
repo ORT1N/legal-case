@@ -76,7 +76,7 @@ test('support portal is excluded from the offline cache and loaded with the shar
   assert.match(worker, /NETWORK_ONLY = .*support/);
   assert.doesNotMatch(worker, /support\.html/);
   assert.match(worker, /legal-case-learning-shell-v181/);
-  assert.match(worker, /app\.js\?v=global-redesign-40-casepro-clear-isolation/);
+  assert.match(worker, /app\.js\?v=global-redesign-41-language-labels/);
   assert.match(page, /cloud-config\.js\?v=production-1/);
   assert.match(page, /support-portal\.js\?v=1/);
   assert.match(page, /breadcrumbs\.css\?v=breadcrumbs-1/);
