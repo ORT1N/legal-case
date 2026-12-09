@@ -6,6 +6,7 @@ import {resolveStudyReviewContext} from './study-review-profile.mjs';
 const strings = {
   kk: {
     navLabel: 'Негізгі навигация', home: 'Басты бет', cases: 'Кейстер', academy: 'Академия', review: 'Қайталау', brand: 'Құқықтық тренажер', langLabel: 'Тіл',
+    controlsLabel: 'Кейстерді таңдау', menuLabel: 'Мәзірді ашу',
     title: 'Кейстерді аралықпен қайталау', kicker: 'LEGAL CASE · ҚАЙТАЛАУ',
     intro: 'Кейсті оқып, жауабын еске түсіріңіз. Қайталау уақыты тек осы браузерде сақталады.',
     privacy: 'ИИН, жауаптар және жеке деректер бұл жаттығуда сұралмайды. Деректер Supabase-ке жіберілмейді.',
@@ -29,6 +30,7 @@ const strings = {
   },
   ru: {
     navLabel: 'Основная навигация', home: 'Главная', cases: 'Кейсы', academy: 'Академия', review: 'Повторение', brand: 'Правовой тренажёр', langLabel: 'Язык',
+    controlsLabel: 'Выбор кейсов', menuLabel: 'Открыть меню',
     title: 'Повторение кейсов по расписанию', kicker: 'LEGAL CASE · ПОВТОРЕНИЕ',
     intro: 'Прочитайте кейс и попробуйте вспомнить ответ. Расписание хранится только в этом браузере.',
     privacy: 'Здесь не запрашиваются ИИН, ответы пользователя или личные данные. Данные не отправляются в Supabase.',
@@ -52,6 +54,7 @@ const strings = {
   },
   en: {
     navLabel: 'Main navigation', home: 'Home', cases: 'Cases', academy: 'Academy', review: 'Review', brand: 'Legal learning platform', langLabel: 'Language',
+    controlsLabel: 'Case filters', menuLabel: 'Open menu',
     title: 'Review cases over time', kicker: 'LEGAL CASE · SPACED REVIEW',
     intro: 'Read a case and try to recall the answer. Your review schedule stays in this browser.',
     privacy: 'This exercise does not ask for IIN, user answers, or personal details. Nothing is sent to Supabase.',
@@ -145,8 +148,11 @@ function translatePage() {
   signIn.textContent = t('signIn');
   document.querySelector('.skip-link').textContent = t('skip');
   document.querySelector('.brand-sub').textContent = t('brand');
+  document.querySelector('.brand').setAttribute('aria-label', `LEGAL CASE · ${t('home')}`);
   document.querySelector('.lang-switch').setAttribute('aria-label', t('langLabel'));
   document.querySelector('.nav').setAttribute('aria-label', t('navLabel'));
+  document.querySelector('.burger').setAttribute('aria-label', t('menuLabel'));
+  document.querySelector('.study-review-controls').setAttribute('aria-label', t('controlsLabel'));
   document.querySelectorAll('[data-review-nav]').forEach(node => {
     const key = node.dataset.reviewNav;
     node.textContent = t(key);
