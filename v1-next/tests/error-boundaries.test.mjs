@@ -13,7 +13,7 @@ test('route error boundary is localized, accessible, safe, and offers retry plus
   assert.match(page, /aria-labelledby="route-error-title"/);
   assert.match(page, /aria-describedby="route-error-description"/);
   assert.match(page, /onClick=\{\(\) => retry\(\)\}/);
-  assert.match(page, /href=\{sitePath\('\/'\)\}/);
+  assert.match(page, /href="\/"/);
   assert.doesNotMatch(page, /error\.(?:message|stack|digest)/);
   assert.match(copy, /Бұл бөлімді ашу мүмкін болмады/);
   assert.match(copy, /Не удалось открыть этот раздел/);
@@ -31,4 +31,19 @@ test('global error boundary supplies its own localized document without exposing
   assert.match(page, /onClick=\{\(\) => retry\(\)\}/);
   assert.match(page, /href=\{sitePath\('\/'\)\}/);
   assert.doesNotMatch(page, /localStorage|error\.(?:message|stack|digest)/);
+});
+
+test('not-found route provides a localized, accessible 404 page with a base-path home link', () => {
+  const page = read('app/not-found.tsx');
+  const content = read('app/not-found-content.tsx');
+  const copy = read('app/not-found-copy.ts');
+  assert.match(page, /<main className="error-page">/);
+  assert.match(page, /aria-labelledby="not-found-title"/);
+  assert.match(page, /aria-describedby="not-found-description"/);
+  assert.match(page, /title: '404 \| LEGAL CASE'/);
+  assert.match(content, /^'use client';/);
+  assert.match(content, /href="\/"/);
+  assert.match(copy, /Бет табылмады/);
+  assert.match(copy, /Страница не найдена/);
+  assert.match(copy, /Page not found/);
 });

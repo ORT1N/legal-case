@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import {useLocale} from './locale';
-import {sitePath} from '../lib/site-path';
 import {errorCopy} from './error-copy';
 
 export default function ErrorPage({retry}: {error: Error & {digest?: string}; retry: () => void}) {
@@ -14,7 +13,7 @@ export default function ErrorPage({retry}: {error: Error & {digest?: string}; re
       <p id="route-error-description">{t.description}</p>
       <div className="error-boundary-actions">
         <button className="button primary" type="button" onClick={() => retry()}>{t.retry}</button>
-        <Link className="button" href={sitePath('/')}>{t.home}</Link>
+        <Link className="button" href="/">{t.home}</Link>
       </div>
     </section>
   </main>;
