@@ -6,6 +6,8 @@ On `main` at `3e0c6d0424b3b70e9a24c401a90dc47cf64ba8d`, the root regression suit
 
 Fresh Supabase advisor snapshots returned no **critical** security or health issues for either STAGING or PRODUCTION. This does not clear the existing warning-level findings listed below.
 
+Hosted UI spot check on the isolated `/candidate/` route confirmed the KZ homepage's learning links and factual counters, then opened a published case and switched it to English. The header, question, answer choices, learning note labels, and account-progress messages followed English; switching back restored Kazakh. No answer was submitted and no learning record was changed. This is one desktop browser journey, not full route, device, accessibility, or authenticated-flow acceptance.
+
 ## STAGING cross-account learning isolation — 9 December 2026
 
 Ran `docs/sql/test-learner-progress-isolation-staging.sql` against STAGING only. The transaction creates two temporary synthetic Auth identities and sessions, verifies each account can read its own case progress, learning position, and practice-exam result, and that the other account cannot read, update, or delete those records. It also verifies that an active ban revokes access through an existing simulated session. All assertions passed; the final check returned zero synthetic users and zero matching rows across all three learning tables after `ROLLBACK`. This is a direct Postgres RLS/guard exercise, not an Auth REST or browser login test. No persistent account, learner row, schema, or grant was changed.
