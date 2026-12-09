@@ -42,3 +42,13 @@ test('case catalog accepts only known category deep links', async () => {
   assert.match(page, /caseCategories\.some\(value => value\.id === requested\)/);
   assert.match(page, /setCategory\(requested\)/);
 });
+
+test('case catalog favorites are local, profile-scoped, searchable, and localized', async () => {
+  const page = await readFile(new URL('../app/cases/page.tsx', import.meta.url), 'utf8');
+  assert.match(page, /readLocalLearningData\(window\.localStorage, undefined, localScope\)\.bookmarks/);
+  assert.match(page, /toggleLocalBookmark\(window\.localStorage, id, undefined, localScope\)/);
+  assert.match(page, /matching\.filter\(item => !favoritesOnly \|\| bookmarks\.includes\(item\.id\)\)/);
+  assert.match(page, /aria-pressed=\{isBookmarked\}/);
+  assert.match(page, /legal-case-local-data-updated/);
+  for (const label of ['Таңдаулыға қосу', 'В избранное', 'Add to favorites', 'favoritesOnly']) assert.ok(page.includes(label));
+});
