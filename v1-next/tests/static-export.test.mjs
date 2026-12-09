@@ -90,7 +90,7 @@ test('build script validates the static artifact after Next export', () => {
   assert.match(read('scripts/verify-static-export.mjs'), /size, 40/);
   assert.match(read('scripts/verify-static-export.mjs'), /length : 0, 12/);
   assert.match(read('app/admin/page.tsx'), /sitePath\('\/legacy\/admin\.html'\)/);
-  assert.match(read('app/home.tsx'), /href="\/admin"/);
+  assert.match(read('app/site-footer.tsx'), /sitePath\('\/admin\/'\)/);
 });
 
 test('static export preserves the existing admin panel as an isolated legacy route', () => {

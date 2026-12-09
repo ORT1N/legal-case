@@ -27,7 +27,6 @@ const copy = {
     sectionLearn: 'ОҚУ',
     sectionPace: 'ӨЗ ҚАРҚЫНЫҢЫЗБЕН',
     sectionExplore: 'ЗЕРТТЕУ',
-    footer: 'Қазақстан құқығын үйренуге арналған платформа',
     brand: 'Құқықты түсінікті әрі тәжірибе арқылы үйреніңіз',
     library: '150 оқу кейсі',
     areas: '16 құқық бағыты',
@@ -54,7 +53,6 @@ const copy = {
     sectionLearn: 'ОБУЧЕНИЕ',
     sectionPace: 'В СВОЁМ ТЕМПЕ',
     sectionExplore: 'РАЗДЕЛЫ',
-    footer: 'Платформа для изучения права Казахстана',
     brand: 'Изучайте право понятным языком и на практике',
     library: '150 учебных кейсов',
     areas: '16 отраслей права',
@@ -81,7 +79,6 @@ const copy = {
     sectionLearn: 'LEARN',
     sectionPace: 'AT YOUR PACE',
     sectionExplore: 'EXPLORE',
-    footer: 'A platform for learning Kazakhstan law',
     brand: 'Learn the law through clear explanations and practice',
     library: '150 practice cases',
     areas: '16 areas of law',
@@ -184,6 +181,5 @@ export default function Home({caseTitles}: {caseTitles: readonly DailyCaseEntry[
         <p>{home.aboutText}</p>
       </section>
     </main>
-    <footer className="site-footer">LEGAL CASE <span>·</span> {home.footer} <span>·</span> <Link href="/admin">{home.admin}</Link></footer>
   </>;
 }

@@ -3,6 +3,7 @@ import type {ReactNode} from 'react';
 import Pwa from './pwa';
 import {LocaleProvider} from './locale';
 import SharedNavigation from './shared-navigation';
+import SiteFooter from './site-footer';
 import {SITE_BASE_PATH, sitePath} from '../lib/site-path';
 
 export const metadata = {
@@ -13,6 +14,6 @@ export const metadata = {
 
 export default function Layout({children}: {children: ReactNode}) {
   return <html lang="kk" data-theme="dark"><body>
-    <LocaleProvider><Pwa/><SharedNavigation/>{children}</LocaleProvider>
+    <LocaleProvider><Pwa/><SharedNavigation/>{children}<SiteFooter/></LocaleProvider>
   </body></html>;
 }
