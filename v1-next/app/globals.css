@@ -135,6 +135,11 @@ button.primary{background:#d4af37;color:#0b1528}
 .primary,button.primary{background:var(--gold);color:var(--button-ink,#0b1528)}
 :root{--button-ink:#0b1528}
 .profile-appearance{max-width:34rem;margin:20px 0;padding:12px 16px}
+.career-path-choices{margin:20px 0}
+.career-path-choices button{text-align:start;line-height:1.4}
+.career-path-plan{margin-top:16px}
+.career-path-plan li{margin:10px 0}
+.career-path-plan a{text-decoration:underline;text-underline-offset:3px}
 .profile-appearance summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:750}
 .appearance-fields{display:grid;grid-template-columns:minmax(110px,.7fr) minmax(0,1.3fr);gap:12px;align-items:center;margin-top:12px}
 .appearance-fields select{width:100%;min-width:0;margin:0}

@@ -13,7 +13,7 @@ import {hasConfirmedEmail, useAccount} from '../account/auth-client';
 type StudyCopy = {
   title: string; intro: string; paths: string; cards: string; case: string; of: string;
   reveal: string; hide: string; correct: string; explanation: string; law: string; source: string;
-  openCase: string; previous: string; next: string; dictionary: string; due: string;
+  openCase: string; previous: string; next: string; dictionary: string; career: string; due: string;
   dueOnly: string; allCards: string; rate: string; rating: string[]; saved: string;
   mistakes: string; mistakesOnly: string; noMistakes: string;
   dueEmpty: string; localOnly: string; note: string;
@@ -25,7 +25,7 @@ const copy = {
     title: 'Учебные инструменты', intro: 'Выберите отрасль права и повторите опубликованные учебные кейсы.',
     paths: 'Учебные направления', cards: 'Карточки по кейсам', case: 'Кейс', of: 'из', reveal: 'Показать ответ', hide: 'Скрыть ответ',
     correct: 'Ответ по учебному кейсу', explanation: 'Разбор', law: 'Правовая основа', source: 'Открыть официальный источник',
-    openCase: 'Решить кейс', previous: 'Предыдущий', next: 'Следующий', dictionary: 'Юридический словарь',
+    openCase: 'Решить кейс', previous: 'Предыдущий', next: 'Следующий', dictionary: 'Юридический словарь', career: 'Учебные направления',
     due: 'К повторению', dueOnly: 'Показать карточки к повторению', allCards: 'Все карточки', rate: 'Когда повторить?',
     mistakes: 'Ошибки', mistakesOnly: 'Показать кейсы с последним неправильным ответом', noMistakes: 'В этой отрасли нет кейсов с последним неправильным ответом.',
     rating: ['Сложно · 10 мин', 'Нормально · 1 день', 'Легко · 3 дня', 'Знаю · 7 дней'], saved: 'Срок повторения сохранён на этом устройстве.',
@@ -37,7 +37,7 @@ const copy = {
     title: 'Оқу құралдары', intro: 'Құқық саласын таңдап, жарияланған оқу кейстерін қайталаңыз.',
     paths: 'Оқу бағыттары', cards: 'Кейстер бойынша карточкалар', case: 'Кейс', of: '/', reveal: 'Жауапты көрсету', hide: 'Жауапты жасыру',
     correct: 'Оқу кейсінің жауабы', explanation: 'Түсіндірме', law: 'Құқықтық негіз', source: 'Ресми дереккөзді ашу',
-    openCase: 'Кейсті шешу', previous: 'Алдыңғы', next: 'Келесі', dictionary: 'Заң сөздігі',
+    openCase: 'Кейсті шешу', previous: 'Алдыңғы', next: 'Келесі', dictionary: 'Заң сөздігі', career: 'Оқу бағыттары',
     due: 'Қайталау керек', dueOnly: 'Қайталау карточкаларын көрсету', allCards: 'Барлық карточка', rate: 'Қашан қайталау керек?',
     mistakes: 'Қателер', mistakesOnly: 'Соңғы жауабы қате болған кейстерді көрсету', noMistakes: 'Бұл салада соңғы жауабы қате кейстер жоқ.',
     rating: ['Қиын · 10 мин', 'Қалыпты · 1 күн', 'Оңай · 3 күн', 'Білемін · 7 күн'], saved: 'Қайталау мерзімі осы құрылғыда сақталды.',
@@ -49,7 +49,7 @@ const copy = {
     title: 'Study tools', intro: 'Choose an area of law and review published learning cases.',
     paths: 'Learning paths', cards: 'Case flashcards', case: 'Case', of: 'of', reveal: 'Show answer', hide: 'Hide answer',
     correct: 'Answer for this learning case', explanation: 'Explanation', law: 'Legal reference', source: 'Open official source',
-    openCase: 'Solve the case', previous: 'Previous', next: 'Next', dictionary: 'Legal dictionary',
+    openCase: 'Solve the case', previous: 'Previous', next: 'Next', dictionary: 'Legal dictionary', career: 'Learning pathways',
     due: 'Due to review', dueOnly: 'Show cards due for review', allCards: 'All cards', rate: 'When should you review this?',
     mistakes: 'Mistakes', mistakesOnly: 'Show cases with an incorrect latest answer', noMistakes: 'There are no cases with an incorrect latest answer in this area.',
     rating: ['Hard · 10 min', 'Okay · 1 day', 'Easy · 3 days', 'Know it · 7 days'], saved: 'Review time saved on this device.',
@@ -143,7 +143,7 @@ export default function Study() {
   };
 
   return <main><section>
-    <nav className="account-nav" aria-label={t.title}><LanguageSelect/><Link className="button" href="/study/dictionary">{t.dictionary}</Link></nav>
+    <nav className="account-nav" aria-label={t.title}><LanguageSelect/><div className="actions"><Link className="button" href="/study/dictionary">{t.dictionary}</Link><Link className="button" href="/study/career">{t.career}</Link></div></nav>
     <h1>{t.title}</h1>
     <p>{t.intro}</p>
     <p role="note">{t.note}</p>
