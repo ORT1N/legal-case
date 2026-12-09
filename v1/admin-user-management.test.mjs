@@ -87,6 +87,7 @@ test('training mode is localized, clearly synthetic, and uses local fixtures ins
   const app = read('admin.js');
   assert.match(html, /id="userDirectoryTraining"[^>]*data-copy="userDirectoryTraining"/);
   assert.match(html, /id="userDirectoryTrainingBanner"[^>]*hidden[^>]*data-copy="userDirectoryTrainingBanner"/);
+  assert.match(html, /Учебный режим: 100 синтетических аккаунтов созданы только в этой странице\. Supabase Auth не вызывается; реальные аккаунты не читаются и не изменяются\./);
   for (const locale of ['kk', 'ru', 'en']) {
     const source = app.slice(app.indexOf(`Object.assign(copy.${locale}, { userDirectoryTraining:`));
     assert.match(source, /userDirectoryTrainingExit:/);
