@@ -2,7 +2,7 @@
 
 ## Candidate local learning-data deletion — implemented, deployment pending (9 December 2026)
 
-The profile now offers a confirmation-protected way to delete learning records from the active local browser profile. Account-scoped deletion removes only that account's local key; guest deletion also clears the three known legacy guest learning keys. Language settings, other local profiles, Supabase Auth, and server records are not touched. This is not account deletion or a cloud-data erasure request. Candidate tests pass **113/113**, TypeScript passes, and the production export verifier passes for **195 HTML pages, 6,689 same-origin references, and 709 offline assets**. The change is still in the working tree and has not yet been published. This does not affect the overall NO GO release gate.
+The profile now offers a confirmation-protected way to delete learning records from the active local browser profile. Account-scoped deletion removes only that account's local key; guest deletion also clears the three known legacy guest learning keys. Language settings, other local profiles, Supabase Auth, and server records are not touched. This is not account deletion or a cloud-data erasure request. Candidate tests pass **113/113**, TypeScript passes, and the production export verifier passes for **195 HTML pages, 6,689 same-origin references, and 709 offline assets**. The code is merged in `main` through PR #522 (`008ca9cd`); the candidate export has been rebuilt with that source revision, and its live deployment is being verified. This does not affect the overall NO GO release gate.
 
 ## Supabase backup and restore rehearsal — open (9 December 2026)
 
