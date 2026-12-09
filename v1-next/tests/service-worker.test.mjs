@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import test from 'node:test';
 
 const workerSource = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
+const pwaSource = readFileSync(new URL('../app/pwa.tsx', import.meta.url), 'utf8');
 const scope = 'https://legal-case.example/legal-case/candidate/';
 
 function createWorkerHarness() {
@@ -87,6 +88,11 @@ function createWorkerHarness() {
     get claimCalls() { return claimCalls; },
   };
 }
+
+test('candidate registers the Service Worker with the GitHub Pages base path in production', () => {
+  assert.match(pwaSource, /process\.env\.NODE_ENV === 'production' && 'serviceWorker' in navigator && window\.isSecureContext/);
+  assert.match(pwaSource, /navigator\.serviceWorker\.register\(sitePath\('\/sw\.js'\), \{scope: sitePath\('\/'\)\}\)/);
+});
 
 test('candidate service worker precaches public routes, removes old candidate caches, and activates', async () => {
   const harness = createWorkerHarness();
