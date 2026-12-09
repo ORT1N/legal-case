@@ -55,7 +55,7 @@ test('EXAM MANAGEMENT rechecks its protected grant and only downloads fixed publ
   assert.match(script, /const examReviewSourceNames = new Set\(\['academy-preview\.html', 'academy-preview-v1\.5\.3\.mjs', 'academy-preview-v1\.1\.15\.css', 'academy-lesson-guide\.mjs'\]\)/);
   assert.match(script, /admin-exam-core\.mjs/);
   assert.match(html, /id="examReviewPanel"[^>]*hidden/);
-  assert.match(html, /admin\.js\?v=admin-academy-source-v4/);
+  assert.match(html, /admin\.js\?v=admin-academy-source-v5/);
   assert.match(read('academy-preview.html'), /academy-preview-v1\.1\.15\.css\?v=v1\.1\.15/);
   const start = script.indexOf('async function loadExamReview');
   const end = script.indexOf('\n  let resourceReviewBackFocus', start);
