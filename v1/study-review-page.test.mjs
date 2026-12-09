@@ -14,8 +14,8 @@ test('case review page is localized, reachable, and included in the offline shel
   const icons = read('legal-icons.js');
   const worker = read('sw.js');
 
-  assert.match(page, /study-review-page\.mjs\?v=1/);
-  for (const asset of ['study-review.css?v=1', 'study-review-core.mjs', 'study-review-profile.mjs', 'study-review.html']) assert.ok(worker.includes(asset));
+  assert.match(page, /study-review-page\.mjs\?v=2/);
+  for (const asset of ['study-review.css?v=1', 'study-review-page.mjs?v=2', 'study-review-core.mjs', 'study-review-profile.mjs', 'study-review.html']) assert.ok(worker.includes(asset));
   assert.match(english, /study-review\.html\?lang=en/);
   assert.match(home, /study-review\.html\?lang=kk/);
   assert.match(search, /paths: \['study-review\.html'\]/);
@@ -63,6 +63,10 @@ test('case review has all three languages, bounded rating choices, and accessibl
   const css = read('study-review.css');
 
   for (const locale of ['kk', 'ru', 'en']) assert.match(script, new RegExp(`^  ${locale}: \\{`, 'm'));
+  for (const label of ["controlsLabel: 'Кейстерді таңдау'", "controlsLabel: 'Выбор кейсов'", "controlsLabel: 'Case filters'"]) assert.ok(script.includes(label));
+  assert.match(script, /\.study-review-controls'\)\.setAttribute\('aria-label', t\('controlsLabel'\)\)/);
+  assert.match(script, /\.brand'\)\.setAttribute\('aria-label', `LEGAL CASE · \$\{t\('home'\)\}`\)/);
+  assert.match(script, /\.burger'\)\.setAttribute\('aria-label', t\('menuLabel'\)\)/);
   for (const delay of ['10 мин', '1 день', '3 дня', '7 дней', '10 min', '1 day', '3 days', '7 days']) assert.ok(script.includes(delay));
   assert.match(page, /aria-live="polite"/);
   assert.match(page, /id="reviewAnswer"[^>]*hidden/);
