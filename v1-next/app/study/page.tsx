@@ -4,6 +4,7 @@ import Link from 'next/link';
 import {useEffect, useMemo, useState} from 'react';
 import {academyCategories, lessons, published} from '../../lib/academy.mjs';
 import {dueLocalReviews, readLocalLearningData, writeLocalReview} from '../../lib/local-learning-data.mjs';
+import {reviewQueue} from '../../lib/study-tools.mjs';
 import type {Locale} from '../messages';
 import {LanguageSelect, useLocale} from '../locale';
 import {SourceStatus} from '../source-status';
@@ -14,6 +15,7 @@ type StudyCopy = {
   reveal: string; hide: string; correct: string; explanation: string; law: string; source: string;
   openCase: string; previous: string; next: string; dictionary: string; due: string;
   dueOnly: string; allCards: string; rate: string; rating: string[]; saved: string;
+  mistakes: string; mistakesOnly: string; noMistakes: string;
   dueEmpty: string; localOnly: string; note: string;
   history: string; historyItem: (rating: string, date: string) => string;
 };
@@ -25,6 +27,7 @@ const copy = {
     correct: 'Ответ по учебному кейсу', explanation: 'Разбор', law: 'Правовая основа', source: 'Открыть официальный источник',
     openCase: 'Решить кейс', previous: 'Предыдущий', next: 'Следующий', dictionary: 'Юридический словарь',
     due: 'К повторению', dueOnly: 'Показать карточки к повторению', allCards: 'Все карточки', rate: 'Когда повторить?',
+    mistakes: 'Ошибки', mistakesOnly: 'Показать кейсы с последним неправильным ответом', noMistakes: 'В этой отрасли нет кейсов с последним неправильным ответом.',
     rating: ['Сложно · 10 мин', 'Нормально · 1 день', 'Легко · 3 дня', 'Знаю · 7 дней'], saved: 'Срок повторения сохранён на этом устройстве.',
     dueEmpty: 'Сейчас нет карточек к повторению. Оцените карточку после просмотра ответа.', localOnly: 'Расписание хранится отдельно для текущего локального профиля и включается в экспорт учебных данных.',
     history: 'Последние самооценки', historyItem: (rating, date) => `${rating} · ${date}`,
@@ -36,6 +39,7 @@ const copy = {
     correct: 'Оқу кейсінің жауабы', explanation: 'Түсіндірме', law: 'Құқықтық негіз', source: 'Ресми дереккөзді ашу',
     openCase: 'Кейсті шешу', previous: 'Алдыңғы', next: 'Келесі', dictionary: 'Заң сөздігі',
     due: 'Қайталау керек', dueOnly: 'Қайталау карточкаларын көрсету', allCards: 'Барлық карточка', rate: 'Қашан қайталау керек?',
+    mistakes: 'Қателер', mistakesOnly: 'Соңғы жауабы қате болған кейстерді көрсету', noMistakes: 'Бұл салада соңғы жауабы қате кейстер жоқ.',
     rating: ['Қиын · 10 мин', 'Қалыпты · 1 күн', 'Оңай · 3 күн', 'Білемін · 7 күн'], saved: 'Қайталау мерзімі осы құрылғыда сақталды.',
     dueEmpty: 'Қазір қайталау карточкалары жоқ. Жауапты көргеннен кейін карточканы бағалаңыз.', localOnly: 'Кесте ағымдағы жергілікті профиль үшін бөлек сақталады және оқу деректерін экспорттауға кіреді.',
     history: 'Соңғы өзіндік бағалар', historyItem: (rating, date) => `${rating} · ${date}`,
@@ -47,6 +51,7 @@ const copy = {
     correct: 'Answer for this learning case', explanation: 'Explanation', law: 'Legal reference', source: 'Open official source',
     openCase: 'Solve the case', previous: 'Previous', next: 'Next', dictionary: 'Legal dictionary',
     due: 'Due to review', dueOnly: 'Show cards due for review', allCards: 'All cards', rate: 'When should you review this?',
+    mistakes: 'Mistakes', mistakesOnly: 'Show cases with an incorrect latest answer', noMistakes: 'There are no cases with an incorrect latest answer in this area.',
     rating: ['Hard · 10 min', 'Okay · 1 day', 'Easy · 3 days', 'Know it · 7 days'], saved: 'Review time saved on this device.',
     dueEmpty: 'No cards are due now. Rate a card after viewing its answer.', localOnly: 'The schedule is stored for the current local profile and included in the learning data export.',
     history: 'Recent self-ratings', historyItem: (rating, date) => `${rating} · ${date}`,
@@ -66,22 +71,37 @@ export default function Study() {
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [dueIds, setDueIds] = useState<string[]>([]);
+  const [mistakeIds, setMistakeIds] = useState<string[]>([]);
   const [dueOnly, setDueOnly] = useState(false);
+  const [mistakesOnly, setMistakesOnly] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
   const [reviewHistory, setReviewHistory] = useState<Array<{reviewedAt: number; rating: number}>>([]);
   const categoryLessons = useMemo(() => available.filter(lesson => lesson.category === category), [category]);
-  const visibleLessons = useMemo(() => dueOnly ? categoryLessons.filter(item => dueIds.includes(item.id)) : categoryLessons, [categoryLessons, dueIds, dueOnly]);
+  const visibleLessons = useMemo(() => categoryLessons.filter(item =>
+    (!dueOnly || dueIds.includes(item.id)) && (!mistakesOnly || mistakeIds.includes(item.id))),
+  [categoryLessons, dueIds, dueOnly, mistakeIds, mistakesOnly]);
   const selectedIndex = visibleLessons.length ? index % visibleLessons.length : 0;
   const lesson = visibleLessons[selectedIndex];
 
   useEffect(() => {
     if (!scope) return;
     const refresh = () => {
-      try { setDueIds(dueLocalReviews(window.localStorage, Date.now(), undefined, scope)); } catch { setDueIds([]); }
+      try {
+        const data = readLocalLearningData(window.localStorage, undefined, scope);
+        setDueIds(dueLocalReviews(window.localStorage, Date.now(), undefined, scope));
+        setMistakeIds(reviewQueue(data.answerHistory).map(attempt => attempt.caseId));
+      } catch { setDueIds([]); setMistakeIds([]); }
+    };
+    const onStorage = (event: StorageEvent) => {
+      if (event.key?.startsWith('legal-case-v1-local-learning-data-v1')) refresh();
     };
     refresh();
     window.addEventListener('legal-case-local-data-updated', refresh);
-    return () => window.removeEventListener('legal-case-local-data-updated', refresh);
+    window.addEventListener('storage', onStorage);
+    return () => {
+      window.removeEventListener('legal-case-local-data-updated', refresh);
+      window.removeEventListener('storage', onStorage);
+    };
   }, [scope]);
 
   useEffect(() => {
@@ -143,7 +163,11 @@ export default function Study() {
       <button type="button" aria-pressed={dueOnly} onClick={() => { setDueOnly(value => !value); setIndex(0); setRevealed(false); }}>
         {dueOnly ? t.allCards : `${t.due} · ${dueIds.length}`}
       </button>
+      <button type="button" aria-pressed={mistakesOnly} aria-label={`${t.mistakes} · ${mistakeIds.length}`} onClick={() => { setMistakesOnly(value => !value); setIndex(0); setRevealed(false); }}>
+        {t.mistakes} · {mistakeIds.length}
+      </button>
       {dueOnly && <span>{t.dueOnly}</span>}
+      {mistakesOnly && <span>{t.mistakesOnly}</span>}
     </div>
     {lesson ? <>
       <p>{t.case} {selectedIndex + 1} {t.of} {visibleLessons.length}</p>
@@ -172,6 +196,6 @@ export default function Study() {
         <button type="button" disabled={visibleLessons.length < 2} onClick={() => move(selectedIndex - 1)}>{t.previous}</button>
         <button type="button" disabled={visibleLessons.length < 2} onClick={() => move(selectedIndex + 1)}>{t.next}</button>
       </div>
-    </> : <p role="status">{dueOnly ? t.dueEmpty : t.intro}</p>}
+    </> : <p role="status">{mistakesOnly ? t.noMistakes : dueOnly ? t.dueEmpty : t.intro}</p>}
   </section></main>;
 }

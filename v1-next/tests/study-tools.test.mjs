@@ -17,6 +17,10 @@ test('study tool helpers validate their inputs and keep only eligible materials'
   assert.equal(libraryItems([{reviewed:true,rightsCleared:true,source:'https://example.org'}]).length,1);
   assert.equal(reviewQueue([{id:'a',correct:false},{id:'a',correct:true}]).length,0);
   assert.equal(reviewQueue([{id:'a',correct:false}]).length,1);
+  assert.deepEqual(reviewQueue([
+    {id:'a',correct:false}, {id:'b',correct:false}, {id:'a',correct:false},
+    {id:'b',correct:true}, {id:'bad',correct:'false'},
+  ]).map(item=>item.id), ['a']);
   assert.deepEqual(compareSkills(['a','b','b'],['a']),['b']);
 });
 
@@ -31,6 +35,11 @@ test('study page uses published localized cases instead of synthetic demonstrati
   assert.match(page,/href=\{'\/cases\/' \+ lesson\.id\}/);
   assert.match(page,/writeLocalReview/);
   assert.match(page,/dueLocalReviews/);
+  assert.match(page,/reviewQueue\(data\.answerHistory\)\.map\(attempt => attempt\.caseId\)/);
+  assert.match(page,/window\.addEventListener\('storage', onStorage\)/);
+  assert.match(page,/setMistakesOnly\(value => !value\)/);
+  assert.match(page,/Соңғы жауабы қате болған кейстерді көрсету/);
+  assert.match(page,/Show cases with an incorrect latest answer/);
   assert.match(page,/rating\.map/);
   assert.match(page,/hasConfirmedEmail/);
   assert.doesNotMatch(page,/Technical demonstration|pathProgress\(\['a', 'b'\]|A → A|libraryItems\(\[\]\)|reviewQueue\(\[/);
