@@ -56,4 +56,6 @@ test('case catalog favorites are local, profile-scoped, searchable, and localize
 test('case catalog search and category controls fit narrow mobile columns', async () => {
   const css = await readFile(new URL('../app/globals.css', import.meta.url), 'utf8');
   assert.match(css, /\.case-search input,\.case-search select\{width:100%;min-width:0;/);
+  assert.match(css, /\.footer-nav>div\{min-width:0\}/);
+  assert.match(css, /\.footer-nav a\{max-width:100%;overflow-wrap:anywhere\}/);
 });
