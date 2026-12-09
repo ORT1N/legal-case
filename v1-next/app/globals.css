@@ -26,6 +26,10 @@ button.primary{background:#d4af37;color:#0b1528}
 .learning-links{list-style:none;margin:0;padding:0}
 .learning-links a{display:block;height:100%}
 .learning-links h2{font-size:1.3rem;margin:0}
+.case-catalog-list>li{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0}
+.case-catalog-list>li>.tile{flex:1;min-width:0}
+.case-favorite-toggle{align-self:flex-start;max-width:100%;min-width:150px;padding:8px 12px;border-color:var(--gold);color:var(--gold);white-space:normal;overflow-wrap:anywhere}
+.case-favorite-toggle[aria-pressed=true]{background:color-mix(in srgb,var(--gold) 16%,var(--panel))}
 .case-answers{margin:0 0 16px;padding:12px;border:1px solid var(--line);border-radius:8px}
 .case-answers label{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 0}
 .case-catalog{padding:0 0 24px}

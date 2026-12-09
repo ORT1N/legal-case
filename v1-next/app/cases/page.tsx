@@ -72,12 +72,12 @@ export default function Cases() {
       <p role="status" aria-live="polite">{t.results}: {results.length}</p>
       {(query || category !== 'all') && <button type="button" onClick={() => {setQuery(''); setCategory('all');}}>{t.clear}</button>}
       {results.length ? (
-        <ul className="grid learning-links">
+        <ul className="grid learning-links case-catalog-list">
           {results.map(({id, copy}) => {
             const isBookmarked = bookmarks.includes(id);
             return <li key={id}>
               <Link className="tile" href={'/cases/' + id}>{copy[locale].title}</Link>
-              <button type="button" disabled={!localScope} aria-pressed={isBookmarked} onClick={() => {
+              <button className="case-favorite-toggle" type="button" disabled={!localScope} aria-pressed={isBookmarked} onClick={() => {
                 if (!localScope) return;
                 try { toggleLocalBookmark(window.localStorage, id, undefined, localScope); }
                 catch { return; }
