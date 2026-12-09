@@ -41,7 +41,7 @@ test('content report identifies duplicate IDs and incomplete public translations
   assert.equal(report.incompleteRuCases, 1);
 });
 
-test('content report counts only published HTTPS case sources and returns a bounded review queue', () => {
+test('content report counts published HTTPS sources and exposes a full localized review queue', () => {
   const cases = [goodCase('linked'), goodCase('missing'), goodCase('unsafe'), goodCase('draft', 'draft')];
   const report = buildAdminContentReport(cases, [], [], () => false, {
     linked: {sourceUrl: 'https://adilet.zan.kz/eng/docs/K1500000414'},
@@ -52,7 +52,11 @@ test('content report counts only published HTTPS case sources and returns a boun
   assert.equal(report.casesMissingHttpsSource, 2);
   assert.deepEqual(report.missingSourceCaseIds, ['missing', 'unsafe']);
   const many = Array.from({length: 20}, (_, index) => goodCase(`case-${index}`));
-  assert.equal(buildAdminContentReport(many, [], [], () => false).missingSourceCaseIds.length, 12);
+  const manyReport = buildAdminContentReport(many, [], [], () => false);
+  assert.equal(manyReport.missingSourceCaseIds.length, 12);
+  assert.equal(manyReport.missingSourceCases.length, 20);
+  assert.equal(manyReport.missingSourceCases[0].title.ru, 'RU');
+  assert.equal(manyReport.missingSourceCaseIds[11], 'case-11');
 });
 
 test('report module is permission-gated, accessible and reads only public bundled content', () => {
@@ -65,6 +69,12 @@ test('report module is permission-gated, accessible and reads only public bundle
   assert.match(reportCode, /window\.LEGAL_CASE_EN_TRANSLATIONS/);
   assert.match(reportCode, /report\.casesMissingHttpsSource/);
   assert.match(reportCode, /report\.missingSourceCaseIds\.join\(', '\)/);
+  assert.match(reportCode, /for \(const item of report\.missingSourceCases\)/);
+  assert.match(reportCode, /encodeURIComponent\(item\.id\)/);
+  assert.match(reportCode, /cases\.html\?view=trainer&case=/);
+  assert.match(reportCode, /reportSourceQueueList/);
+  assert.match(html, /id="reportSourceQueue"/);
+  assert.match(html, /id="reportSourceQueueList"/);
   assert.equal([...script.matchAll(/reportSources:/g)].length, 3);
   assert.equal([...script.matchAll(/reportMissingSources:/g)].length, 3);
   assert.equal([...script.matchAll(/reportSourceSample:/g)].length, 3);
@@ -73,6 +83,6 @@ test('report module is permission-gated, accessible and reads only public bundle
   assert.doesNotMatch(reportCode, /\.from\(|fetch\(|localStorage|email|iin/i);
   assert.match(html, /id="reportStatus"[^>]*role="status"/);
   assert.match(html, /id="reportPanel"[^>]*hidden/);
-  assert.match(html, /report-source-audit=1/);
+  assert.match(html, /report-source-audit=2/);
   assert.match(migration, /'report-center'/);
 });

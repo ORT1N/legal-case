@@ -46,6 +46,14 @@ export function buildAdminContentReport(cases, categories, glossary, hasEnglishT
     incompleteRuCases: published.filter(item => !hasCaseContent(item, 'ru')).length,
     casesWithHttpsSource: casesWithSource.length,
     casesMissingHttpsSource: missingSourceCases.length,
-    missingSourceCaseIds: missingSourceCases.map(item => String(item?.id ?? '')).filter(Boolean).slice(0, 12)
+    missingSourceCaseIds: missingSourceCases.map(item => String(item?.id ?? '')).filter(Boolean).slice(0, 12),
+    missingSourceCases: missingSourceCases.map(item => ({
+      id: String(item?.id ?? ''),
+      title: {
+        kk: text(item?.title?.kk) ? item.title.kk.trim() : '',
+        ru: text(item?.title?.ru) ? item.title.ru.trim() : '',
+        en: text(item?.title?.en) ? item.title.en.trim() : ''
+      }
+    })).filter(item => item.id)
   };
 }
