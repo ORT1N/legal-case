@@ -48,3 +48,17 @@ test('timer and score reject invalid values while grading partial attempts',()=>
   assert.equal(grade(['A'],[]),null);
   assert.equal(grade(['A'],[1]),null);
 });
+
+test('practice offers an untimed route and keyboard focus on question and result transitions', async () => {
+  const page = await readFile(new URL('../app/exam/page.tsx', import.meta.url), 'utf8');
+  for (const label of ['Без таймера', 'Таймерсіз', 'Untimed practice']) assert.ok(page.includes(label));
+  assert.match(page, /start\(false\)\}>\{t\.untimed\}/);
+  assert.match(page, /setDeadline\(timed \? Date\.now\(\) \+ practiceQuestions\.length \* 60000 : 0\)/);
+  assert.match(page, /deadline !== 0 && Date\.now\(\) >= deadline/);
+  assert.match(page, /deadline !== 0 && <p role="timer"/);
+  assert.match(page, /start\(deadline !== 0\)\}>\{t\.restart\}/);
+  assert.match(page, /questionHeading\.current\?\.focus\(\)/);
+  assert.match(page, /if \(done\) resultHeading\.current\?\.focus\(\)/);
+  assert.match(page, /ref=\{questionHeading\} tabIndex=\{-1\}/);
+  assert.match(page, /ref=\{resultHeading\} tabIndex=\{-1\}/);
+});

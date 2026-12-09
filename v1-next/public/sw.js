@@ -31,7 +31,6 @@ function pageCacheURL(url) {
 function routeDataURL(url) {
   const dataURL = new URL(url.href);
   dataURL.search = '';
-  dataURL.pathname = dataURL.pathname.replace('/__next.cases.$d$caseId.__PAGE__.txt', '/__next.cases/$d$caseId/__PAGE__.txt');
   return dataURL.href;
 }
 
@@ -80,6 +79,12 @@ self.addEventListener('fetch', event => {
       const key = routeDataURL(url);
       const cached = await cache.match(key);
       if (cached) return cached;
+      // Some export versions publish the dynamic segment as nested directories.
+      const nested = key.replace('/__next.cases.$d$caseId.__PAGE__.txt', '/__next.cases/$d$caseId/__PAGE__.txt');
+      if (nested !== key) {
+        const fallback = await cache.match(nested);
+        if (fallback) return fallback;
+      }
       const response = await fetch(request);
       if (response.ok) cache.put(key, response.clone()).catch(() => {});
       return response;

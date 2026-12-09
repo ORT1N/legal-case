@@ -1,2 +1,9 @@
 include:
   - _next
+  # Jekyll otherwise drops Next.js route payloads and manifests by basename.
+  - '__next.*'
+  - __PAGE__.txt
+  - _not-found
+  - _buildManifest.js
+  - _clientMiddlewareManifest.js
+  - _ssgManifest.js

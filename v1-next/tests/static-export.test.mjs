@@ -3,6 +3,7 @@ import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync}
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import {runInNewContext} from 'node:vm';
 import {createPrecacheManifest} from '../scripts/generate-precache-manifest.mjs';
 import {candidateCloudConfigFromEnvironment, copyLegacySite, normalizeLegacyCloudConfig} from '../scripts/copy-legacy-site.mjs';
 import {publishPreview} from '../scripts/publish-preview.mjs';
@@ -162,7 +163,7 @@ test('legacy admin Auth accepts only HTTPS candidate URLs and publishable keys',
   assert.equal(candidateCloudConfigFromEnvironment('', {}), null);
 });
 
-test('offline manifest includes public exports and excludes the generated manifest and service worker', () => {
+test('offline manifest includes public exports and excludes deployment markers and internal files', () => {
   const directory = mkdtempSync(path.join(os.tmpdir(), 'legal-case-precache-'));
   try {
     mkdirSync(path.join(directory, 'cases', 'lc-1'), {recursive: true});
@@ -173,6 +174,7 @@ test('offline manifest includes public exports and excludes the generated manife
     writeFileSync(path.join(directory, '_next', 'static', 'app.js'), '');
     writeFileSync(path.join(directory, 'legacy', 'admin.html'), '<main>Admin</main>');
     writeFileSync(path.join(directory, 'sw.js'), '');
+    writeFileSync(path.join(directory, '.nojekyll'), '');
     writeFileSync(path.join(directory, 'precache-manifest.json'), '[]');
     assert.deepEqual(createPrecacheManifest(directory), ['_next/static/app.js', 'cases/lc-1/index.html', 'index.html']);
   } finally {
@@ -191,10 +193,33 @@ test('PWA caches same-origin public pages while bypassing authenticated requests
   assert.match(worker, /request\.method === 'HEAD'/);
   assert.match(worker, /request\.destination === '' && url\.pathname\.endsWith\('\.txt'\)/);
   assert.match(worker, /dataURL\.search = ''/);
-  assert.ok(worker.includes("dataURL.pathname = dataURL.pathname.replace('/__next.cases.$d$caseId.__PAGE__.txt', '/__next.cases/$d$caseId/__PAGE__.txt')"));
+  assert.ok(worker.includes("key.replace('/__next.cases.$d$caseId.__PAGE__.txt', '/__next.cases/$d$caseId/__PAGE__.txt')"));
   assert.match(worker, /request\.headers\.has\('authorization'\)/);
   assert.match(worker, /url\.origin !== self\.location\.origin/);
   assert.match(worker, /url\.pathname\.startsWith\(new URL\('legacy\/', scopeURL\)\.pathname\)\) return/);
+});
+
+test('offline Next requests prefer actual flat case payloads and accept a nested static export', async () => {
+  const scope = 'https://test.invalid/legal-case/candidate/';
+  const flat = scope + 'cases/lc-1/__next.cases.$d$caseId.__PAGE__.txt';
+  const nested = scope + 'cases/lc-1/__next.cases/$d$caseId/__PAGE__.txt';
+  const cache = new Map([[flat, new Response('flat')], [nested, new Response('nested')]]);
+  const handlers = {};
+  runInNewContext(read('public/sw.js'), {
+    URL,
+    caches: {open: async () => ({match: key => cache.get(key)?.clone()})},
+    fetch: async () => { throw new Error('Network is offline'); },
+    self: {location: {origin: 'https://test.invalid'}, registration: {scope},
+      addEventListener: (name, handler) => { handlers[name] = handler; }},
+  });
+  async function offlineFetch() {
+    let result;
+    handlers.fetch({request: new Request(flat + '?_rsc=1'), respondWith: value => { result = value; }});
+    return (await result).text();
+  }
+  assert.equal(await offlineFetch(), 'flat');
+  cache.delete(flat);
+  assert.equal(await offlineFetch(), 'nested');
 });
 
 test('static reference verifier resolves project-prefixed routes and CSS assets', () => {

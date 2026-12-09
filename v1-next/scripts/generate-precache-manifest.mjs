@@ -1,6 +1,9 @@
 import {readdirSync, writeFileSync} from 'node:fs';
 import path from 'node:path';
 
+// Deploy-only marker files are not served by GitHub Pages/Jekyll.
+const excludedFiles = new Set(['.nojekyll', 'sw.js', 'precache-manifest.json']);
+
 export function createPrecacheManifest(directory) {
   const root = path.resolve(directory);
   const files = [];
@@ -11,7 +14,7 @@ export function createPrecacheManifest(directory) {
       const fileRelativePath = relative ? `${relative}/${entry.name}` : entry.name;
       if (entry.isDirectory()) {
         collect(filePath, fileRelativePath);
-      } else if (entry.isFile() && fileRelativePath !== 'sw.js' && fileRelativePath !== 'precache-manifest.json'
+      } else if (entry.isFile() && !excludedFiles.has(fileRelativePath)
         && !fileRelativePath.startsWith('legacy/')) {
         files.push(fileRelativePath);
       }
