@@ -1,5 +1,9 @@
 # v1-next alpha.25 release gate — NO GO (rechecked 9 December 2026)
 
+## Candidate multilingual mobile browser check — 9 December 2026
+
+On the published `/candidate/` and `/candidate/academy/` routes, the language selector was changed from RU to EN. The Academy content, category names, lesson choices, progress labels, navigation, and footer rendered in English; following the Home link retained EN and rendered the localized homepage. At a temporary **390 × 844 CSS-pixel** browser viewport, the homepage hero/cards and Academy list/progress controls fit the viewport with the fixed mobile navigation visible; no horizontal overflow was apparent in the rendered view. The viewport override was reset after review. No answer was selected and no account, progress, or server data was changed. This is browser viewport evidence, not a physical-device or screen-reader acceptance; those release gates remain open.
+
 ## Current read-only Supabase audit and mobile navigation release (9 December 2026)
 
 PR #541 (`a2d2c14cec541173c15f7eb586aa04fd15e5e629`) fixes candidate secondary-route navigation at widths through 760 px. GitHub PR checks, post-merge LEGAL CASE, LEGAL ADMIN, and Pages workflows succeeded. Local legacy tests: 517/517; candidate tests: 121/121; candidate TypeScript check passed. Pages served candidate source `c4b8017` and its stylesheet contained the fixed bottom navigation rule. A 390 px screenshot was not confirmed because the browser viewport override was not applied. The root legacy site remains active.
