@@ -11,7 +11,7 @@ button,input,select{font:inherit;max-width:100%}button{min-height:44px;cursor:po
 .shared-nav-links a:hover,.shared-nav-links a[aria-current=page]{background:var(--panel);color:var(--gold)}
 .shared-nav-skip{position:absolute;left:-9999px;top:8px;z-index:5;padding:8px 12px;background:var(--panel);border:1px solid var(--gold);border-radius:8px}
 .shared-nav-skip:focus{left:8px}
-@media(max-width:520px){.shared-nav-header{justify-content:center;gap:4px;padding:8px 10px}.shared-nav-brand{width:100%;justify-content:center}.shared-nav-links{width:100%;margin:0;justify-content:center;gap:2px}.shared-nav-links a{padding:6px 7px;font-size:.78rem}}
+@media(max-width:760px){.shared-nav-header{justify-content:center;gap:4px;padding:8px 10px}.shared-nav-brand{width:100%;justify-content:center}.shared-nav-links{position:fixed;inset:auto 0 0;width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg);z-index:4}.shared-nav-links a{min-width:0;min-height:56px;flex-direction:column;gap:2px;padding:5px 2px;font-size:.65rem;line-height:1.15;text-align:center;overflow-wrap:anywhere}.shared-nav-links a span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.shared-nav-links svg{width:19px;height:19px;flex:0 0 19px}body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}}
 .account-nav{justify-content:space-between}
 .account-nav a{text-decoration:underline}
 .account-form,.account-form label{display:grid;gap:6px}

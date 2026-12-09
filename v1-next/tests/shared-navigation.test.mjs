@@ -16,5 +16,8 @@ test('secondary routes share localized accessible navigation and a main-content 
   assert.match(component, /pathname === '\/' \|\| pathname === '\/admin'/);
   assert.match(layout, /<Pwa\/><SharedNavigation\/>\{children\}/);
   assert.match(styles, /\.shared-nav-links a\{[^}]*min-height:44px/);
-  assert.match(styles, /@media\(max-width:520px\)\{\.shared-nav-header/);
+  assert.match(styles, /@media\(max-width:760px\)\{\.shared-nav-header/);
+  assert.match(styles, /\.shared-nav-links\{position:fixed;inset:auto 0 0/);
+  assert.match(styles, /grid-template-columns:repeat\(6,minmax\(0,1fr\)\)/);
+  assert.match(styles, /env\(safe-area-inset-bottom\)/);
 });
