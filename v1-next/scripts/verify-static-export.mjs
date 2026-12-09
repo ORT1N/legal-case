@@ -24,6 +24,8 @@ const required = [
   'profile/index.html',
   'legal/index.html',
   'manifest.webmanifest',
+  'icon-192.png',
+  'icon-512.png',
   'sw.js',
   'offline.html',
   'precache-manifest.json',
@@ -43,7 +45,17 @@ assert.doesNotMatch(home, /(?:src|href)="\/(?:_next|manifest\.webmanifest|sw\.js
 const manifest = JSON.parse(readFileSync(new URL('manifest.webmanifest', root), 'utf8'));
 assert.equal(manifest.start_url, `${siteBasePath}/`);
 assert.equal(manifest.scope, `${siteBasePath}/`);
-assert.equal(manifest.icons[0]?.src, `${siteBasePath}/icon.svg`);
+assert.deepEqual(manifest.icons.slice(0, 2).map(({src, sizes, type}) => ({src, sizes, type})), [
+  {src: `${siteBasePath}/icon-192.png`, sizes: '192x192', type: 'image/png'},
+  {src: `${siteBasePath}/icon-512.png`, sizes: '512x512', type: 'image/png'},
+], 'PWA manifest must include the required 192px and 512px PNG app icons');
+assert.equal(manifest.icons[2]?.src, `${siteBasePath}/icon.svg`);
+for (const size of [192, 512]) {
+  const icon = readFileSync(new URL(`icon-${size}.png`, root));
+  assert.equal(icon.subarray(1, 4).toString('ascii'), 'PNG', `icon-${size}.png must be a PNG image`);
+  assert.equal(icon.readUInt32BE(16), size, `icon-${size}.png must be ${size}px wide`);
+  assert.equal(icon.readUInt32BE(20), size, `icon-${size}.png must be ${size}px high`);
+}
 const legacyAdmin = readFileSync(new URL('legacy/admin.html', root), 'utf8');
 const legacyAdminScript = readFileSync(new URL('legacy/admin.js', root), 'utf8');
 const legacyCloudConfig = readFileSync(new URL('legacy/cloud-config.js', root), 'utf8');

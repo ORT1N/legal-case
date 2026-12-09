@@ -72,7 +72,17 @@ test('account callback and PWA paths include the GitHub Pages project prefix', (
   const manifest = JSON.parse(read('public/manifest.webmanifest'));
   assert.equal(manifest.scope, '/legal-case/');
   assert.equal(manifest.start_url, '/legal-case/');
-  assert.equal(manifest.icons[0].src, '/legal-case/icon.svg');
+  assert.deepEqual(manifest.icons.slice(0, 2).map(({src, sizes, type}) => ({src, sizes, type})), [
+    {src: '/legal-case/icon-192.png', sizes: '192x192', type: 'image/png'},
+    {src: '/legal-case/icon-512.png', sizes: '512x512', type: 'image/png'},
+  ]);
+  assert.equal(manifest.icons[2].src, '/legal-case/icon.svg');
+  for (const size of [192, 512]) {
+    const icon = readFileSync(new URL(`../public/icon-${size}.png`, import.meta.url));
+    assert.equal(icon.subarray(1, 4).toString('ascii'), 'PNG');
+    assert.equal(icon.readUInt32BE(16), size);
+    assert.equal(icon.readUInt32BE(20), size);
+  }
   assert.ok(existsSync(new URL('../public/.nojekyll', import.meta.url)));
 });
 
