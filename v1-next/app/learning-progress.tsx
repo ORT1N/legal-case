@@ -6,7 +6,7 @@ import type {Session, SupabaseClient} from '@supabase/supabase-js';
 import {useLocale} from './locale';
 import {hasConfirmedEmail, useAccount} from './account/auth-client';
 import {accountCopy, type AccountMessage} from './account/copy';
-import {isVerifiedLearner, validLearningPosition} from '../lib/learning-progress-core.mjs';
+import {isVerifiedLearner, saveLearningPosition, validLearningPosition} from '../lib/learning-progress-core.mjs';
 import {readLocalPosition, writeLocalPosition} from '../lib/local-learning-data.mjs';
 
 type ProgressItem = {
@@ -80,16 +80,18 @@ function LearningWorkspace({module, item, maximum, children, status, session, cl
         setNotice('sessionExpired');
       } else {
         if (save) {
-          if (!validLearningPosition({module, item, position, maximum})) {
+          if (typeof position !== 'number' || !validLearningPosition({module, item, position, maximum})) {
             setNotice('saveFailed');
             return;
           }
-          const {error} = await client.from('v1_learning_position').upsert({
-            user_id: user.id, module, item, position,
-          }, {onConflict: 'user_id,module,item'});
+          const result = await saveLearningPosition(client, {
+            userId: user.id, module, item, position,
+            confirmOverwrite: () => window.confirm(t.confirmOverwrite),
+          });
           if (controller.signal.aborted) return;
-          if (error) setNotice(error.code === '42501' ? 'sessionExpired' : failure);
-          else if (revision.current === before) setNotice('saved');
+          if (result.status === 'conflict') setNotice('progressConflict');
+          else if (result.status === 'error') setNotice(result.error.code === '42501' ? 'sessionExpired' : failure);
+          else if (result.status === 'saved' && revision.current === before) setNotice('saved');
         } else {
           const {data, error} = await client.from('v1_learning_position')
             .select('position')
