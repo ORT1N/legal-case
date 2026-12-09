@@ -120,6 +120,7 @@ test('static export preserves the existing admin panel as an isolated legacy rou
     writeFileSync(path.join(source, 'cloud-config.js'), 'publishable config');
     writeFileSync(path.join(source, 'admin-role-core.mjs'), 'export {};');
     writeFileSync(path.join(source, 'vendor/supabase-js-2.120.0.js'), 'vendor sdk');
+    writeFileSync(path.join(source, '404.html'), '<base href="/legal-case/"><a href="/legal-case/">Home</a>');
     writeFileSync(path.join(source, 'index.html'), '<html><head><title>Legacy</title></head><body>Site</body></html>');
     writeFileSync(path.join(source, 'v1/private.html'), 'private source');
     writeFileSync(path.join(source, 'candidate/index.html'), 'generated candidate preview must stay outside the legacy bundle');
@@ -131,6 +132,7 @@ test('static export preserves the existing admin panel as an isolated legacy rou
     const admin = readFileSync(path.join(result.destination, 'admin.html'), 'utf8');
     const cloudConfig = readFileSync(path.join(result.destination, 'cloud-config.js'), 'utf8');
     const legacyHome = readFileSync(path.join(result.destination, 'index.html'), 'utf8');
+    const legacy404 = readFileSync(path.join(result.destination, '404.html'), 'utf8');
     const manifest = JSON.parse(readFileSync(path.join(output, 'manifest.webmanifest'), 'utf8'));
     assert.equal(existsSync(path.join(result.destination, 'admin.js')), true);
     assert.equal(existsSync(path.join(result.destination, 'vendor/supabase-js-2.120.0.js')), true);
@@ -143,11 +145,14 @@ test('static export preserves the existing admin panel as an isolated legacy rou
     assert.doesNotMatch(cloudConfig, /publishable config|legal-case-cloud-production-v1/);
     assert.match(admin, /name="robots" content="noindex, nofollow"/);
     assert.match(legacyHome, /name="robots" content="noindex, nofollow"/);
+    assert.match(legacy404, /<base href="\/legal-case\/candidate\/">/);
+    assert.match(legacy404, /href="\/legal-case\/candidate\/">Home/);
+    assert.doesNotMatch(legacy404, /href="\/legal-case\/"/);
     assert.equal(manifest.start_url, '/legal-case/candidate/');
     assert.equal(manifest.scope, '/legal-case/candidate/');
     assert.equal(manifest.icons[0].src, '/legal-case/candidate/icon.svg');
     assert.equal(result.siteBasePath, '/legal-case/candidate');
-    assert.equal(result.copied, 8);
+    assert.equal(result.copied, 9);
   } finally {
     rmSync(directory, {recursive: true, force: true});
   }

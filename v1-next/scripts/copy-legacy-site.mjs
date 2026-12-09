@@ -19,6 +19,10 @@ function stripLegacyPwaRegistration(html) {
   return result;
 }
 
+function scopeLegacyHtml(html, siteBasePath) {
+  return html.replace(/(["'(])\/legal-case(?=\/|[?#"'])/g, `$1${siteBasePath}`);
+}
+
 export function normalizeSiteBasePath(value = '/legal-case') {
   const basePath = typeof value === 'string' ? value.replace(/\/+$/, '') : '';
   if (!/^\/legal-case(?:\/[a-z0-9-]+)*$/.test(basePath)) {
@@ -112,7 +116,7 @@ export function copyLegacySite({sourceRoot, outputRoot, cloudConfig = null, site
       if (relativePath === 'cloud-config.js') {
         writeFileSync(targetPath, legacyCloudConfigScript(normalizeLegacyCloudConfig(cloudConfig)));
       } else if (path.extname(entry.name).toLowerCase() === '.html') {
-        const html = stripLegacyPwaRegistration(readFileSync(sourcePath, 'utf8'));
+        const html = scopeLegacyHtml(stripLegacyPwaRegistration(readFileSync(sourcePath, 'utf8')), normalizedBasePath);
         writeFileSync(targetPath, html);
       } else {
         copyFileSync(sourcePath, targetPath);
