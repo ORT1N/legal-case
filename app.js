@@ -187,6 +187,7 @@
       nav_legal_code: 'Құқықтық ұғымдар',
       nav_menu: 'Мәзірді ашу',
       skip_main: 'Мазмұнға өту',
+      language_label: 'Тіл',
       btn_register: 'Бұлттық аккаунт',
       btn_profile: 'Жеке кабинет',
       btn_logout_user: 'Шығу',
@@ -316,6 +317,7 @@
       nav_legal_code: 'Правовые понятия',
       nav_menu: 'Открыть меню',
       skip_main: 'Перейти к содержимому',
+      language_label: 'Язык',
       btn_register: 'Облачный аккаунт',
       btn_profile: 'Личный кабинет',
       btn_logout_user: 'Выйти',
@@ -434,7 +436,7 @@
     },
     en: {
       brand_sub: 'Legal learning platform', nav_home: 'Home', nav_goals: 'Goals', nav_method: 'Method',
-      nav_cases: 'Cases', nav_faq: 'FAQ', nav_team: 'Team', nav_academy: 'Legal Academy', nav_university: 'Learning paths', nav_legal_code: 'Legal concepts', nav_menu: 'Open navigation', skip_main: 'Skip to main content', btn_register: 'Cloud account',
+      nav_cases: 'Cases', nav_faq: 'FAQ', nav_team: 'Team', nav_academy: 'Legal Academy', nav_university: 'Learning paths', nav_legal_code: 'Legal concepts', nav_menu: 'Open navigation', skip_main: 'Skip to main content', language_label: 'Language', btn_register: 'Cloud account',
       auth_cloud_notice: 'Use protected cloud registration for a new account. This local demo no longer collects personal data.', auth_cloud_link: 'Create a cloud account', auth_guest_continue: 'Continue as guest', auth_legacy_login: 'Sign in to an old local account',
       btn_profile: 'Local profile', btn_logout_user: 'Sign out', btn_login: 'Sign in',
       cases_title: 'Interactive case trainer', cases_sub: 'Choose an area of law and work through practice cases.',
@@ -1165,6 +1167,7 @@
 
   function applyTranslations() {
     document.documentElement.lang = state.lang;
+    document.querySelectorAll('.lang-switch').forEach((group) => group.setAttribute('aria-label', t('language_label')));
     renderCatalogFeedback();
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');

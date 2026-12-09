@@ -14,7 +14,7 @@ test('offline learning shell is versioned and excludes authenticated routes', ()
   assert.ok(worker.includes('./home-layout-controls.mjs?v=12'));
   assert.ok(worker.includes('./home-layout-core.mjs'));
   assert.ok(worker.includes('./recent-pages-core.mjs'));
-  assert.match(worker, /app\.js\?v=global-redesign-40-casepro-clear-isolation/);
+  assert.match(worker, /app\.js\?v=global-redesign-41-language-labels/);
   assert.match(worker, /global-design\.css\?v=phase13/);
   assert.ok(worker.includes('./typography-fonts.css?v=local-fonts-1'));
   for (const font of ['inter-cyrillic-ext.woff2', 'inter-cyrillic.woff2', 'inter-latin-ext.woff2', 'inter-latin.woff2', 'notoserif-cyrillic-ext.woff2', 'notoserif-cyrillic.woff2', 'notoserif-latin-ext.woff2', 'notoserif-latin.woff2']) {

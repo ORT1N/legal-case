@@ -32,7 +32,7 @@ test('last case is remembered per tab only and direct resume accepts published c
   assert.match(home, /cases\.html\?view=trainer&case=\$\{encodeURIComponent\(lastCase\.id\)\}/);
   assert.match(app, /params\.get\('case'\)/);
   assert.doesNotMatch(home, /localStorage\.setItem|supabase|iin|email/i);
-  assert.match(read('cases.html'), /app\.js\?v=global-redesign-40-casepro-clear-isolation/);
+  assert.match(read('cases.html'), /app\.js\?v=global-redesign-41-language-labels/);
 });
 
 test('case-of-the-day receives the source cases without duplicating or rewriting the catalog', () => {
